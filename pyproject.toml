@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vlm-cultural-reliability"
+version = "0.1.0"
+description = "Frozen VLM inference scaffold for cultural-domain reliability research"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy>=1.26,<3", "Pillow>=10,<13", "torch==2.8.0",
+  "torchvision==0.23.0", "transformers==4.57.1", "sentencepiece>=0.2,<0.3",
+]
+
+[project.scripts]
+vlm-probe = "vlm_probe.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vlm_probe"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.14,<0.15"]
+
+[tool.ruff]
+line-length = 100

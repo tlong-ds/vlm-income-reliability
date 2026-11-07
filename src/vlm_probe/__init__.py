@@ -1,0 +1,1 @@
+"""Vietnamese VLM probing baseline."""
