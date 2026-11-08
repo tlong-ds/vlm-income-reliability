@@ -14,11 +14,12 @@ Khung nghiên cứu độ tin cậy và từ chối dự đoán khi nhận diệ
 | [docs/REPRODUCTION.md](docs/REPRODUCTION.md) | Phân biệt baseline, tái lập và mở rộng; các bước cần hoàn thành |
 | [docs/CONCEPTS.md](docs/CONCEPTS.md) | Định nghĩa thao tác và tiêu chí chọn khái niệm văn hoá |
 | [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) | Manifest, nhãn, nguồn ảnh và chia split |
+| [docs/MODEL.md](docs/MODEL.md) | Checkpoint đã chọn, cách tính logits/confidence, đầu ra cho selector, cache |
 | [docs/VALIDATION.md](docs/VALIDATION.md) | Các kiểm tra thực sự đã chạy và giới hạn |
 
 ## Phần đã có và chưa có
 
-Đã có tầng suy luận CLIP/SigLIP2 đóng băng, checkpoint/revision cố định, validator manifest, điểm cosine theo lớp, margin, metric classification và lưu provenance. Mã tái sử dụng từ khung probing trước đó; hiện vẫn chạy 12 điều kiện gồm prompt Anh, Việt, Việt bỏ dấu và ensemble. Các so sánh ngôn ngữ này là khả năng của runner, không phải RQ chính của repo mới.
+Đã có tầng suy luận CLIP/SigLIP2 đóng băng, checkpoint/revision cố định, validator manifest, điểm cosine theo lớp, margin, metric classification và lưu provenance. Mỗi run xuất embedding ảnh và text cùng `logit_scale`/`logit_bias` để selector tính lại logits mà không cần chạy lại model; embedding có thể cache giữa các run. Mã tái sử dụng từ khung probing trước đó; hiện vẫn chạy 12 điều kiện gồm prompt Anh, Việt, Việt bỏ dấu và ensemble. Các so sánh ngôn ngữ này là khả năng của runner, không phải RQ chính của repo mới.
 
 **Chưa có** selector chọn ngưỡng trên dev, risk–coverage/AURC, PID, adapter Food-101/30VNFoods hoặc kết quả tái lập paper. Điểm cosine và margin không phải xác suất đã hiệu chuẩn. Ngôn ngữ prompt là đối chứng phụ; nếu chỉ dùng món ăn, kết luận chỉ áp dụng cho phạm vi ẩm thực.
 
@@ -45,9 +46,17 @@ uv run vlm-probe run --config configs/siglip2_b16.json --manifest data/smoke/man
 
 Mở [notebooks/quickstart.ipynb](notebooks/quickstart.ipynb) trên Colab/Kaggle sau khi clone repo hoặc giải nén ZIP, rồi chỉnh biến `REPO`. Notebook chưa được kiểm chứng trên GPU cloud. Repo private cần quyền truy cập; không ghi token vào notebook.
 
+Thêm `--cache-dir <thư mục>` (ví dụ trên Google Drive) để tái dùng embedding giữa các run và chạy tiếp khi runtime bị ngắt: chạy lại với `--output` mới, chỉ phần chưa có trong cache được mã hoá. Cache tách theo checkpoint, preprocess, loại thiết bị và phiên bản thư viện. Các checkpoint khác (CLIP B/16, L/14; SigLIP2 large, SO400M) có sẵn trong `configs/`.
+
 ## Đầu ra
 
-Mỗi run lưu `status.json`, `scores.npz`, `predictions.csv`, `metrics.json`, `report.md`, `prompts.json`, `provenance.json` và image embeddings. Chỉ phân tích run có trạng thái `complete`. Các ma trận score là đầu vào để phát triển selector về sau; báo cáo hiện tại chỉ chứa metric classification.
+Mỗi run lưu `status.json`, `scores.npz`, `predictions.csv`, `metrics.json`, `report.md`, `prompts.json`, `provenance.json`, `image_embeddings.npy` (N × D), `text_embeddings.npy` (P × C × D, mỗi hàng một cặp ngôn ngữ–template), `text_index.json` và `model_meta.json`. Chỉ phân tích run có trạng thái `complete`. Cột thêm trong manifest (ví dụ `domain`) được chép sang `predictions.csv`. Các ma trận score là đầu vào để phát triển selector về sau; báo cáo hiện tại chỉ chứa metric classification.
+
+```python
+logits = meta["logit_scale"] * image_emb @ text_emb[p].T + (meta["logit_bias"] or 0)
+```
+
+CLIP không có bias; với SigLIP2, bias không đổi softmax hay argmax theo từng ảnh. Mỗi run tự so công thức này với forward pass của model trên vài ảnh đầu và dừng nếu lệch (`forward_check` trong `model_meta.json`). Chi tiết ở [docs/MODEL.md](docs/MODEL.md).
 
 Giữ dữ liệu, trọng số và output ngoài Git. Tài liệu nguồn và script tải không thay thế quyền sử dụng ảnh. Không có kết quả nào ở repo này chứng minh tính mới hoặc nguyên nhân của khác biệt văn hoá.
 

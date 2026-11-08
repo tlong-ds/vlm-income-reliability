@@ -9,25 +9,53 @@ from pathlib import Path
 
 import numpy as np
 
+from .cache import EmbeddingCache, encode_cached, text_key
 from .data import prepare_cifar, prepare_demo, read_manifest, sha256
 from .metrics import classification, paired_comparison
-from .prompts import conditions
+from .prompts import conditions, template_groups
+
+BASE_COLUMNS = {"id", "image", "label", "split", "sha256", "path"}
+PREDICTION_COLUMNS = ("id", "image", "condition", "gold", "prediction", "correct",
+                      "cosine_margin", "error_type", "reviewer", "note")
 
 
 def write_json(path, obj):
-    Path(path).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    text = json.dumps(obj, ensure_ascii=False, indent=2, default=str)
+    Path(path).write_text(text, encoding="utf-8")
+
+
+def check_logits(encoder, rows, embeddings, text_embeddings, prompts, count=4):
+    """Rebuild logits from exported embeddings + scalars; compare with the model forward pass.
+
+    Fails the run if the exported scalars would not reproduce the model's own logits.
+    """
+    n = min(count, len(rows))
+    forward = encoder.forward_logits([r["path"] for r in rows[:n]], prompts)
+    rebuilt = encoder.logit_scale * embeddings[:n] @ text_embeddings[0].T
+    if encoder.logit_bias is not None:
+        rebuilt = rebuilt + encoder.logit_bias
+    diff = float(np.max(np.abs(forward - rebuilt)))
+    tolerance = 1e-3 * encoder.logit_scale
+    if not diff <= tolerance:
+        raise RuntimeError(f"Exported logits differ from forward pass: {diff} > {tolerance}")
+    return {"images": n, "template_row": 0, "max_abs_diff": diff, "tolerance": tolerance}
 
 
 def run(args):
     import torch
     from .model import Encoder
 
-    if args.batch_size < 1:
-        raise ValueError("batch-size must be positive")
+    if args.batch_size < 1 or args.cache_chunk < 1:
+        raise ValueError("batch-size and cache-chunk must be positive")
     classes, rows = read_manifest(args.manifest)
     rows = [r for r in rows if r["split"] == args.split]
     if not rows:
         raise ValueError(f"No images for split={args.split}")
+    # Extra manifest columns (e.g. domain, source) are copied into predictions.csv.
+    extra_columns = [k for k in rows[0] if k not in BASE_COLUMNS]
+    clash = set(extra_columns) & set(PREDICTION_COLUMNS)
+    if clash:
+        raise ValueError(f"Manifest columns clash with prediction columns: {sorted(clash)}")
     config = json.loads(Path(args.config).read_text())
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=False)
@@ -40,14 +68,27 @@ def run(args):
     np.random.seed(args.seed)
     torch.set_num_threads(min(4, torch.get_num_threads()))
     encoder = Encoder(config, device)
-    embeddings = encoder.images([r["path"] for r in rows], args.batch_size)
+    caches = {kind: EmbeddingCache(args.cache_dir, encoder.namespace(kind)) if args.cache_dir
+              else None for kind in ("image", "text")}
+    embeddings, image_stats = encode_cached(
+        [r["sha256"] for r in rows], [r["path"] for r in rows],
+        lambda items: encoder.images(items, args.batch_size), caches["image"], args.cache_chunk)
     np.save(out / "image_embeddings.npy", embeddings)
     class_ids = [c["id"] for c in classes]
     y = np.array([class_ids.index(r["label"]) for r in rows])
     pools = conditions(classes)
     all_text = list(dict.fromkeys(t for pool in pools.values() for group in pool for t in group))
-    features, lengths = encoder.texts(all_text, args.batch_size)
+    lengths = encoder.token_lengths(all_text)
+    features, text_stats = encode_cached(
+        [text_key(t) for t in all_text], all_text,
+        lambda items: encoder.texts(items, args.batch_size), caches["text"], args.cache_chunk)
     lookup = dict(zip(all_text, features))
+    # Row p = one (language, template); shape P x C x D, class order = classes.json.
+    groups = template_groups(classes)
+    text_embeddings = np.stack([[lookup[t] for t in g["prompts"]] for g in groups])
+    np.save(out / "text_embeddings.npy", text_embeddings.astype(np.float32))
+    forward_check = check_logits(encoder, rows, embeddings, text_embeddings,
+                                 groups[0]["prompts"])
     preds, metrics, prediction_rows, scores = {}, {}, [], {}
     for name, pool in pools.items():
         # Normalize each prompt first, mean across templates, normalize class prototype again.
@@ -59,7 +100,8 @@ def run(args):
         metrics[name] = classification(y, pred, len(classes))
         for i, r in enumerate(rows):
             order = np.argsort(-score[i], kind="stable")
-            prediction_rows.append(dict(id=r["id"], image=r["image"], condition=name,
+            prediction_rows.append(dict(id=r["id"], image=r["image"],
+                                        **{k: r[k] for k in extra_columns}, condition=name,
                                         gold=r["label"], prediction=class_ids[pred[i]],
                                         correct=int(pred[i] == y[i]),
                                         cosine_margin=float(score[i, order[0]] - score[i, order[1]]),
@@ -96,10 +138,29 @@ def run(args):
         "python": platform.python_version(), "platform": platform.platform(),
         "packages": {k: importlib.metadata.version(k) for k in
                      ("torch", "torchvision", "transformers", "numpy", "Pillow")},
-        "score_semantics": "normalized embedding cosine; not calibrated probabilities",
+        "score_semantics": "scores.npz holds normalized embedding cosine; model logits are "
+                           "reconstructed via model_meta.json; neither is a calibrated probability",
+        "embedding_cache": None if not args.cache_dir else {
+            "root": str(Path(args.cache_dir).resolve()),
+            "image": {"namespace": caches["image"].key, **image_stats},
+            "text": {"namespace": caches["text"].key, **text_stats}},
         "elapsed_seconds": time.time() - started,
     }
     write_json(out / "provenance.json", provenance)
+    write_json(out / "model_meta.json", encoder.meta() | {
+        "embedding_dim": int(embeddings.shape[1]),
+        "logits_formula": "logits = logit_scale * image_embeddings @ text_embeddings[p].T"
+                          " + (logit_bias if not null else 0)",
+        "notes": "Embeddings are L2-normalized. CLIP is trained with softmax over logit_scale * "
+                 "cosine; SigLIP families with a per-pair sigmoid over logit_scale * cosine + "
+                 "logit_bias. The bias does not change per-image softmax or argmax.",
+        "forward_check": forward_check,
+    })
+    write_json(out / "text_index.json", {
+        "file": "text_embeddings.npy", "axes": ["template_row", "class", "embedding_dim"],
+        "class_order": class_ids,
+        "rows": [dict(row=p, **g) for p, g in enumerate(groups)],
+    })
     write_json(out / "prompts.json", {"conditions": pools,
                                      "token_lengths": dict(zip(all_text, lengths))})
     write_json(out / "metrics.json", {"conditions": metrics, "paired": comparisons,
@@ -142,6 +203,10 @@ def main():
     evaluate.add_argument("--device", choices=("auto", "cpu", "cuda", "mps"), default="auto")
     evaluate.add_argument("--batch-size", type=int, default=16)
     evaluate.add_argument("--seed", type=int, default=42)
+    evaluate.add_argument("--cache-dir", default=None,
+                          help="Reuse/resume embeddings here (e.g. a Google Drive folder)")
+    evaluate.add_argument("--cache-chunk", type=int, default=512,
+                          help="Items encoded per cache shard; at most one chunk is lost on crash")
     args = parser.parse_args()
     if args.command == "prepare-demo":
         print(prepare_demo(args.output))
