@@ -1,0 +1,98 @@
+{
+  "conditions": {
+    "en_t0": {
+      "n": 20,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "en_t1": {
+      "n": 20,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "en_t2": {
+      "n": 20,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "vi_t0": {
+      "n": 20,
+      "accuracy": 0.95,
+      "macro_f1": 0.9466666666666667
+    },
+    "vi_t1": {
+      "n": 20,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "vi_t2": {
+      "n": 20,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "vi_nodiac_t0": {
+      "n": 20,
+      "accuracy": 0.8,
+      "macro_f1": 0.7866666666666666
+    },
+    "vi_nodiac_t1": {
+      "n": 20,
+      "accuracy": 0.8,
+      "macro_f1": 0.7866666666666666
+    },
+    "vi_nodiac_t2": {
+      "n": 20,
+      "accuracy": 0.9,
+      "macro_f1": 0.8933333333333333
+    },
+    "en_ensemble": {
+      "n": 20,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "vi_ensemble": {
+      "n": 20,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "vi_nodiac_ensemble": {
+      "n": 20,
+      "accuracy": 0.85,
+      "macro_f1": 0.8400000000000001
+    }
+  },
+  "paired_b_minus_a": {
+    "en_t0 -> vi_t0": {
+      "delta_accuracy": -0.05,
+      "ci95": [
+        -0.1,
+        0.0
+      ],
+      "agreement": 0.95
+    },
+    "en_ensemble -> vi_ensemble": {
+      "delta_accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "agreement": 1.0
+    },
+    "vi_t0 -> vi_nodiac_t0": {
+      "delta_accuracy": -0.15,
+      "ci95": [
+        -0.35,
+        0.0
+      ],
+      "agreement": 0.75
+    },
+    "vi_ensemble -> vi_nodiac_ensemble": {
+      "delta_accuracy": -0.15,
+      "ci95": [
+        -0.25,
+        -0.05
+      ],
+      "agreement": 0.85
+    }
+  }
+}
