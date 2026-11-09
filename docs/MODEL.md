@@ -90,3 +90,8 @@ DIR/<sha256 của namespace>/shard-<uuid>.npz     # keys + vectors float32 đã 
 
 - Pool template đọc từ file (Pool-Food 51, Pool-247) thay cho 3 template cố định.
 - Chạy và đo bốn checkpoint mới trên GPU.
+
+## Tích hợp selector
+
+Selector dựng logits từ output hiện có và dùng prediction ensemble của runner.
+Xem [SELECTOR.md](../SELECTOR.md) về hợp đồng input và cách fit/apply.

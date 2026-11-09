@@ -21,7 +21,8 @@ Khung nghiên cứu độ tin cậy và từ chối dự đoán khi nhận diệ
 
 Đã có tầng suy luận CLIP/SigLIP2 đóng băng, checkpoint/revision cố định, validator manifest, điểm cosine theo lớp, margin, metric classification và lưu provenance. Mỗi run xuất embedding ảnh và text cùng `logit_scale`/`logit_bias` để selector tính lại logits mà không cần chạy lại model; embedding có thể cache giữa các run. Mã tái sử dụng từ khung probing trước đó; hiện vẫn chạy 12 điều kiện gồm prompt Anh, Việt, Việt bỏ dấu và ensemble. Các so sánh ngôn ngữ này là khả năng của runner, không phải RQ chính của repo mới.
 
-**Chưa có** selector chọn ngưỡng trên dev, risk–coverage/AURC, PID, adapter Food-101/30VNFoods hoặc kết quả tái lập paper. Điểm cosine và margin không phải xác suất đã hiệu chuẩn. Ngôn ngữ prompt là đối chứng phụ; nếu chỉ dùng món ăn, kết luận chỉ áp dụng cho phạm vi ẩm thực.
+**Đã bổ sung** bốn selector và chọn ngưỡng trên source-dev, xem [SELECTOR.md](SELECTOR.md).
+Chưa có risk-coverage/AURC đầy đủ, adapter Food-101/30VNFoods hoặc kết quả tái lập paper. Điểm cosine và margin không phải xác suất đã hiệu chuẩn. Ngôn ngữ prompt là đối chứng phụ; nếu chỉ dùng món ăn, kết luận chỉ áp dụng cho phạm vi ẩm thực.
 
 ## Chạy smoke test
 
@@ -50,7 +51,7 @@ Thêm `--cache-dir <thư mục>` (ví dụ trên Google Drive) để tái dùng 
 
 ## Đầu ra
 
-Mỗi run lưu `status.json`, `scores.npz`, `predictions.csv`, `metrics.json`, `report.md`, `prompts.json`, `provenance.json`, `image_embeddings.npy` (N × D), `text_embeddings.npy` (P × C × D, mỗi hàng một cặp ngôn ngữ–template), `text_index.json` và `model_meta.json`. Chỉ phân tích run có trạng thái `complete`. Cột thêm trong manifest (ví dụ `domain`) được chép sang `predictions.csv`. Các ma trận score là đầu vào để phát triển selector về sau; báo cáo hiện tại chỉ chứa metric classification.
+Mỗi run lưu `status.json`, `scores.npz`, `predictions.csv`, `metrics.json`, `report.md`, `prompts.json`, `provenance.json`, `image_embeddings.npy` (N × D), `text_embeddings.npy` (P × C × D, mỗi hàng một cặp ngôn ngữ–template), `text_index.json` và `model_meta.json`. Chỉ phân tích run có trạng thái `complete`. Cột thêm trong manifest (ví dụ `domain`) được chép sang `predictions.csv`. Các ma trận score và embedding là đầu vào cho selector; báo cáo hiện tại chỉ chứa metric classification.
 
 ```python
 logits = meta["logit_scale"] * image_emb @ text_emb[p].T + (meta["logit_bias"] or 0)

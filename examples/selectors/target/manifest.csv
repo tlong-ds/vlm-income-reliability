@@ -1,0 +1,4 @@
+id,image,label,split,domain,dev_role,sha256
+target-0,images/PLACEHOLDER-0.jpg,target_class_1,dev,target,fit,REPLACE_WITH_REAL_SHA256
+target-1,images/PLACEHOLDER-1.jpg,target_class_1,dev,target,calibration,REPLACE_WITH_REAL_SHA256
+target-2,images/PLACEHOLDER-2.jpg,target_class_1,test,target,,REPLACE_WITH_REAL_SHA256

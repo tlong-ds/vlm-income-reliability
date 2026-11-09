@@ -207,8 +207,19 @@ def main():
                           help="Reuse/resume embeddings here (e.g. a Google Drive folder)")
     evaluate.add_argument("--cache-chunk", type=int, default=512,
                           help="Items encoded per cache shard; at most one chunk is lost on crash")
+    for name in ('fit-selectors', 'apply-selectors'):
+        selector = sub.add_parser(name)
+        selector.add_argument('--run', required=True)
+        selector.add_argument('--output', required=True)
+        selector.add_argument('--config' if name == 'fit-selectors' else '--artifact', required=True)
     args = parser.parse_args()
-    if args.command == "prepare-demo":
+    if args.command in ('fit-selectors', 'apply-selectors'):
+        from .selectors import apply_selectors, fit_selectors
+        if args.command == 'fit-selectors':
+            fit_selectors(args.run, args.config, args.output)
+        else:
+            apply_selectors(args.run, args.artifact, args.output)
+    elif args.command == "prepare-demo":
         print(prepare_demo(args.output))
     elif args.command == "prepare-cifar":
         print(prepare_cifar(args.output, args.per_class, args.seed, args.split))
