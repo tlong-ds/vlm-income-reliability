@@ -44,45 +44,43 @@ def threshold(scores, correct, target_risk):
 
 
 def load_run(directory, language):
-    root = Path(directory)
-    def read(name):
-        return json.loads((root / name).read_text())
-    if read('status.json')['state'] != 'complete':
-        raise ValueError('Selector requires a complete model run')
-    provenance, index, meta = (read(n) for n in
-                             ('provenance.json', 'text_index.json', 'model_meta.json'))
-    groups = [g for g in index['rows'] if g['language'] == language]
+    from .run import load_run as read_run
+    run = read_run(directory)
+    info, classes = run.info, run.class_ids
+    meta = info['model']
+    if not meta.get('resolved_revision') or 'image_processor' not in meta:
+        raise ValueError('Run lacks resolved revision/preprocessing metadata; regenerate it')
+    groups = run.template_rows(language)
     if not groups:
         raise ValueError('No templates for requested language')
-    classes = index['class_order']
-    if classes != provenance['class_order']:
-        raise ValueError('Class order mismatch')
-    with (root / 'predictions.csv').open() as f:
+    with (run.path / 'predictions.csv').open() as f:
         rows = [r for r in csv.DictReader(f) if r['condition'] == f'{language}_ensemble']
-    if [r['id'] for r in rows] != provenance['image_order']:
+    if [r['id'] for r in rows] != run.image_ids:
         raise ValueError('Image order mismatch')
-    image = np.load(root / 'image_embeddings.npy').astype(float)
-    text = np.load(root / 'text_embeddings.npy').astype(float)[[g['row'] for g in groups]]
-    cosine = np.load(root / 'scores.npz')[f'{language}_ensemble'].astype(float)
+    logits = run.logits(groups).transpose(1, 0, 2).astype(float)
+    prototype = run.text_emb[groups].mean(axis=0)
+    prototype /= np.linalg.norm(prototype, axis=-1, keepdims=True)
+    cosine = (run.image_emb @ prototype.T).astype(float)
     scale, bias = meta['logit_scale'], meta['logit_bias'] or 0
-    logits = scale * np.einsum('nd,pcd->npc', image, text) + bias
     final = scale * cosine + bias
-    expected = (len(rows), len(groups), len(classes))
-    if logits.shape != expected or final.shape != (len(rows), len(classes)):
-        raise ValueError('Score dimensions mismatch')
     if not np.isfinite(logits).all() or not np.isfinite(final).all():
         raise ValueError('Nonfinite logits')
     pred = final.argmax(axis=1)
     if [classes[p] for p in pred] != [r['prediction'] for r in rows]:
         raise ValueError('Ensemble prediction mismatch')
-    correct = np.array([r['gold'] == r['prediction'] for r in rows])
+    if [classes[y] for y in run.labels] != [r['gold'] for r in rows]:
+        raise ValueError('Gold label mismatch')
+    correct = pred == run.labels
     ordered = np.sort(cosine, axis=1)
-    scores = dict(max_confidence=softmax(final).max(axis=1),
-                  margin=ordered[:, -1] - ordered[:, -2],
+    margin = ordered[:, -1] - ordered[:, -2]
+    if not np.allclose(margin, [float(r['cosine_margin']) for r in rows], atol=1e-6):
+        raise ValueError('Ensemble margin mismatch')
+    scores = dict(max_confidence=softmax(final).max(axis=1), margin=margin,
                   agreement=(logits.argmax(axis=-1) == pred[:, None]).mean(axis=1))
-    signature = dict(model=provenance['config'], revision=provenance['resolved_model_revision'],
-                     language=language, templates=[g['template'] for g in groups],
-                     preprocess=meta.get('image_processor'), scale=scale, bias=bias)
+    signature = dict(model=meta['id'], revision=meta['resolved_revision'], language=language,
+                     templates=[run.prompts[g]['template'] for g in groups],
+                     preprocess=meta['image_processor'], scale=scale, bias=bias)
+    provenance = info
     return dict(rows=rows, logits=logits, correct=correct, scores=scores,
                 signature=signature, provenance=provenance, classes=classes)
 
@@ -113,7 +111,7 @@ def fit_selectors(run, config, output):
     cal = ~fit
     if not fit.any() or not cal.any():
         raise ValueError('Both fit and calibration rows are required')
-    artifact = dict(version=1, config=cfg, signature=data['signature'],
+    artifact = dict(version=2, config=cfg, signature=data['signature'],
                     source_provenance=data['provenance'], methods={}, pid=None,
                     score_definitions=dict(max_confidence='max softmax ensemble logits',
                                            margin='top1 minus top2 ensemble cosine',
@@ -142,6 +140,8 @@ def fit_selectors(run, config, output):
 
 def apply_selectors(run, artifact, output):
     saved = json.loads(Path(artifact).read_text())
+    if saved['version'] != 2:
+        raise ValueError('Refit legacy selector artifact')
     data = load_run(run, saved['config']['language'])
     if data['signature'] != saved['signature']:
         raise ValueError('Model/template protocol mismatch; agree on a compatible run before applying')

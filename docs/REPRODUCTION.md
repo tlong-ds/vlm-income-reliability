@@ -19,7 +19,7 @@ Abstract mô tả CLIP/SigLIP, ZPE và PID dùng bất đồng prompt để phá
 | Toàn văn, phiên bản paper, code chính thức và commit | Cần kiểm tra |
 | Bảng/figure và kết quả số cụ thể muốn tái lập | Chưa chọn |
 | Dataset, bản phát hành, split và preprocessing | Chưa xác nhận |
-| Checkpoint và revision | Chưa đối chiếu; configs hiện tại là cấu hình khung suy luận |
+| Checkpoint và revision | Nhóm chọn SigLIP 2, lệch với P1 (SigLIP v1), nên phần SigLIP là thí nghiệm điều chỉnh; CLIP giữ B/32, B/16, L/14. Chưa đối chiếu biến thể với toàn văn. Xem [MODEL.md](MODEL.md) |
 | Pool prompt, weighting ZPE và công thức PID | Cần đọc và đối chiếu code |
 | Baseline confidence, calibration và metric | Chưa chốt theo paper |
 | Seed, precision, cỡ mẫu, tiêu chí so sánh và sai khác cho phép | Chốt trước test |

@@ -1,7 +1,7 @@
 # Baseline và cách so sánh
 
 Baseline là phương pháp tham chiếu. Phân biệt encoder nhận diện ảnh với selector quyết định giữ hay từ chối dự đoán. Bốn selector đã có trong CLI riêng; xem [SELECTOR.md](../SELECTOR.md) để biết công thức, chọn ngưỡng và output.
-Runner model vẫn xuất score, prediction và margin như trước.
+Runner dùng format bốn file và loader chung; metric RQ1-RQ2 đã có trong `evaluate-transfer`.
 
 | Baseline | Quy tắc | Vai trò |
 |---|---|---|

@@ -1,39 +1,26 @@
 import numpy as np
 
 
-def classification(y, pred, class_count):
+def classification(y, pred, num_classes):
+    """Accuracy and macro F1 (macro F1 exposes a model that collapses onto one class)."""
     y, pred = np.asarray(y), np.asarray(pred)
-    confusion = np.zeros((class_count, class_count), dtype=int)
-    np.add.at(confusion, (y, pred), 1)
-    support = confusion.sum(axis=1)
-    recall = np.divide(confusion.diagonal(), support,
-                       out=np.zeros(class_count, dtype=float), where=support > 0)
-    precision = np.divide(confusion.diagonal(), confusion.sum(axis=0),
-                          out=np.zeros(class_count, dtype=float),
-                          where=confusion.sum(axis=0) > 0)
-    f1 = np.divide(2 * precision * recall, precision + recall,
-                   out=np.zeros(class_count, dtype=float), where=(precision + recall) > 0)
-    return {"n": len(y), "accuracy": float(np.mean(y == pred)),
-            "macro_f1": float(f1.mean()), "balanced_accuracy": float(recall[support > 0].mean()),
-            "per_class_recall": recall.tolist(), "support": support.tolist(),
-            "confusion_matrix": confusion.tolist()}
+    f1 = []
+    for c in range(num_classes):
+        tp = np.sum((pred == c) & (y == c))
+        denom = np.sum(pred == c) + np.sum(y == c)
+        f1.append(2 * tp / denom if denom else 0.0)
+    return {"n": len(y), "accuracy": float(np.mean(y == pred)), "macro_f1": float(np.mean(f1))}
 
 
-def paired_comparison(y, a, b, seed=42, resamples=2000):
-    """b minus a, paired stratified bootstrap; resample images within each class."""
+def paired_bootstrap(y, a, b, seed=42, resamples=2000):
+    """Accuracy of b minus a on the same images, with a class-stratified bootstrap 95% CI."""
     y, a, b = map(np.asarray, (y, a, b))
     delta = (b == y).astype(float) - (a == y).astype(float)
     rng = np.random.default_rng(seed)
-    groups = [np.flatnonzero(y == label) for label in np.unique(y)]
-    samples = np.zeros(resamples)
-    for group in groups:
-        samples += delta[rng.choice(group, (resamples, len(group)), replace=True)].sum(axis=1)
-    samples /= len(y)
-    return {"delta_accuracy_b_minus_a": float(delta.mean()),
-            "paired_stratified_bootstrap_95ci": np.quantile(samples, [.025, .975]).tolist(),
-            "prediction_agreement": float(np.mean(a == b)),
-            "both_correct": int(np.sum((a == y) & (b == y))),
-            "a_only_correct": int(np.sum((a == y) & (b != y))),
-            "b_only_correct": int(np.sum((a != y) & (b == y))),
-            "both_wrong": int(np.sum((a != y) & (b != y))),
-            "resamples": resamples, "seed": seed}
+    total = np.zeros(resamples)
+    for c in np.unique(y):
+        idx = np.flatnonzero(y == c)
+        total += delta[rng.choice(idx, (resamples, len(idx)))].sum(axis=1)
+    return {"delta_accuracy": float(delta.mean()),
+            "ci95": np.quantile(total / len(y), [0.025, 0.975]).tolist(),
+            "agreement": float(np.mean(a == b))}

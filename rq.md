@@ -6,7 +6,8 @@
 
 Ưu tiên trước mắt là kiểm tra baseline và chọn một thí nghiệm cũ để tái lập có phạm vi. Food-101 → 30VNFoods là phương án mở rộng được đề xuất, chưa phải protocol tái lập đã xác nhận. RQ1–RQ2 là trọng tâm; RQ3 chỉ là đối chứng phụ. Nếu dùng chủ yếu món ăn, kết luận giới hạn ở ẩm thực Việt.
 
-Mã hiện có mới hỗ trợ tầng suy luận và metric classification. Selector, risk–coverage/AURC và PID chưa được triển khai. Xem [kế hoạch tái lập](docs/REPRODUCTION.md) và [nguồn dữ liệu](docs/DATASETS.md).
+Mã hiện có hỗ trợ suy luận, bốn selector và metric RQ1-RQ2 cùng bootstrap và biểu đồ.
+Chưa đánh giá trên dữ liệu nghiên cứu thật. Xem [kế hoạch tái lập](docs/REPRODUCTION.md) và [nguồn dữ liệu](docs/DATASETS.md).
 
 ## 1. Định hướng và phạm vi
 

@@ -5,7 +5,8 @@ Chưa kiểm chứng trên Food-101 hoặc dữ liệu Việt thật.
 
 ## Input và cấu hình
 
-Dùng output model có `status=complete`, gồm embedding, cosine score, scale/bias, prediction và provenance.
+Dùng run model bốn file, đọc bằng loader chung, có revision thực và image processor trong `run.json`.
+Run cũ thiếu metadata này cần tạo lại; artifact selector cũ cần fit lại (version mới: 2).
 Logits được dựng lại theo công thức model đã kiểm chứng; cosine không được coi là xác suất.
 Chọn một ngôn ngữ và ba template hiện có, không trộn ngôn ngữ.
 
@@ -53,9 +54,33 @@ Mismatch model/template hoặc thứ tự ảnh/lớp gây lỗi rõ, không t�
 
 Phase metric dùng `correct` và `<method>_keep` để tính coverage và risk tại ngưỡng nguồn.
 Dùng score để xếp hạng khi tính risk-coverage/AURC; không dùng nhãn test để chọn lại ngưỡng.
-Metric đầy đủ và biểu đồ để phase sau.
+Lệnh `evaluate-transfer` bên dưới tính metric và biểu đồ RQ1-RQ2.
 
 ## Kiểm tra
 
 Unit test dùng tensor và run giả, không tải model/dataset.
 Chạy `uv run pytest -q` và `uv run ruff check src tests`.
+
+## Metric và chuyển ngưỡng
+
+```bash
+uv run vlm-probe evaluate-transfer --source <source-test-apply-dir> --target <target-test-apply-dir> --config <metrics-config.json> --output <report-dir>
+```
+
+Điền `coverage_grid`, `bootstrap_resamples` (ít nhất 2), `bootstrap_seed` (số nguyên không âm) trong `examples/selectors/metrics.example.json`.
+Hai input phải là test, cùng artifact nguồn; hash ảnh không trùng source-dev hoặc nhau.
+Không dùng target-dev hoặc chọn lại ngưỡng bằng test.
+
+Output gồm `metrics.json`, `summary.csv`, `curves.csv`, `comparisons.csv`, `report.md`, `risk_coverage.png` và `threshold_transfer.png`.
+JSON lưu cấu hình và provenance; CSV dùng để làm bảng nghiên cứu.
+RQ1 dùng accuracy, đường risk-coverage, AURC và risk tại coverage yêu cầu.
+RQ2 dùng coverage/risk thực tế, chênh lệch so với target risk và target trừ source tại ngưỡng nguồn.
+
+Ties được giữ cả nhóm; AURC = tổng risk mỗi nhóm nhân phần coverage tăng.
+Coverage đạt được là mức lớn nhất không vượt yêu cầu; không gọi là cùng coverage nếu hai mức thực tế khác nhau.
+Giữ 0 ảnh thì risk=null, không phải 0.
+Threshold unavailable vẫn tính metric xếp hạng nếu có score.
+CI 95% bootstrap ảnh trong lớp, ghép cặp giữa selector và độc lập giữa miền; artifact nguồn cố định.
+Risk bootstrap không xác định bị bỏ, có số lượt hợp lệ; dưới 2 lượt thì CI=null.
+CI không bao gồm bất định bước hiệu chỉnh source-dev.
+Khác số lớp, độ chi tiết nhãn và chất lượng ảnh có thể gây nhiễu khi so hai miền.

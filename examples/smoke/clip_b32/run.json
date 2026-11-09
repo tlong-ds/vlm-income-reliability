@@ -1,0 +1,330 @@
+{
+  "model": {
+    "id": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "family": "clip",
+    "logit_scale": 100.00000762939453,
+    "logit_bias": null
+  },
+  "split": "dev",
+  "device": "cpu",
+  "batch_size": 16,
+  "image_cache": null,
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "images": [
+    {
+      "id": "gallery-airplane-1",
+      "label": "0",
+      "sha256": "2627d814573908b9cfa995388277a3e9fe3981806cccb2ec69ab7afc25067109"
+    },
+    {
+      "id": "gallery-airplane-2",
+      "label": "0",
+      "sha256": "e8cbc1f01b27d8e8cca72214ba43631d5d0e1024fab46735a8cd21358b808521"
+    },
+    {
+      "id": "gallery-automobile-1",
+      "label": "1",
+      "sha256": "285b221bb2c0495e663a631bdec3bd5ba204f1f12b7f49e174d4ba8ce03a9461"
+    },
+    {
+      "id": "gallery-automobile-2",
+      "label": "1",
+      "sha256": "aff6df4c73cee4cee70252c21cc8861c3783adb4aef26598c0d39ff589786b30"
+    },
+    {
+      "id": "gallery-bird-1",
+      "label": "2",
+      "sha256": "83851ff8219dcfd6ae1294718d72ec4a29edbe0263fa3f6bcee759d14f8beb43"
+    },
+    {
+      "id": "gallery-bird-2",
+      "label": "2",
+      "sha256": "6141e95b4b1712265f6b452e3a99f0d18ef613aa649aa7d6d4ee6a7f63e5a566"
+    },
+    {
+      "id": "gallery-cat-1",
+      "label": "3",
+      "sha256": "c0ce5f8176104cb038cceff91e8a658fc772136bec7c6dcd07d2b2ca94df5867"
+    },
+    {
+      "id": "gallery-cat-2",
+      "label": "3",
+      "sha256": "2ebe91d722837682109a93b2d9086e7394e930481e99fd0d8069be5ad23093f2"
+    },
+    {
+      "id": "gallery-deer-1",
+      "label": "4",
+      "sha256": "3edeae6b9e53ab827aa7b9d851da2c0850b645dcce41dcf7d16301fb315e395c"
+    },
+    {
+      "id": "gallery-deer-2",
+      "label": "4",
+      "sha256": "3a2e72499de6b644bf3f7b83a141617ad83ecc08ecefa57146974c12c4597e78"
+    },
+    {
+      "id": "gallery-dog-1",
+      "label": "5",
+      "sha256": "216be78c4dbabcdc5a5052424385c7a27ddceb1e18d6b64e165059e7449a6ff1"
+    },
+    {
+      "id": "gallery-dog-2",
+      "label": "5",
+      "sha256": "3ef5962f2334d98aeb5504b6931ee1e1883e6d18aee12955f5a950d23f6e9d25"
+    },
+    {
+      "id": "gallery-frog-1",
+      "label": "6",
+      "sha256": "5bbf36a64795574f16650a4ab65ef034ad8db277c7d8a568c0c73e7120c36827"
+    },
+    {
+      "id": "gallery-frog-2",
+      "label": "6",
+      "sha256": "be3003395720593ed47636181f866747d69e0e3bbf878976ed2ca7a2f3e0d35f"
+    },
+    {
+      "id": "gallery-horse-1",
+      "label": "7",
+      "sha256": "b6b57764ab5fae3c93f9f9954ee2be888d20736dd49ea0e7d01d9fdb1e82c87b"
+    },
+    {
+      "id": "gallery-horse-2",
+      "label": "7",
+      "sha256": "01ed201978655403a3cfae1992c04bc08144bba8ed80eb424c695681550d3499"
+    },
+    {
+      "id": "gallery-ship-1",
+      "label": "8",
+      "sha256": "099f502882bb68c47e24e4361c02557d8730ba17c0155ce89bccadf0cc3b089c"
+    },
+    {
+      "id": "gallery-ship-2",
+      "label": "8",
+      "sha256": "280b1f2a7846f3522a1f282c4b7ec0f2b9d26d278dd13e2f2d90bb36843fa285"
+    },
+    {
+      "id": "gallery-truck-1",
+      "label": "9",
+      "sha256": "e2226b267c9688ea4e05fbf2482d59d87fdb8c3ad3a24d7893b631a8f9018928"
+    },
+    {
+      "id": "gallery-truck-2",
+      "label": "9",
+      "sha256": "4465839828b1f2ce80adaff7a7b75ab36ba3442ca6a23a99e90c8a8d2a0b7e30"
+    }
+  ],
+  "prompts": [
+    {
+      "language": "en",
+      "template": "a photo of a {label}.",
+      "condition": "en_t0",
+      "prompts": [
+        "a photo of a airplane.",
+        "a photo of a automobile.",
+        "a photo of a bird.",
+        "a photo of a cat.",
+        "a photo of a deer.",
+        "a photo of a dog.",
+        "a photo of a frog.",
+        "a photo of a horse.",
+        "a photo of a ship.",
+        "a photo of a truck."
+      ]
+    },
+    {
+      "language": "en",
+      "template": "a picture of a {label}.",
+      "condition": "en_t1",
+      "prompts": [
+        "a picture of a airplane.",
+        "a picture of a automobile.",
+        "a picture of a bird.",
+        "a picture of a cat.",
+        "a picture of a deer.",
+        "a picture of a dog.",
+        "a picture of a frog.",
+        "a picture of a horse.",
+        "a picture of a ship.",
+        "a picture of a truck."
+      ]
+    },
+    {
+      "language": "en",
+      "template": "an image of a {label}.",
+      "condition": "en_t2",
+      "prompts": [
+        "an image of a airplane.",
+        "an image of a automobile.",
+        "an image of a bird.",
+        "an image of a cat.",
+        "an image of a deer.",
+        "an image of a dog.",
+        "an image of a frog.",
+        "an image of a horse.",
+        "an image of a ship.",
+        "an image of a truck."
+      ]
+    },
+    {
+      "language": "vi",
+      "template": "ảnh chụp {label}.",
+      "condition": "vi_t0",
+      "prompts": [
+        "ảnh chụp máy bay.",
+        "ảnh chụp ô tô.",
+        "ảnh chụp chim.",
+        "ảnh chụp mèo.",
+        "ảnh chụp hươu.",
+        "ảnh chụp chó.",
+        "ảnh chụp ếch.",
+        "ảnh chụp ngựa.",
+        "ảnh chụp tàu thủy.",
+        "ảnh chụp xe tải."
+      ]
+    },
+    {
+      "language": "vi",
+      "template": "bức ảnh về {label}.",
+      "condition": "vi_t1",
+      "prompts": [
+        "bức ảnh về máy bay.",
+        "bức ảnh về ô tô.",
+        "bức ảnh về chim.",
+        "bức ảnh về mèo.",
+        "bức ảnh về hươu.",
+        "bức ảnh về chó.",
+        "bức ảnh về ếch.",
+        "bức ảnh về ngựa.",
+        "bức ảnh về tàu thủy.",
+        "bức ảnh về xe tải."
+      ]
+    },
+    {
+      "language": "vi",
+      "template": "hình ảnh của {label}.",
+      "condition": "vi_t2",
+      "prompts": [
+        "hình ảnh của máy bay.",
+        "hình ảnh của ô tô.",
+        "hình ảnh của chim.",
+        "hình ảnh của mèo.",
+        "hình ảnh của hươu.",
+        "hình ảnh của chó.",
+        "hình ảnh của ếch.",
+        "hình ảnh của ngựa.",
+        "hình ảnh của tàu thủy.",
+        "hình ảnh của xe tải."
+      ]
+    },
+    {
+      "language": "vi_nodiac",
+      "template": "ảnh chụp {label}.",
+      "condition": "vi_nodiac_t0",
+      "prompts": [
+        "anh chup may bay.",
+        "anh chup o to.",
+        "anh chup chim.",
+        "anh chup meo.",
+        "anh chup huou.",
+        "anh chup cho.",
+        "anh chup ech.",
+        "anh chup ngua.",
+        "anh chup tau thuy.",
+        "anh chup xe tai."
+      ]
+    },
+    {
+      "language": "vi_nodiac",
+      "template": "bức ảnh về {label}.",
+      "condition": "vi_nodiac_t1",
+      "prompts": [
+        "buc anh ve may bay.",
+        "buc anh ve o to.",
+        "buc anh ve chim.",
+        "buc anh ve meo.",
+        "buc anh ve huou.",
+        "buc anh ve cho.",
+        "buc anh ve ech.",
+        "buc anh ve ngua.",
+        "buc anh ve tau thuy.",
+        "buc anh ve xe tai."
+      ]
+    },
+    {
+      "language": "vi_nodiac",
+      "template": "hình ảnh của {label}.",
+      "condition": "vi_nodiac_t2",
+      "prompts": [
+        "hinh anh cua may bay.",
+        "hinh anh cua o to.",
+        "hinh anh cua chim.",
+        "hinh anh cua meo.",
+        "hinh anh cua huou.",
+        "hinh anh cua cho.",
+        "hinh anh cua ech.",
+        "hinh anh cua ngua.",
+        "hinh anh cua tau thuy.",
+        "hinh anh cua xe tai."
+      ]
+    }
+  ],
+  "forward_check": {
+    "images": 4,
+    "max_abs_diff": 2.47955322265625e-05,
+    "tolerance": 0.10000000762939454
+  },
+  "data": {
+    "manifest_sha256": "6bcb587186c90a8cb5dc33afee55ce951f2acd73fd0880dbcebb2893a0c25fc0",
+    "classes_sha256": "dea0ada2c669f475c3fa5b6dc5300ea25719101b5544d773668e9180db0155a6",
+    "source": {
+      "dataset": "CIFAR-10 official gallery",
+      "purpose": "smoke only, curated examples",
+      "original_split": "unknown; never use these images as a held-out test set",
+      "urls": [
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/airplane1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/airplane2.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/automobile1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/automobile2.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/bird1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/bird2.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/cat1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/cat2.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/deer1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/deer2.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/dog1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/dog2.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/frog1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/frog2.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/horse1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/horse2.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/ship1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/ship2.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/truck1.png",
+        "https://cave.cs.toronto.edu/kriz/cifar-10-sample/truck2.png"
+      ],
+      "labels_vi_status": "team review pending",
+      "redistribution": "Do not redistribute images without checking original terms"
+    }
+  },
+  "git": {
+    "commit": "49366674d6424da76115d513ed8632ee4a45a108",
+    "dirty": false
+  },
+  "packages": {
+    "torch": "2.8.0",
+    "transformers": "4.57.1",
+    "numpy": "2.4.6",
+    "Pillow": "12.3.0"
+  }
+}

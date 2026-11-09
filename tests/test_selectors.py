@@ -26,22 +26,19 @@ def make_run(root, split='dev', domain='source', classes=None):
     for i in range(n):
         gold = pred[i] if i % 2 == 0 else (pred[i] + 1) % c
         rows.append(dict(id=str(i), condition='en_ensemble', gold=classes[gold],
-                         prediction=classes[pred[i]], domain=domain,
+                         prediction=classes[pred[i]], cosine_margin=1., domain=domain,
                          dev_role='fit' if i < 4 else 'calibration'))
     with (root / 'predictions.csv').open('w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    save(root / 'status.json', {'state': 'complete'})
-    save(root / 'provenance.json', dict(class_order=classes, image_order=list(map(str, range(n))),
-                                       config={'model_id': 'fake'}, resolved_model_revision='v1',
-                                       split=split))
-    save(root / 'model_meta.json', dict(logit_scale=2., logit_bias=-1., image_processor={}))
-    save(root / 'text_index.json', dict(class_order=classes, rows=[
-        dict(row=p, language='en', template=f't{p}') for p in range(3)]))
-    np.save(root / 'image_embeddings.npy', image)
-    np.save(root / 'text_embeddings.npy', text)
-    np.savez(root / 'scores.npz', en_ensemble=scores)
+    save(root / 'run.json', dict(classes=classes,
+         images=[dict(id=r['id'], label=r['gold'], sha256=f'{root.name}-{i}',
+                      domain=domain, dev_role=r['dev_role']) for i, r in enumerate(rows)],
+         model=dict(id='fake', revision='v1', resolved_revision='v1',
+                    logit_scale=2., logit_bias=-1., image_processor={}), split=split,
+         prompts=[dict(language='en', template=f't{p}') for p in range(3)]))
+    np.savez(root / 'embeddings.npz', image=image, text=text)
     return root
 
 
@@ -95,6 +92,7 @@ def test_fit_apply_and_frozen_test_labels(tmp_path):
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
+    sync_labels(target, rows)
     apply_selectors(target, artifact, tmp_path / 'again')
     with (tmp_path / 'again' / 'selector_scores.csv').open() as f:
         after = list(csv.DictReader(f))
@@ -115,6 +113,7 @@ def test_pid_unavailable_keeps_baselines(tmp_path):
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
+    sync_labels(root, rows)
     fit_selectors(root, config(tmp_path), tmp_path / 'fit')
     artifact = json.loads((tmp_path / 'fit' / 'selectors.json').read_text())
     assert artifact['methods']['pid']['status'] == 'unavailable'
@@ -124,9 +123,9 @@ def test_pid_unavailable_keeps_baselines(tmp_path):
 def test_mismatch_and_placeholder_config(tmp_path):
     root = make_run(tmp_path / 'run')
     fit_selectors(root, config(tmp_path), tmp_path / 'fit')
-    meta = root / 'model_meta.json'
+    meta = root / 'run.json'
     value = json.loads(meta.read_text())
-    value['image_processor'] = {'size': 999}
+    value['model']['image_processor'] = {'size': 999}
     save(meta, value)
     with pytest.raises(ValueError, match='mismatch'):
         apply_selectors(root, tmp_path / 'fit' / 'selectors.json', tmp_path / 'apply')
@@ -147,6 +146,7 @@ def test_calibration_labels_do_not_change_pid_fit(tmp_path):
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    sync_labels(root, rows)
     fit_selectors(root, cfg, tmp_path / 'second')
     first = json.loads((tmp_path / 'first' / 'selectors.json').read_text())
     second = json.loads((tmp_path / 'second' / 'selectors.json').read_text())
@@ -171,9 +171,9 @@ def test_cli_fit_apply(tmp_path, monkeypatch):
 
 def test_input_order_mismatch(tmp_path):
     root = make_run(tmp_path / 'run')
-    path = root / 'provenance.json'
+    path = root / 'run.json'
     provenance = json.loads(path.read_text())
-    provenance['image_order'].reverse()
+    provenance['images'].reverse()
     save(path, provenance)
     with pytest.raises(ValueError, match='Image order mismatch'):
         load_run(root, 'en')
@@ -181,8 +181,25 @@ def test_input_order_mismatch(tmp_path):
 
 def test_agreement_counts_votes_for_final_prediction(tmp_path):
     root = make_run(tmp_path / 'run')
-    text = np.load(root / 'text_embeddings.npy')
+    with np.load(root / 'embeddings.npz') as f:
+        image, text = f['image'], f['text']
     text[0] = text[0, ::-1]
-    np.save(root / 'text_embeddings.npy', text)
+    np.savez(root / 'embeddings.npz', image=image, text=text)
+    with (root / 'predictions.csv').open() as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        r['cosine_margin'] = 1 / np.sqrt(5)
+    with (root / 'predictions.csv').open('w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
     result = load_run(root, 'en')
     np.testing.assert_allclose(result['scores']['agreement'], 2 / 3)
+
+
+def sync_labels(root, rows):
+    path = root / 'run.json'
+    info = json.loads(path.read_text())
+    for image, row in zip(info['images'], rows):
+        image['label'] = row['gold']
+    save(path, info)
