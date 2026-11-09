@@ -1,7 +1,7 @@
 # Bàn giao phần mô hình
 
-Cập nhật 09/11/2026. Phần mô hình giao ra **một hợp đồng đầu ra** (file trong mỗi thư mục run)
-và một cách đọc nó (`vlm_probe.run_io.load_run`). Chi tiết hợp đồng, checkpoint và cache nằm
+Cập nhật 09/11/2026. Phần mô hình giao ra **một hợp đồng đầu ra** (bốn file trong mỗi thư mục
+run) và một cách đọc nó (`vlm_probe.load_run`). Đọc code nhanh: [CODE.md](CODE.md). Chi tiết hợp đồng, checkpoint và cache nằm
 ở [MODEL.md](MODEL.md). Output mẫu để làm việc ngay không cần tải model: `examples/smoke/`.
 
 ## Dùng chung
@@ -13,9 +13,9 @@ uv run pytest -q
 ```
 
 ```python
-from vlm_probe.run_io import load_run
+from vlm_probe import load_run
 
-run = load_run("outputs/<tên run>")       # lỗi nếu run chưa complete hoặc file không khớp nhau
+run = load_run("outputs/<tên run>")       # lỗi nếu file không khớp nhau
 run.image_ids, run.class_ids, run.labels  # thứ tự ảnh/lớp, nhãn gold
 run.extra                                 # cột thêm của manifest, ví dụ {"domain": [...]}
 logits = run.logits(run.template_rows("en"))   # T x N x C
@@ -38,8 +38,8 @@ Kiểm tra: `uv run vlm-probe validate <manifest>` rồi một run `clip_b32`.
 
 - `classes.json` bắt buộc có cả `en` và `vi` cho **mọi** lớp, kể cả Food-101 (101 lớp). Thay `_`
   bằng dấu cách trong tên lớp (P1 ghi việc này ảnh hưởng mạnh trên Beans).
-- Cột thêm trong manifest (ví dụ `domain`) được chép sang `predictions.csv` và `run.extra`.
-  Tên cột không được trùng cột của predictions (`correct`, `condition`, `gold`, ...).
+- Cột thêm trong manifest (ví dụ `domain`) được chép sang `predictions.csv`, `run.json` và
+  `run.extra`. Tên cột không được trùng cột của predictions (`correct`, `condition`, `gold`, ...).
 - **Quyết định mở:** validator chỉ nhận `split` là `dev` hoặc `test`, còn P1 giữ 20% tập đánh
   giá để fit τa và c. Cần split riêng cho phần đó (`calib`, hoặc tách từ `dev`). Chốt với
   thành viên 3, rồi báo phần mô hình sửa validator.
@@ -67,8 +67,8 @@ confidence, margin, disagreement/PID, risk–coverage, AURC (xem [BASELINES.md](
 - SigLIP 2 là quyết định của nhóm, lệch với P1 (dùng SigLIP v1): ghi trong mọi so sánh với P1.
 
 ### Người tái lập
-Chạy lại từ môi trường sạch theo [README](../README.md), rồi đối chiếu `provenance.json`
-(revision, hash mã/dữ liệu, thứ tự ảnh/lớp) và `model_meta.json` → `forward_check`.
+Chạy lại từ môi trường sạch theo [README](../README.md), rồi đối chiếu `run.json`: `model`
+(revision, scalar), `git`, `data` (hash manifest/lớp), thứ tự ảnh/lớp và `forward_check`.
 
 ## Phần mô hình còn lại
 

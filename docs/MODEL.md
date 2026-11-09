@@ -51,42 +51,33 @@ SigLIP 2 được huấn luyện để ra. Không coi softmax hay sigmoid thô l
 
 | File | Nội dung |
 |---|---|
-| `image_embeddings.npy` | N × D, thứ tự theo `provenance.json` → `image_order` |
-| `text_embeddings.npy` | P × C × D; hàng p là một cặp (ngôn ngữ, template) |
-| `text_index.json` | hàng p → `language`, `template_index`, `template`, `condition`, `prompts`; `class_order` |
-| `model_meta.json` | `logit_scale`, `logit_bias`, family, preprocess, `forward_check` |
-| `scores.npz` | cosine N × C cho 12 điều kiện (giữ để tương thích) |
+| `embeddings.npz` | `image` N × D theo thứ tự `run.json` → `images`; `text` P × C × D, hàng p là một cặp (ngôn ngữ, template) theo `run.json` → `prompts` |
+| `run.json` | `model` (id, revision, family, `logit_scale`, `logit_bias`), `classes`, `images` (id, nhãn, hash, cột thêm), `prompts`, `forward_check`, provenance (git, package, hash dữ liệu) |
+| `predictions.csv` | một dòng mỗi (ảnh, điều kiện): dự đoán, đúng/sai, `cosine_margin`, cột trống cho phân tích lỗi |
+| `metrics.json` | accuracy, macro F1 cho 12 điều kiện; so sánh cặp ngôn ngữ (b − a, bootstrap CI theo lớp) |
 
-Đọc run bằng `vlm_probe.run_io.load_run` (kiểm tra complete, shape, chuẩn hoá L2, thứ tự ảnh/lớp) thay vì tự đọc từng file. Output mẫu: `examples/smoke/`. Bàn giao theo người: [HANDOFF.md](HANDOFF.md).
+Đọc run bằng `from vlm_probe import load_run` thay vì tự đọc từng file. Output mẫu: `examples/smoke/`. Bàn giao theo người: [HANDOFF.md](HANDOFF.md).
 
 `forward_check`: mỗi run so logits dựng lại từ embedding với forward pass của model trên
 4 ảnh đầu và dừng nếu lệch quá `1e-3 × logit_scale`. Smoke thật: lệch khoảng 3e-5 ở cả hai model.
 
-## Cache embedding
+Run được ghi vào `<output>.partial` rồi đổi tên khi xong: thư mục output tồn tại nghĩa là run
+hoàn chỉnh. Thư mục output đã có thì chương trình từ chối ghi đè.
 
-`--cache-dir DIR` bật cache; mặc định tắt. Cấu trúc:
+## Cache embedding ảnh
 
-```text
-DIR/<sha256 của namespace>/namespace.json
-DIR/<sha256 của namespace>/shard-<uuid>.npz     # keys + vectors float32 đã chuẩn hoá
-```
+`--cache-dir DIR` bật cache; mặc định tắt. Mỗi checkpoint có một file
+`DIR/<model_id>@<revision>.npz` chứa hash SHA-256 của ảnh và vector tương ứng.
 
-- **Namespace** gồm model_id, revision đã resolve, family, loại thiết bị (cpu/cuda/mps), dtype,
-  phiên bản torch/transformers/Pillow, cấu hình image processor (ảnh) hoặc tokenizer và độ dài
-  padding (text), và số `FORMAT` trong `cache.py`. Khác bất kỳ trường nào thì dùng thư mục mới.
-- **Khoá** là SHA-256 nội dung: hash file ảnh (đã kiểm trong manifest) hoặc hash chuỗi prompt.
-  Đổi đường dẫn ảnh không làm mất cache; đổi pixel thì mã hoá lại đúng ảnh đó.
-- **Chạy tiếp:** mỗi `--cache-chunk` mục (mặc định 512) được ghi thành một shard bằng
-  ghi tạm rồi đổi tên, nên runtime bị ngắt chỉ mất tối đa một chunk.
-- **Kiểm tra:** `namespace.json` không khớp hoặc khác số chiều thì run dừng. `forward_check`
-  vẫn chạy model thật trên 4 ảnh đầu, nên cũng phát hiện cache hỏng ở các ảnh đó.
-- **Giới hạn:** sửa code mã hoá (`model.py`) mà không đổi `FORMAT` thì cache cũ vẫn bị dùng.
-  Kết quả GPU có thể lệch nhỏ theo cách chia batch; cache ghi lại vector của lần mã hoá đầu.
-  Model vẫn được tải mỗi run (cho `forward_check`), nên cache tiết kiệm thời gian mã hoá,
-  không tiết kiệm thời gian tải trọng số.
+- **Chạy tiếp:** file được lưu lại sau mỗi 512 ảnh (`CACHE_CHUNK` trong `run.py`), ghi tạm rồi
+  đổi tên, nên runtime bị ngắt chỉ mất tối đa 512 ảnh. Chạy lại cùng lệnh với `--output` mới.
+- **Khoá theo nội dung ảnh:** đổi đường dẫn không mất cache; đổi pixel thì ảnh đó được mã hoá lại.
+- **Không cache text:** prompt mã hoá nhanh, luôn chạy lại.
+- **Giới hạn:** cache không phân biệt CPU/GPU hay phiên bản thư viện. Nếu sửa cách tiền xử lý
+  ảnh trong `model.py`, xoá file cache. Hai run cùng checkpoint ghi cùng lúc vào một cache có thể
+  ghi đè nhau. `forward_check` vẫn chạy model thật trên 4 ảnh đầu nên phát hiện cache sai ở các ảnh đó.
 
-Đã kiểm tra trên CLIP B/32 smoke (CPU): run không cache, run cache lần đầu và run đọc lại cache
-(20/20 ảnh, 90/90 prompt trúng cache) cho embedding và `scores.npz` giống hệt nhau (lệch 0).
+Đã kiểm tra trên CLIP B/32 smoke (CPU): run đọc lại cache (20/20 ảnh trúng) cho embedding giống hệt run đầu.
 
 ## Chưa làm
 

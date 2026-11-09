@@ -9,17 +9,15 @@ triển và kiểm tra selector/phân tích mà không phải tải model. **Kh�
 | `clip_b32/` | `openai/clip-vit-base-patch32` | không có |
 | `siglip2_b16/` | `google/siglip2-base-patch16-224` | có |
 
-Mỗi thư mục chỉ chứa các file selector cần (không có ảnh, `scores.npz`, `metrics.json`):
-`status.json`, `model_meta.json`, `text_index.json`, `provenance.json`, `predictions.csv`,
-`image_embeddings.npy`, `text_embeddings.npy`. Embedding ảnh là vector dẫn xuất, không phải ảnh.
+Mỗi thư mục là một run đầy đủ: `embeddings.npz`, `run.json`, `predictions.csv`, `metrics.json`.
+Không chứa ảnh; embedding ảnh là vector dẫn xuất.
 
 ```python
-from vlm_probe.run_io import load_run
+from vlm_probe import load_run
 
 run = load_run("examples/smoke/siglip2_b16")
 logits = run.logits(run.template_rows("en"))   # T x N x C; chưa phải xác suất hiệu chuẩn
 ```
 
-Hai run tạo bằng `vlm-probe run --device cpu` (không `--cache-dir`) từ working tree có
-thay đổi chưa commit, nên `provenance.json` ghi `git_dirty: true`. Muốn tái tạo run sạch,
-chạy lại theo README. Test `tests/test_run_contract.py` không đọc thư mục này.
+Tạo bằng `vlm-probe run --device cpu` (không `--cache-dir`) từ commit ghi trong
+`run.json` → `git`. Test không đọc thư mục này.

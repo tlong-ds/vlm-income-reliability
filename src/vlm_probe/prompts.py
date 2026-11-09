@@ -1,3 +1,4 @@
+"""Prompt templates and the 12 evaluation conditions (3 languages x (3 templates + ensemble))."""
 import unicodedata
 
 TEMPLATES = {
@@ -9,34 +10,27 @@ LANGUAGES = ("en", "vi", "vi_nodiac")
 
 def strip_diacritics(text):
     text = text.replace("đ", "d").replace("Đ", "D")
-    return "".join(c for c in unicodedata.normalize("NFD", text)
-                   if unicodedata.category(c) != "Mn")
+    return "".join(c for c in unicodedata.normalize("NFD", text) if unicodedata.category(c) != "Mn")
 
 
-def template_groups(classes):
-    """One entry per (language, template), in a fixed order.
-
-    Row p of text_embeddings.npy holds the class prompts of entry p, in class order.
-    """
-    groups = []
+def prompt_rows(classes):
+    """One row per (language, template). Row p holds one prompt per class, in class order,
+    and matches row p of the text embeddings."""
+    rows = []
     for lang in LANGUAGES:
         base = "vi" if lang == "vi_nodiac" else lang
         for i, template in enumerate(TEMPLATES[base]):
             prompts = [template.format(label=c[base]) for c in classes]
             if lang == "vi_nodiac":
                 prompts = [strip_diacritics(p) for p in prompts]
-            groups.append(dict(language=lang, template_index=i, template=template,
-                               condition=f"{lang}_t{i}", prompts=prompts))
-    return groups
+            rows.append(dict(language=lang, template=template, condition=f"{lang}_t{i}",
+                             prompts=prompts))
+    return rows
 
 
-def conditions(classes):
-    """Every template is also evaluated alone; all conditions share image/class order."""
-    result = {}
-    groups = template_groups(classes)
+def conditions(rows):
+    """Condition name -> prompt rows it uses: each template alone, plus one ensemble per language."""
+    result = {r["condition"]: [p] for p, r in enumerate(rows)}
     for lang in LANGUAGES:
-        own = [g for g in groups if g["language"] == lang]
-        for g in own:
-            result[g["condition"]] = [g["prompts"]]
-        result[f"{lang}_ensemble"] = [g["prompts"] for g in own]
+        result[f"{lang}_ensemble"] = [p for p, r in enumerate(rows) if r["language"] == lang]
     return result
