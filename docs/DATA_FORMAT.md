@@ -20,6 +20,8 @@ id,image,label,split,sha256
 example-001,images/001.jpg,banh_chung,dev,<sha256 của file ảnh thực>
 ```
 
+Cột thêm (ví dụ `domain`) được chép sang `predictions.csv`; tên không được trùng cột của predictions. `classes.json` cần cả `en` và `vi` cho mọi lớp. Validator hiện chỉ nhận `split` là `dev` hoặc `test`; split hiệu chuẩn (`calib`) chưa được hỗ trợ, đang chờ quyết định (xem [HANDOFF.md](HANDOFF.md)).
+
 Đây là schema, không phải manifest chạy được. Dùng ảnh thật và hash thật:
 `hashlib.sha256(Path(image).read_bytes()).hexdigest()`.
 

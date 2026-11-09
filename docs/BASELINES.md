@@ -1,6 +1,6 @@
 # Baseline và cách so sánh
 
-Baseline là phương pháp tham chiếu. Phân biệt encoder nhận diện ảnh với selector quyết định giữ hay từ chối dự đoán. Các selector dưới đây là kế hoạch; runner hiện tại mới xuất score, prediction và margin.
+Baseline là phương pháp tham chiếu. Phân biệt encoder nhận diện ảnh với selector quyết định giữ hay từ chối dự đoán. Các selector dưới đây là kế hoạch; runner hiện tại xuất score, prediction, margin, embedding ảnh/text và `logit_scale`/`logit_bias` để selector tự tính lại logits (xem [MODEL.md](MODEL.md)); selector thì chưa có.
 
 | Baseline | Quy tắc | Vai trò |
 |---|---|---|
@@ -20,6 +20,6 @@ Ví dụ minh hoạ: score bánh bèo = 0,32, bánh đúc = 0,31, bánh cuốn =
 - Risk–coverage/AURC đo chất lượng xếp hạng trên test, không phải công cụ chọn ngưỡng triển khai bằng nhãn test. Khi triển khai, chốt cách xử lý ties và cách tích phân AURC.
 - Báo accuracy toàn tập cùng AURC vì lỗi nền ảnh hưởng so sánh.
 
-Runner đang dùng cosine embedding chuẩn hoá cho cả CLIP và SigLIP2. Đây không phải xác suất đã hiệu chuẩn hoặc mặc nhiên là confidence gốc trong paper. Phải đọc định nghĩa score trong paper trước khi tái lập.
+`scores.npz` và `cosine_margin` dùng cosine embedding chuẩn hoá cho cả CLIP và SigLIP2; logits `logit_scale · cosine (+ bias)` dựng lại từ `model_meta.json`. Cả hai không phải xác suất đã hiệu chuẩn hoặc mặc nhiên là confidence gốc trong paper. Phải đọc định nghĩa score trong paper trước khi tái lập.
 
 Một tỷ lệ đồng thuận tự thiết kế không được gọi là PID. Muốn tái lập PID cần đúng công thức, pool prompt và protocol của [You Are What You Prompt](https://arxiv.org/abs/2608.18116). Selector thêm vào CLIP không chứng minh mô hình có khả năng nội tại “biết mình không biết”.

@@ -57,6 +57,8 @@ SigLIP 2 được huấn luyện để ra. Không coi softmax hay sigmoid thô l
 | `model_meta.json` | `logit_scale`, `logit_bias`, family, preprocess, `forward_check` |
 | `scores.npz` | cosine N × C cho 12 điều kiện (giữ để tương thích) |
 
+Đọc run bằng `vlm_probe.run_io.load_run` (kiểm tra complete, shape, chuẩn hoá L2, thứ tự ảnh/lớp) thay vì tự đọc từng file. Output mẫu: `examples/smoke/`. Bàn giao theo người: [HANDOFF.md](HANDOFF.md).
+
 `forward_check`: mỗi run so logits dựng lại từ embedding với forward pass của model trên
 4 ảnh đầu và dừng nếu lệch quá `1e-3 × logit_scale`. Smoke thật: lệch khoảng 3e-5 ở cả hai model.
 

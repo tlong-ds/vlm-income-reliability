@@ -1,0 +1,39 @@
+{
+  "family": "siglip",
+  "logit_scale": 112.66889953613281,
+  "logit_bias": -16.771724700927734,
+  "text_max_length": 64,
+  "image_processor": {
+    "_processor_class": "SiglipProcessor",
+    "image_processor_type": "SiglipImageProcessor",
+    "do_resize": true,
+    "size": {
+      "height": 224,
+      "width": 224
+    },
+    "resample": 2,
+    "do_rescale": true,
+    "rescale_factor": 0.00392156862745098,
+    "do_normalize": true,
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "do_convert_rgb": null
+  },
+  "embedding_dim": 768,
+  "logits_formula": "logits = logit_scale * image_embeddings @ text_embeddings[p].T + (logit_bias if not null else 0)",
+  "notes": "Embeddings are L2-normalized. CLIP is trained with softmax over logit_scale * cosine; SigLIP families with a per-pair sigmoid over logit_scale * cosine + logit_bias. The bias does not change per-image softmax or argmax.",
+  "forward_check": {
+    "images": 4,
+    "template_row": 0,
+    "max_abs_diff": 2.956390380859375e-05,
+    "tolerance": 0.11266889953613282
+  }
+}

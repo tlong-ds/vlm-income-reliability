@@ -1,0 +1,193 @@
+{
+  "file": "text_embeddings.npy",
+  "axes": [
+    "template_row",
+    "class",
+    "embedding_dim"
+  ],
+  "class_order": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "rows": [
+    {
+      "row": 0,
+      "language": "en",
+      "template_index": 0,
+      "template": "a photo of a {label}.",
+      "condition": "en_t0",
+      "prompts": [
+        "a photo of a airplane.",
+        "a photo of a automobile.",
+        "a photo of a bird.",
+        "a photo of a cat.",
+        "a photo of a deer.",
+        "a photo of a dog.",
+        "a photo of a frog.",
+        "a photo of a horse.",
+        "a photo of a ship.",
+        "a photo of a truck."
+      ]
+    },
+    {
+      "row": 1,
+      "language": "en",
+      "template_index": 1,
+      "template": "a picture of a {label}.",
+      "condition": "en_t1",
+      "prompts": [
+        "a picture of a airplane.",
+        "a picture of a automobile.",
+        "a picture of a bird.",
+        "a picture of a cat.",
+        "a picture of a deer.",
+        "a picture of a dog.",
+        "a picture of a frog.",
+        "a picture of a horse.",
+        "a picture of a ship.",
+        "a picture of a truck."
+      ]
+    },
+    {
+      "row": 2,
+      "language": "en",
+      "template_index": 2,
+      "template": "an image of a {label}.",
+      "condition": "en_t2",
+      "prompts": [
+        "an image of a airplane.",
+        "an image of a automobile.",
+        "an image of a bird.",
+        "an image of a cat.",
+        "an image of a deer.",
+        "an image of a dog.",
+        "an image of a frog.",
+        "an image of a horse.",
+        "an image of a ship.",
+        "an image of a truck."
+      ]
+    },
+    {
+      "row": 3,
+      "language": "vi",
+      "template_index": 0,
+      "template": "ảnh chụp {label}.",
+      "condition": "vi_t0",
+      "prompts": [
+        "ảnh chụp máy bay.",
+        "ảnh chụp ô tô.",
+        "ảnh chụp chim.",
+        "ảnh chụp mèo.",
+        "ảnh chụp hươu.",
+        "ảnh chụp chó.",
+        "ảnh chụp ếch.",
+        "ảnh chụp ngựa.",
+        "ảnh chụp tàu thủy.",
+        "ảnh chụp xe tải."
+      ]
+    },
+    {
+      "row": 4,
+      "language": "vi",
+      "template_index": 1,
+      "template": "bức ảnh về {label}.",
+      "condition": "vi_t1",
+      "prompts": [
+        "bức ảnh về máy bay.",
+        "bức ảnh về ô tô.",
+        "bức ảnh về chim.",
+        "bức ảnh về mèo.",
+        "bức ảnh về hươu.",
+        "bức ảnh về chó.",
+        "bức ảnh về ếch.",
+        "bức ảnh về ngựa.",
+        "bức ảnh về tàu thủy.",
+        "bức ảnh về xe tải."
+      ]
+    },
+    {
+      "row": 5,
+      "language": "vi",
+      "template_index": 2,
+      "template": "hình ảnh của {label}.",
+      "condition": "vi_t2",
+      "prompts": [
+        "hình ảnh của máy bay.",
+        "hình ảnh của ô tô.",
+        "hình ảnh của chim.",
+        "hình ảnh của mèo.",
+        "hình ảnh của hươu.",
+        "hình ảnh của chó.",
+        "hình ảnh của ếch.",
+        "hình ảnh của ngựa.",
+        "hình ảnh của tàu thủy.",
+        "hình ảnh của xe tải."
+      ]
+    },
+    {
+      "row": 6,
+      "language": "vi_nodiac",
+      "template_index": 0,
+      "template": "ảnh chụp {label}.",
+      "condition": "vi_nodiac_t0",
+      "prompts": [
+        "anh chup may bay.",
+        "anh chup o to.",
+        "anh chup chim.",
+        "anh chup meo.",
+        "anh chup huou.",
+        "anh chup cho.",
+        "anh chup ech.",
+        "anh chup ngua.",
+        "anh chup tau thuy.",
+        "anh chup xe tai."
+      ]
+    },
+    {
+      "row": 7,
+      "language": "vi_nodiac",
+      "template_index": 1,
+      "template": "bức ảnh về {label}.",
+      "condition": "vi_nodiac_t1",
+      "prompts": [
+        "buc anh ve may bay.",
+        "buc anh ve o to.",
+        "buc anh ve chim.",
+        "buc anh ve meo.",
+        "buc anh ve huou.",
+        "buc anh ve cho.",
+        "buc anh ve ech.",
+        "buc anh ve ngua.",
+        "buc anh ve tau thuy.",
+        "buc anh ve xe tai."
+      ]
+    },
+    {
+      "row": 8,
+      "language": "vi_nodiac",
+      "template_index": 2,
+      "template": "hình ảnh của {label}.",
+      "condition": "vi_nodiac_t2",
+      "prompts": [
+        "hinh anh cua may bay.",
+        "hinh anh cua o to.",
+        "hinh anh cua chim.",
+        "hinh anh cua meo.",
+        "hinh anh cua huou.",
+        "hinh anh cua cho.",
+        "hinh anh cua ech.",
+        "hinh anh cua ngua.",
+        "hinh anh cua tau thuy.",
+        "hinh anh cua xe tai."
+      ]
+    }
+  ]
+}

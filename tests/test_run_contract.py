@@ -10,6 +10,7 @@ from PIL import Image
 import vlm_probe.model
 from vlm_probe.cli import run
 from vlm_probe.data import sha256
+from vlm_probe.run_io import load_run
 
 DIM, SCALE, BIAS = 8, 50.0, -3.0
 
@@ -192,3 +193,31 @@ def test_changed_revision_or_image_invalidates_cache(tmp_path):
     FakeEncoder.encoded_images.clear()
     run(args(tmp_path, 'new-image', cache))
     assert FakeEncoder.encoded_images == [str(tmp_path / rows[0]['image'])]
+
+
+def test_load_run_matches_cli_outputs(tmp_path):
+    classes, rows = make_dataset(tmp_path, extra={'domain': 'source'})
+    run(args(tmp_path))
+    loaded = load_run(tmp_path / 'out')
+    assert loaded.image_ids == [r['id'] for r in rows]
+    assert loaded.class_ids == [c['id'] for c in classes]
+    assert [loaded.class_ids[i] for i in loaded.labels] == [r['label'] for r in rows]
+    assert loaded.extra == {'domain': ['source'] * 5}
+    assert loaded.template_rows('vi') == [3, 4, 5]
+    expected = SCALE * loaded.image_emb @ loaded.text_emb[4].T + BIAS
+    np.testing.assert_allclose(loaded.logits([4])[0], expected, atol=1e-5)
+    assert loaded.logits().shape == (9, 5, 3)
+    scores = np.load(tmp_path / 'out' / 'scores.npz')['en_t0']
+    np.testing.assert_array_equal(loaded.logits([0])[0].argmax(1), scores.argmax(1))
+
+
+def test_load_run_rejects_incomplete_or_inconsistent_runs(tmp_path):
+    make_dataset(tmp_path)
+    run(args(tmp_path))
+    out = tmp_path / 'out'
+    np.save(out / 'text_embeddings.npy', np.load(out / 'text_embeddings.npy')[:, :2])
+    with pytest.raises(ValueError, match='Shape mismatch'):
+        load_run(out)
+    (out / 'status.json').write_text('{"state": "running"}')
+    with pytest.raises(ValueError, match='not complete'):
+        load_run(out)

@@ -14,6 +14,7 @@ Khung nghiên cứu độ tin cậy và từ chối dự đoán khi nhận diệ
 | [docs/REPRODUCTION.md](docs/REPRODUCTION.md) | Phân biệt baseline, tái lập và mở rộng; các bước cần hoàn thành |
 | [docs/CONCEPTS.md](docs/CONCEPTS.md) | Định nghĩa thao tác và tiêu chí chọn khái niệm văn hoá |
 | [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) | Manifest, nhãn, nguồn ảnh và chia split |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | Bàn giao theo người: việc cần làm, quyết định mở, quy ước run |
 | [docs/MODEL.md](docs/MODEL.md) | Checkpoint đã chọn, cách tính logits/confidence, đầu ra cho selector, cache |
 | [docs/VALIDATION.md](docs/VALIDATION.md) | Các kiểm tra thực sự đã chạy và giới hạn |
 

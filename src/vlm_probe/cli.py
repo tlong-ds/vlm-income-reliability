@@ -13,10 +13,9 @@ from .cache import EmbeddingCache, encode_cached, text_key
 from .data import prepare_cifar, prepare_demo, read_manifest, sha256
 from .metrics import classification, paired_comparison
 from .prompts import conditions, template_groups
+from .run_io import PREDICTION_COLUMNS
 
 BASE_COLUMNS = {"id", "image", "label", "split", "sha256", "path"}
-PREDICTION_COLUMNS = ("id", "image", "condition", "gold", "prediction", "correct",
-                      "cosine_margin", "error_type", "reviewer", "note")
 
 
 def write_json(path, obj):
