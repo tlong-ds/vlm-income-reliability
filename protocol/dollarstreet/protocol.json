@@ -1,0 +1,38 @@
+{
+  "status": "draft: not frozen; see protocol/CHANGELOG.md",
+  "metadata": {
+    "file": "images_v2.csv",
+    "sha256": "8ad3e162b0d1ab97df65c7436dc5d4a0ccafdbd39b0137bb424851b017ef19b1",
+    "type": "image",
+    "household": "place"
+  },
+  "income_levels": {
+    "unit": "household",
+    "quantiles": [0.25, 0.5, 0.75],
+    "labels": ["L1", "L2", "L3", "L4"]
+  },
+  "splits": {
+    "source": "L4",
+    "roles": {"dev": 0.34, "calib": 0.33, "test": 0.33},
+    "stratify": "region",
+    "seed": 20261124
+  },
+  "prompts": "../prompts/dollarstreet.json",
+  "analysis": {
+    "language": "en",
+    "source": "L4",
+    "targets": ["L1", "L2", "L3"],
+    "scores": ["msp", "entropy", "margin", "agreement", "pid"],
+    "temperature_grid": [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8],
+    "pid": {"tau_grid": [0.01, 0.1, 1, 10], "tau_a_grid": [0.01, 0.1, 1, 10]},
+    "thresholds": [
+      {"kind": "coverage", "value": 0.8},
+      {"kind": "coverage", "value": 0.5},
+      {"kind": "risk", "value": 0.2}
+    ],
+    "coverage_grid": [0.5, 0.7, 0.9],
+    "exclude": ["multi_topic", "label_audit"],
+    "class_control": {"min_per_outcome": 2},
+    "bootstrap": {"resamples": 2000, "seed": 0}
+  }
+}

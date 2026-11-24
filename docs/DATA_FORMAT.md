@@ -1,40 +1,52 @@
-# Thêm bộ ảnh riêng
+# Định dạng dữ liệu
 
-Một thư mục dữ liệu chứa `classes.json`, `manifest.csv`, `source.json`, `images/`.
-Paths ảnh tương đối với manifest; thứ tự lớp lấy từ classes.json, tuyệt đối không dựa
-vào thứ tự tên folder hoặc thứ tự chữ cái.
+Một thư mục dữ liệu chứa `manifest.csv`, `classes.json`, `source.json` (và ảnh, hoặc đường dẫn
+tương đối tới ảnh). Thứ tự lớp lấy từ `classes.json`, không từ tên folder hay thứ tự chữ cái.
+
+## classes.json
 
 ```json
 [
-  {"id": "banh_chung", "en": "banh chung, a square Vietnamese sticky rice cake", "vi": "bánh chưng"},
-  {"id": "banh_tet", "en": "banh tet, a cylindrical Vietnamese sticky rice cake", "vi": "bánh tét"}
+  {"id": "bed", "en": "bed", "vi": "giường"},
+  {"id": "toilet", "en": "toilet"}
 ]
 ```
 
-Ví dụ này minh hoạ schema, **chưa là nhãn thí nghiệm công bằng**: mô tả tiếng Anh có
-nhiều thông tin hơn. Tách tên gọi, phiên âm và mô tả đặc điểm thành các điều kiện riêng;
-review lại hai ngôn ngữ trước khi freeze nhãn.
+`en` bắt buộc cho mọi lớp. Ngôn ngữ khác chỉ bắt buộc khi prompt pool của run dùng ngôn ngữ đó
+(ví dụ pool mặc định có `vi` và `vi_nodiac`, nên cần `vi`). Thiếu tên thì run dừng ngay.
+
+## manifest.csv
 
 ```csv
-id,image,label,split,sha256
-example-001,images/001.jpg,banh_chung,dev,<sha256 của file ảnh thực>
+id,image,label,sha256,household,country,region,income,topics,all_labels,multi_topic
+5d4be0e6...,../raw/dollarstreet/assets/5d4be0e6.../5d4be0e6....jpg,bed,<sha256>,guha,India,as,607.0,Bed,bed,0
 ```
 
-Cột thêm (ví dụ `domain`) được chép sang `predictions.csv`; tên không được trùng cột của predictions. `classes.json` cần cả `en` và `vi` cho mọi lớp. Validator hiện chỉ nhận `split` là `dev` hoặc `test`; split hiệu chuẩn (`calib`) chưa được hỗ trợ, đang chờ quyết định (xem [archive/v1/HANDOFF.md](archive/v1/HANDOFF.md)).
+- Bắt buộc: `id`, `image` (tương đối với manifest), `label` (một `id` trong classes.json),
+  `sha256` của file ảnh.
+- `split` (`dev`/`test`) là tuỳ chọn. Với Dollar Street **không có** cột này: vai trò của hộ nằm
+  ở `protocol/dollarstreet/households.csv` và được ghép lúc phân tích, nên một run dùng được cho
+  mọi biến thể.
+- Cột thêm được chép sang `predictions.csv`, `run.json` và `run.extra`. Tên không được trùng cột
+  của predictions (`correct`, `condition`, `gold`, ...). Phân tích E1 cần cột `household`.
 
-Đây là schema, không phải manifest chạy được. Dùng ảnh thật và hash thật:
-`hashlib.sha256(Path(image).read_bytes()).hexdigest()`.
+## Dollar Street
 
-`source.json`: ghi URL dataset/version, nguồn từng ảnh hoặc file nguồn riêng, license,
-quyền phân phối, cách gán nhãn, người review và quy tắc chia dev/test.
-Giữ một hiện vật/chuỗi chụp/nguồn gần trùng trong cùng split; hash chỉ chặn trùng tuyệt
-đối, chưa phát hiện near-duplicates. Không commit ảnh chưa rõ giấy phép.
+Không viết manifest bằng tay. Sau khi audit `protocol/dollarstreet/class_map.csv`:
 
 ```bash
-uv run vlm-probe validate data/vietnam-pilot/manifest.csv
-uv run vlm-probe run --config configs/siglip2_b16.json --manifest data/vietnam-pilot/manifest.csv --output outputs/vietnam-dev --split dev
+uv run vlm-probe dollarstreet-manifest --metadata <images_v2.csv> --images <thư mục chứa assets/> \
+  --output data/dollarstreet
+uv run vlm-probe validate data/dollarstreet/manifest.csv
 ```
 
-Validator kiểm tra ID duy nhất, class ID hợp lệ, split dev/test, hash và ảnh đọc được,
-trùng nội dung trong manifest. Chất lượng văn hoá, nhãn, near-duplicate và giấy phép vẫn
-cần con người kiểm tra. Chưa tự động đối chiếu trùng giữa hai manifest độc lập.
+`label` là lớp giữ lại đầu tiên theo thứ tự topic; `all_labels` liệt kê mọi lớp giữ lại;
+`multi_topic=1` khi các topic giữ lại thuộc hơn một lớp. `source.json` ghi hash metadata,
+class map, protocol, số ảnh bị bỏ và ảnh thiếu file (`--allow-missing`). Giấy phép ảnh: kiểm tra
+điều khoản của Dollar Street trước khi phân phối lại; không commit ảnh.
+
+## Validator
+
+`vlm-probe validate` kiểm tra ID duy nhất, class ID hợp lệ, split hợp lệ nếu có, hash khớp, ảnh
+đọc được và ảnh trùng nội dung. Hash chỉ chặn trùng tuyệt đối; near-duplicate, chất lượng nhãn và
+giấy phép vẫn cần người kiểm tra.

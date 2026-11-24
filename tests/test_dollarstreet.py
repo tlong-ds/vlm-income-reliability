@@ -1,0 +1,129 @@
+import csv
+import json
+
+import pytest
+from PIL import Image
+
+from vlm_probe.data import read_manifest
+from vlm_probe.datasets.dollarstreet import (
+    build_manifest, households, read_csv, read_metadata, write_protocol_tables,
+)
+
+FIELDS = ("id", "country.name", "country.id", "region.id", "type", "imageRelPath", "topics",
+          "place", "income")
+
+
+def spec(**splits):
+    return dict(metadata=dict(file="images_v2.csv", type="image", household="place"),
+                income_levels=dict(unit="household", quantiles=[0.5], labels=["L1", "L2"]),
+                splits=dict(source="L2", roles={"dev": .5, "calib": .25, "test": .25},
+                            stratify="region", seed=3, **splits))
+
+
+@pytest.fixture
+def raw(tmp_path):
+    rows = []
+    for h in range(8):  # incomes 10..80; L2 = the 4 richest households
+        for i, topics in enumerate(["Bed", "Toilet,Bed", "Visit"]):
+            rows.append({"id": f"h{h}i{i}", "country.name": f"C{h % 3}", "country.id": "c",
+                         "region.id": "as" if h % 2 else "af", "type": "image",
+                         "imageRelPath": f"assets/h{h}i{i}.jpg", "topics": topics,
+                         "place": f"home{h}", "income": str(10 * (h + 1))})
+    rows.append(dict(rows[0], id="video", type="video"))
+    path = tmp_path / "images_v2.csv"
+    with path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    for k, r in enumerate(rows[:-1]):  # distinct pixels per image; the video has no file
+        image = tmp_path / "ds" / r["imageRelPath"]
+        image.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (8, 8), (k * 10, 0, 7)).save(image)
+    protocol = tmp_path / "protocol"
+    protocol.mkdir()
+    (protocol / "protocol.json").write_text(json.dumps(spec()))
+    return path, protocol
+
+
+def test_levels_are_household_quantiles_and_roles_only_split_the_source(raw):
+    path, _ = raw
+    rows = read_metadata(path, spec())
+    assert len(rows) == 24 and rows[1]["topic_list"] == ["Toilet", "Bed"]  # video skipped
+    info, cuts = households(rows, spec())
+    assert cuts == [45.0]
+    assert [info[f"home{h}"]["level"] for h in range(8)] == ["L1"] * 4 + ["L2"] * 4
+    assert {info[f"home{h}"]["role"] for h in range(4)} == {"target"}
+    # 2 source households per region: bounds round to [1, 2, 2] -> one dev and one calib each
+    roles = {h: info[f"home{h}"]["role"] for h in range(4, 8)}
+    assert sorted(roles.values()) == ["calib", "calib", "dev", "dev"]
+    assert {roles[4], roles[6]} == {roles[5], roles[7]} == {"dev", "calib"}
+    again, _ = households(rows, spec())
+    assert again == info  # seeded: same roles every time
+
+
+def test_metadata_hash_is_enforced(raw):
+    path, _ = raw
+    bad = spec()
+    bad["metadata"]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="sha256"):
+        read_metadata(path, bad)
+
+
+def test_class_map_draft_is_not_overwritten_and_must_be_decided(raw, tmp_path):
+    path, protocol = raw
+    result = write_protocol_tables(path, protocol)
+    assert result["class_map_draft_written"] and result["topics"] == 3
+    stats = {r["topic"]: r for r in read_csv(protocol / "topic_stats.csv")}
+    assert stats["Bed"]["images"] == "16" and stats["Bed"]["households_L1"] == "4"
+    with pytest.raises(ValueError, match="lack keep"):
+        build_manifest(path, tmp_path / "ds", protocol, tmp_path / "m")
+    cmap = read_csv(protocol / "class_map.csv")
+    for r in cmap:
+        r["keep"] = "0" if r["topic"] == "Visit" else "1"
+    with (protocol / "class_map.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(cmap[0]))
+        w.writeheader()
+        w.writerows(cmap)
+    assert not write_protocol_tables(path, protocol)["class_map_draft_written"]
+    assert read_csv(protocol / "class_map.csv") == cmap
+
+
+def decide(protocol, merge=False):
+    rows = [dict(topic="Bed", class_id="bed", en="bed", vi="giường", keep="1", reason=""),
+            dict(topic="Toilet", class_id="bed" if merge else "toilet",
+                 en="bed" if merge else "toilet", vi="giường" if merge else "", keep="1",
+                 reason=""),
+            dict(topic="Visit", class_id="visit", en="visit", vi="", keep="1" if merge else "0",
+                 reason="event")]
+    with (protocol / "class_map.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def test_manifest_flags_multi_topic_and_validates(raw, tmp_path):
+    path, protocol = raw
+    decide(protocol)
+    manifest = build_manifest(path, tmp_path / "ds", protocol, tmp_path / "m")
+    classes, rows = read_manifest(manifest)
+    assert [c["id"] for c in classes] == ["bed", "toilet"] and "vi" not in classes[1]
+    assert len(rows) == 16  # Visit-only images dropped
+    multi = {r["id"]: r for r in rows}["h0i1"]
+    assert (multi["label"], multi["all_labels"], multi["multi_topic"]) == ("toilet",
+                                                                          "toilet|bed", "1")
+    assert multi["household"] == "home0" and "split" not in multi
+    source = json.loads((tmp_path / "m" / "source.json").read_text())
+    assert source["skipped_no_kept_topic"] == 8 and source["missing"] == []
+
+
+def test_merged_topics_are_not_multi_topic_and_missing_files_fail(raw, tmp_path):
+    path, protocol = raw
+    decide(protocol, merge=True)
+    _, rows = read_manifest(build_manifest(path, tmp_path / "ds", protocol, tmp_path / "m"))
+    assert {r["multi_topic"] for r in rows} == {"0"}
+    (tmp_path / "ds" / "assets" / "h0i0.jpg").unlink()
+    with pytest.raises(FileNotFoundError, match="1 images missing"):
+        build_manifest(path, tmp_path / "ds", protocol, tmp_path / "m2")
+    assert not (tmp_path / "m2").exists()
+    build_manifest(path, tmp_path / "ds", protocol, tmp_path / "m3", allow_missing=True)
+    assert json.loads((tmp_path / "m3" / "source.json").read_text())["missing"] == ["h0i0"]

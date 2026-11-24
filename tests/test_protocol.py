@@ -7,7 +7,7 @@ from PIL import Image
 
 from vlm_probe.data import read_manifest, sha256
 from vlm_probe.metrics import classification, paired_bootstrap
-from vlm_probe.prompts import conditions, prompt_rows, strip_diacritics
+from vlm_probe.prompts import conditions, load_pool, prompt_rows, strip_diacritics
 
 
 def test_pairing_and_direction():
@@ -35,12 +35,26 @@ def test_diacritics_and_prompt_alignment():
     assert rows[6]['prompts'] == ['anh chup meo.', 'anh chup cho.']
 
 
+def test_pool_file_languages_and_missing_names(tmp_path):
+    path = tmp_path / 'pool.json'
+    path.write_text(json.dumps({'templates': {'en': ['a photo of a {label}.', '{label}']}}))
+    pool = load_pool(path)
+    rows = prompt_rows([dict(id='cat', en='cat')], pool)  # no vi name needed
+    assert [r['condition'] for r in rows] == ['en_t0', 'en_t1']
+    assert list(conditions(rows)) == ['en_t0', 'en_t1', 'en_ensemble']
+    with pytest.raises(ValueError, match="lack 'vi'"):
+        prompt_rows([dict(id='cat', en='cat')])
+    path.write_text(json.dumps({'templates': {'en': ['no placeholder']}}))
+    with pytest.raises(ValueError, match='templates'):
+        load_pool(path)
+
+
 def test_manifest_detects_mislabeled_ids_and_modified_images(tmp_path):
     image = tmp_path / 'cat.png'
     Image.new('RGB', (8, 8), 'red').save(image)
     (tmp_path / 'classes.json').write_text(json.dumps([
         dict(id='cat', en='cat', vi='mèo'), dict(id='dog', en='dog', vi='chó')]))
-    row = dict(id='one', image='cat.png', label='cat', split='dev', sha256=sha256(image))
+    row = dict(id='one', image='cat.png', label='cat', sha256=sha256(image))  # split optional
     manifest = tmp_path / 'manifest.csv'
 
     def write():

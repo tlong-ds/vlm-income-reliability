@@ -1,0 +1,5 @@
+{
+  "templates": {
+    "en": ["a photo of a {label}.", "a picture of a {label}.", "an image of a {label}."]
+  }
+}

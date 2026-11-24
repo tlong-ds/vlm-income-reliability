@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-MANIFEST_COLUMNS = ("id", "image", "label", "split", "sha256")
-SPLITS = ("dev", "test")
+MANIFEST_COLUMNS = ("id", "image", "label", "sha256")
+SPLITS = ("dev", "test")  # optional `split` column; Dollar Street roles live in protocol/ instead
 CIFAR_VI = ["máy bay", "ô tô", "chim", "mèo", "hươu", "chó", "ếch", "ngựa", "tàu thủy", "xe tải"]
 
 
@@ -25,15 +25,15 @@ def read_manifest(path):
     ids = [c["id"] for c in classes]
     if len(ids) < 2 or len(set(ids)) != len(ids):
         raise ValueError("Need at least 2 classes with unique ids")
-    if not all(str(c.get(k, "")).strip() for c in classes for k in ("en", "vi")):
-        raise ValueError("Every class needs non-empty en and vi names")
+    if not all(str(c.get("en", "")).strip() for c in classes):
+        raise ValueError("Every class needs a non-empty en name")  # other languages: prompts.py
     with path.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     if not rows or len({r["id"] for r in rows}) != len(rows):
         raise ValueError("Empty manifest or duplicate sample id")
     seen = set()
     for r in rows:
-        if r["label"] not in ids or r["split"] not in SPLITS:
+        if r["label"] not in ids or r.get("split", "dev") not in SPLITS:
             raise ValueError(f"Invalid label/split for {r['id']}")
         r["path"] = path.parent / r["image"]
         digest = sha256(r["path"])
@@ -49,7 +49,7 @@ def read_manifest(path):
 
 def write_dataset(out, classes, rows, source):
     with (out / "manifest.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=MANIFEST_COLUMNS)
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
     (out / "classes.json").write_text(json.dumps(classes, ensure_ascii=False, indent=2), "utf-8")

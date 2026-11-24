@@ -1,4 +1,6 @@
-"""Encode one split with one frozen model, write the run folder, and read it back.
+"""Encode a dataset (all rows, or one split) with one frozen model, write the run folder, and
+read it back. Splits/roles that live in protocol/ are joined at analysis time, so one run per
+(checkpoint, dataset, prompt pool) serves every analysis variant.
 
 A run folder holds four files:
   embeddings.npz   image: N x D, text: P x C x D (L2-normalized, float32)
@@ -20,7 +22,7 @@ import numpy as np
 
 from .data import MANIFEST_COLUMNS, read_manifest, sha256
 from .metrics import classification, paired_bootstrap
-from .prompts import conditions, prompt_rows
+from .prompts import conditions, load_pool, prompt_rows
 
 PREDICTION_COLUMNS = ("condition", "gold", "prediction", "correct", "cosine_margin",
                       "error_type", "reviewer", "note")
@@ -72,14 +74,18 @@ def git_state():
     return {"commit": git("rev-parse", "HEAD"), "dirty": None if status is None else bool(status)}
 
 
-def run(config, manifest, output, split="dev", device="auto", batch_size=16, cache_dir=None,
-        seed=42):
+def run(config, manifest, output, split=None, device="auto", batch_size=16, cache_dir=None,
+        seed=42, prompts_file=None):
+    """split=None encodes every manifest row; prompts_file is a pool JSON (None: DEFAULT_POOL)."""
     from .model import Encoder
 
     classes, rows = read_manifest(manifest)
-    rows = [r for r in rows if r["split"] == split]
+    if split is not None:
+        rows = [r for r in rows if r.get("split", "dev") == split]
     if not rows:
         raise ValueError(f"No images with split={split}")
+    pool = load_pool(prompts_file)
+    prompt_table = prompt_rows(classes, pool)  # fails early if class names are missing
     extra = [k for k in rows[0] if k not in (*MANIFEST_COLUMNS, "path")]
     if set(extra) & {"id", "image", *PREDICTION_COLUMNS}:
         raise ValueError(f"Manifest columns clash with predictions.csv: {extra}")
@@ -99,7 +105,7 @@ def run(config, manifest, output, split="dev", device="auto", batch_size=16, cac
         Path(cache_dir) / f"{cfg['model_id'].replace('/', '__')}@{cfg['revision']}.npz"
 
     image_emb = encode_images(encoder, rows, batch_size, cache_file)
-    prompts = prompt_rows(classes)
+    prompts = prompt_table
     flat = [p for row in prompts for p in row["prompts"]]
     text_emb = encoder.encode_texts(flat).reshape(len(prompts), len(classes), -1)
     check = check_logits(encoder, [r["path"] for r in rows[:4]], prompts[0]["prompts"],
@@ -123,7 +129,8 @@ def run(config, manifest, output, split="dev", device="auto", batch_size=16, cac
                           "correct": int(pred[i] == y[i]),
                           "cosine_margin": float(top2[i, 1] - top2[i, 0]),
                           "error_type": "", "reviewer": "", "note": ""})
-    paired = {f"{a} -> {b}": paired_bootstrap(y, preds[a], preds[b], seed) for a, b in PAIRS}
+    paired = {f"{a} -> {b}": paired_bootstrap(y, preds[a], preds[b], seed) for a, b in PAIRS
+              if a in preds and b in preds}
 
     manifest = Path(manifest).resolve()
     source = manifest.parent / "source.json"
@@ -137,6 +144,8 @@ def run(config, manifest, output, split="dev", device="auto", batch_size=16, cac
         "images": [{"id": r["id"], "label": r["label"], "sha256": r["sha256"],
                     **{k: r[k] for k in extra}} for r in rows],
         "prompts": prompts,
+        "prompt_pool": pool,
+        "prompt_pool_file": None if prompts_file is None else str(Path(prompts_file).resolve()),
         "forward_check": check,
         "data": {"manifest_sha256": sha256(manifest),
                  "classes_sha256": sha256(manifest.parent / "classes.json"),
@@ -152,7 +161,7 @@ def run(config, manifest, output, split="dev", device="auto", batch_size=16, cac
         writer.writeheader()
         writer.writerows(table)
     tmp.rename(out)
-    print(f"\n{cfg['model_id']} | {split} | {len(rows)} images -> {out}")
+    print(f"\n{cfg['model_id']} | {split or 'all'} | {len(rows)} images -> {out}")
     for name, m in metrics.items():
         print(f"  {name:20s} acc {m['accuracy']:.3f}  macro-F1 {m['macro_f1']:.3f}")
     return out
@@ -175,7 +184,7 @@ class Run:
     info: dict             # full run.json
 
     def template_rows(self, language):
-        """Rows of text_emb for 'en', 'vi' or 'vi_nodiac'."""
+        """Rows of text_emb for one language of the run's prompt pool (e.g. 'en')."""
         return [p for p, row in enumerate(self.prompts) if row["language"] == language]
 
     def logits(self, rows=None):

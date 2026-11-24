@@ -1,0 +1,208 @@
+"""Dollar Street (images_v2.csv) -> income levels, household roles, topic stats and a manifest.
+
+Household = the `place` column (one income and one country per place). Video rows are skipped.
+Every rule comes from protocol/dollarstreet/protocol.json; this module only applies it:
+
+  write_protocol_tables  households.csv (derived), topic_stats.csv (derived),
+                         class_map.csv (draft for the human audit; never overwritten)
+  build_manifest         manifest.csv + classes.json + source.json from the audited class map
+"""
+import csv
+import json
+import os
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from ..data import sha256
+
+CLASS_MAP_COLUMNS = ("topic", "class_id", "en", "vi", "keep", "reason")
+
+
+def read_csv(path):
+    with Path(path).open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def write_csv(path, rows, fields=None):
+    with Path(path).open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fields or list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def read_spec(protocol_dir):
+    return json.loads((Path(protocol_dir) / "protocol.json").read_text(encoding="utf-8"))
+
+
+def read_metadata(path, spec):
+    """Image rows of images_v2.csv; topics split on commas. Checks the protocol's file hash."""
+    expected = spec["metadata"].get("sha256")
+    if expected and sha256(path) != expected:
+        raise ValueError(f"{path} does not match the metadata sha256 in protocol.json")
+    rows = [r for r in read_csv(path) if r["type"] == spec["metadata"]["type"]]
+    for r in rows:
+        r["topic_list"] = list(dict.fromkeys(t.strip() for t in r["topics"].split(",")
+                                             if t.strip()))
+        r["income"] = float(r["income"])
+    return rows
+
+
+def households(rows, spec):
+    """household -> {household, country, region, income, level, role}, plus the income cut points.
+
+    Levels: quantiles of household income (each household counted once). Roles: households of
+    the source level are split into the configured roles (stratified, seeded); every other
+    level is 'target'.
+    """
+    levels, splits = spec["income_levels"], spec["splits"]
+    if levels["unit"] != "household":
+        raise ValueError("Only household-level income bins are implemented")
+    key = spec["metadata"]["household"]
+    info = {}
+    for r in rows:
+        h = info.setdefault(r[key], dict(household=r[key], country=r["country.name"],
+                                         region=r["region.id"], income=r["income"]))
+        if (h["income"], h["country"]) != (r["income"], r["country.name"]):
+            raise ValueError(f"Household {r[key]} has several incomes or countries")
+    cuts = np.quantile([h["income"] for h in info.values()], levels["quantiles"])
+    if len(levels["labels"]) != len(cuts) + 1:
+        raise ValueError("Need one more level label than quantiles")
+    for h in info.values():
+        h["level"] = levels["labels"][int(np.searchsorted(cuts, h["income"], side="right"))]
+
+    roles = list(splits["roles"])
+    ratios = np.array([splits["roles"][r] for r in roles], float)
+    if not np.isclose(ratios.sum(), 1) or (ratios <= 0).any():
+        raise ValueError("Split ratios must be positive and sum to 1")
+    strata = defaultdict(list)
+    for h in sorted(info.values(), key=lambda h: h["household"]):
+        if h["level"] == splits["source"]:
+            strata[h[splits["stratify"]] if splits.get("stratify") else ""].append(h)
+        else:
+            h["role"] = "target"
+    rng = np.random.default_rng(splits["seed"])
+    for name in sorted(strata):
+        group = strata[name]
+        bounds = np.round(np.cumsum(ratios) * len(group)).astype(int)
+        for position, k in enumerate(rng.permutation(len(group))):
+            group[k]["role"] = roles[int(np.searchsorted(bounds, position, side="right"))]
+    return info, [float(c) for c in cuts]
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+
+
+def topic_stats(rows, info, spec, imagenet_map=None):
+    """One row per topic: images and households per level, share of multi-topic images."""
+    labels = spec["income_levels"]["labels"]
+    key = spec["metadata"]["household"]
+    images, homes, multi = defaultdict(lambda: defaultdict(int)), defaultdict(
+        lambda: defaultdict(set)), defaultdict(int)
+    for r in rows:
+        level = info[r[key]]["level"]
+        for t in r["topic_list"]:
+            images[t][level] += 1
+            homes[t][level].add(r[key])
+            multi[t] += len(r["topic_list"]) > 1
+    lookup = {k.lower(): v for k, v in (imagenet_map or {}).items()}
+    table = []
+    for t in sorted(images, key=lambda t: (-sum(images[t].values()), t)):
+        total = sum(images[t].values())
+        table.append(dict(topic=t, images=total,
+                          **{f"images_{lv}": images[t][lv] for lv in labels},
+                          **{f"households_{lv}": len(homes[t][lv]) for lv in labels},
+                          multi_topic_share=round(multi[t] / total, 4),
+                          imagenet_map=lookup.get(t.lower(), "")))
+    return table
+
+
+def write_protocol_tables(metadata, protocol_dir, imagenet_map=None):
+    """Regenerate the derived tables; create a draft class_map.csv only if none exists."""
+    d = Path(protocol_dir)
+    spec = read_spec(d)
+    rows = read_metadata(metadata, spec)
+    info, cuts = households(rows, spec)
+    write_csv(d / "households.csv", sorted(info.values(), key=lambda h: h["household"]),
+              ("household", "country", "region", "income", "level", "role"))
+    mapping = json.loads(Path(imagenet_map).read_text()) if imagenet_map else None
+    stats = topic_stats(rows, info, spec, mapping)
+    write_csv(d / "topic_stats.csv", stats)
+    draft = not (d / "class_map.csv").exists()
+    if draft:
+        write_csv(d / "class_map.csv", [dict(topic=s["topic"], class_id=slug(s["topic"]),
+                                             en=s["topic"].lower(), vi="", keep="", reason="")
+                                        for s in stats], CLASS_MAP_COLUMNS)
+    return dict(images=len(rows), households=len(info), cut_points=cuts, topics=len(stats),
+                class_map_draft_written=draft)
+
+
+def read_class_map(path):
+    """topic -> audited row, plus classes in first-seen order. Every topic needs keep=1/0."""
+    rows = read_csv(path)
+    undecided = [r["topic"] for r in rows if r["keep"] not in ("0", "1")]
+    if undecided:
+        raise ValueError(f"{len(undecided)} topics lack keep=1/0 in {path}: {undecided[:5]}")
+    classes = {}
+    for r in rows:
+        if r["keep"] != "1":
+            continue
+        names = {k: r[k].strip() for k in ("en", "vi") if r[k].strip()}
+        if not r["class_id"].strip() or "en" not in names:
+            raise ValueError(f"Kept topic {r['topic']!r} needs class_id and en")
+        if classes.setdefault(r["class_id"], names) != names:
+            raise ValueError(f"Topics merged into {r['class_id']!r} disagree on class names")
+    return {r["topic"]: r for r in rows}, classes
+
+
+def build_manifest(metadata, images_root, protocol_dir, output, allow_missing=False):
+    """Manifest of every image with >= 1 kept topic. label = first kept class in topic order;
+    multi_topic = 1 when the kept topics map to more than one class (excluded by the analysis
+    when the protocol says so). No split column: roles are joined from households.csv later."""
+    d, out, root = Path(protocol_dir), Path(output), Path(images_root)
+    spec = read_spec(d)
+    rows = read_metadata(metadata, spec)
+    topics, classes = read_class_map(d / "class_map.csv")
+    unknown = sorted({t for r in rows for t in r["topic_list"]} - topics.keys())
+    if unknown:
+        raise ValueError(f"class_map.csv misses {len(unknown)} topics: {unknown[:5]}")
+    out.mkdir(parents=True, exist_ok=False)
+    key = spec["metadata"]["household"]
+    manifest, missing, skipped = [], [], 0
+    for r in rows:
+        labels = list(dict.fromkeys(topics[t]["class_id"] for t in r["topic_list"]
+                                    if topics[t]["keep"] == "1"))
+        if not labels:
+            skipped += 1
+            continue
+        path = root / r["imageRelPath"]
+        if not path.exists():
+            missing.append(r["id"])
+            continue
+        manifest.append(dict(id=r["id"], image=os.path.relpath(path.resolve(), out.resolve()),
+                             label=labels[0], sha256=sha256(path), household=r[key],
+                             country=r["country.name"], region=r["region.id"],
+                             income=r["income"], topics="|".join(r["topic_list"]),
+                             all_labels="|".join(labels), multi_topic=int(len(labels) > 1)))
+    if missing and not allow_missing:
+        out.rmdir()
+        raise FileNotFoundError(f"{len(missing)} images missing under {root}, e.g. {missing[:3]}")
+    if not manifest:
+        out.rmdir()
+        raise ValueError("No images left after applying the class map")
+    write_csv(out / "manifest.csv", manifest)
+    (out / "classes.json").write_text(json.dumps(
+        [dict(id=c, **names) for c, names in classes.items()], ensure_ascii=False, indent=2),
+        encoding="utf-8")
+    source = dict(dataset="Dollar Street", paper="https://openreview.net/forum?id=qnfYsave0U4",
+                  license=None, metadata=str(Path(metadata).resolve()),
+                  metadata_sha256=sha256(metadata),
+                  class_map_sha256=sha256(d / "class_map.csv"),
+                  protocol_sha256=sha256(d / "protocol.json"), images_root=str(root.resolve()),
+                  images=len(manifest), skipped_no_kept_topic=skipped, missing=missing,
+                  note="license: check the dataset terms before redistributing images")
+    (out / "source.json").write_text(json.dumps(source, ensure_ascii=False, indent=2), "utf-8")
+    return out / "manifest.csv"

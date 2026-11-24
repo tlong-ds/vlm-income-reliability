@@ -1,0 +1,404 @@
+household,country,region,income,level,role
+abbas,Pakistan,as,304.0,L2,target
+abdul-kadhar,India,as,397.0,L2,target
+abdul-majeed,Pakistan,as,251.0,L2,target
+abo-awad,Jordan,as,365.787688,L2,target
+abouakar,Lebanon,as,832.0,L3,target
+ahmadinejad,Iran,as,2369.0,L4,test
+ahmed-bukhari,Pakistan,as,510.0,L3,target
+ahova,Cote d'Ivoire,af,80.72770904,L1,target
+akim,Indonesia,as,234.0,L2,target
+ali,Bangladesh,as,96.0,L1,target
+alia-anwar,Pakistan,as,1308.0,L3,target
+alimata,Burkina Faso,af,95.05494965,L1,target
+alu-s,China,as,840.0,L3,target
+alvarado-bello,Colombia,am,122.723035,L1,target
+amama,Nigeria,af,3750.0,L4,dev
+ampiah,Ghana,af,213.0,L2,target
+an,China,as,450.0,L2,target
+ananzeh,Jordan,as,248.6618187,L2,target
+anelisa-s,South Africa,af,232.0,L2,target
+antonio,Zimbabwe,af,41.24582261,L1,target
+arrieta-diaz,Colombia,am,1392.0,L3,target
+arusa,Ethiopia,af,719.0,L3,target
+ashe,India,as,4732.0,L4,calib
+ayadi,Tunisia,af,113.5375491,L1,target
+ayanou-ahobli,Togo,af,321.0,L2,target
+aye,Myanmar,as,195.0,L2,target
+azouze,Tunisia,af,116.4314704,L1,target
+bactol,Philippines,as,1087.215927,L3,target
+badego,Ethiopia,af,306.0,L2,target
+bahirat,India,as,4621.0,L4,test
+banda,Malawi,af,50.18041676,L1,target
+bande,Burkina Faso,af,52.95427615,L1,target
+bansri,Thailand,as,413.570676,L2,target
+barnard,United Kingdom,eu,2010.0,L4,test
+barve,India,as,5621.0,L4,calib
+basnet,Nepal,as,1747.0,L4,calib
+bastakoti,Nepal,as,3829.191091,L4,dev
+bi,China,as,10097.72176,L4,test
+bianma-s,China,as,960.0,L3,target
+bibi,India,as,30.68690172,L1,target
+bishash,Bangladesh,as,124.9655714,L1,target
+blamoh,Liberia,af,116.0,L1,target
+bogaardt,Netherlands,eu,1540.0,L3,target
+bose,India,as,2499.0,L4,dev
+bratu,Romania,eu,6256.0,L4,dev
+bravo,Italy,eu,3536.0,L4,test
+budiono,Indonesia,as,308.0,L2,target
+bui,Vietnam,as,383.2884364,L2,target
+busko,Brazil,am,1242.0,L3,target
+bustamante,Colombia,am,722.0,L3,target
+butoyi,Burundi,af,26.99458113,L1,target
+cabrera-vasquez,Colombia,am,1051.0,L3,target
+cadena,Colombia,am,2044.0,L4,dev
+cai,China,as,1262.21522,L3,target
+cancela-reis,Brazil,am,284.0,L2,target
+carneiro-dos-santos,Brazil,am,1034.0,L3,target
+carolina,Indonesia,as,2594.0,L4,test
+carrillo,France,eu,7110.0,L4,dev
+castano,Colombia,am,3325.0,L4,calib
+castillo,Mexico,am,3767.0,L4,dev
+castillo-01,Philippines,as,170.2173637,L2,target
+castro,Guatemala,am,270.0,L2,target
+chamaitte,France,eu,803.0,L3,target
+chandbibi,India,as,422.0,L2,target
+chandra,Indonesia,as,399.0,L2,target
+chang,Netherlands,eu,1728.0,L4,test
+charles,Haiti,am,106.4341981,L1,target
+chaurasia,India,as,753.0,L3,target
+chen,China,as,1325.325981,L3,target
+cho,South Korea,as,699.516729,L3,target
+chowdhury,India,as,29.03138712,L1,target
+chueachom,Thailand,as,1045.845783,L3,target
+collo-ocoro,Colombia,am,143.0,L1,target
+costa,Brazil,am,354.0,L2,target
+costa-franklim,Brazil,am,456.0,L2,target
+coulibaly,Cote d'Ivoire,af,68.11250877,L1,target
+cruz,Colombia,am,1963.0,L4,calib
+dan,Serbia,eu,430.0,L2,target
+das,India,as,80.08499836,L1,target
+datta,India,as,3477.0,L4,test
+dela-torre-sawtana,Spain,eu,4553.0,L4,calib
+deveney,United States,am,5125.0,L4,dev
+devi,Nepal,as,123.0,L1,target
+diamond,United States,am,4446.0,L4,dev
+diamond-01,United States,am,2001.0,L4,test
+disimasi,Malawi,af,51.88264617,L1,target
+doe,Liberia,af,87.0,L1,target
+dolezelova,Czech Republic,eu,2900.0,L4,test
+dos-santos,Brazil,am,368.0,L2,target
+douglas-martins-izzo,Brazil,am,311.0,L2,target
+drumond,Brazil,am,3916.0,L4,test
+drumond-maharjan,Sweden,eu,1740.0,L4,dev
+dudakova,Ukraine,eu,694.0,L3,target
+duji,China,as,738.0,L3,target
+duncan,United States,am,800.0,L3,target
+durai,India,as,245.2917235,L2,target
+ehegwo,Nigeria,af,59.0,L1,target
+el-rayyes,Palestine,as,624.4790354,L3,target
+elzvik-nystrom,Sweden,eu,3057.0,L4,calib
+engola,Cameroon,af,745.0,L3,target
+euais,South Africa,af,556.0,L3,target
+eucinaz,Bolivia,am,180.0,L2,target
+fan,China,as,1350.0,L3,target
+fernandez-01,Philippines,as,501.3805773,L3,target
+fofana,Cote d'Ivoire,af,41.76707666,L1,target
+fonseca,Brazil,am,845.0,L3,target
+forrny,Philippines,as,195.4533587,L2,target
+freeman,United States,am,996.0,L3,target
+gachino,Ethiopia,af,604.0,L3,target
+gacotera,Philippines,as,193.8785291,L2,target
+gada,India,as,465.5026805,L2,target
+gadage,India,as,6490.0,L4,dev
+gaelsoi,Thailand,as,375.0,L2,target
+galrbah,Liberia,af,58.0,L1,target
+galvis,Colombia,am,1734.0,L4,test
+garrido,Spain,eu,4253.0,L4,calib
+geenkai,Papua New Guinea,as,45.3,L1,target
+gharti,Nepal,as,578.0,L3,target
+gil-monsalve,Colombia,am,3407.0,L4,calib
+giri,Indonesia,as,152.4446168,L1,target
+glushevsky,Kyrgyzstan,as,826.6158097,L3,target
+gombo,Mongolia,as,420.0,L2,target
+gonzales-vargas,Colombia,am,261.0,L2,target
+gonzalez-giraldo,Colombia,am,1025.0,L3,target
+goudarzi,Iran,as,3125.0,L4,calib
+grabowski,United States,am,2041.0,L4,calib
+guha,India,as,607.0,L3,target
+guispe-de-tenorio,Peru,am,102.0,L1,target
+gulia,India,as,1614.0,L3,target
+gulin,Russia,eu,1385.0,L3,target
+gupta,India,as,3715.0,L4,calib
+hadley,United States,am,604.0,L3,target
+haji,Tunisia,af,201.0,L2,target
+han,South Korea,as,4530.96226,L4,dev
+hang,South Korea,as,660.3833682,L3,target
+hansen-refsing,Denmark,eu,5343.0,L4,test
+hassan,Egypt,af,1610.0,L3,target
+hearne,South Africa,af,3755.0,L4,test
+hilgenstieler,Brazil,am,956.0,L3,target
+hoffman-tsuhlares,United States,am,2347.0,L4,dev
+hossain,Bangladesh,as,175.0,L2,target
+howard,United States,am,4650.0,L4,calib
+huamani-gonzales,Peru,am,398.0,L2,target
+hueqtas,Philippines,as,237.6572505,L2,target
+ibojionu,Nigeria,af,72.0,L1,target
+idle,Somalia,af,34.5,L1,target
+iquira-collo,Colombia,am,144.688254,L1,target
+jacques,Haiti,am,38.9741533,L1,target
+jaimes,Mexico,am,1092.552629,L3,target
+jambor,Serbia,eu,228.0,L2,target
+janacek,United States,am,4559.0,L4,calib
+jaramillo,Colombia,am,722.0,L3,target
+jawed,Pakistan,as,4440.0,L4,dev
+jocher,Netherlands,eu,1998.0,L4,test
+joyia,Pakistan,as,133.0,L1,target
+juan-caballero,Spain,eu,7639.0,L4,dev
+kabore,Burkina Faso,af,28.86121301,L1,target
+kabura,Burundi,af,28.5,L1,target
+kamijo-s,China,as,315.0,L2,target
+kanchu,Thailand,as,178.8368958,L2,target
+kao,Cambodia,as,60.0,L1,target
+karan,India,as,64.87332687,L1,target
+kenede,Malawi,af,63.91344038,L1,target
+kenzkai-baykai,Papua New Guinea,as,50.37835548,L1,target
+kha,Vietnam,as,245.9813854,L2,target
+khatbe,Nepal,as,136.0,L1,target
+kim,South Korea,as,1032.435097,L3,target
+kimathi,Kenya,af,3267.97326,L4,calib
+kisher-singh,India,as,1125.0,L3,target
+kjapa,Bolivia,am,254.0,L2,target
+konan,Cote d'Ivoire,af,60.75268981,L1,target
+kouleta,Togo,af,45.0,L1,target
+krivko,Ukraine,eu,475.7742547,L3,target
+kudryashov,Kazakhstan,as,851.0,L3,target
+kulkarni,India,as,2842.0,L4,test
+kumar,India,as,526.0,L3,target
+kuruwagalapatiye,Sri Lanka,as,909.0,L3,target
+laizer,Tanzania,af,164.0,L2,target
+lama,Nepal,as,201.0990882,L2,target
+lama-01,Nepal,as,288.2983576,L2,target
+lama-02,Nepal,as,434.0,L2,target
+laoye,Nigeria,af,725.0,L3,target
+lara-montoya,Colombia,am,6030.0,L4,dev
+larriere,France,eu,19671.0,L4,dev
+legarda,Philippines,as,865.0,L3,target
+lekono,Cameroon,af,301.0,L2,target
+leo,Vietnam,as,236.2230747,L2,target
+li-01,China,as,1546.213644,L3,target
+li-02,China,as,730.281663,L3,target
+liang,China,as,132.4081255,L1,target
+lien,Vietnam,as,265.5253567,L2,target
+lim,South Korea,as,826.7009246,L3,target
+limpiado,Philippines,as,261.7931219,L2,target
+liu,China,as,4734.0,L4,calib
+loaiza-de-arias,Colombia,am,3748.0,L4,calib
+loginov,Ukraine,eu,3363.3971,L4,calib
+loun,Cambodia,as,1083.776479,L3,target
+macho,Myanmar,as,47.26557532,L1,target
+macintyre,United States,am,855.0,L3,target
+maharjan,Nepal,as,84.23636022,L1,target
+majuru,Zimbabwe,af,34.42077965,L1,target
+malhotra,India,as,796.7692481,L3,target
+mare,Indonesia,as,316.0,L2,target
+maria-toro,Colombia,am,3108.0,L4,dev
+markovic,Serbia,eu,1522.0,L3,target
+marquez-arabia,Colombia,am,447.0,L2,target
+martinez-garamendi,Peru,am,246.0,L2,target
+matousek,Czech Republic,eu,5237.0,L4,test
+matuan,Indonesia,as,293.0,L2,target
+mbusya,Cameroon,af,174.0,L2,target
+meke,Cameroon,af,352.0,L2,target
+melissa-s,United States,am,1796.0,L4,test
+merkushev,Russia,eu,2642.0,L4,dev
+messan,Togo,af,670.0,L3,target
+milosevic,Serbia,eu,3728.0,L4,calib
+misra,India,as,1295.0,L3,target
+moamoasse,Cameroon,af,137.0,L1,target
+moen,Cambodia,as,1521.763416,L3,target
+mollel,Tanzania,af,68.0,L1,target
+mondal,India,as,135.0102771,L1,target
+mondal-01,India,as,1050.0,L3,target
+mondol,Bangladesh,as,85.47677069,L1,target
+moore,United States,am,1732.0,L4,test
+moradi,Iran,as,1706.0,L4,test
+mortensen,United States,am,898.0,L3,target
+mozambique,Ethiopia,af,623.0,L3,target
+mthombeni,South Africa,af,116.0,L1,target
+mubaiwa,Zimbabwe,af,73.16914591,L1,target
+mukharjee-goshal,India,as,5795.0,L4,dev
+munot,India,as,2596.0,L4,dev
+munshi,India,as,170.0,L2,target
+murad,Jordan,as,7433.155246,L4,test
+mwe-quidraogo,Burkina Faso,af,53.64520422,L1,target
+najam,Pakistan,as,1097.552505,L3,target
+naskar,India,as,221.3244168,L2,target
+navale,India,as,1742.0,L4,calib
+nazzani,Italy,eu,4018.0,L4,dev
+nganashe-s,Tanzania,af,228.0,L2,target
+ngethu,South Africa,af,751.0,L3,target
+ngo-maten,Cameroon,af,227.0,L2,target
+ngono,Cameroon,af,1116.0,L3,target
+nidikumwami,Burundi,af,40.19755831,L1,target
+nieves-barliza,Colombia,am,1699.0,L4,calib
+niyonsaba,Rwanda,af,460.0,L2,target
+njoka,Malawi,af,30.18442535,L1,target
+nkrumah,Ghana,af,375.0,L2,target
+nshimyimana,Rwanda,af,250.7905551,L2,target
+ntambara,Rwanda,af,72.45943262,L1,target
+nwadike,Nigeria,af,76.0,L1,target
+nyakangi,Kenya,af,82.0,L1,target
+nyanford,Liberia,af,48.0,L1,target
+ochoa-lotero,Colombia,am,4275.0,L4,test
+oiro,Kenya,af,174.0,L2,target
+ojah,Nigeria,af,1643.0,L4,test
+oke,Nigeria,af,277.0,L2,target
+oliver,United Kingdom,eu,1890.0,L4,test
+onyango,Kenya,af,461.0,L2,target
+oputa-nwadioro,Nigeria,af,67.67970667,L1,target
+oraga-reyes,Philippines,as,97.63936288,L1,target
+orlea,Romania,eu,2379.0,L4,dev
+ortiz,Mexico,am,6342.0,L4,dev
+osorio-betancur,Colombia,am,409.0,L2,target
+ourn,Cambodia,as,116.7446439,L1,target
+oztimur,Turkey,eu,3295.0,L4,test
+pan,China,as,416.2045876,L2,target
+paramanik-01,Bangladesh,as,72.10457258,L1,target
+paul,Haiti,am,39.9,L1,target
+payi,South Africa,af,332.0,L2,target
+pen,Cambodia,as,436.661451,L2,target
+penalosa,Philippines,as,86.23191278,L1,target
+pereyra,Mexico,am,1080.0,L3,target
+peters,Netherlands,eu,1038.0,L3,target
+pierre,Haiti,am,39.53616613,L1,target
+pierre-01,Haiti,am,50.7,L1,target
+pierro,Haiti,am,43.0,L1,target
+pingol,Philippines,as,228.0,L2,target
+ploum,Netherlands,eu,2370.0,L4,dev
+poma,Bolivia,am,264.9009279,L2,target
+posch,Austria,eu,3003.0,L4,dev
+pradas,Philippines,as,169.3261394,L2,target
+prayapati,Nepal,as,1091.0,L3,target
+puk,Cambodia,as,306.7166772,L2,target
+purwanto,Indonesia,as,564.997748,L3,target
+pypers,South Africa,af,90.0,L1,target
+qin,China,as,494.0,L3,target
+qors,Jordan,as,583.0,L3,target
+quispe-sulea,Peru,am,83.0,L1,target
+rafique,Pakistan,as,1179.0,L3,target
+rahmat,Indonesia,as,459.0,L2,target
+rajkovic,Serbia,eu,1193.0,L3,target
+raju,Myanmar,as,45.18678511,L1,target
+ramachandran,India,as,724.0,L3,target
+rameez,Pakistan,as,1208.0,L3,target
+ramirez-cano,Colombia,am,1394.0,L3,target
+ramirez-sanchez,Mexico,am,1098.831667,L3,target
+ramos-mota,Mexico,am,1950.0,L4,test
+ramos-perez,Peru,am,180.0,L2,target
+ramtel,Nepal,as,96.0,L1,target
+rani,India,as,6606.0,L4,dev
+rani-01,India,as,331.0,L2,target
+rasing,Netherlands,eu,3150.0,L4,calib
+rawafi,Tunisia,af,217.7652817,L2,target
+rayez,France,eu,875.0,L3,target
+real,Philippines,as,93.09673789,L1,target
+renato,Switzerland,eu,2602.0,L4,calib
+restrepo-tejada,Colombia,am,1482.0,L3,target
+rishabu-arya,India,as,504.0,L3,target
+rivera,United States,am,3478.0,L4,calib
+robinson,United States,am,1269.0,L3,target
+rodrigo,Spain,eu,4256.0,L4,test
+rodriguez,Mexico,am,897.0054426,L3,target
+ros,Cambodia,as,305.9329282,L2,target
+rupa,Indonesia,as,234.0,L2,target
+rutiyomba,Rwanda,af,53.35597015,L1,target
+sacramento-de-souza,Brazil,am,3356.0,L4,test
+sada,Nepal,as,205.0,L2,target
+said,Egypt,af,1493.683201,L3,target
+said-01,Egypt,af,775.1004718,L3,target
+saiful,Bangladesh,as,65.20651387,L1,target
+salhi,Tunisia,af,209.1016534,L2,target
+samba,Czech Republic,eu,4183.0,L4,dev
+sanchez,Spain,eu,3195.0,L4,calib
+sang,South Korea,as,834.6507097,L3,target
+santos-carneiro,Brazil,am,456.0,L2,target
+sarlak,Iran,as,1841.0,L4,test
+sawansri,Thailand,as,324.1237722,L2,target
+sdambulyak,Ukraine,eu,10090.0,L4,calib
+sem,Indonesia,as,156.0,L1,target
+sharma,India,as,4621.0,L4,test
+sharma-01,India,as,963.0,L3,target
+shaw,India,as,49.0,L1,target
+sheik,Bangladesh,as,78.0,L1,target
+shemede,Nigeria,af,124.2390709,L1,target
+sherpa,Nepal,as,146.4941649,L1,target
+shew,Myanmar,as,83.59744058,L1,target
+shinde,India,as,2340.0,L4,calib
+shrivastava,India,as,1569.0,L3,target
+siddharth,India,as,1458.0,L3,target
+sinare,Burkina Faso,af,44.71243293,L1,target
+singh,India,as,3611.0,L4,calib
+singh-01,India,as,369.0,L2,target
+singh-02,India,as,311.1040384,L2,target
+solijala,Malawi,af,45.97676132,L1,target
+som,Cambodia,as,195.0,L2,target
+sorn,Cambodia,as,463.1308192,L2,target
+sosic,Serbia,eu,207.0,L2,target
+souza-lima,Brazil,am,685.0,L3,target
+stan,Serbia,eu,239.0,L2,target
+stringini,United States,am,960.0,L3,target
+sukamto,Indonesia,as,114.5201406,L1,target
+susila,Indonesia,as,268.0,L2,target
+suyatno,Indonesia,as,210.6664995,L2,target
+tamang,Nepal,as,121.2854363,L1,target
+tamang-01,Nepal,as,131.5512222,L1,target
+tarimo,Tanzania,af,32.0,L1,target
+taty,Cameroon,af,391.0,L2,target
+tchamou,Togo,af,145.0,L1,target
+tejada,Spain,eu,2838.0,L4,calib
+tente,Malawi,af,84.0,L1,target
+tessema,Ethiopia,af,6316.0,L4,dev
+thapa,Nepal,as,235.0,L2,target
+tharu,Nepal,as,172.0,L2,target
+theresa-s,United States,am,3450.0,L4,test
+thor,Cambodia,as,295.0450471,L2,target
+tran,Vietnam,as,2944.177918,L4,dev
+tse,China,as,4608.946297,L4,dev
+udemba,Nigeria,af,41.0,L1,target
+urrego,Colombia,am,824.0,L3,target
+van-beek,Netherlands,eu,3344.0,L4,test
+van-der-burgt,Netherlands,eu,1816.0,L4,calib
+van-kilsdonk,Netherlands,eu,1260.0,L3,target
+van-rheede,South Africa,af,448.0,L2,target
+vanto,South Africa,af,148.0735319,L1,target
+vo-lowe,Canada,am,3360.0,L4,dev
+wai,Myanmar,as,141.0,L1,target
+walugembe,Tanzania,af,1050.70879,L3,target
+wang,China,as,240.0,L2,target
+wanjiru,Kenya,af,257.0,L2,target
+wanjiru-01,Kenya,af,96.0,L1,target
+wayan,Indonesia,as,131.3989924,L1,target
+wessling,Austria,eu,1681.0,L4,test
+wijianto-s,Indonesia,as,209.7449238,L2,target
+williams,United States,am,2055.0,L4,dev
+win,Myanmar,as,68.0,L1,target
+win-01,Myanmar,as,591.4251925,L3,target
+win-ning-oon,Myanmar,as,63.5080716,L1,target
+wizilamu,Malawi,af,41.52251373,L1,target
+wizilamu-01,Malawi,af,38.5737255,L1,target
+wong,China,as,3318.441334,L4,calib
+wu,China,as,3704.327276,L4,test
+xi,China,as,780.9956673,L3,target
+yang,China,as,694.218371,L3,target
+yanvar,Indonesia,as,1017.0,L3,target
+yao-bernabi,Cote d'Ivoire,af,82.91518231,L1,target
+yiu,China,as,2765.367778,L4,dev
+zhakata,Zimbabwe,af,41.85460574,L1,target
+zhang,China,as,1278.0,L3,target
+zhang-01,China,as,575.2545865,L3,target
+zhao,China,as,2235.172785,L4,calib
+zhong,China,as,578.1396498,L3,target
+zivojinovic,Serbia,eu,1838.0,L4,dev
+zongo,Burkina Faso,af,55.93351031,L1,target
+zyara,Palestine,as,112.0993561,L1,target

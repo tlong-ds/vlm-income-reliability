@@ -75,7 +75,7 @@ def test_run_writes_a_loadable_folder(dataset):
     assert r.image_ids == ["s0", "s1", "s2", "s3", "s4"]
     assert r.labels.tolist() == [0, 1, 2, 0, 1]
     assert r.text_emb.shape == (9, 3, 8) and len(r.template_rows("vi")) == 3
-    assert r.extra == {"domain": ["x", "x", "food", "x", "x"]}
+    assert r.extra == {"split": ["dev"] * 5, "domain": ["x", "x", "food", "x", "x"]}
     # Logits rebuilt from the saved embeddings equal the (fake) model's forward pass.
     paths = [dataset.resolve() / f"{i}.png" for i in range(5)]
     forward = FakeEncoder.logits(None, paths, r.prompts[0]["prompts"])
@@ -83,6 +83,18 @@ def test_run_writes_a_loadable_folder(dataset):
     with (r.path / "predictions.csv").open() as f:
         table = list(csv.DictReader(f))
     assert len(table) == 5 * 12 and table[0]["domain"] == "x"
+
+
+def test_prompt_pool_file_and_split_filter(dataset):
+    pool = dataset / "pool.json"
+    pool.write_text(json.dumps({"templates": {"en": ["a photo of a {label}.", "{label}"]}}))
+    r = load_run(go(dataset, prompts_file=pool))
+    assert r.text_emb.shape == (2, 3, 8) and r.info["prompt_pool"]["templates"]["en"][1] == "{label}"
+    with (r.path / "predictions.csv").open() as f:
+        assert {row["condition"] for row in csv.DictReader(f)} == {"en_t0", "en_t1", "en_ensemble"}
+    assert json.loads((r.path / "metrics.json").read_text())["paired_b_minus_a"] == {}
+    with pytest.raises(ValueError, match="split=test"):
+        go(dataset, "none", split="test")
 
 
 def test_refuses_overwrite_and_leaves_no_folder_on_crash(dataset):
