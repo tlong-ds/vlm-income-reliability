@@ -23,12 +23,15 @@ manifest); protocol bản nháp; phân tích E1 trên CPU (msp, entropy, margin,
 temperature chỉ fit trên nguồn; AUROC_f, AUGRC, AURC, risk tại threshold nguồn và tại coverage;
 household-cluster bootstrap; class control; biến thể trước/sau audit).
 
+Protocol bản nháp 2 theo quy tắc của Gate A: mức thu nhập Gapminder (38 / 99 / 118 / 148 hộ),
+ảnh gốc từ HF `iamshnoo/dollarstreet` (pin revision), class map 19 topic / 17 lớp. Gate A đã được
+đưa vào nguyên trạng ([experiments/gate_a/](experiments/gate_a/README.md)). E1 chạy trên GPU bằng
+[notebooks/e1_colab_kaggle.ipynb](notebooks/e1_colab_kaggle.ipynb).
+
 **Chưa có / đang chờ:**
 
-- Audit `protocol/dollarstreet/class_map.csv` (221 topic, `keep` còn trống) và `label_audit.csv`.
-- Ảnh Dollar Street trên máy chạy (repo chỉ có metadata CSV trong `data/raw/`, không commit).
-- Code và kết quả Gate A ([experiments/gate_a/](experiments/gate_a/README.md)); quy tắc chia mức
-  thu nhập của pilot (38 hộ L1) khác quy tắc tạm hiện tại (101 hộ L1).
+- Lần chạy E1 đầu tiên trên Colab/Kaggle (chưa chạy; máy local không đủ đĩa cho ~18 GB ảnh).
+- Hai người audit `class_map.csv` và `label_audit.csv`; nhóm xác nhận các giá trị tạm.
 - Freeze protocol (`protocol-v1`), rồi mới chạy E1 xác nhận.
 - Adapter GeoDE, Babel-ImageNet; E2, E3; ma trận prior work
   ([docs/literature/](docs/literature/prior_work_matrix.md)).

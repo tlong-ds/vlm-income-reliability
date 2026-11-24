@@ -5,37 +5,37 @@ RQ2: threshold chọn ở L4 có giữ risk/coverage ở L1 không. RQ3: phần 
 và class control. Checkpoint: CLIP ViT-L/14 (`configs/clip_l14.json`) và SigLIP 2 B/16
 (`configs/siglip2_b16.json`), cùng ảnh và class ID.
 
-## Các bước
+## Chạy
 
-1. **Protocol** (CPU, máy nào cũng được): sinh bảng hộ và thống kê topic.
-   ```bash
-   uv run vlm-probe dollarstreet-protocol --metadata data/raw/dollarstreet/images_v2.csv \
-     --imagenet-map data/raw/dollarstreet/dataset_dollarstreet/topics_to_imagenet_classes_map.json
-   ```
-2. **Audit class map** (2 người): điền `keep`, `reason`, sửa `en` trong
-   `protocol/dollarstreet/class_map.csv`; dùng `topic_stats.csv` để xem số hộ đúng/sai khả dĩ
-   theo mức. Audit nhãn ảnh vào `label_audit.csv`, không xem dự đoán.
-3. **Manifest** (nơi có ảnh Dollar Street):
-   ```bash
-   uv run vlm-probe dollarstreet-manifest --metadata <images_v2.csv> --images <thư mục chứa assets/> \
-     --output data/dollarstreet
-   uv run vlm-probe validate data/dollarstreet/manifest.csv
-   ```
-4. **Freeze**: tag `protocol-v1` (xem [protocol/README.md](../../protocol/README.md)).
-5. **Inference** (GPU, Colab/Kaggle), một lần mỗi checkpoint, mọi ảnh:
-   ```bash
-   uv run vlm-probe run --config configs/clip_l14.json --manifest data/dollarstreet/manifest.csv \
-     --prompts protocol/prompts/dollarstreet.json --cache-dir <Drive>/vlm-cache \
-     --output <Drive>/runs/clip_l14__dollarstreet__en3 --device cuda
-   uv run vlm-probe run --config configs/siglip2_b16.json --manifest data/dollarstreet/manifest.csv \
-     --prompts protocol/prompts/dollarstreet.json --cache-dir <Drive>/vlm-cache \
-     --output <Drive>/runs/siglip2_b16__dollarstreet__en3 --device cuda
-   ```
-6. **Phân tích** (CPU, khoảng 1–2 phút mỗi checkpoint với 2.000 resample):
-   ```bash
-   uv run vlm-probe analyze --run <Drive>/runs/clip_l14__dollarstreet__en3 \
-     --run <Drive>/runs/siglip2_b16__dollarstreet__en3 --output <Drive>/e1/protocol-v1
-   ```
+**Colab/Kaggle (đường chính):** [notebooks/e1_colab_kaggle.ipynb](../../notebooks/e1_colab_kaggle.ipynb).
+Notebook tải `images_v2.csv` (kiểm tra hash), tải ảnh gốc của các topic giữ lại từ HF (khoảng 18 GB
+cho 19 topic hiện tại), tạo manifest, chạy hai checkpoint trên GPU, chạy `analyze` và đóng gói bảng
+kết quả. Thiếu đĩa thì tự chia 4 lô và gộp bằng `merge-runs`.
+
+Các lệnh tương đương (máy nào có GPU và đủ đĩa):
+
+```bash
+uv sync --locked --extra fetch
+uv run vlm-probe dollarstreet-fetch --metadata <images_v2.csv> --images <ảnh>        # --topics a,b để chia lô
+uv run vlm-probe dollarstreet-manifest --metadata <images_v2.csv> --images <ảnh> --output <manifest> --allow-missing
+uv run vlm-probe run --config configs/clip_l14.json --manifest <manifest>/manifest.csv \
+  --prompts protocol/prompts/dollarstreet.json --cache-dir <cache> --output <runs>/clip_l14__dollarstreet__en3 --device cuda
+uv run vlm-probe run --config configs/siglip2_b16.json --manifest <manifest>/manifest.csv \
+  --prompts protocol/prompts/dollarstreet.json --cache-dir <cache> --output <runs>/siglip2_b16__dollarstreet__en3 --device cuda
+uv run vlm-probe analyze --run <runs>/clip_l14__dollarstreet__en3 --run <runs>/siglip2_b16__dollarstreet__en3 \
+  --output <kết quả>
+```
+
+Chia lô: chạy fetch → manifest → run cho từng nhóm topic (xoá ảnh giữa các lô), rồi
+`vlm-probe merge-runs --part <run lô 1> --part <run lô 2> ... --output <run gộp>` cho mỗi checkpoint.
+
+## Trước khi chạy xác nhận
+
+1. Hai người audit `protocol/dollarstreet/class_map.csv` (hiện chép 19 topic của Gate A) và
+   `label_audit.csv`, không xem dự đoán.
+2. Nhóm xác nhận các giá trị tạm trong [protocol/CHANGELOG.md](../../protocol/CHANGELOG.md).
+3. Tag `protocol-v1` ([protocol/README.md](../../protocol/README.md)), rồi chạy lại notebook.
+   Mọi kết quả trước tag là exploratory.
 
 ## Bảng proposal → output của `analyze`
 

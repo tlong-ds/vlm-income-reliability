@@ -15,6 +15,17 @@
 liệu thật, `analyze` trên run thật, GPU/Colab, `clip_l14`. Kết quả tổng hợp chỉ kiểm tra code,
 không phải bằng chứng nghiên cứu.
 
+## Gate A, Gapminder, chạy theo lô — 24/11/2026
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Test / lint | 37 passed; ruff passed (thêm test ngưỡng thu nhập cố định, ghi ảnh từ parquet, merge-runs bằng một run trọn vẹn) |
+| HF mirror | Shard `boat` của `iamshnoo/dollarstreet` @ `57026cad`: 5/5 ảnh khớp id, thu nhập, hộ với `images_v2.csv` |
+| Quy tắc Gapminder | Trên `images_v2.csv`: 38 / 99 / 118 / 148 hộ L1–L4 (khớp 38 hộ L1 của proposal) |
+| SigLIP 2 B/16 trên MPS (Apple) | Smoke 20 ảnh, pool tiếng Anh: `forward_check` lệch 1,0e-5 |
+| CLIP L/14 | Chưa chạy: trọng số chưa có trên máy local; tải bị dừng theo yêu cầu |
+| `notebooks/e1_colab_kaggle.ipynb` | Code cell parse được; **chưa chạy trên Colab/Kaggle** |
+
 ## Khung ban đầu — 07–09/11/2026
 
 Kiểm tra trong repo mới ngày 07/11/2026, macOS arm64, Python 3.11.13.
