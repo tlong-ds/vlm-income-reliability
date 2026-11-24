@@ -1,0 +1,296 @@
+{
+  "h2a": {},
+  "geometry_corr": {
+    "en/en|separability": -0.26045003368819597,
+    "en/en|text_margin": 0.15070291576254058,
+    "en/en|alignment": 0.02890900117118607,
+    "en/en|n_classes": 38
+  },
+  "meta": {
+    "m1": {
+      "en/en": {
+        "a": 1.5,
+        "b": 0.0,
+        "alpha_global": 0.8,
+        "dev_b_objective": {
+          "alpha_c": [
+            0.0023769191842503883,
+            0.12256308936217854
+          ],
+          "alpha_global": [
+            0.0023266804017943185,
+            0.12092660384065393
+          ]
+        }
+      }
+    },
+    "tip": {
+      "en/en": {
+        "alpha": 20.0,
+        "beta": 20.0,
+        "dev_b_objective": [
+          0.0031441102794171716,
+          0.1506220591717371
+        ]
+      }
+    },
+    "temperatures": {
+      "Z|en/en": 0.6331954672224244,
+      "M1_global|en/en": 0.7008749029808717,
+      "M1|en/en": 0.7008749029808717,
+      "Tip|en/en": 0.7008749029808717
+    },
+    "groups": {
+      "en/en": [
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        1,
+        2,
+        2,
+        2,
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    "rules_unavailable": {
+      "O2/source_prototypes": [],
+      "Z|en/en": [],
+      "M1_global|en/en": [],
+      "M1|en/en": [],
+      "Tip|en/en": []
+    }
+  },
+  "counts": {
+    "split": {
+      "dev_a": 360,
+      "dev_b": 240,
+      "cal": 600,
+      "test": 800,
+      "target": 12754
+    },
+    "regions": {
+      "Africa": 2000,
+      "Americas": 2000,
+      "DS:L1": 335,
+      "DS:L2": 492,
+      "DS:L3": 812,
+      "DS:L4": 1115,
+      "EastAsia": 2000,
+      "SouthEastAsia": 2000,
+      "WestAsia": 2000
+    },
+    "source_test_shared": 400
+  },
+  "cfg": {
+    "seed": 0,
+    "resamples": 500,
+    "k_groups": 3,
+    "main_conds": [
+      "en/en"
+    ]
+  },
+  "ds": {
+    "composition": {
+      "DS:L1": {
+        "n_images": 335,
+        "n_countries": 15,
+        "n_households": 38,
+        "top_countries": [
+          [
+            "Malawi",
+            63
+          ],
+          [
+            "Haiti",
+            43
+          ],
+          [
+            "Burkina Faso",
+            40
+          ],
+          [
+            "Zimbabwe",
+            32
+          ],
+          [
+            "Burundi",
+            30
+          ]
+        ]
+      },
+      "DS:L2": {
+        "n_images": 492,
+        "n_countries": 31,
+        "n_households": 99,
+        "top_countries": [
+          [
+            "Philippines",
+            65
+          ],
+          [
+            "Nepal",
+            59
+          ],
+          [
+            "Indonesia",
+            41
+          ],
+          [
+            "Bangladesh",
+            40
+          ],
+          [
+            "India",
+            30
+          ]
+        ]
+      },
+      "DS:L3": {
+        "n_images": 812,
+        "n_countries": 37,
+        "n_households": 114,
+        "top_countries": [
+          [
+            "India",
+            80
+          ],
+          [
+            "China",
+            70
+          ],
+          [
+            "Brazil",
+            66
+          ],
+          [
+            "Indonesia",
+            52
+          ],
+          [
+            "Cambodia",
+            46
+          ]
+        ]
+      },
+      "DS:L4": {
+        "n_images": 1115,
+        "n_countries": 39,
+        "n_households": 145,
+        "top_countries": [
+          [
+            "India",
+            171
+          ],
+          [
+            "United States",
+            121
+          ],
+          [
+            "Colombia",
+            88
+          ],
+          [
+            "Netherlands",
+            75
+          ],
+          [
+            "China",
+            73
+          ]
+        ]
+      }
+    },
+    "within_country_gap": {
+      "Z|en/en": {
+        "raw_gap": 0.1866293848819267,
+        "within_gap": 0.10485486125115188,
+        "within_ci": [
+          0.05491419551492356,
+          0.15626306578795887
+        ],
+        "countries": [
+          "Cambodia",
+          "India",
+          "Indonesia",
+          "Nepal",
+          "Nigeria",
+          "Philippines",
+          "Serbia"
+        ],
+        "n_low": 297,
+        "n_high": 523
+      },
+      "Tip|en/en": {
+        "raw_gap": 0.2077447134809921,
+        "within_gap": 0.12769972630552237,
+        "within_ci": [
+          0.0718421977018898,
+          0.1827650847122665
+        ],
+        "countries": [
+          "Cambodia",
+          "India",
+          "Indonesia",
+          "Nepal",
+          "Nigeria",
+          "Philippines",
+          "Serbia"
+        ],
+        "n_low": 297,
+        "n_high": 523
+      },
+      "M1|en/en": {
+        "raw_gap": 0.20430351104303446,
+        "within_gap": 0.11936998132252907,
+        "within_ci": [
+          0.06100270328671687,
+          0.1743122027316206
+        ],
+        "countries": [
+          "Cambodia",
+          "India",
+          "Indonesia",
+          "Nepal",
+          "Nigeria",
+          "Philippines",
+          "Serbia"
+        ],
+        "n_low": 297,
+        "n_high": 523
+      }
+    },
+    "bootstrap_unit": "household"
+  }
+}

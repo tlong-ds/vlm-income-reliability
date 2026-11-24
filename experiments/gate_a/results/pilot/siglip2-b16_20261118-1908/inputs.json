@@ -1,0 +1,63 @@
+{
+  "model": "siglip2-b16",
+  "embed_model": [
+    "ViT-B-16-SigLIP2",
+    "webli",
+    true
+  ],
+  "conditions": [
+    "en/en",
+    "vi/vi",
+    "vi/vi_nodiac",
+    "vi/vi_clf"
+  ],
+  "per_cell": 50,
+  "seed": 0,
+  "logit_scale": 112.66889953613281,
+  "info": {
+    "images_per_region": {
+      "Africa": 2000,
+      "Americas": 2000,
+      "EastAsia": 2000,
+      "Europe": 2000,
+      "SouthEastAsia": 2000,
+      "WestAsia": 2000
+    },
+    "n_classes": 40,
+    "dropped_classes": [],
+    "draft_labels": 40,
+    "ds_images_per_level": {
+      "L1": 335,
+      "L2": 492,
+      "L3": 812,
+      "L4": 1115
+    },
+    "ds_classes": [
+      "backyard",
+      "bicycle",
+      "boat",
+      "car",
+      "cleaning_equipment",
+      "cooking_pot",
+      "dustbin",
+      "front_door",
+      "hairbrush_comb",
+      "hand_soap",
+      "light_fixture",
+      "light_switch",
+      "medicine",
+      "plate_of_food",
+      "religious_building",
+      "spices",
+      "stove",
+      "toothbrush",
+      "toothpaste_toothpowder",
+      "toy"
+    ],
+    "ds_countries": 63,
+    "ds_households": 396
+  },
+  "dollarstreet": true,
+  "ds_per_cell": 60,
+  "n_images": 14754
+}
