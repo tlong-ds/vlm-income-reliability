@@ -1,5 +1,22 @@
 # Trạng thái kiểm chứng
 
+## Refactor sang v3 — 24/11/2026, macOS arm64, Python 3.11, CPU
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Test | `uv run --locked pytest -q`: 34 passed |
+| Lint | `uv run --locked ruff check src tests`: passed |
+| Inference không đổi | CLIP B/32, pool mặc định, 20 ảnh smoke: embedding ảnh và text giống hệt `examples/smoke/clip_b32` (lệch 0), prediction mọi điều kiện giống hệt; `forward_check` lệch 2,5e-5 |
+| Prompt pool từ file | SigLIP 2 B/16 với `protocol/prompts/dollarstreet.json` (3 template Anh) trên smoke: text 3 × 10 × 768, `forward_check` lệch 3,0e-5 |
+| Bảng protocol Dollar Street | Sinh từ `images_v2.csv` cục bộ: 31.881 ảnh, 403 hộ, 221 topic; 101/100/101/101 hộ L1–L4; L4 chia 35/32/34 hộ dev/calib/test |
+| Phân tích E1 | Dữ liệu tổng hợp 8.060 ảnh / 403 hộ / 40 lớp, 200 resample: 7,7 giây một run (ước tính khoảng 80 giây với 2.000 resample) |
+
+**Chưa kiểm chứng:** ảnh Dollar Street thật (chưa có trên máy), `dollarstreet-manifest` trên dữ
+liệu thật, `analyze` trên run thật, GPU/Colab, `clip_l14`. Kết quả tổng hợp chỉ kiểm tra code,
+không phải bằng chứng nghiên cứu.
+
+## Khung ban đầu — 07–09/11/2026
+
 Kiểm tra trong repo mới ngày 07/11/2026, macOS arm64, Python 3.11.13.
 
 | Hạng mục | Trạng thái |

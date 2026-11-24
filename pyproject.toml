@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "vlm-cultural-reliability"
 version = "0.1.0"
-description = "Frozen VLM inference scaffold for cultural-domain reliability research"
+description = "Selective reliability of frozen zero-shot VLMs under socioeconomic shift (Dollar Street)"
 requires-python = ">=3.11,<3.13"
 dependencies = [
   "numpy>=1.26,<3",

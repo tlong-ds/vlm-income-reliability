@@ -37,13 +37,11 @@ def main():
     dm.add_argument("--output", required=True)
     dm.add_argument("--allow-missing", action="store_true",
                     help="skip missing image files (listed in source.json)")
-    for name in ('fit-selectors', 'apply-selectors'):
-        cmd = sub.add_parser(name)
-        for flag in ('run', 'output', 'config' if name == 'fit-selectors' else 'artifact'):
-            cmd.add_argument('--' + flag, required=True)
-    cmd = sub.add_parser('evaluate-transfer')
-    for flag in ('source', 'target', 'config', 'output'):
-        cmd.add_argument('--' + flag, required=True)
+    an = sub.add_parser("analyze", help="E1 analysis over runs + protocol (CPU)")
+    an.add_argument("--run", action="append", required=True,
+                    help="run folder; repeat once per checkpoint")
+    an.add_argument("--protocol", default="protocol/dollarstreet")
+    an.add_argument("--output", required=True)
     a = parser.parse_args()
 
     if a.command == "dollarstreet-protocol":
@@ -52,15 +50,9 @@ def main():
     elif a.command == "dollarstreet-manifest":
         from .datasets.dollarstreet import build_manifest
         print(build_manifest(a.metadata, a.images, a.protocol, a.output, a.allow_missing))
-    elif a.command == 'evaluate-transfer':
-        from .selective_metrics import evaluate_transfer
-        evaluate_transfer(a.source, a.target, a.config, a.output)
-    elif a.command in ('fit-selectors', 'apply-selectors'):
-        from .selectors import fit_selectors, apply_selectors
-        if a.command == 'fit-selectors':
-            fit_selectors(a.run, a.config, a.output)
-        else:
-            apply_selectors(a.run, a.artifact, a.output)
+    elif a.command == "analyze":
+        from .analysis import analyze
+        print(analyze(a.run, a.protocol, a.output))
     elif a.command == "prepare-demo":
         print(prepare_demo(a.output))
     elif a.command == "prepare-cifar":

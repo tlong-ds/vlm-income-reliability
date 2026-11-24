@@ -122,33 +122,41 @@ def test_cache_resumes_after_crash(dataset, monkeypatch):
     np.testing.assert_array_equal(first.image_emb, second.image_emb)
 
 
-def test_model_to_transfer_report(dataset):
-    from vlm_probe.selectors import apply_selectors, fit_selectors
-    from vlm_probe.selective_metrics import evaluate_transfer
+def test_manifest_to_e1_report(dataset):
+    """One run over every image (no split), roles joined from the protocol at analysis time."""
+    from vlm_probe.analysis import analyze
 
     d = dataset
-    for j, domain in enumerate(('dev', 'source', 'target')):
-        rows = []
-        for i in range(5):
-            name = f'{domain}-{i}.png'
-            Image.new('RGB', (8, 8), (i * 30, j * 60, 90)).save(d / name)
-            rows.append(dict(id=f'{domain}-{i}', image=name, label='cat',
-                             split='dev' if domain == 'dev' else 'test',
-                             sha256=sha256(d / name), domain='source' if j < 2 else 'target',
-                             dev_role='fit' if i < 2 else 'calibration'))
-        manifest = d / f'{domain}.csv'
-        with manifest.open('w', newline='') as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]))
-            w.writeheader()
-            w.writerows(rows)
-        run(d / 'config.json', manifest, d / domain,
-            split='dev' if j == 0 else 'test', device='cpu')
-    cfg = d / 'selector.json'
-    cfg.write_text(json.dumps(dict(language='en', target_risk=1., tau_grid=[1.], tau_a_grid=[1.])))
-    fit_selectors(d / 'dev', cfg, d / 'fit')
-    for domain in ('source', 'target'):
-        apply_selectors(d / domain, d / 'fit' / 'selectors.json', d / (domain + '-scores'))
-    cfg.write_text(json.dumps(dict(coverage_grid=[.5, 1], bootstrap_resamples=5,
-                                   bootstrap_seed=9)))
-    evaluate_transfer(d / 'source-scores', d / 'target-scores', cfg, d / 'report')
-    assert (d / 'report' / 'threshold_transfer.png').exists()
+    pool = d / "pool.json"
+    pool.write_text(json.dumps({"templates": {"en": ["a photo of a {label}.", "{label}"]}}))
+    homes = [("t1", "L1", "target"), ("t2", "L1", "target"), ("d1", "L4", "dev"),
+             ("c1", "L4", "calib"), ("s1", "L4", "test"), ("s2", "L4", "test")]
+    rows = []
+    for k, (home, _, _) in enumerate(homes):
+        for i in range(4):
+            name = f"{home}-{i}.png"
+            Image.new("RGB", (8, 8), (k * 40, i * 60, 9)).save(d / name)
+            rows.append(dict(id=f"{home}-{i}", image=name, label=["cat", "dog", "pho"][i % 3],
+                             sha256=sha256(d / name), household=home))
+    manifest = d / "e1.csv"
+    with manifest.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    out = run(d / "config.json", manifest, d / "e1-run", device="cpu", prompts_file=pool)
+    protocol = d / "protocol"
+    protocol.mkdir()
+    spec = json.loads(open("protocol/dollarstreet/protocol.json").read())
+    spec["prompts"] = "../pool.json"
+    spec["analysis"].update(targets=["L1"], bootstrap=dict(resamples=5, seed=0),
+                            scores=["msp", "margin", "agreement"])
+    (protocol / "protocol.json").write_text(json.dumps(spec))
+    with (protocol / "households.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["household", "level", "role"])
+        w.writeheader()
+        w.writerows(dict(household=h, level=lv, role=r) for h, lv, r in homes)
+    report = analyze([out], protocol, d / "e1")
+    groups = {g["group"]: g for g in csv.DictReader((report / "groups.csv").open())
+              if g["variant"] == "all"}
+    assert (groups["L1"]["images"], groups["L4"]["images"], groups["dev"]["images"]) == (
+        "8", "8", "4")

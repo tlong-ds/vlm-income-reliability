@@ -1,6 +1,7 @@
 # Mô hình và hợp đồng đầu ra
 
-Phụ trách: thành viên mô hình. Cập nhật 08/11/2026.
+Cập nhật 24/11/2026. E1 dùng `clip_l14` và `siglip2_b16` (proposal v3); bảng checkpoint dưới
+đây giữ từ v1, cột "Tương ứng P1" chỉ còn giá trị tham khảo.
 
 ## Quyết định checkpoint
 
@@ -47,16 +48,16 @@ PID của P1 dùng softmax trên `α·cos` cho cả hai họ model. Với SigLIP
 softmax theo từng ảnh, nhưng softmax vẫn là quy ước của selector, không phải xác suất mà
 SigLIP 2 được huấn luyện để ra. Không coi softmax hay sigmoid thô là xác suất đã hiệu chuẩn.
 
-## Hợp đồng đầu ra cho selector
+## Hợp đồng đầu ra
 
 | File | Nội dung |
 |---|---|
 | `embeddings.npz` | `image` N × D theo thứ tự `run.json` → `images`; `text` P × C × D, hàng p là một cặp (ngôn ngữ, template) theo `run.json` → `prompts` |
-| `run.json` | `model` (id, revision, family, `logit_scale`, `logit_bias`), `classes`, `images` (id, nhãn, hash, cột thêm), `prompts`, `forward_check`, provenance (git, package, hash dữ liệu) |
+| `run.json` | `model` (id, revision, family, `logit_scale`, `logit_bias`), `split` (null = mọi dòng), `classes`, `images` (id, nhãn, hash, cột thêm như `household`), `prompts`, `prompt_pool`, `forward_check`, provenance (git, package, hash dữ liệu, `source.json`) |
 | `predictions.csv` | một dòng mỗi (ảnh, điều kiện): dự đoán, đúng/sai, `cosine_margin`, cột trống cho phân tích lỗi |
-| `metrics.json` | accuracy, macro F1 cho 12 điều kiện; so sánh cặp ngôn ngữ (b − a, bootstrap CI theo lớp) |
+| `metrics.json` | accuracy, macro F1 mỗi điều kiện; so sánh cặp ngôn ngữ (b − a, bootstrap CI theo lớp) khi pool có cả hai ngôn ngữ |
 
-Đọc run bằng `from vlm_probe import load_run` thay vì tự đọc từng file. Output mẫu: `examples/smoke/`. Bàn giao v1: [archive/v1/HANDOFF.md](archive/v1/HANDOFF.md).
+Đọc run bằng `from vlm_probe import load_run` thay vì tự đọc từng file. Output mẫu: `examples/smoke/`.
 
 `forward_check`: mỗi run so logits dựng lại từ embedding với forward pass của model trên
 4 ảnh đầu và dừng nếu lệch quá `1e-3 × logit_scale`. Smoke thật: lệch khoảng 3e-5 ở cả hai model.
@@ -81,10 +82,12 @@ hoàn chỉnh. Thư mục output đã có thì chương trình từ chối ghi �
 
 ## Chưa làm
 
-- Pool template đọc từ file (Pool-Food 51, Pool-247) thay cho 3 template cố định.
-- Chạy và đo bốn checkpoint mới trên GPU.
+- Chạy và đo VRAM/thời gian `clip_l14` trên GPU (mới chạy CPU smoke với `clip_b32`, `siglip2_b16`).
+- Pool template lớn cho E1 (hiện 3 template tiếng Anh, `protocol/prompts/dollarstreet.json`).
 
-## Tích hợp selector
+## Tích hợp phân tích
 
-Selector dựng logits từ output hiện có và dùng prediction ensemble của runner.
-Xem [archive/v1/SELECTOR.md](archive/v1/SELECTOR.md) về hợp đồng input và cách fit/apply.
+`scores.py` dựng lại logits ensemble từ run theo đúng công thức trên (cùng prediction với
+`predictions.csv`); `analysis.py` chạy E1 trên CPU. Xem [CODE.md](CODE.md) và
+[experiments/e1_core/README.md](../experiments/e1_core/README.md). Ghi chú PID so với paper P1:
+[archive/v1/PID_PAPER_NOTES.md](archive/v1/PID_PAPER_NOTES.md).
