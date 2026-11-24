@@ -1,222 +1,222 @@
 topic,images,images_L1,images_L2,images_L3,images_L4,households_L1,households_L2,households_L3,households_L4,multi_topic_share,imagenet_map
-Visit,1321,155,196,279,691,7,14,18,38,1.0,
-Bed,427,108,108,108,103,98,96,94,95,0.4895,day bed
-Toilet,402,101,103,104,94,84,82,87,89,0.3159,toilet seat
-Bedroom,399,103,101,103,92,96,94,94,87,0.4712,
-Home,399,102,96,101,100,101,96,99,97,0.0326,manufactured home
-Family,387,99,94,100,94,98,94,94,91,0.0439,
-Cooking pots,384,102,97,92,93,98,91,89,91,0.1589,skillet
-Stove/hob,381,97,92,97,95,96,89,95,93,0.126,stove
-Toothbrush,379,99,88,99,93,97,88,93,92,0.1794,
-Floor,377,99,88,98,92,98,87,97,92,0.0743,
-Front door,373,96,91,93,93,96,90,93,92,0.0751,
-Place where eating dinner,369,98,86,93,92,93,83,88,88,0.3957,dining table
-Everyday shoes,365,91,88,95,91,91,88,95,91,0.0575,running shoe
-Soap for hands and body,363,87,84,99,93,84,84,98,92,0.1846,soap dispenser
-Ceiling,362,98,90,84,90,97,90,84,89,0.0801,tile roof
-Lock on front door,362,80,96,94,92,79,94,92,92,0.0635,padlock
-Wardrobe,362,89,90,90,93,88,89,89,92,0.0608,wardrobe
-Spices,360,84,83,97,96,82,83,94,94,0.1861,
-Hand back,358,98,86,86,88,98,86,86,88,0.0447,
-Wall inside,358,95,84,93,86,95,83,92,86,0.1145,
-Hand palm,357,100,85,85,87,99,85,85,87,0.0448,
-Street view,353,101,86,85,81,100,85,84,81,0.0737,street sign
-Wall decoration,352,68,94,98,92,66,90,92,91,0.1648,
-Dish washing brush/cloth,351,91,78,92,90,91,78,90,90,0.0855,dishrag
-Bathroom/Toilet,350,91,82,86,91,91,82,82,88,0.4314,toilet seat
-Nicest shoes,350,89,82,90,89,89,82,90,89,0.06,
-Hand washing,347,86,83,91,87,86,83,91,87,0.1816,
-Salt,343,84,79,87,93,82,79,87,92,0.1808,salt shaker
-Plates,342,88,82,85,87,87,80,85,83,0.2573,plate
-Shampoo,339,71,78,96,94,71,78,95,94,0.1386,
-Dish washing soap,337,79,75,88,95,77,74,87,94,0.1246,soap dispenser
-Dish racks,336,80,81,85,90,79,79,82,87,0.3512,plate rack
-Kitchen sink,334,80,70,94,90,80,70,93,90,0.1168,washbasin
-Tooth paste,334,72,75,95,92,71,75,93,90,0.1886,
-Cups/mugs/glasses,333,83,77,88,85,82,76,86,83,0.1141,cup
-Armchair,332,59,86,95,92,57,82,93,90,0.4367,rocking chair
-Hair brush/comb,331,80,77,86,88,80,76,86,87,0.0634,
-Kitchen,330,83,81,86,80,83,80,86,80,0.1091,
-Shower,329,78,75,88,88,78,75,88,88,0.1185,shower curtain
-Phone,326,62,82,92,90,62,80,92,89,0.0491,cellphone
-Teeth,326,91,77,80,78,91,77,80,78,0.0337,
-Grains,319,74,78,83,84,74,77,83,84,0.0721,
-Books,315,62,74,86,93,61,74,86,91,0.0794,bookcase
-Washing detergent,315,72,78,82,83,71,78,82,83,0.0794,
-Washing clothes/cleaning,314,75,80,79,80,74,80,78,79,0.0732,washing machine
-Light source in livingroom,307,67,72,76,92,66,72,76,88,0.355,table lamp
-Couch,306,39,80,94,93,38,79,88,89,1.0,studio couch
-sofa,306,39,80,94,93,38,79,88,89,1.0,studio couch
-Water outlet,305,72,67,82,84,72,67,82,84,1.0,
-drainage,305,72,67,82,84,72,67,82,84,1.0,
-Drinking water,304,83,65,72,84,78,63,70,84,0.1612,water bottle
-Light source in kitchen,304,71,76,76,81,71,76,76,80,0.1053,table lamp
-Roof,302,97,75,70,60,97,75,70,60,0.0596,tile roof
-Cooking utensils,301,85,64,77,75,79,63,76,72,0.2027,spatula
-Cutlery,301,74,69,83,75,74,69,83,75,0.1661,wooden spoon
-Sitting area,299,68,74,76,81,67,73,71,80,0.3645,
-Plate of food,298,61,74,80,83,60,71,80,81,0.1309,plate
-Power outlet,298,33,86,91,88,32,85,90,88,0.0671,
-Switch on/off,297,42,80,83,92,42,80,83,92,0.064,switch
-Toilet paper,294,70,64,78,82,67,63,76,82,0.1224,toilet paper
-Vegetables,293,61,68,80,84,61,67,79,83,0.1126,
-TV,292,21,80,99,92,21,77,94,92,0.0856,television
-Medication,291,52,67,86,86,52,67,86,86,0.0515,medicine cabinet
-Trash/Waste,291,77,66,79,69,75,62,78,68,0.1031,trash can
-Street detail,290,92,77,65,56,92,76,65,56,0.0379,street sign
-Pen/pencils,288,49,70,81,88,49,70,81,87,0.059,ballpoint
-Toys,286,57,77,80,72,55,71,71,62,0.3217,toyshop
-Wall,286,75,68,74,69,74,67,73,69,0.1189,
-Bathroom Privacy,283,80,68,76,59,80,68,74,58,0.1979,
-Social drink,280,55,63,82,80,55,63,81,80,0.05,soda bottle
-Living room,279,67,65,78,69,65,65,77,69,0.1971,
-Drying,270,89,70,63,48,88,69,63,48,0.0481,
-Refrigerator,262,16,59,90,97,16,57,84,95,0.1641,refrigerator
-Tools,251,78,58,64,51,77,57,63,51,0.0797,tool kit
-Bed kids,250,69,64,65,52,68,61,63,50,0.392,day bed
-Source of cool,250,53,63,65,69,53,61,63,69,0.144,electric fan
-Most loved item,242,57,57,57,71,57,57,57,71,0.1818,
-Cleaning equipment,240,80,58,56,46,79,58,55,46,0.1458,dishrag
-Most loved toy,238,52,68,56,62,52,68,56,59,0.3319,
-Smoke and steam exit,233,61,52,63,57,61,51,62,57,0.1373,
-Table with food,228,44,53,62,69,44,50,60,69,0.2763,dining table
-Storage room,225,71,51,58,45,71,51,58,45,0.0667,
-Light sources,220,25,47,61,87,22,42,56,73,0.6682,table lamp
-Play area,216,60,63,45,48,60,61,45,48,0.1019,
-Shaving,216,30,44,63,79,30,44,63,79,0.0694,
-Paper,211,45,50,53,63,45,50,53,63,0.109,paper towel
-Fruits and vegetables,210,29,37,61,83,29,37,61,80,0.119,
-Backyard,208,65,49,48,46,65,49,48,45,0.0769,
-Children room,196,52,51,54,39,51,50,52,37,0.398,
-Rug,193,37,45,52,59,36,45,52,58,0.1192,
-Meat or fish,192,27,37,57,71,25,37,57,70,0.1146,
-Jewelry,189,34,31,51,73,34,31,49,72,0.2011,necklace
-icons,188,78,45,46,19,78,45,46,19,0.0319,
-Freezer,187,3,29,70,85,3,29,70,85,0.1658,icebox
-Computer,186,1,18,73,94,1,17,70,89,0.1505,desktop computer
-Pet,185,44,55,45,41,43,51,44,41,0.0757,
-Wall clock,184,21,46,63,54,21,46,62,54,0.0598,wall clock
-Knifes,181,25,39,48,69,24,39,48,68,0.1215,paper knife
-Music Equipment,172,10,44,50,68,10,42,50,66,0.1977,speaker
-Work area,168,30,44,44,50,30,44,43,50,0.1369,
-Guest bed,164,34,41,52,37,34,41,52,36,0.4756,day bed
-Radio,164,26,51,42,45,26,49,41,45,0.122,radio
-Mosquito protection,163,59,39,35,30,59,38,35,30,0.0491,mosquito net
-Thing I dream about having,159,35,43,32,49,35,43,32,49,0.0755,
-Next big thing you are planning to buy,153,35,37,28,53,35,37,28,53,0.0784,
-Favorite home decorations,151,12,30,38,71,12,30,38,71,0.1656,
-Bike,149,20,36,47,46,20,36,47,45,0.0604,all-terrain bike
-Glasses or lenses,148,9,27,59,53,9,27,58,53,0.0608,dark glasses
-Frontdoor keys,147,9,22,42,74,9,22,42,74,0.1361,
-Place where serving guests,147,47,40,42,18,47,40,41,17,0.5578,eating place
-Source of heat,145,14,23,45,63,14,23,44,63,0.0759,space heater
-Oven,142,3,19,54,66,3,19,54,66,0.1127,stove
-Necklaces,139,8,21,42,68,8,20,39,64,0.2374,necklace
-Earings,136,10,23,38,65,10,23,37,64,0.2132,
-Waste dumps,127,13,31,31,52,12,30,31,52,0.2047,trash can
-Parking lot,126,7,24,41,54,7,24,41,54,0.1111,parking meter
-Menstruation pads / tampax,125,8,19,38,60,8,19,38,59,0.072,
-Cleaning floors,124,15,25,39,45,14,25,39,45,0.2661,
-Cosmetics,123,7,26,32,58,7,26,32,58,0.1057,
-Family snapshots,109,18,26,26,39,17,26,26,38,0.2477,
-Latest furniture bought,107,11,15,27,54,11,15,27,54,0.2804,
-Arm watch,101,8,25,31,37,8,25,31,37,0.0198,digital watch
-Fruit trees,100,33,23,24,20,33,23,24,20,0.05,
-Make up,97,13,20,33,31,13,20,33,30,0.3093,
-Car,96,1,4,31,60,1,4,31,60,0.0729,passenger car
-Lightsources by bed,92,3,10,20,59,3,9,20,59,1.0,table lamp
-reading light,92,3,10,20,59,3,9,20,59,1.0,table lamp
-Wedding photos,83,4,15,22,42,4,15,22,41,0.0723,
-Moped/motorcycle,82,7,21,30,24,7,21,29,24,0.3415,moped
-Get water,80,38,13,16,13,37,13,16,13,0.3375,water jug
-Diapers (or baby-pants),77,17,24,19,17,17,24,19,17,0.013,diaper
-Worship places,77,6,23,22,26,6,22,22,26,0.1558,
-Photo guide images,75,41,12,16,6,41,12,16,6,0.0,
-Alcoholic drinks,72,0,9,16,47,0,9,16,47,0.1111,
-Chickens,71,36,20,12,3,36,20,11,3,0.1127,
-Vegetable plot,71,23,19,15,14,23,18,15,14,0.1127,
-Piercings,68,6,20,16,26,5,17,16,26,0.1765,
-Idols,65,3,10,16,36,3,10,16,36,0.0154,
-Instrument,64,0,10,18,36,0,10,18,35,0.2031,
-Pet foods,64,6,13,15,30,6,13,15,30,0.1094,
-Car keys,58,0,2,14,42,0,2,14,42,0.0862,
-Fishes,58,2,3,18,35,2,3,18,35,0.1207,
-Dishwasher,55,1,4,7,43,1,4,7,43,0.1273,dishwasher
-Agriculture land,53,28,17,6,2,28,17,6,2,0.0377,
-Tattoos,51,3,9,10,29,3,9,10,29,0.0,
-Hallway,49,6,14,20,9,6,14,20,9,0.1224,
-Dinner guests,48,8,4,21,15,8,4,20,14,0.5,eating place
-Favourite sports clubs,46,0,9,14,23,0,9,14,23,0.0,
-Wheel barrow,45,6,16,10,13,6,16,10,13,0.2,wheelbarrow
-Arm watches,30,2,5,10,13,2,5,10,13,0.3667,
-Cigarettes,30,4,6,5,15,4,6,5,15,0.0,
-Coats and jackets,26,4,7,12,3,4,7,12,3,0.0,
-Contraceptives,25,0,4,5,16,0,4,5,16,0.04,
-Goats,24,15,7,2,0,15,7,2,0,0.0417,
-Bowls,23,5,1,7,10,5,1,7,7,0.7391,
-transport of heavy things,21,1,1,7,12,1,1,7,12,0.2381,
-Cleaning after toilet,14,1,3,9,1,1,3,9,1,0.7143,toilet paper
-Surroundings,13,7,4,1,1,4,4,1,1,0.3077,
-Cattle,12,2,6,3,1,2,6,3,1,0.0833,
-Snacks,11,0,4,5,2,0,4,5,2,0.0909,
-Ventilation,10,1,3,6,0,1,3,6,0,0.2,
-Clothes,9,2,0,3,4,2,0,3,3,0.5556,
-Portraits,9,1,0,4,4,1,0,4,4,0.4444,
-Sources of Drinking Water,8,0,1,5,2,0,1,5,2,0.375,
+Visit,1321,3,165,209,944,2,8,16,51,1.0,
+Bed,427,38,111,125,153,38,95,110,140,0.4895,day bed
+Toilet,402,39,97,122,144,34,77,99,132,0.3159,toilet seat
+Bedroom,399,37,104,120,138,37,93,110,131,0.4712,
+Home,399,38,99,113,149,38,98,113,144,0.0326,manufactured home
+Family,387,39,93,114,141,38,93,112,134,0.0439,
+Cooking pots,384,38,102,109,135,38,94,104,133,0.1589,skillet
+Stove/hob,381,35,95,110,141,35,94,105,139,0.126,stove
+Toothbrush,379,37,95,110,137,37,93,107,133,0.1794,
+Floor,377,36,96,106,139,36,94,105,139,0.0743,
+Front door,373,38,91,105,139,38,91,104,138,0.0751,
+Place where eating dinner,369,34,95,108,132,34,90,103,125,0.3957,dining table
+Everyday shoes,365,32,89,108,136,32,89,108,136,0.0575,running shoe
+Soap for hands and body,363,32,85,106,140,30,84,105,139,0.1846,soap dispenser
+Ceiling,362,39,94,102,127,38,94,102,126,0.0801,tile roof
+Lock on front door,362,31,85,111,135,30,84,109,134,0.0635,padlock
+Wardrobe,362,35,88,104,135,35,87,103,133,0.0608,wardrobe
+Spices,360,28,86,105,141,27,85,103,138,0.1861,
+Hand back,358,37,94,100,127,37,94,100,127,0.0447,
+Wall inside,358,36,91,103,128,36,90,102,128,0.1145,
+Hand palm,357,37,96,99,125,37,95,99,125,0.0448,
+Street view,353,38,97,98,120,38,96,97,119,0.0737,street sign
+Wall decoration,352,19,87,109,137,18,82,105,134,0.1648,
+Dish washing brush/cloth,351,34,87,95,135,34,87,95,133,0.0855,dishrag
+Bathroom/Toilet,350,37,85,96,132,37,85,94,127,0.4314,toilet seat
+Nicest shoes,350,31,90,97,132,31,90,97,132,0.06,
+Hand washing,347,33,86,99,129,33,86,99,129,0.1816,
+Salt,343,31,84,94,134,30,83,94,133,0.1808,salt shaker
+Plates,342,32,86,98,126,32,84,97,122,0.2573,plate
+Shampoo,339,24,74,104,137,24,74,103,137,0.1386,
+Dish washing soap,337,28,80,90,139,28,77,90,137,0.1246,soap dispenser
+Dish racks,336,26,85,93,132,26,83,92,126,0.3512,plate rack
+Kitchen sink,334,30,73,95,136,30,73,95,135,0.1168,washbasin
+Tooth paste,334,20,81,99,134,20,80,97,132,0.1886,
+Cups/mugs/glasses,333,30,82,95,126,30,80,94,123,0.1141,cup
+Armchair,332,19,73,106,134,19,68,103,132,0.4367,rocking chair
+Hair brush/comb,331,29,81,94,127,29,80,94,126,0.0634,
+Kitchen,330,33,79,97,121,33,78,97,121,0.1091,
+Shower,329,30,76,93,130,30,76,93,130,0.1185,shower curtain
+Phone,326,11,82,100,133,11,82,98,132,0.0491,cellphone
+Teeth,326,36,83,95,112,36,83,95,112,0.0337,
+Grains,319,29,74,94,122,29,74,93,122,0.0721,
+Books,315,19,69,91,136,19,68,91,134,0.0794,bookcase
+Washing detergent,315,27,75,94,119,27,74,94,119,0.0794,
+Washing clothes/cleaning,314,28,77,90,119,28,76,90,117,0.0732,washing machine
+Light source in livingroom,307,24,68,89,126,24,67,89,122,0.355,table lamp
+Couch,306,9,57,101,139,9,56,97,132,1.0,studio couch
+sofa,306,9,57,101,139,9,56,97,132,1.0,studio couch
+Water outlet,305,25,74,85,121,25,74,85,121,1.0,
+drainage,305,25,74,85,121,25,74,85,121,1.0,
+Drinking water,304,27,89,73,115,27,82,71,115,0.1612,water bottle
+Light source in kitchen,304,30,72,85,117,30,72,85,116,0.1053,table lamp
+Roof,302,37,91,84,90,37,91,84,90,0.0596,tile roof
+Cooking utensils,301,29,83,78,111,29,77,77,107,0.2027,spatula
+Cutlery,301,28,73,86,114,28,73,86,114,0.1661,wooden spoon
+Sitting area,299,24,73,83,119,24,71,80,116,0.3645,
+Plate of food,298,18,71,90,119,18,69,88,117,0.1309,plate
+Power outlet,298,2,62,104,130,2,60,104,129,0.0671,
+Switch on/off,297,13,58,93,133,13,58,93,133,0.064,switch
+Toilet paper,294,28,65,83,118,26,63,81,118,0.1224,toilet paper
+Vegetables,293,20,67,85,121,20,67,84,119,0.1126,
+TV,292,1,49,104,138,1,48,99,136,0.0856,television
+Medication,291,18,57,90,126,18,57,90,126,0.0515,medicine cabinet
+Trash/Waste,291,28,74,82,107,28,71,79,105,0.1031,trash can
+Street detail,290,37,85,83,85,37,84,83,85,0.0379,street sign
+Pen/pencils,288,14,62,84,128,14,62,84,127,0.059,ballpoint
+Toys,286,19,63,100,104,17,61,91,90,0.3217,toyshop
+Wall,286,31,69,83,103,31,68,81,103,0.1189,
+Bathroom Privacy,283,31,73,85,94,31,73,85,91,0.1979,
+Social drink,280,17,59,88,116,17,59,87,116,0.05,soda bottle
+Living room,279,24,67,86,102,24,65,85,102,0.1971,
+Drying,270,30,88,77,75,30,86,77,75,0.0481,
+Refrigerator,262,5,32,82,143,5,32,78,137,0.1641,refrigerator
+Tools,251,28,74,68,81,28,72,68,80,0.0797,tool kit
+Bed kids,250,29,67,72,82,29,64,69,80,0.392,day bed
+Source of cool,250,18,60,72,100,18,59,70,99,0.144,electric fan
+Most loved item,242,24,54,68,96,24,54,68,96,0.1818,
+Cleaning equipment,240,29,77,62,72,29,76,62,71,0.1458,dishrag
+Most loved toy,238,17,60,73,88,17,60,73,85,0.3319,
+Smoke and steam exit,233,21,63,61,88,21,62,61,87,0.1373,
+Table with food,228,14,51,69,94,14,50,66,93,0.2763,dining table
+Storage room,225,30,61,66,68,30,61,66,68,0.0667,
+Light sources,220,2,39,60,119,2,35,54,102,0.6682,table lamp
+Play area,216,21,67,61,67,21,66,60,67,0.1019,
+Shaving,216,12,35,61,108,12,35,61,108,0.0694,
+Paper,211,14,52,59,86,14,52,59,86,0.109,paper towel
+Fruits and vegetables,210,13,28,55,114,13,28,55,111,0.119,
+Backyard,208,24,61,56,67,24,61,56,66,0.0769,
+Children room,196,17,57,58,64,17,55,56,62,0.398,
+Rug,193,10,46,56,81,10,45,56,80,0.1192,
+Meat or fish,192,6,34,54,98,5,33,54,97,0.1146,
+Jewelry,189,15,31,47,96,15,31,45,95,0.2011,necklace
+icons,188,33,63,54,38,33,63,54,38,0.0319,
+Freezer,187,0,9,56,122,0,9,56,122,0.1658,icebox
+Computer,186,0,4,50,132,0,4,48,125,0.1505,desktop computer
+Pet,185,12,50,61,62,12,48,57,62,0.0757,
+Wall clock,184,3,33,63,85,3,33,62,85,0.0598,wall clock
+Knifes,181,5,32,52,92,5,31,52,91,0.1215,paper knife
+Music Equipment,172,1,28,48,95,1,26,48,93,0.1977,speaker
+Work area,168,9,36,49,74,9,36,48,74,0.1369,
+Guest bed,164,13,38,53,60,13,38,53,59,0.4756,day bed
+Radio,164,6,38,59,61,6,37,57,61,0.122,radio
+Mosquito protection,163,21,52,40,50,21,52,39,50,0.0491,mosquito net
+Thing I dream about having,159,7,48,41,63,7,48,41,63,0.0755,
+Next big thing you are planning to buy,153,8,43,38,64,8,43,38,64,0.0784,
+Favorite home decorations,151,1,20,40,90,1,20,40,90,0.1656,
+Bike,149,8,27,44,70,8,27,44,69,0.0604,all-terrain bike
+Glasses or lenses,148,1,15,48,84,1,15,48,83,0.0608,dark glasses
+Frontdoor keys,147,2,14,34,97,2,14,34,97,0.1361,
+Place where serving guests,147,17,45,50,35,17,45,49,34,0.5578,eating place
+Source of heat,145,5,17,41,82,5,17,40,82,0.0759,space heater
+Oven,142,0,6,44,92,0,6,44,92,0.1127,stove
+Necklaces,139,1,13,34,91,1,13,32,85,0.2374,necklace
+Earings,136,2,16,32,86,2,16,32,84,0.2132,
+Waste dumps,127,0,27,34,66,0,26,33,66,0.2047,trash can
+Parking lot,126,0,13,38,75,0,13,38,75,0.1111,parking meter
+Menstruation pads / tampax,125,1,12,34,78,1,12,34,77,0.072,
+Cleaning floors,124,2,21,37,64,2,20,37,64,0.2661,
+Cosmetics,123,1,12,35,75,1,12,35,75,0.1057,
+Family snapshots,109,8,20,30,51,8,19,30,50,0.2477,
+Latest furniture bought,107,2,13,25,67,2,13,25,67,0.2804,
+Arm watch,101,0,15,31,55,0,15,31,55,0.0198,digital watch
+Fruit trees,100,12,29,26,33,12,29,26,33,0.05,
+Make up,97,2,20,30,45,2,20,30,44,0.3093,
+Car,96,0,3,12,81,0,3,12,81,0.0729,passenger car
+Lightsources by bed,92,1,6,15,70,1,6,14,70,1.0,table lamp
+reading light,92,1,6,15,70,1,6,14,70,1.0,table lamp
+Wedding photos,83,0,10,19,54,0,10,19,53,0.0723,
+Moped/motorcycle,82,1,11,30,40,1,11,29,40,0.3415,moped
+Get water,80,23,20,17,20,22,20,17,20,0.3375,water jug
+Diapers (or baby-pants),77,6,21,26,24,6,21,26,24,0.013,diaper
+Worship places,77,1,14,28,34,1,14,27,34,0.1558,
+Photo guide images,75,23,24,17,11,23,24,17,11,0.0,
+Alcoholic drinks,72,0,2,12,58,0,2,12,58,0.1111,
+Chickens,71,12,33,19,7,12,33,18,7,0.1127,
+Vegetable plot,71,8,18,25,20,8,18,24,20,0.1127,
+Piercings,68,0,14,21,33,0,12,19,33,0.1765,
+Idols,65,0,5,18,42,0,5,18,42,0.0154,
+Instrument,64,0,4,15,45,0,4,15,44,0.2031,
+Pet foods,64,1,8,16,39,1,8,16,39,0.1094,
+Car keys,58,0,1,5,52,0,1,5,52,0.0862,
+Fishes,58,1,3,11,43,1,3,11,43,0.1207,
+Dishwasher,55,0,1,8,46,0,1,8,46,0.1273,dishwasher
+Agriculture land,53,13,20,15,5,13,20,15,5,0.0377,
+Tattoos,51,0,5,13,33,0,5,13,33,0.0,
+Hallway,49,2,7,21,19,2,7,21,19,0.1224,
+Dinner guests,48,2,7,18,21,2,7,17,20,0.5,eating place
+Favourite sports clubs,46,0,5,11,30,0,5,11,30,0.0,
+Wheel barrow,45,0,14,14,17,0,14,14,17,0.2,wheelbarrow
+Arm watches,30,0,4,9,17,0,4,9,17,0.3667,
+Cigarettes,30,0,8,6,16,0,8,6,16,0.0,
+Coats and jackets,26,3,2,14,7,3,2,14,7,0.0,
+Contraceptives,25,0,1,4,20,0,1,4,20,0.04,
+Goats,24,9,10,5,0,9,10,5,0,0.0417,
+Bowls,23,2,3,6,12,2,3,6,9,0.7391,
+transport of heavy things,21,0,1,5,15,0,1,5,15,0.2381,
+Cleaning after toilet,14,0,1,8,5,0,1,8,5,0.7143,toilet paper
+Surroundings,13,1,8,3,1,1,5,3,1,0.3077,
+Cattle,12,2,0,8,2,2,0,8,2,0.0833,
+Snacks,11,0,1,5,5,0,1,5,5,0.0909,
+Ventilation,10,0,2,5,3,0,2,5,3,0.2,
+Clothes,9,0,2,2,5,0,2,2,4,0.5556,
+Portraits,9,0,1,2,6,0,1,2,6,0.4444,
+Sources of Drinking Water,8,0,0,3,5,0,0,3,5,0.375,
 rehabilitation technology,8,0,1,1,6,0,1,1,6,0.125,
-Newspapers,7,0,1,1,5,0,1,1,5,0.7143,
-Playgrounds,7,3,1,2,1,1,1,2,1,0.5714,
-Skies Outside,7,0,1,5,1,0,1,5,1,0.0,
-Water sources for doing Dishes,7,0,1,5,1,0,1,5,1,0.0,
-Bad outdoor air obstructions,6,0,1,5,0,0,1,5,0,0.0,
-Daylight ostructions,6,0,1,5,0,0,1,5,0,0.0,
-Markets,6,0,0,4,2,0,0,3,2,0.3333,
-Milk cows or bulls,6,2,1,3,0,2,1,3,0,0.1667,
-Boat,5,2,1,2,0,2,1,2,0,0.0,
-Cooking,5,1,0,3,1,1,0,3,1,0.4,
-Other transport,5,2,1,1,1,2,1,1,1,0.4,
-Things I wish I had,5,3,0,1,1,3,0,1,1,0.4,
-Water sources,5,0,4,1,0,0,4,1,0,0.2,
-Air cleaning equipments,4,0,0,4,0,0,0,4,0,0.0,
-Baby powder,4,1,1,2,0,1,1,2,0,0.25,
+Newspapers,7,0,0,2,5,0,0,2,5,0.7143,
+Playgrounds,7,0,3,3,1,0,1,3,1,0.5714,
+Skies Outside,7,0,0,3,4,0,0,3,4,0.0,
+Water sources for doing Dishes,7,0,0,4,3,0,0,4,3,0.0,
+Bad outdoor air obstructions,6,0,0,3,3,0,0,3,3,0.0,
+Daylight ostructions,6,0,0,3,3,0,0,3,3,0.0,
+Markets,6,0,0,3,3,0,0,2,3,0.3333,
+Milk cows or bulls,6,0,2,3,1,0,2,3,1,0.1667,
+Boat,5,0,2,2,1,0,2,2,1,0.0,
+Cooking,5,0,1,3,1,0,1,3,1,0.4,
+Other transport,5,0,2,1,2,0,2,1,2,0.4,
+Things I wish I had,5,1,2,1,1,1,2,1,1,0.4,
+Water sources,5,0,0,5,0,0,0,5,0,0.2,
+Air cleaning equipments,4,0,0,2,2,0,0,2,2,0.0,
+Baby powder,4,0,2,0,2,0,2,0,2,0.25,
 Bread - ready,4,0,0,1,3,0,0,1,3,0.0,
-Sheep,4,1,1,2,0,1,1,2,0,0.0,
-bed_hq,4,3,1,0,0,3,1,0,0,0.75,
-Drinks,3,1,0,0,2,1,0,0,2,0.3333,
+Sheep,4,0,1,3,0,0,1,3,0,0.0,
+bed_hq,4,1,2,1,0,1,2,1,0,0.75,
+Drinks,3,0,1,0,2,0,1,0,2,0.3333,
 Elevators,3,0,0,1,2,0,0,1,2,0.0,
 Foodstores,3,0,0,1,2,0,0,1,2,0.0,
-Horses,3,0,1,2,0,0,1,2,0,0.0,
-Ingredients,3,2,0,1,0,1,0,1,0,0.6667,
+Horses,3,0,0,3,0,0,0,3,0,0.0,
+Ingredients,3,0,2,0,1,0,1,0,1,0.6667,
 Nature sceneries,3,1,0,1,1,1,0,1,1,0.0,
-Soccer balls,3,1,0,1,1,1,0,1,1,1.0,
-Soccer supporter items,3,0,1,2,0,0,1,2,0,0.0,
-replaced,3,1,1,1,0,1,1,1,0,0.0,
+Soccer balls,3,0,1,0,2,0,1,0,2,1.0,
+Soccer supporter items,3,0,0,3,0,0,0,3,0,0.0,
+replaced,3,1,0,1,1,1,0,1,1,0.0,
 Bills of money,2,1,0,1,0,1,0,1,0,0.0,
 Electric wires,2,0,0,0,2,0,0,0,2,0.5,
-Meat storages,2,0,0,1,1,0,0,1,1,1.0,
-Smog/Bad air breathing protection,2,0,1,1,0,0,1,1,0,0.0,
+Meat storages,2,0,0,0,2,0,0,0,2,1.0,
+Smog/Bad air breathing protection,2,0,0,1,1,0,0,1,1,0.0,
 Tabloids,2,0,0,0,2,0,0,0,2,1.0,
-Water purifier solutions,2,0,0,2,0,0,0,2,0,0.0,
+Water purifier solutions,2,0,0,1,1,0,0,1,1,0.0,
 Air Fresheners (Scents,1,0,0,1,0,0,0,1,0,1.0,
 Baking sheets,1,0,0,0,1,0,0,0,1,0.0,
 Baking tables,1,0,0,0,1,0,0,0,1,1.0,
 Baking tools,1,0,0,0,1,0,0,0,1,1.0,
-Bread bowls,1,0,0,1,0,0,0,1,0,0.0,
+Bread bowls,1,0,0,0,1,0,0,0,1,0.0,
 Bread ready,1,0,1,0,0,0,1,0,0,0.0,
-Car decorations,1,1,0,0,0,1,0,0,0,1.0,
+Car decorations,1,0,1,0,0,0,1,0,0,1.0,
 Carrying water,1,1,0,0,0,1,0,0,0,1.0,
-Celebrity posters,1,1,0,0,0,1,0,0,0,1.0,
+Celebrity posters,1,0,1,0,0,0,1,0,0,1.0,
 Coins,1,1,0,0,0,1,0,0,0,0.0,
 Electricity wires,1,0,0,0,1,0,0,0,1,1.0,
 Equipment,1,0,0,0,1,0,0,0,1,1.0,
-Fields,1,1,0,0,0,1,0,0,0,1.0,
-Fishing equipment,1,1,0,0,0,1,0,0,0,0.0,
-Horse stables,1,1,0,0,0,1,0,0,0,0.0,
+Fields,1,0,1,0,0,0,1,0,0,1.0,
+Fishing equipment,1,0,1,0,0,0,1,0,0,0.0,
+Horse stables,1,0,1,0,0,0,1,0,0,0.0,
 Meat markets,1,0,0,0,1,0,0,0,1,0.0,
 Most played songs on the radio,1,0,0,0,1,0,0,0,1,1.0,
 Shoes,1,0,0,0,1,0,0,0,1,1.0,running shoe
-Snack stores,1,0,1,0,0,0,1,0,0,0.0,
+Snack stores,1,0,0,1,0,0,0,1,0,0.0,
 Tractors,1,0,1,0,0,0,1,0,0,0.0,
 Vegetable markets,1,0,0,0,1,0,0,0,1,0.0,
-Youth culture,1,1,0,0,0,1,0,0,0,0.0,
+Youth culture,1,0,1,0,0,0,1,0,0,0.0,
 smells),1,0,0,1,0,0,0,1,0,1.0,
