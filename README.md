@@ -1,22 +1,19 @@
 # VLM Cultural Reliability
 
-Khung nghiên cứu độ tin cậy và từ chối dự đoán khi nhận diện nội dung văn hoá Việt qua ảnh. Nhóm 4 người, tài nguyên Colab/Kaggle, mốc khung ban đầu 11/11/2026.
-
-**Ưu tiên hiện tại:** kiểm tra baseline và chọn một thí nghiệm đã công bố để tái lập. Sau đó khảo sát khả năng chuyển ngưỡng từ miền nguồn sang dữ liệu Việt. Food-101 → 30VNFoods là phương án mở rộng; chưa phải thí nghiệm tái lập đã xác nhận.
+**Hướng hiện tại: proposal v3** ([docs/proposal/v3.md](docs/proposal/v3.md)). Dollar Street theo
+thu nhập hộ: AUROC_f của confidence ở L1 có thấp hơn L4 sau class/label/household controls không
+(RQ1), và ngưỡng chọn ở L4 có giữ được risk ở L1 không (RQ2). Kế hoạch v1 (văn hoá Việt,
+Food-101 → 30VNFoods) đã chuyển vào [docs/archive/v1/](docs/archive/v1/README.md).
 
 ## Đọc trước
 
 | Tài liệu | Nội dung |
 |---|---|
-| [rq.md](rq.md) | RQ, paper nền, giới hạn kết luận và phân công gợi ý |
-| [docs/DATASETS.md](docs/DATASETS.md) | Link dữ liệu, mục đích, trạng thái truy cập và ưu tiên |
-| [docs/BASELINES.md](docs/BASELINES.md) | Luôn dự đoán, confidence, margin, disagreement |
-| [docs/REPRODUCTION.md](docs/REPRODUCTION.md) | Phân biệt baseline, tái lập và mở rộng; các bước cần hoàn thành |
-| [docs/CONCEPTS.md](docs/CONCEPTS.md) | Định nghĩa thao tác và tiêu chí chọn khái niệm văn hoá |
-| [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) | Manifest, nhãn, nguồn ảnh và chia split |
-| [docs/HANDOFF.md](docs/HANDOFF.md) | Bàn giao theo người: việc cần làm, quyết định mở, quy ước run |
-| [docs/MODEL.md](docs/MODEL.md) | Checkpoint đã chọn, cách tính logits/confidence, đầu ra cho selector, cache |
-| [docs/CODE.md](docs/CODE.md) | Đọc code trong 10 phút: mỗi file làm gì, luồng một run |
+| [docs/proposal/v3.md](docs/proposal/v3.md) | Proposal v3 (bản Markdown của file .docx cùng thư mục) |
+| [docs/literature/prior_work_matrix.md](docs/literature/prior_work_matrix.md) | Ma trận prior work cho GO/NO-GO |
+| [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md) | Manifest, nhãn, nguồn ảnh |
+| [docs/MODEL.md](docs/MODEL.md) | Checkpoint, cách tính logits/confidence, cache |
+| [docs/CODE.md](docs/CODE.md) | Đọc code trong 10 phút |
 | [docs/VALIDATION.md](docs/VALIDATION.md) | Các kiểm tra thực sự đã chạy và giới hạn |
 
 ## Phần đã có và chưa có

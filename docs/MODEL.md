@@ -56,7 +56,7 @@ SigLIP 2 được huấn luyện để ra. Không coi softmax hay sigmoid thô l
 | `predictions.csv` | một dòng mỗi (ảnh, điều kiện): dự đoán, đúng/sai, `cosine_margin`, cột trống cho phân tích lỗi |
 | `metrics.json` | accuracy, macro F1 cho 12 điều kiện; so sánh cặp ngôn ngữ (b − a, bootstrap CI theo lớp) |
 
-Đọc run bằng `from vlm_probe import load_run` thay vì tự đọc từng file. Output mẫu: `examples/smoke/`. Bàn giao theo người: [HANDOFF.md](HANDOFF.md).
+Đọc run bằng `from vlm_probe import load_run` thay vì tự đọc từng file. Output mẫu: `examples/smoke/`. Bàn giao v1: [archive/v1/HANDOFF.md](archive/v1/HANDOFF.md).
 
 `forward_check`: mỗi run so logits dựng lại từ embedding với forward pass của model trên
 4 ảnh đầu và dừng nếu lệch quá `1e-3 × logit_scale`. Smoke thật: lệch khoảng 3e-5 ở cả hai model.
@@ -87,4 +87,4 @@ hoàn chỉnh. Thư mục output đã có thì chương trình từ chối ghi �
 ## Tích hợp selector
 
 Selector dựng logits từ output hiện có và dùng prediction ensemble của runner.
-Xem [SELECTOR.md](../SELECTOR.md) về hợp đồng input và cách fit/apply.
+Xem [archive/v1/SELECTOR.md](archive/v1/SELECTOR.md) về hợp đồng input và cách fit/apply.
