@@ -14,7 +14,10 @@ quy tắc dưới đây; protocol chuyển sang chúng để L1–L4 khớp ngh�
 | Nguồn ảnh | chưa có | HF `iamshnoo/dollarstreet` @ `57026cad…`, byte gốc; id, thu nhập, hộ khớp `images_v2.csv` |
 | Class map | 221 topic, `keep` trống | 19 topic → 17 lớp theo `DS_TOPIC_TO_CLASS` của Gate A (ba topic đèn gộp `light_fixture`), tên en/vi từ `geode_labels.csv`. `keep=0`: ba ánh xạ Gate A đánh dấu đáng ngờ (`dustbin`, `religious_building`, `backyard`) và mọi topic khác (chưa audit) |
 
-Với 19 topic này: 5.784 ảnh khác nhau trong metadata; L1 có 468 ảnh / 38 hộ, L4 2.268 ảnh / 145 hộ.
+Kiểm lại `images_v2.csv` theo đúng điều kiện tạo manifest (`type=image`, có ít nhất một topic
+`keep=1`, trước khi kiểm tra file tải và audit): **5.210 ID / 396 hộ**. L1 có 415 ảnh / 38 hộ,
+L4 có 2.061 ảnh / 145 hộ, trong đó L4-test có 686 ảnh / 48 hộ. Số hộ ở dòng “Vai trò L4”
+của bảng trên là phân bổ trước khi lọc theo topic.
 
 **Vẫn là bản nháp:** class map chưa được hai người audit (chỉ chép quyết định của pilot), chưa
 audit nhãn ảnh, và các giá trị tạm của Draft 1 bên dưới chưa được nhóm xác nhận. Kết quả chạy

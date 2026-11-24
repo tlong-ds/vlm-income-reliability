@@ -1,7 +1,7 @@
 # Ma trận prior work (Giai đoạn 1)
 
-Mục tiêu theo proposal v3 §9: 8–12 công trình, đối chiếu theo RQ, setting, selector, controls
-và kết luận, để quyết định GO/NO-GO cho RQ1 (AUROC_f L1 − L4 sau class/label/household controls).
+Tài liệu bối cảnh cho E1, đối chiếu theo RQ, setting, selector, controls và kết luận để diễn giải
+AUROC_f L1 − L4 sau class/label/household controls.
 
 Danh sách ban đầu lấy từ tài liệu tham khảo của proposal. Ô trống là **chưa đọc toàn văn**;
 chỉ điền sau khi đọc bài, ghi trang/mục làm bằng chứng. Không điền từ abstract hoặc tóm tắt tự động.
@@ -22,9 +22,9 @@ chỉ điền sau khi đọc bài, ghi trang/mục làm bằng chứng. Không �
 
 Bộ dữ liệu (không tính vào ma trận claim): [1] GeoDE, [2] Dollar Street, [3] Babel-ImageNet.
 
-## Quy tắc quyết định (proposal §9)
+## Cách dùng trong báo cáo môn
 
-- **NO-GO / đổi trọng tâm** nếu một bài đã giải quyết cùng claim: cùng income setting, cùng
-  phép đo error-ranking và cùng các kiểm soát.
-- **NO-GO** nếu thiết kế không phân biệt được ranking degradation với label/class artifacts.
-- Ghi bài mới tìm được vào bảng, kể cả khi bài đó làm hẹp claim.
+- Đối chiếu kết quả E1 với các bài có cùng setting, thước đo và kiểm soát. Nếu có bài tương đồng,
+  mô tả E1 theo phạm vi kiểm chứng thực nghiệm và dữ liệu của nhóm.
+- Ưu tiên các bài trực tiếp giúp biện minh protocol và diễn giải kết quả. Kế hoạch sau môn nằm ở
+  [pilot concept frequency](../proposal/concept_frequency_feasibility.md).

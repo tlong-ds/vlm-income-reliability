@@ -11,9 +11,9 @@ xếp dự đoán sai xuống cuối?
 | RQ2 | Threshold chọn ở L4 có giữ risk/coverage ở L1? Có đi kèm AUROC_f giảm không? | Risk/coverage tại threshold nguồn |
 | RQ3 | Phần nào của gap đổi sau audit nhãn và kiểm soát thành phần lớp? | Biến thể `all`/`audited`, common-class, class-standardized |
 
-GeoDE, Babel-ImageNet, E2 (geometry) và E3 (nhãn/ngôn ngữ) là đối chứng hoặc chẩn đoán, không phải
-đóng góp độc lập. Kế hoạch v1 (văn hoá Việt, Food-101 → 30VNFoods) nằm ở
-[docs/archive/v1/](docs/archive/v1/README.md).
+Phạm vi nộp môn là Dollar Street E1. GeoDE, Babel-ImageNet, E2 (geometry) và E3 (nhãn/ngôn ngữ)
+để sau E1. Hướng bài báo sau môn có [kế hoạch kiểm tra concept frequency](docs/proposal/concept_frequency_feasibility.md).
+Kế hoạch v1 (văn hoá Việt, Food-101 → 30VnFoods) nằm ở [docs/archive/v1/](docs/archive/v1/README.md).
 
 ## Trạng thái (24/11/2026)
 
@@ -30,11 +30,11 @@ Protocol bản nháp 2 theo quy tắc của Gate A: mức thu nhập Gapminder (
 
 **Chưa có / đang chờ:**
 
-- Lần chạy E1 đầu tiên trên Colab/Kaggle (chưa chạy; máy local không đủ đĩa cho ~18 GB ảnh).
-- Hai người audit `class_map.csv` và `label_audit.csv`; nhóm xác nhận các giá trị tạm.
-- Freeze protocol (`protocol-v1`), rồi mới chạy E1 xác nhận.
-- Adapter GeoDE, Babel-ImageNet; E2, E3; ma trận prior work
-  ([docs/literature/](docs/literature/prior_work_matrix.md)).
+- Repo chưa có run E1 đầy đủ hay bảng kết quả E1 trong `reports/`. Notebook GPU đã có code.
+- `class_map.csv` còn là draft từ Gate A và `label_audit.csv` mới có header. Sau audit, chốt cấu
+  hình phân tích và freeze protocol (`protocol-v1`).
+- Pipeline hiện chưa có bảng theo lớp/nhóm hay phân tích thu nhập liên tục. Xem ưu tiên triển khai
+  trong [kế hoạch E1](experiments/e1_core/README.md).
 
 ## Cấu trúc
 

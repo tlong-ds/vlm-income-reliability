@@ -6,9 +6,9 @@ có lệnh chạy, notebook/script riêng của track và ghi chú.
 | Thư mục | Vai trò | Trạng thái |
 |---|---|---|
 | [gate_a/](gate_a/README.md) | Pilot tháng 11, **exploratory** | Đã đưa vào nguyên trạng từ Drive (không ảnh, không embedding) |
-| [e1_core/](e1_core/README.md) | E1, đóng góp chính (RQ1–RQ3) | Notebook Colab/Kaggle sẵn sàng, chưa chạy; protocol chưa freeze |
-| [e2_geometry/](e2_geometry/README.md) | Phân tích phụ | Chưa bắt đầu |
-| [e3_semantic/](e3_semantic/README.md) | Chẩn đoán nhãn/ngôn ngữ | Chưa bắt đầu |
+| [e1_core/](e1_core/README.md) | E1, phạm vi nộp môn (RQ1–RQ3) | Có notebook Colab/Kaggle và pipeline phân tích. Repo chưa có kết quả E1 đầy đủ, protocol vẫn là draft. |
+| [e2_geometry/](e2_geometry/README.md) | Phân tích hình học | Để sau phần nộp E1 |
+| [e3_semantic/](e3_semantic/README.md) | Chẩn đoán nhãn/ngôn ngữ | Để sau phần nộp E1 |
 
 ## Quy tắc
 
