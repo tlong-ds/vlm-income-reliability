@@ -113,24 +113,7 @@ def run(config, manifest, output, split=None, device="auto", batch_size=16, cach
     np.savez(tmp / "embeddings.npz", image=image_emb, text=text_emb)
 
     class_ids = [c["id"] for c in classes]
-    y = np.array([class_ids.index(r["label"]) for r in rows])
-    preds, metrics, table = {}, {}, []
-    for name, idx in conditions(prompts).items():
-        # Ensemble = mean of the templates' embeddings, renormalized (one prototype per class).
-        proto = text_emb[idx].mean(axis=0)
-        proto /= np.linalg.norm(proto, axis=-1, keepdims=True)
-        cosine = image_emb @ proto.T
-        pred = preds[name] = cosine.argmax(axis=1)
-        metrics[name] = classification(y, pred, len(classes))
-        top2 = np.sort(cosine, axis=1)[:, -2:]
-        for i, r in enumerate(rows):
-            table.append({"id": r["id"], "image": r["image"], **{k: r[k] for k in extra},
-                          "condition": name, "gold": r["label"], "prediction": class_ids[pred[i]],
-                          "correct": int(pred[i] == y[i]),
-                          "cosine_margin": float(top2[i, 1] - top2[i, 0]),
-                          "error_type": "", "reviewer": "", "note": ""})
-    paired = {f"{a} -> {b}": paired_bootstrap(y, preds[a], preds[b], seed) for a, b in PAIRS
-              if a in preds and b in preds}
+    table, metrics = evaluate(image_emb, text_emb, prompts, class_ids, rows, extra, seed)
 
     manifest = Path(manifest).resolve()
     source = manifest.parent / "source.json"
@@ -154,16 +137,106 @@ def run(config, manifest, output, split=None, device="auto", batch_size=16, cach
         "packages": {p: importlib.metadata.version(p)
                      for p in ("torch", "transformers", "numpy", "Pillow")},
     }
+    finish(tmp, out, info, metrics, table)
+    print(f"\n{cfg['model_id']} | {split or 'all'} | {len(rows)} images -> {out}")
+    for name, m in metrics["conditions"].items():
+        print(f"  {name:20s} acc {m['accuracy']:.3f}  macro-F1 {m['macro_f1']:.3f}")
+    return out
+
+
+def evaluate(image_emb, text_emb, prompts, class_ids, rows, extra, seed):
+    """predictions.csv rows and metrics.json for every condition. rows: id, image, label, extra."""
+    y = np.array([class_ids.index(r["label"]) for r in rows])
+    preds, metrics, table = {}, {}, []
+    for name, idx in conditions(prompts).items():
+        # Ensemble = mean of the templates' embeddings, renormalized (one prototype per class).
+        proto = text_emb[idx].mean(axis=0)
+        proto /= np.linalg.norm(proto, axis=-1, keepdims=True)
+        cosine = image_emb @ proto.T
+        pred = preds[name] = cosine.argmax(axis=1)
+        metrics[name] = classification(y, pred, len(class_ids))
+        top2 = np.sort(cosine, axis=1)[:, -2:]
+        for i, r in enumerate(rows):
+            table.append({"id": r["id"], "image": r["image"], **{k: r[k] for k in extra},
+                          "condition": name, "gold": r["label"], "prediction": class_ids[pred[i]],
+                          "correct": int(pred[i] == y[i]),
+                          "cosine_margin": float(top2[i, 1] - top2[i, 0]),
+                          "error_type": "", "reviewer": "", "note": ""})
+    paired = {f"{a} -> {b}": paired_bootstrap(y, preds[a], preds[b], seed) for a, b in PAIRS
+              if a in preds and b in preds}
+    return table, {"conditions": metrics, "paired_b_minus_a": paired}
+
+
+def finish(tmp, out, info, metrics, table):
     write_json(tmp / "run.json", info)
-    write_json(tmp / "metrics.json", {"conditions": metrics, "paired_b_minus_a": paired})
+    write_json(tmp / "metrics.json", metrics)
     with (tmp / "predictions.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(table[0]))
         writer.writeheader()
         writer.writerows(table)
     tmp.rename(out)
-    print(f"\n{cfg['model_id']} | {split or 'all'} | {len(rows)} images -> {out}")
-    for name, m in metrics.items():
-        print(f"  {name:20s} acc {m['accuracy']:.3f}  macro-F1 {m['macro_f1']:.3f}")
+
+
+def merge_runs(parts, output, seed=42):
+    """One run from runs over batches of the same dataset with the same model, classes and
+    prompts (e.g. image batches fetched in turn because the disk cannot hold all of them).
+
+    A repeated image id must have the same hash and embedding; the first copy is kept.
+    Predictions and metrics are recomputed from the merged embeddings; run.json keeps every
+    part's data provenance and forward_check.
+    """
+    out = Path(output)
+    if out.exists():
+        raise FileExistsError(f"{out} exists; use a new output folder")
+    runs = [load_run(p) for p in parts]
+    first = runs[0]
+    keys = list(first.extra)
+    for r in runs[1:]:
+        for k in ("model", "classes", "prompts", "prompt_pool"):
+            if r.info.get(k) != first.info.get(k):
+                raise ValueError(f"{r.path}: '{k}' differs from {first.path}")
+        if not np.allclose(r.text_emb, first.text_emb, atol=1e-4):
+            raise ValueError(f"{r.path}: text embeddings differ from {first.path}")
+        if list(r.extra) != keys:
+            raise ValueError(f"{r.path}: manifest columns differ from {first.path}")
+        source, ref = (r.info["data"].get("source") or {}), (first.info["data"].get("source") or {})
+        if any(source.get(k) != ref.get(k) for k in ("class_map_sha256", "metadata_sha256")):
+            raise ValueError(f"{r.path}: built from a different class map or metadata")
+    seen, images, vectors, rows = {}, [], [], []
+    for r in runs:
+        with (r.path / "predictions.csv").open(newline="", encoding="utf-8") as f:
+            paths = {row["id"]: row["image"] for row in csv.DictReader(f)}
+        for i, image in enumerate(r.info["images"]):
+            if image["id"] in seen:
+                j = seen[image["id"]]
+                if images[j]["sha256"] != image["sha256"] or \
+                        not np.allclose(vectors[j], r.image_emb[i], atol=1e-4):
+                    raise ValueError(f"Image {image['id']} differs between parts")
+                continue
+            seen[image["id"]] = len(images)
+            images.append(image)
+            vectors.append(r.image_emb[i])
+            rows.append({**image, "image": paths[image["id"]]})
+    image_emb = np.stack(vectors)
+    table, metrics = evaluate(image_emb, first.text_emb, first.prompts, first.class_ids, rows,
+                              keys, seed)
+    tmp = out.with_name(out.name + ".partial")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    np.savez(tmp / "embeddings.npz", image=image_emb, text=first.text_emb)
+    checks = [r.info["forward_check"] for r in runs]
+    info = {**first.info, "images": images,
+            "forward_check": {"parts": checks,
+                              "max_abs_diff": max(c["max_abs_diff"] for c in checks),
+                              "tolerance": min(c["tolerance"] for c in checks)},
+            "image_cache": [r.info.get("image_cache") for r in runs],
+            "data": {"source": first.info["data"].get("source"),
+                     "parts": [r.info["data"] for r in runs]},
+            "merged_from": [{"run": str(r.path.resolve()), "images": len(r.image_ids),
+                             "git": r.info.get("git")} for r in runs],
+            "git": git_state()}
+    finish(tmp, out, info, metrics, table)
+    print(f"Merged {len(runs)} runs: {len(images)} images -> {out}")
     return out
 
 

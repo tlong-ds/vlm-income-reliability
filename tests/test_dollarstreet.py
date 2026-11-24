@@ -6,7 +6,8 @@ from PIL import Image
 
 from vlm_probe.data import read_manifest
 from vlm_probe.datasets.dollarstreet import (
-    build_manifest, households, read_csv, read_metadata, write_protocol_tables,
+    build_manifest, households, read_csv, read_metadata, write_parquet_images,
+    write_protocol_tables,
 )
 
 FIELDS = ("id", "country.name", "country.id", "region.id", "type", "imageRelPath", "topics",
@@ -127,3 +128,38 @@ def test_merged_topics_are_not_multi_topic_and_missing_files_fail(raw, tmp_path)
     assert not (tmp_path / "m2").exists()
     build_manifest(path, tmp_path / "ds", protocol, tmp_path / "m3", allow_missing=True)
     assert json.loads((tmp_path / "m3" / "source.json").read_text())["missing"] == ["h0i0"]
+
+
+def test_fixed_gapminder_style_edges(raw):
+    path, _ = raw
+    fixed = spec()
+    fixed["income_levels"] = dict(unit="household", edges=[30, 60], labels=["L1", "L2", "L3"])
+    fixed["splits"]["source"] = "L3"
+    rows = read_metadata(path, fixed)
+    info, cuts = households(rows, fixed)
+    assert cuts == [30.0, 60.0]  # income 30 is already L2: income >= edge moves up
+    assert [info[f"home{h}"]["level"] for h in range(8)] == ["L1", "L1", "L2", "L2", "L2",
+                                                             "L3", "L3", "L3"]
+    fixed["income_levels"]["edges"] = [60, 30]
+    with pytest.raises(ValueError, match="increase"):
+        households(rows, fixed)
+
+
+def test_parquet_images_are_written_as_original_bytes(raw, tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    path, _ = raw
+    meta = {r["id"]: r for r in read_metadata(path, spec())}
+    table = pa.table({"id": ["h0i0", "h1i2", "video"],
+                      "image": [{"bytes": b"\xff\xd8\xffA", "path": "a.jpg"},
+                                {"bytes": b"\xff\xd8\xffBB", "path": None},
+                                {"bytes": b"x", "path": None}]})
+    pq.write_table(table, tmp_path / "shard.parquet", row_group_size=2)
+    counts = dict(written=0, present=0, not_in_metadata=0)
+    root = tmp_path / "hf"
+    write_parquet_images(pq.ParquetFile(tmp_path / "shard.parquet"), meta, root, counts)
+    assert counts == dict(written=2, present=0, not_in_metadata=1)
+    assert (root / "assets/h1i2.jpg").read_bytes() == b"\xff\xd8\xffBB"
+    write_parquet_images(pq.ParquetFile(tmp_path / "shard.parquet"), meta, root, counts)
+    assert counts["present"] == 2 and counts["written"] == 2

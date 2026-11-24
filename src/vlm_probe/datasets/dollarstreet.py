@@ -5,6 +5,7 @@ Every rule comes from protocol/dollarstreet/protocol.json; this module only appl
 
   write_protocol_tables  households.csv (derived), topic_stats.csv (derived),
                          class_map.csv (draft for the human audit; never overwritten)
+  fetch_hf_images        original image bytes of kept topics from the pinned HF mirror
   build_manifest         manifest.csv + classes.json + source.json from the audited class map
 """
 import csv
@@ -53,9 +54,10 @@ def read_metadata(path, spec):
 def households(rows, spec):
     """household -> {household, country, region, income, level, role}, plus the income cut points.
 
-    Levels: quantiles of household income (each household counted once). Roles: households of
-    the source level are split into the configured roles (stratified, seeded); every other
-    level is 'target'.
+    Levels: fixed `edges` (USD/month, e.g. Gapminder 60/240/960) or `quantiles` of household
+    income (each household counted once); income >= edge moves a household up one level.
+    Roles: households of the source level are split into the configured roles (stratified,
+    seeded); every other level is 'target'.
     """
     levels, splits = spec["income_levels"], spec["splits"]
     if levels["unit"] != "household":
@@ -67,7 +69,10 @@ def households(rows, spec):
                                          region=r["region.id"], income=r["income"]))
         if (h["income"], h["country"]) != (r["income"], r["country.name"]):
             raise ValueError(f"Household {r[key]} has several incomes or countries")
-    cuts = np.quantile([h["income"] for h in info.values()], levels["quantiles"])
+    cuts = np.asarray(levels["edges"], float) if "edges" in levels else \
+        np.quantile([h["income"] for h in info.values()], levels["quantiles"])
+    if (np.diff(cuts) <= 0).any():
+        raise ValueError("Income cut points must increase")
     if len(levels["labels"]) != len(cuts) + 1:
         raise ValueError("Need one more level label than quantiles")
     for h in info.values():
@@ -138,6 +143,60 @@ def write_protocol_tables(metadata, protocol_dir, imagenet_map=None):
                                         for s in stats], CLASS_MAP_COLUMNS)
     return dict(images=len(rows), households=len(info), cut_points=cuts, topics=len(stats),
                 class_map_draft_written=draft)
+
+
+def write_parquet_images(parquet, rows, root, counts):
+    """Write each row's original bytes to root/<imageRelPath>; rows: id -> metadata row."""
+    for group in range(parquet.num_row_groups):
+        for item in parquet.read_row_group(group, columns=["id", "image"]).to_pylist():
+            meta = rows.get(item["id"])
+            if meta is None:  # video or id outside images_v2.csv
+                counts["not_in_metadata"] += 1
+                continue
+            data, path = item["image"]["bytes"], root / meta["imageRelPath"]
+            if path.exists() and path.stat().st_size == len(data):
+                counts["present"] += 1
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(path.name + ".part")
+            tmp.write_bytes(data)
+            os.replace(tmp, path)
+            counts["written"] += 1
+
+
+def fetch_hf_images(metadata, protocol_dir, images_root, topics=None):
+    """Download the HF mirror's parquet shards (pinned in protocol.json `images`) for the given
+    topics (HF split names = slug of the topic; default: every kept topic) and write original
+    image bytes under images_root, one shard at a time, deleting each shard after use."""
+    import shutil
+
+    import pyarrow.parquet as pq
+    from huggingface_hub import HfApi, hf_hub_download
+
+    d, root = Path(protocol_dir), Path(images_root)
+    spec = read_spec(d)
+    source = spec["images"]
+    rows = {r["id"]: r for r in read_metadata(metadata, spec)}
+    if topics is None:
+        cmap, _ = read_class_map(d / "class_map.csv")
+        topics = sorted({slug(t) for t, r in cmap.items() if r["keep"] == "1"})
+    files = HfApi().list_repo_files(source["repo"], repo_type="dataset",
+                                    revision=source["revision"])
+    tmp = root / ".hf_tmp"
+    counts = dict(written=0, present=0, not_in_metadata=0)
+    for topic in topics:
+        shards = sorted(f for f in files if f.startswith("data/") and f.endswith(".parquet")
+                        and f.split("/")[-1].startswith(topic + "-0"))
+        if not shards:
+            raise ValueError(f"No parquet shards for topic {topic!r} in {source['repo']}")
+        for shard in shards:
+            local = hf_hub_download(source["repo"], shard, repo_type="dataset",
+                                    revision=source["revision"], local_dir=tmp)
+            write_parquet_images(pq.ParquetFile(local), rows, root, counts)
+            os.remove(local)
+        print(f"{topic}: {len(shards)} shards, totals {counts}", flush=True)
+    shutil.rmtree(tmp, ignore_errors=True)
+    return counts
 
 
 def read_class_map(path):

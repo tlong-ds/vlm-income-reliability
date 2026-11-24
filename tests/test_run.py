@@ -10,7 +10,7 @@ import vlm_probe.model
 import vlm_probe.run
 from vlm_probe import load_run
 from vlm_probe.data import sha256
-from vlm_probe.run import run
+from vlm_probe.run import merge_runs, run
 
 SCALE, BIAS = 50.0, -3.0
 
@@ -95,6 +95,32 @@ def test_prompt_pool_file_and_split_filter(dataset):
     assert json.loads((r.path / "metrics.json").read_text())["paired_b_minus_a"] == {}
     with pytest.raises(ValueError, match="split=test"):
         go(dataset, "none", split="test")
+
+
+def test_merged_batches_equal_one_run(dataset):
+    """Image batches (overlapping on s2) merge into the run a single pass would produce."""
+    with (dataset / "manifest.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    for name, part in (("a.csv", rows[:3]), ("b.csv", rows[2:])):
+        with (dataset / name).open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(part)
+    a = run(dataset / "config.json", dataset / "a.csv", dataset / "a", device="cpu")
+    b = run(dataset / "config.json", dataset / "b.csv", dataset / "b", device="cpu")
+    merged = load_run(merge_runs([a, b], dataset / "merged"))
+    whole = load_run(go(dataset, "whole"))
+    assert merged.image_ids == whole.image_ids and merged.extra == whole.extra
+    np.testing.assert_allclose(merged.image_emb, whole.image_emb)
+    assert len(merged.info["forward_check"]["parts"]) == 2
+    read = lambda r: [(x["id"], x["condition"], x["prediction"])  # noqa: E731
+                      for x in csv.DictReader((r.path / "predictions.csv").open())]
+    assert read(merged) == read(whole)
+    other = dataset / "other.json"
+    other.write_text('{"model_id": "org/other", "revision": "abc"}')
+    c = run(other, dataset / "b.csv", dataset / "c", device="cpu")
+    with pytest.raises(ValueError, match="'model' differs"):
+        merge_runs([a, c], dataset / "bad")
 
 
 def test_refuses_overwrite_and_leaves_no_folder_on_crash(dataset):

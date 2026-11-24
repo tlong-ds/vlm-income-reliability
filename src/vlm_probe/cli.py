@@ -37,6 +37,14 @@ def main():
     dm.add_argument("--output", required=True)
     dm.add_argument("--allow-missing", action="store_true",
                     help="skip missing image files (listed in source.json)")
+    df = sub.add_parser("dollarstreet-fetch", help="original images of kept topics from HF")
+    df.add_argument("--metadata", required=True)
+    df.add_argument("--images", required=True, help="output folder (files go to <imageRelPath>)")
+    df.add_argument("--protocol", default="protocol/dollarstreet")
+    df.add_argument("--topics", help="comma-separated HF topic splits (default: every kept topic)")
+    mr = sub.add_parser("merge-runs", help="one run from runs over image batches")
+    mr.add_argument("--part", action="append", required=True, help="run folder; repeat")
+    mr.add_argument("--output", required=True)
     an = sub.add_parser("analyze", help="E1 analysis over runs + protocol (CPU)")
     an.add_argument("--run", action="append", required=True,
                     help="run folder; repeat once per checkpoint")
@@ -50,6 +58,13 @@ def main():
     elif a.command == "dollarstreet-manifest":
         from .datasets.dollarstreet import build_manifest
         print(build_manifest(a.metadata, a.images, a.protocol, a.output, a.allow_missing))
+    elif a.command == "dollarstreet-fetch":
+        from .datasets.dollarstreet import fetch_hf_images
+        print(fetch_hf_images(a.metadata, a.protocol, a.images,
+                              a.topics.split(",") if a.topics else None))
+    elif a.command == "merge-runs":
+        from .run import merge_runs
+        print(merge_runs(a.part, a.output))
     elif a.command == "analyze":
         from .analysis import analyze
         print(analyze(a.run, a.protocol, a.output))
