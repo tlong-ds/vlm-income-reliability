@@ -2,8 +2,8 @@
 
 > Does pretraining concept frequency predict confidence-based failure detection beyond its association with zero-shot classification accuracy?
 
-Đây là hướng bài báo sau môn CV. Trong thời gian làm E1, ưu tiên kiểm kê nguồn dữ liệu, khả năng
-ghép class IDs và một lần chạy nhỏ nếu còn thời gian GPU. Dùng phương pháp và checkpoint của
+Đây là hướng bài báo sau môn CV. Long tự phụ trách [workflow Long2](long2.md) và ưu tiên bàn giao
+run E1 đầu tiên cho nhóm trước khi chạy pilot. Dùng phương pháp và checkpoint của
 Udandarao et al. (NeurIPS 2024) làm điểm xuất phát cho mối liên hệ với accuracy. Kiểm tra giá trị
 dự báo tăng thêm của frequency là câu hỏi tiếp theo của nhóm. [Bài báo](https://arxiv.org/abs/2404.04125).
 

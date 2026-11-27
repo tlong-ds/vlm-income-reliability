@@ -4,6 +4,9 @@ Bản sao nguyên trạng từ Google Drive `vlm-data/` (24/11/2026): code, note
 tập con đã tải, nhãn GeoDE và kết quả. **Không sửa** để khớp pipeline mới; đây là bằng chứng gợi ý.
 Không chép ảnh và embedding (`results/pilot/emb/*.npz`, khoảng 97 MB, vẫn ở Drive).
 
+Bản Drive của Gate A hiện nằm ở `MyDrive/vlm-gate-a/`. Khi tái lập pilot trên Colab, dùng
+một bản sao notebook lịch sử và đặt `ROOT` thành `/content/drive/MyDrive/vlm-gate-a`.
+
 | Thư mục | Nội dung |
 |---|---|
 | `code/vlm_probe/` | Code pilot (khác package `src/vlm_probe/` hiện tại); `drive_pilot.py` chứa ánh xạ topic → lớp và quy tắc thu nhập |

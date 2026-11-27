@@ -15,6 +15,12 @@ Phạm vi nộp môn là Dollar Street E1. GeoDE, Babel-ImageNet, E2 (geometry) 
 để sau E1. Hướng bài báo sau môn có [kế hoạch kiểm tra concept frequency](docs/proposal/concept_frequency_feasibility.md).
 Kế hoạch v1 (văn hoá Việt, Food-101 → 30VnFoods) nằm ở [docs/archive/v1/](docs/archive/v1/README.md).
 
+[Notebook Colab tải dữ liệu của proposal](notebooks/download_proposal_data_colab.ipynb) lưu từng
+bộ trực tiếp dưới `MyDrive/vlm-data/`, ví dụ `dollarstreet/`, `geode/` và `imagenet-val/`.
+Có thể chọn từng bộ trong `DATASETS`. Notebook E1 dùng class map trong repo để chọn ảnh từ ZIP
+Dollar Street và tạo manifest trên ổ tạm. Bản lưu pilot Gate A nằm ở `MyDrive/vlm-gate-a/`.
+Kết quả E1 trên Colab lưu ở `MyDrive/vlm-runs/e1/`.
+
 ## Trạng thái (24/11/2026)
 
 **Đã có:** inference CLIP/SigLIP 2 đóng băng (embedding + logit scalars, `forward_check`, cache);

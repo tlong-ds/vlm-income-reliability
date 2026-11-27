@@ -31,18 +31,16 @@ support ở cấu hình hiện tại. Trong E1, income là biến quan sát và 
 ## Chạy
 
 **Colab/Kaggle (đường chính):** [notebooks/e1_colab_kaggle.ipynb](../../notebooks/e1_colab_kaggle.ipynb).
-Notebook tải `images_v2.csv` (kiểm tra hash), tải ảnh gốc của các topic giữ lại từ HF (khoảng 18 GB
-cho 19 topic hiện tại), tạo manifest, chạy hai checkpoint trên GPU, chạy `analyze` và đóng gói bảng
-kết quả. Thiếu đĩa thì tự chia 4 lô và gộp bằng `merge-runs`.
+Trên Colab, notebook đọc `MyDrive/vlm-data/dollarstreet/the-dollar-street-dataset.zip` nếu có
+và cũng nhận ZIP đã lưu dưới `dollarstreet/official-v4/`. Code kiểm tra SHA-256 của CSV trong
+ZIP, dùng class map để chọn ảnh, rồi tạo ảnh tạm và manifest trên đĩa Colab. Nếu chia lô, code
+gộp các run và kiểm tra đủ ID trước khi phân tích. Run và báo cáo lưu ở
+`MyDrive/vlm-runs/e1/<commit>/<nguồn>/`. Dữ liệu Gate A chỉ phục vụ đối chiếu pilot cũ.
 
-Để lưu ảnh E1 vào Drive trước, dùng [notebook tải Dollar Street](../../notebooks/download_dollarstreet_colab.ipynb)
-trên Colab. Khi tạo manifest từ dữ liệu đã lưu, đặt `--images` là thư mục
-`MyDrive/vlm-data/dollarstreet/e1-full/` và `--metadata` là file `images_v2.csv` trong thư mục đó.
-
-Kaggle cần GPU, Internet và secret `GITHUB_TOKEN` cấp quyền đọc repo private. Notebook tải riêng
-CSV Dollar Street phiên bản 4 và xác minh SHA-256. Ảnh và hai model lấy từ Hugging Face theo
-revision đã pin. Chạy qua CLI có thể dùng bản lưu private với `--no-run` để thiết lập secret
-trước khi chạy. Kết quả nằm trong `/kaggle/working/e1/<commit>/`.
+Khi chưa có ZIP trên Colab, hoặc chạy trên Kaggle, notebook lấy riêng CSV Dollar Street v4 và tải
+ảnh từ Hugging Face. Hai checkpoint đều tải theo revision đã pin. Máy chạy cần GPU, Internet và
+secret `GITHUB_TOKEN` đọc repo private. Trên Kaggle, có thể dùng bản lưu private với `--no-run`
+để thiết lập secret trước, rồi lấy kết quả ở `/kaggle/working/e1/<commit>/<nguồn>/`.
 
 Các lệnh tương đương (máy nào có GPU và đủ đĩa):
 
@@ -64,26 +62,20 @@ Chia lô: chạy fetch → manifest → run cho từng nhóm topic (xoá ảnh g
 Dùng `--allow-missing` khi tạo manifest từng lô. Đối chiếu hợp các ID sau khi gộp với tập ID dự kiến
 từ metadata. Nếu thiếu ảnh, ghi số và lý do theo nhóm/lớp trước khi diễn giải kết quả.
 
-## Thứ tự thực hiện
+## Thứ tự thực hiện khi sát hạn
 
-1. **Hai người audit.** Chốt ánh xạ topic→class, lấy ảnh và kiểm tra nhãn độc lập trước khi xem
-   dự đoán. Ghi ID đã xem, phạm vi ảnh đã audit theo nhóm, cờ từng người và lý do loại sau khi
-   xử lý bất đồng. Nếu audit theo mẫu vì thời gian, chốt cách lấy mẫu trước và ghi rõ phạm vi
-   khi báo biến thể `audited`. Bảng trống chỉ cho biết chưa có loại trừ thủ công được ghi lại.
-2. **Chốt protocol.** Đề xuất MSP làm score chính và mốc 80% coverage trên L4-calib làm ngưỡng
-   trình bày chính. Báo margin, entropy, agreement, PID và các ngưỡng còn lại trong bảng độ nhạy.
-   Giữ L1−L4-test là so sánh chính và báo L2–L3 mô tả. Chốt score,
-   coverage/risk targets, quy tắc audit và class control trước khi xem E1 target. Ghi lựa chọn
-   vào [protocol](../../protocol/README.md) rồi tag `protocol-v1`.
-3. **Chạy E1.** Đổi `REPO_REF` của notebook sang tag chứa protocol đã audit trước khi phân tích
-   xác nhận. Notebook lưu run theo commit. Xác nhận hai checkpoint có cùng ID, nhãn và vai trò hộ.
-4. **Làm bảng và diễn giải.** Báo số ảnh, hộ, đúng và sai theo lớp × nhóm × checkpoint, cả trước
-   và sau audit. Ghi số hộ có ít nhất một dự đoán đúng và số hộ có ít nhất một lỗi ở các lớp
-   được dùng. Trình bày accuracy, AUROC_f cùng risk và coverage ở ngưỡng nguồn. Dùng đường
-   risk–coverage và coverage thực đạt để so sánh ở các điểm coverage đã định trước.
+1. **Cố định đầu vào.** Ghi revision của class map Draft 2, cohort, vai trò hộ, prompt và score
+   trước khi xem kết quả E1. Dùng MSP và coverage mục tiêu 80% trên L4-calib cho bảng chính.
+2. **Chạy đủ cohort.** Ưu tiên có một checkpoint hoàn chỉnh trên 5.210 ảnh trước. Notebook nhận
+   một hoặc hai checkpoint qua `MODELS` ở Cell 3. Lượt chạy theo Draft 2 có trạng thái exploratory.
+3. **Báo cáo.** Dùng `all` cho bảng chính L1 − L4-test. Báo accuracy, AUROC_f, risk và coverage
+   tại cùng ngưỡng nguồn, cùng CI bootstrap theo hộ. Dùng biến thể lọc và phân tích lớp chung
+   để mô tả độ nhạy. Khi bảng audit nhãn còn trống, `audited` của code là lọc theo metadata.
+4. **Rà nhãn bổ sung khi còn thời gian.** Chọn trước mẫu nhỏ, ghi số đã xem và giới hạn. Phần
+   rà toàn bộ 1.101 ảnh và phân tích thu nhập liên tục có thể làm sau bảng chính. Nếu làm lượt
+   xác nhận sau này, áp dụng quy trình freeze riêng trong [protocol](../../protocol/README.md).
 
-Nhóm hai người làm audit, một người chuẩn bị dữ liệu/chạy GPU và một người làm bảng/CI, có thể
-làm song song phần chuẩn bị trước khi freeze.
+[Workflow E1 theo bốn đầu ra của Long1, Hoà, Tuấn và Trang](workflows/README.md).
 
 ## Bảng proposal → output của `analyze`
 
