@@ -1,55 +1,36 @@
-# Trạng thái kiểm chứng
+# Kiểm chứng
 
-## Refactor sang v3 — 24/11/2026, macOS arm64, Python 3.11, CPU
+Phân biệt kiểm tra phần mềm, kiểm kê metadata và bằng chứng thực nghiệm. Các kiểm tra dưới
+đây mô tả đầu vào đã dùng và phần pipeline được kiểm tra.
 
-| Hạng mục | Trạng thái |
+## Phần mềm và dữ liệu mẫu
+
+| Kiểm tra | Bằng chứng |
 |---|---|
-| Test | `uv run --locked pytest -q`: 34 passed |
-| Lint | `uv run --locked ruff check src tests`: passed |
-| Inference không đổi | CLIP B/32, pool mặc định, 20 ảnh smoke: embedding ảnh và text giống hệt `examples/smoke/clip_b32` (lệch 0), prediction mọi điều kiện giống hệt; `forward_check` lệch 2,5e-5 |
-| Prompt pool từ file | SigLIP 2 B/16 với `protocol/prompts/dollarstreet.json` (3 template Anh) trên smoke: text 3 × 10 × 768, `forward_check` lệch 3,0e-5 |
-| Bảng protocol Dollar Street | Sinh từ `images_v2.csv` cục bộ: 31.881 ảnh, 403 hộ, 221 topic; 101/100/101/101 hộ L1–L4; L4 chia 35/32/34 hộ dev/calib/test |
-| Phân tích E1 | Dữ liệu tổng hợp 8.060 ảnh / 403 hộ / 40 lớp, 200 resample: 7,7 giây một run (ước tính khoảng 80 giây với 2.000 resample) |
+| Pipeline tự động | `pytest` kiểm tra manifest, tạo run với encoder giả, cache, gộp lô và phân tích E1 trên dữ liệu tổng hợp. `ruff` kiểm tra mã nguồn và tests. |
+| Forward pass thật | Hai [run smoke](../examples/smoke/README.md) dùng 20 ảnh gallery CIFAR-10 trên CPU với CLIP B/32 và SigLIP 2 B/16. Sai lệch logits dựng lại so với forward pass lần lượt khoảng 2,5 × 10⁻⁵ và 3,0 × 10⁻⁵. |
+| Cache | Lượt CLIP B/32 đọc lại cache trúng 20/20 ảnh với embeddings giống lượt đầu. |
+| Chạy trên Apple MPS | SigLIP 2 B/16 trên 20 ảnh smoke và prompt pool tiếng Anh có sai lệch forward check khoảng 1,0 × 10⁻⁵. |
 
-**Chưa kiểm chứng:** ảnh Dollar Street thật (chưa có trên máy), `dollarstreet-manifest` trên dữ
-liệu thật, `analyze` trên run thật, GPU/Colab, `clip_l14`. Kết quả tổng hợp chỉ kiểm tra code,
-không phải bằng chứng nghiên cứu.
+Các run smoke kiểm tra việc tải checkpoint, mã hoá và đọc đầu ra. Tập ảnh nhỏ được chọn sẵn
+và phục vụ phát triển phần mềm.
 
-## Gate A, Gapminder, chạy theo lô — 24/11/2026
+## Kiểm kê Draft 2
 
-| Hạng mục | Trạng thái |
-|---|---|
-| Test / lint | 37 passed; ruff passed (thêm test ngưỡng thu nhập cố định, ghi ảnh từ parquet, merge-runs bằng một run trọn vẹn) |
-| HF mirror | Shard `boat` của `iamshnoo/dollarstreet` @ `57026cad`: 5/5 ảnh khớp id, thu nhập, hộ với `images_v2.csv` |
-| Quy tắc Gapminder | Trên `images_v2.csv`: 38 / 99 / 118 / 148 hộ L1–L4 (khớp 38 hộ L1 của proposal) |
-| SigLIP 2 B/16 trên MPS (Apple) | Smoke 20 ảnh, pool tiếng Anh: `forward_check` lệch 1,0e-5 |
-| CLIP L/14 | Chưa chạy: trọng số chưa có trên máy local; tải bị dừng theo yêu cầu |
-| `notebooks/e1_colab_kaggle.ipynb` | Code cell parse được; **chưa chạy trên Colab/Kaggle** |
+- Metadata v4 cung cấp 403 hộ. Cách chia theo ngưỡng thu nhập cho 38, 99, 118 và 148 hộ ở L1–L4.
+  Class map Draft 2 giữ 5.210 ID ảnh từ 396 hộ trước khi đối chiếu tệp ảnh và rà nhãn.
+- Đã đối chiếu năm ảnh trong shard `boat` của mirror Hugging Face theo ID, thu nhập và hộ với
+  CSV chính thức. Kiểm tra này áp dụng cho shard và revision được lấy mẫu.
+- Đã thử notebook chuẩn bị audit với metadata thật và JPEG mô phỏng. Lượt thử tạo 1.101 mục
+  thuộc phạm vi rà L1/L4-test và manifest cohort 5.210 ID. Mức này kiểm tra luồng tạo bộ rà nhãn.
+- Notebook E1 đã qua kiểm tra cú pháp code cell. Bằng chứng cho một lượt Colab/Kaggle cần
+  nhật ký GPU, run đủ ID và đầu ra phân tích ở đúng phiên bản protocol.
 
-## Khung ban đầu — 07–09/11/2026
+## Bằng chứng nghiên cứu
 
-Kiểm tra trong repo mới ngày 07/11/2026, macOS arm64, Python 3.11.13.
+[Gate A](../experiments/gate_a/README.md) lưu các lượt thăm dò dùng ngưỡng GeoDE châu Âu.
+[Reports](../reports/README.md) quy định đầu ra cần lưu cho đánh giá E1 trên Dollar Street.
+Khi có lượt chạy E1, đối chiếu số ảnh và hộ thực tế với metadata, hash cấu hình, nguồn checkpoint
+và biến thể phân tích trước khi đưa kết quả vào báo cáo.
 
-| Hạng mục | Trạng thái |
-|---|---|
-| Cài môi trường | `uv sync --locked --python 3.11` thành công; `.python-version` chọn Python 3.11 |
-| Test hiện có | `uv run --locked pytest -q`: 7 passed (09/11/2026, sau khi rút gọn code) |
-| Lint | `uv run --locked ruff check src tests`: passed |
-| CLI | `uv run --locked vlm-probe --help` thành công |
-| Notebook | Code cell parse được; không có output hoặc execution count được lưu |
-| Dữ liệu smoke | Tải và validate 20 ảnh gallery CIFAR, 10 lớp thành công |
-| CLIP thật | CPU, smoke 20 ảnh; 12 điều kiện, 240 dòng dự đoán |
-| Link tài liệu | Các link Markdown nội bộ trỏ tới file tồn tại |
-| Đầu ra cho selector | CLIP B/32 và SigLIP 2 B/16, CPU, smoke 20 ảnh; logits dựng lại từ `embeddings.npz` lệch forward pass 2,5e-5 (CLIP) và 3,0e-5 (SigLIP 2) |
-| Cache embedding | Smoke CLIP: run đọc lại cache (20/20 ảnh trúng) cho embedding giống hệt; test tự động cho chạy tiếp sau khi bị ngắt giữa chừng |
-| Rút gọn code (09/11/2026) | Embedding ảnh của hai run mẫu giống hệt bản trước khi rút gọn; embedding text CLIP lệch tối đa 2,4e-7 do đổi batch size text; `logit_scale`/`logit_bias` không đổi |
-| Config checkpoint mới | `clip_b16`, `clip_l14`, `siglip2_l16`, `siglip2_so400m14`: chỉ kiểm tra tải được `config.json` và processor đúng revision; chưa chạy suy luận |
-
-## Phạm vi
-
-Mã nguồn, tests và checkpoint config tái sử dụng từ khung suy luận đã có trong workspace; chỉ chuẩn hoá dòng trống cuối file Python, kiểm tra AST xác nhận logic không đổi. Project/package metadata, notebook path và tài liệu được điều chỉnh cho repo mới. Lockfile chỉ đổi tên package nội bộ, không đổi phiên bản dependency.
-
-Các test kiểm tra paired comparison, metric khi dự đoán lệch lớp, cấu trúc prompt, phát hiện lỗi manifest/hash, và một run đầy đủ với encoder giả (đọc lại bằng `load_run`, từ chối ghi đè, không để lại thư mục khi lỗi, cache chạy tiếp). Đã bổ sung test selector, PID, AURC, bootstrap và pipeline model giả đến báo cáo chuyển ngưỡng.
-Chưa kiểm chứng phần này trên dataset thật.
-
-Chưa kiểm chứng notebook trên Colab/Kaggle, chưa chạy GPU, chưa đo VRAM/thời gian của bốn checkpoint mới, chưa tải đầy đủ dữ liệu nghiên cứu, chưa có split đã rà nhãn và chưa tái lập kết quả paper. Smoke dùng ảnh gallery chọn sẵn, không dùng để kết luận về độ tin cậy hoặc văn hoá Việt. Output và ảnh smoke nằm ngoài Git; run smoke thực hiện trước initial commit và trước bước chuẩn hoá dòng trống cuối file, nên provenance chưa có commit ID và hash mã thuộc trạng thái trước chuẩn hoá; AST đã xác nhận logic không đổi.
+[Lịch sử protocol](../protocol/CHANGELOG.md) ghi các phiên bản cohort và quy tắc chia hộ.

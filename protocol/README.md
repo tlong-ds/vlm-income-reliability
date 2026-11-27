@@ -1,53 +1,63 @@
-# Protocol
+# Protocol Dollar Street E1
 
-Mọi lựa chọn ảnh hưởng tới phân tích xác nhận (confirmatory) nằm ở đây, **không nằm trong code
-hay notebook**. Proposal v3 §7: chốt class mapping, prompt/score functions, calibration và
-coverage targets trước phân tích xác nhận; báo đầy đủ biến thể đã thử.
+Protocol xác định cohort, vai trò từng hộ, prompt, phép đo và quy tắc phân tích. Mã phân tích
+đọc các lựa chọn từ các file dưới đây và ghi hash vào đầu ra. Trạng thái hiện tại là **Draft 2,
+thăm dò**. [Lịch sử thay đổi](CHANGELOG.md).
 
-Trạng thái hiện tại: **draft, chưa freeze**. Xem [CHANGELOG.md](CHANGELOG.md).
+## Các file nguồn
 
-## File
+| File | Vai trò |
+|---|---|
+| [protocol.json](dollarstreet/protocol.json) | Hash metadata, nguồn ảnh, mức thu nhập, quy tắc chia hộ và cấu hình phân tích |
+| [class_map.csv](dollarstreet/class_map.csv) | Quyết định topic → lớp, tên lớp, cờ giữ và lý do |
+| [label_audit.csv](dollarstreet/label_audit.csv) | Quyết định theo ID ảnh sau khi rà nhãn, gồm cờ và lý do loại |
+| [households.csv](dollarstreet/households.csv) | Hộ, nước, vùng, thu nhập, nhóm và vai trò phân tích |
+| [topic_stats.csv](dollarstreet/topic_stats.csv) | Số ảnh và hộ theo topic và nhóm thu nhập |
+| [Prompt pool](prompts/dollarstreet.json) | Các template tiếng Anh dùng chung cho hai checkpoint E1 |
 
-| File | Ai sửa | Nội dung |
-|---|---|---|
-| `dollarstreet/protocol.json` | nhóm | Quy tắc: hash metadata, cách chia mức thu nhập, chia vai trò hộ L4, prompt pool, cấu hình phân tích E1 |
-| `dollarstreet/class_map.csv` | 2 người audit | topic → `class_id`, tên `en`/`vi`, `keep` (1/0), `reason`. Nhiều topic cùng `class_id` = gộp lớp |
-| `dollarstreet/label_audit.csv` | 2 người audit | Theo ảnh: cờ của từng người, `exclude=1` để loại ở biến thể `audited` |
-| `dollarstreet/households.csv` | sinh tự động | Hộ → nước, vùng, thu nhập, mức (L1–L4), vai trò (`dev`/`calib`/`test`/`target`) |
-| `dollarstreet/topic_stats.csv` | sinh tự động | Số ảnh/hộ theo mức của mỗi topic, tỉ lệ ảnh multi-topic, gợi ý từ map ImageNet chính thức |
-| `prompts/dollarstreet.json` | nhóm | Template theo ngôn ngữ cho E1 |
-
-Sinh lại các file tự động (không đụng `class_map.csv` đã có):
+`households.csv` và `topic_stats.csv` là bảng dẫn xuất từ metadata. Khi cần tái tạo chúng,
+chạy từ thư mục gốc repo với CSV chính thức ở đường dẫn dưới đây. Lệnh giữ lại `class_map.csv`
+đã có. Dùng `--imagenet-map` với JSON từ bộ dữ liệu để tạo lại cột gợi ý lớp.
 
 ```bash
-uv run vlm-probe dollarstreet-protocol --metadata data/raw/dollarstreet/images_v2.csv \
-  --imagenet-map data/raw/dollarstreet/dataset_dollarstreet/topics_to_imagenet_classes_map.json
+uv run --locked vlm-probe dollarstreet-protocol \
+  --metadata data/raw/dollarstreet/images_v2.csv
 ```
 
-## Vai trò dữ liệu
+## Nhóm thu nhập và vai trò hộ
+
+Các mức theo USD/tháng của hộ là L1 < 60, L2 từ 60 đến dưới 240, L3 từ 240 đến dưới 960,
+và L4 từ 960 trở lên. Mỗi hộ có đúng một vai trò, dùng chung cho mọi ảnh của hộ.
+Split ImageNet của Dollar Street có các hộ xuất hiện ở cả train và test, nên E1 dùng cách chia
+theo hộ riêng trong `households.csv`.
 
 | Vai trò | Hộ | Dùng để |
 |---|---|---|
-| `dev` | một phần L4 | Chọn temperature và tham số PID |
-| `calib` | một phần L4 | Chọn threshold (theo coverage hoặc risk mục tiêu) |
-| `test` | một phần L4 | Chỉ đánh giá (nguồn) |
-| `target` | toàn bộ L1–L3 | Chỉ đánh giá (đích). Không dùng nhãn target để hiệu chỉnh |
+| L4-dev | Một phần L4 | Fit temperature và tham số PID |
+| L4-calib | Một phần L4 | Chọn ngưỡng theo coverage hoặc risk mục tiêu |
+| L4-test | Phần L4 giữ để đánh giá | Đo các chỉ số trên nhóm so sánh |
+| Target | Các hộ L1–L3 | Đánh giá ngoài nhóm thu nhập nguồn |
 
-Chia theo **hộ**, không theo ảnh. Split train/test ImageNet chính thức của Dollar Street dùng
-chung hộ giữa hai phần (403 hộ ở cả hai), nên không dùng được cho mục đích này.
+Khóa cấu hình từ dev và calib trước khi dùng nhãn ở các nhóm đánh giá. Bootstrap lấy mẫu lại theo hộ.
 
-## Audit
+## Rà nhãn và loại ảnh
 
-- `class_map.csv`: mọi topic phải có `keep` = 1 hoặc 0 trước khi tạo manifest; `reason` cho
-  mọi topic bị loại hoặc gộp. Proposal yêu cầu audit topic→class **trước inference**.
-- `label_audit.csv`: hai người chấm độc lập, **không xem dự đoán của model**. Ảnh có
-  nhiều topic thuộc các lớp khác nhau được đánh dấu `multi_topic` tự động trong manifest.
-- Phân tích báo tỉ lệ loại theo L1–L4 (`exclusions.csv`), cả trước và sau audit.
+Class map yêu cầu cờ `keep` cho từng topic và lý do cho quyết định loại hoặc gộp. Manifest chọn
+lớp giữ lại đầu tiên theo thứ tự topic và đánh dấu `multi_topic` khi ảnh có nhiều lớp ứng viên.
 
-## Freeze
+Khi có lượt rà nhãn ảnh, hai người chấm độc lập trên các ID đã chọn trước, với dự đoán của mô
+hình được ẩn. Ghi quyết định hợp nhất vào `label_audit.csv`. `exclude=1` tác động lên biến thể
+`audited`; mỗi checkpoint vẫn suy luận trên toàn bộ cohort. Báo số ảnh thực sự đã rà riêng với
+số ảnh được hệ thống đánh dấu từ metadata. [Hướng dẫn chuẩn bị audit](../experiments/e1_core/workflows/long1.md).
 
-1. Audit xong, cập nhật `status` trong `protocol.json`, ghi CHANGELOG.
-2. `git tag protocol-v1 && git push origin protocol-v1`.
-3. Chạy phân tích xác nhận. `vlm-probe analyze` ghi hash mọi file protocol và `git describe`
-   vào `fit.json`; báo cáo nào không truy được về một tag là exploratory.
-4. Sửa sau freeze → mục mới trong CHANGELOG + tag mới (`protocol-v2`); báo cả hai kết quả.
+## Phiên bản cho phân tích xác nhận
+
+1. Chốt class map, quyết định audit, split hộ, prompt, score và quy tắc chọn ngưỡng trước lượt
+   đánh giá xác nhận. Cập nhật trạng thái và ghi quyết định vào changelog.
+2. Commit cấu hình rồi tạo tag phiên bản, ví dụ `protocol-v1`. Dùng chính phiên bản đó để chạy
+   và đối chiếu `fit.json` với tag cùng các hash trước khi công bố.
+3. Ghi mọi thay đổi sau khi xem kết quả thành một biến thể mới và báo lại các kết quả liên quan.
+   Giữ nhãn **thăm dò** cho những lượt chạy theo Draft 2 hoặc dùng các lựa chọn hậu nghiệm.
+
+Gate A đã quan sát cả 38 hộ L1 có trong metadata. Phiên bản cấu hình mới giúp truy vết quyết định
+phân tích. Bằng chứng xác nhận độc lập cần các hộ đánh giá độc lập với những lượt thăm dò trước.

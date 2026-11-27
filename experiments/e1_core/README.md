@@ -1,18 +1,25 @@
-# E1 — core mini-research
+# E1 · Độ tin cậy dưới thay đổi nhóm thu nhập
 
-RQ1: AUROC_f(L1) − AUROC_f(L4) sau label audit, class control và household-cluster inference.
-RQ2: threshold chọn ở L4 có giữ risk/coverage ở L1 không. RQ3: phần nào của gap đổi sau audit
-và class control. Checkpoint: CLIP ViT-L/14 (`configs/clip_l14.json`) và SigLIP 2 B/16
-(`configs/siglip2_b16.json`), cùng ảnh và class ID.
+E1 so sánh **L1 và L4-test trên Dollar Street** với CLIP ViT-L/14 và SigLIP 2 B/16. Hai
+checkpoint dùng cùng ảnh, lớp ứng viên và prompt pool. Phân tích tách ba đại lượng.
+
+| Đại lượng | Cách đọc |
+|---|---|
+| Accuracy | Tỷ lệ đúng trên toàn bộ ảnh của nhóm |
+| AUROC_f | Xác suất một dự đoán đúng có confidence cao hơn một dự đoán sai, cộng nửa trọng số cho đồng hạng |
+| Risk và coverage tại ngưỡng nguồn | Tỷ lệ sai trong số dự đoán giữ lại và tỷ lệ dự đoán được giữ khi dùng cùng ngưỡng trên L4-test và L1 |
+
+Rank tốt hơn giúp ưu tiên loại dự đoán sai. Hiệu quả khi chuyển ngưỡng còn phụ thuộc vào phân
+phối confidence và accuracy của từng nhóm. Báo cả ba đại lượng để kiểm tra các cách giải thích.
 
 ## Phạm vi và trạng thái
 
-E1 là phần nộp môn CV. Pipeline đã tính được accuracy, AUROC_f, risk ở ngưỡng nguồn và ở coverage
-tương đương, bootstrap theo hộ, class control và biến thể `all`/`audited`. Repo chưa có run E1
-đầy đủ, tag protocol hay audit nhãn ảnh. Gate A dùng ngưỡng GeoDE châu Âu trong các run còn lưu.
+Draft 2 dùng các mốc thu nhập hộ 60, 240 và 960 USD/tháng. L4-dev dùng để fit tham số score.
+L4-calib dùng để chọn ngưỡng. L4-test và L1 là hai nhóm đánh giá chính. L2–L3 phục vụ mô tả.
+[Protocol E1](../../protocol/README.md) ghi quy tắc chọn và cố định các tập theo hộ.
 
-Kiểm kê theo metadata đã kiểm tra SHA-256 và class map hiện tại. Các số dưới đây tính ảnh duy nhất
-có ít nhất một topic `keep=1`, trước khi kiểm tra ảnh tải được và audit.
+Số dưới đây tính từ metadata đã kiểm tra SHA-256 và class map Draft 2, trước kiểm tra tệp
+ảnh và rà nhãn.
 
 | Tập | Ảnh | Hộ | Lớp có nhãn |
 |---|---:|---:|---:|
@@ -22,108 +29,113 @@ có ít nhất một topic `keep=1`, trước khi kiểm tra ảnh tải đượ
 | L4-dev | 677 | 49 | 17 |
 | L4-calib | 698 | 48 | 16 |
 | L4-test | 686 | 48 | 16 |
-| Tổng | 5.210 | 396 | 17 |
+| **Tổng** | **5.210** | **396** | **17** |
 
-L1 và L4-test có 15 lớp chung trước audit và chỉ có hai nước xuất hiện ở cả hai nhóm (Ấn Độ
-3/8 hộ, Tanzania 1/1 hộ, lần lượt L1/L4-test). So sánh trong cùng nước chỉ phù hợp để mô tả
-support ở cấu hình hiện tại. Trong E1, income là biến quan sát và có thể đi cùng khác biệt địa lý.
+L1 và L4-test có 15 lớp chung. Hai nhóm chỉ có hộ ở cùng hai nước, gồm Ấn Độ (3/8 hộ) và
+Tanzania (1/1 hộ), theo thứ tự L1/L4-test. So sánh trong cùng nước chỉ dùng để mô tả với cỡ mẫu
+hiện tại. Thu nhập và địa lý cùng thay đổi trong cohort này.
 
-## Chạy
+Notebook và pipeline phân tích đã có. Draft 2 đang ở giai đoạn thăm dò, bảng audit ảnh hiện
+chỉ có header. [Gate A](../gate_a/README.md) lưu các lượt pilot trước E1 dùng ngưỡng GeoDE châu
+Âu. [Reports](../../reports/README.md) là nơi công bố các bảng và hình có thể truy vết.
 
-**Colab/Kaggle (đường chính):** [notebooks/e1_colab_kaggle.ipynb](../../notebooks/e1_colab_kaggle.ipynb).
-Trên Colab, notebook đọc `MyDrive/vlm-data/dollarstreet/the-dollar-street-dataset.zip` nếu có
-và cũng nhận ZIP đã lưu dưới `dollarstreet/official-v4/`. Code kiểm tra SHA-256 của CSV trong
-ZIP, dùng class map để chọn ảnh, rồi tạo ảnh tạm và manifest trên đĩa Colab. Nếu chia lô, code
-gộp các run và kiểm tra đủ ID trước khi phân tích. Run và báo cáo lưu ở
-`MyDrive/vlm-runs/e1/<commit>/<nguồn>/`. Dữ liệu Gate A chỉ phục vụ đối chiếu pilot cũ.
+## Chạy E1
 
-Khi chưa có ZIP trên Colab, hoặc chạy trên Kaggle, notebook lấy riêng CSV Dollar Street v4 và tải
-ảnh từ Hugging Face. Hai checkpoint đều tải theo revision đã pin. Máy chạy cần GPU, Internet và
-secret `GITHUB_TOKEN` đọc repo private. Trên Kaggle, có thể dùng bản lưu private với `--no-run`
-để thiết lập secret trước, rồi lấy kết quả ở `/kaggle/working/e1/<commit>/<nguồn>/`.
+### Colab hoặc Kaggle
 
-Các lệnh tương đương (máy nào có GPU và đủ đĩa):
+1. Mở [notebook E1](../../notebooks/e1_colab_kaggle.ipynb) trên runtime GPU có Internet và cấp
+   notebook secret `GITHUB_TOKEN` có quyền đọc repo. Chọn `REPO_REF` theo commit hoặc tag chứa
+   protocol của lượt chạy. Draft 2 được pin sẵn trong notebook.
+2. Trên Colab, notebook ưu tiên ZIP Dollar Street v4 trong `MyDrive/vlm-data/dollarstreet/` hoặc
+   thư mục con `official-v4/`. Khi chạy trên Kaggle hoặc Colab thiếu ZIP, notebook lấy CSV từ
+   Kaggle và ảnh từ Hugging Face. [Hướng dẫn nguồn dữ liệu](../../docs/DATA_FORMAT.md).
+3. Chọn checkpoint trong `MODELS`. Để có kết quả đầu tiên, chạy `siglip2_b16` trên đủ cohort.
+   Chạy `clip_l14` trên cùng đầu vào để đối chiếu độ bền theo checkpoint. Khi chia lô, kiểm tra
+   hợp các ID sau gộp với manifest dự kiến.
+4. Lấy run và thư mục phân tích ở `MyDrive/vlm-runs/e1/<commit>/<nguồn>/` trên Colab hoặc
+   `/kaggle/working/e1/<commit>/<nguồn>/` trên Kaggle. Bàn giao cả `run.json`, embeddings và
+   kết quả phân tích. [Workflow nhóm](workflows/README.md).
+
+### Dòng lệnh
+
+Tại thư mục gốc repo, lưu CSV v4 chính thức ở đường dẫn `metadata` bên dưới. Các lệnh minh hoạ
+một lượt SigLIP 2 dùng ảnh từ Hugging Face. Phần phân tích chạy trên CPU từ run đã lưu.
 
 ```bash
 uv sync --locked --extra fetch
-uv run vlm-probe dollarstreet-fetch --metadata <images_v2.csv> --images <ảnh>        # --topics a,b để chia lô
-uv run vlm-probe dollarstreet-manifest --metadata <images_v2.csv> --images <ảnh> --output <manifest>
-uv run vlm-probe run --config configs/clip_l14.json --manifest <manifest>/manifest.csv \
-  --prompts protocol/prompts/dollarstreet.json --cache-dir <cache> --output <runs>/clip_l14__dollarstreet__en3 --device cuda
-uv run vlm-probe run --config configs/siglip2_b16.json --manifest <manifest>/manifest.csv \
-  --prompts protocol/prompts/dollarstreet.json --cache-dir <cache> --output <runs>/siglip2_b16__dollarstreet__en3 --device cuda
-uv run vlm-probe analyze --run <runs>/clip_l14__dollarstreet__en3 --run <runs>/siglip2_b16__dollarstreet__en3 \
-  --output <kết quả>
+metadata=data/raw/dollarstreet/images_v2.csv
+images=data/raw/dollarstreet/hf
+manifest=outputs/e1-manifest
+run_dir=outputs/e1-runs/siglip2_b16__dollarstreet__en3
+
+uv run --locked --extra fetch vlm-probe dollarstreet-fetch \
+  --metadata "$metadata" --images "$images"
+uv run --locked vlm-probe dollarstreet-manifest \
+  --metadata "$metadata" --images "$images" --output "$manifest"
+uv run --locked vlm-probe run --config configs/siglip2_b16.json \
+  --manifest "$manifest/manifest.csv" --prompts protocol/prompts/dollarstreet.json \
+  --cache-dir outputs/e1-cache --output "$run_dir" --device cuda
+uv run --locked vlm-probe analyze --run "$run_dir" \
+  --protocol protocol/dollarstreet --output outputs/e1-analysis-exploratory
 ```
 
-Chia lô: chạy fetch → manifest → run cho từng nhóm topic (xoá ảnh giữa các lô), rồi
-`vlm-probe merge-runs --part <run lô 1> --part <run lô 2> ... --output <run gộp>` cho mỗi checkpoint.
+Với CLIP, dùng `configs/clip_l14.json` và một thư mục run riêng. Thêm một `--run` cho
+checkpoint thứ hai khi phân tích chung. Các run phải khớp thứ tự ID ảnh, lớp và hộ. Chọn một
+thư mục đầu ra mới cho mỗi lần chạy phân tích.
 
-Dùng `--allow-missing` khi tạo manifest từng lô. Đối chiếu hợp các ID sau khi gộp với tập ID dự kiến
-từ metadata. Nếu thiếu ảnh, ghi số và lý do theo nhóm/lớp trước khi diễn giải kết quả.
+Khi tải theo lô, dùng `dollarstreet-fetch --topics` và `dollarstreet-manifest --allow-missing`
+cho từng lô, rồi gộp bằng `vlm-probe merge-runs --part RUN_1 --part RUN_2 --output RUN_GỘP`.
+Các lô phải rời nhau theo ID. Đối chiếu đủ ID sau gộp; ghi số ảnh thiếu và lý do theo nhóm, lớp.
 
-## Thứ tự thực hiện khi sát hạn
+## Đọc đầu ra của analyze
 
-1. **Cố định đầu vào.** Ghi revision của class map Draft 2, cohort, vai trò hộ, prompt và score
-   trước khi xem kết quả E1. Dùng MSP và coverage mục tiêu 80% trên L4-calib cho bảng chính.
-2. **Chạy đủ cohort.** Ưu tiên có một checkpoint hoàn chỉnh trên 5.210 ảnh trước. Notebook nhận
-   một hoặc hai checkpoint qua `MODELS` ở Cell 3. Lượt chạy theo Draft 2 có trạng thái exploratory.
-3. **Báo cáo.** Dùng `all` cho bảng chính L1 − L4-test. Báo accuracy, AUROC_f, risk và coverage
-   tại cùng ngưỡng nguồn, cùng CI bootstrap theo hộ. Dùng biến thể lọc và phân tích lớp chung
-   để mô tả độ nhạy. Khi bảng audit nhãn còn trống, `audited` của code là lọc theo metadata.
-4. **Rà nhãn bổ sung khi còn thời gian.** Chọn trước mẫu nhỏ, ghi số đã xem và giới hạn. Phần
-   rà toàn bộ 1.101 ảnh và phân tích thu nhập liên tục có thể làm sau bảng chính. Nếu làm lượt
-   xác nhận sau này, áp dụng quy trình freeze riêng trong [protocol](../../protocol/README.md).
+Bảng chính dùng `variant=all`, `analysis=pooled`, `target=L1` và `score=msp`. E1 fit
+temperature trên L4-dev và chọn ngưỡng MSP với coverage mục tiêu 80% trên L4-calib. Bảng chuyển
+ngưỡng ghi coverage thực đạt cùng risk của từng nhóm.
 
-[Workflow E1 theo bốn đầu ra của Long1, Hoà, Tuấn và Trang](workflows/README.md).
-
-## Bảng proposal → output của `analyze`
-
-| Proposal | Ở đâu |
+| File | Dùng để |
 |---|---|
-| T1 fixed-threshold L4→L1: retained risk/coverage | `gaps.csv`, `metric` = `<kind>_<value>_risk` / `_coverage`; mục RQ2 của `report.md` |
-| T2 AUROC_f gap (chính), AUGRC, accuracy | `gaps.csv`, `analysis=pooled`, `metric` = `auroc_f`, `augrc`, `accuracy` |
-| T3 class-controlled | `gaps.csv`, `common_classes` giới hạn về support chung, `class_standardized` lấy trung bình AUROC_f trong lớp với trọng số chung tại điểm ước lượng. Bảng theo lớp/nhóm cần bổ sung riêng. |
-| T4 label-audit sensitivity | `variant` = `all` vs `audited`; tỉ lệ loại theo mức ở `exclusions.csv` |
-| T5 household-bootstrap CI, cross-checkpoint | `ci_low`/`ci_high`/`valid_resamples` mọi bảng; một `run` mỗi checkpoint, draw dùng chung |
-| Số hộ, số đúng/sai theo nhóm | `groups.csv` |
-| Temperature, PID, threshold đã fit | `fit.json` |
-| Matched-coverage risk | `summary.csv` / `gaps.csv`, `metric` = `risk_at_<c>` và `coverage_at_<c>` (coverage thực đạt) |
+| `gaps.csv` | Ước lượng L1 − L4-test và CI theo hộ cho accuracy, AUROC_f và các phép đo chuyển ngưỡng |
+| `summary.csv` | Metric theo nhóm. `risk_at_<c>` và `coverage_at_<c>` cho so sánh ở coverage tương đương |
+| `groups.csv`, `exclusions.csv` | Số ảnh, hộ, đúng/sai và số ảnh loại theo nhóm |
+| `fit.json` | Revision, hash protocol, tham số confidence, ngưỡng và cấu hình bootstrap |
+| `risk_coverage.png` | Đường MSP trên biến thể lọc. Ghi cohort trong chú thích nếu dùng hình này cạnh bảng chính |
+
+Các dòng `coverage_0.8_risk` và `coverage_0.8_coverage` trong `gaps.csv` giữ cố định ngưỡng từ
+L4-calib. So sánh tại coverage tương đương dùng ngưỡng riêng theo nhóm và mô tả một phép đo khác.
+
+## Các kiểm tra độ nhạy
+
+- **Lọc ảnh.** `audited` áp các cờ loại từ protocol. Khi bảng audit chỉ có header, đây là lọc cờ
+  `multi_topic` từ metadata. Nếu rà nhãn một mẫu, ghi số và phạm vi ảnh thật sự đã xem. Cohort
+  1.101 ảnh ở L1 và L4-test là phạm vi cho lượt rà đầy đủ. Chọn ID và tiêu chí rà trước khi
+  xem dự đoán của mô hình.
+- **Thành phần lớp.** Trong biến thể lọc, so `pooled`, `common_classes` và `class_standardized`.
+  Tập lớp chung vẫn có thể khác tỷ trọng. Bản chuẩn hóa lấy trung bình AUROC_f trong lớp theo
+  trọng số chung ở điểm ước lượng. Mỗi draw bootstrap bỏ lớp khi thiếu một outcome và chuẩn hóa
+  lại trọng số, nên cần kiểm tra support trước khi diễn giải CI theo lớp.
+- **Tham số.** `analyze` fit lại confidence và ngưỡng theo từng biến thể, nên chênh lệch giữa
+  chúng đo độ nhạy của cả pipeline. Muốn cô lập tác động lọc ảnh đánh giá, giữ score và ngưỡng
+  đã fit cố định. `margin`, `entropy`, `agreement` và `pid` hỗ trợ kiểm tra độ nhạy theo score.
 
 ## Suy luận và độ bất định
 
-Bootstrap theo hộ, báo CI 95%, số lượt hợp lệ và số hộ có dữ liệu sau lọc. CI hiện tại có điều
-kiện trên score và threshold đã fit ở L4. Với class-standardized AUROC_f, code hiện bỏ lớp có
-AUROC_f không xác định và chuẩn hoá lại trọng số riêng mỗi nhóm trong mỗi draw. Trước khi dùng
-CI này làm bằng chứng chính, kiểm tra số draw giữ được tập lớp cố định ở cả hai nhóm và bổ sung
-phân tích với support và trọng số chung. Nếu quá ít draw hợp lệ, trình bày class control ở mức
-mô tả và ghi giới hạn. Common-class pooled AUROC_f vẫn chịu ảnh hưởng của tỷ trọng lớp. Hai
-checkpoint trên cùng hộ kiểm tra độ bền theo mô hình. CI riêng theo checkpoint chưa cho biết độ
-bất định của chênh lệch giữa hai checkpoint.
-
-`analyze` fit lại tham số score và threshold ở từng biến thể `all`/`audited` bằng L4-dev và
-L4-calib tương ứng. Đọc chênh lệch giữa hai biến thể như độ nhạy của cả pipeline. Để kiểm
-tra riêng tác động của việc loại ảnh đánh giá, dùng cùng score và ngưỡng đã fit cho cả hai.
-
-Nếu fixed-threshold risk tăng, báo cỡ tăng và thay đổi coverage. Nếu CI của AUROC_f còn chứa cả
-mức giảm đáng kể và mức gần 0, kết luận chưa đủ bằng chứng về ranking degradation. Khi accuracy
-giảm, mức risk tại cùng coverage cũng có thể tăng dù ranking tương tự.
+Báo CI 95%, số lượt bootstrap hợp lệ, số hộ và số đúng/sai. Bootstrap lấy mẫu lại theo hộ và giữ
+cố định tham số cùng ngưỡng đã fit. Với 38 hộ L1, CI rộng có thể tương thích với cả suy giảm
+đáng kể lẫn mức gần 0. Khi đó ghi chưa đủ bằng chứng để xác định mức suy giảm. Hai checkpoint
+dùng chung các hộ, nên kết quả đối chiếu phản ánh độ bền theo mô hình trên cohort này.
 
 ## Bổ sung thu nhập liên tục
 
-Metadata có thu nhập USD/tháng dương và hữu hạn ở 403/403 hộ. Class map hiện có ảnh thuộc
-396 hộ, gồm tối đa 299 hộ có vai trò đánh giá (L1–L3 và L4-test), trước tải và audit. Dùng
-`log2(income)` để biểu diễn thu nhập tăng gấp đôi. Kế hoạch sau khi có dự đoán:
+Metadata có thu nhập dương và hữu hạn ở 403 hộ. Class map giữ ảnh của 396 hộ, gồm tối đa
+299 hộ đánh giá trong L1–L3 và L4-test. Tính `log2(income)` để biểu diễn mỗi lần thu nhập tăng
+gấp đôi. Đây là phần bổ sung có thể tính từ embeddings và `households.csv` trên CPU.
 
-1. Trên tập đánh giá, với từng checkpoint, fit mô hình logistic mô tả xác suất đúng theo
-   confidence, `log2(income)`, tương tác của hai biến và hiệu ứng cố định theo lớp. Báo tương
-   tác và CI bootstrap theo hộ, cùng xu hướng accuracy theo income từ một fit chỉ dùng income
-   và class. Tương tác đo mức thay đổi liên hệ score–đúng/sai. AUROC_f theo nhóm là phép
-   đo ranking trực tiếp.
-2. Dùng toàn bộ hộ còn ảnh sau audit trong một phân tích exploratory với cosine margin
-   (score không fit tham số). Báo số hộ có dữ liệu, cỡ hiệu ứng và CI. Khi một mô hình khó
-   ước lượng do thiếu support, ưu tiên biểu đồ mô tả và ghi số hộ, ảnh, đúng, sai theo từng
-   khoảng thu nhập đã định trước.
+1. Trên các hộ đánh giá, ước lượng xác suất đúng theo confidence, `log2(income)`, tương tác
+   giữa hai biến và hiệu ứng cố định theo lớp. Báo CI theo hộ và mô tả accuracy theo thu nhập.
+   Tương tác đo thay đổi trong liên hệ giữa confidence và đúng/sai.
+2. Với phân tích thăm dò trên mọi hộ còn ảnh, có thể dùng cosine margin, một score tính trực tiếp
+   từ độ tương đồng cosine. Báo cỡ mẫu và độ bất định; dùng biểu đồ mô tả nếu support quá thấp.
 
-Phân tích liên tục và bảng breakdown chưa có trong `analyze`. Có thể tính lại từ run embeddings
-và `households.csv` trên CPU sau một lần inference cho mỗi checkpoint.
+Mô hình thu nhập liên tục và bảng đúng/sai theo từng lớp là phần phân tích bổ sung ngoài đầu ra
+hiện tại của `analyze`.

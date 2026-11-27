@@ -34,7 +34,7 @@ Trước khi phân tích chung, kiểm tra hai run dùng cùng thứ tự ID, cl
 
 Phân tích dùng L4-dev cho temperature/PID, L4-calib cho ngưỡng, L4-test và L1 cho phép so sánh
 chính. L2–L3 dùng để mô tả. Dùng tag, trạng thái Git và các hash trong `fit.json` để truy vết
-kết quả. CI hiện tại có điều kiện trên score và ngưỡng đã fit. [Bảng đầu ra E1](../README.md#bảng-proposal--output-của-analyze).
+kết quả. CI hiện tại có điều kiện trên score và ngưỡng đã fit. [Bảng đầu ra E1](../README.md#đọc-đầu-ra-của-analyze).
 Gửi thư mục `analyze` chung và đường dẫn tới run gốc cho Hoà và Trang ngay khi có output.
 
 ## 3. Hoàn thiện bảng và diễn giải
