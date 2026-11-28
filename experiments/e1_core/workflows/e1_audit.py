@@ -5,6 +5,7 @@ import json
 import random
 import tempfile
 from collections import Counter
+from contextlib import ExitStack
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
@@ -41,16 +42,18 @@ def scoped_rows(metadata, protocol):
             yield scope, " | ".join(row["topic_list"]), " | ".join(candidates)
 
 
-def prepare(archive_path, protocol, output, seed):
-    """Read the verified ZIP and write copies of the selected images for the audit."""
+def prepare(source_path, protocol, output, seed):
+    """Read the dataset directory or ZIP and write the selected previews for audit."""
     if output.exists():
         raise FileExistsError(f"Use a new output directory: {output}")
     output.parent.mkdir(parents=True, exist_ok=True)
     spec = read_spec(protocol)
-    with ZipFile(archive_path) as archive, tempfile.TemporaryDirectory(dir=output.parent) as scratch:
+    with tempfile.TemporaryDirectory(dir=output.parent) as scratch, ExitStack() as resources:
         root = Path(scratch)
-        metadata = root / spec["metadata"]["file"]
-        metadata.write_bytes(archive.read(f"{ZIP_ROOT}/{metadata.name}"))
+        archive = None if source_path.is_dir() else resources.enter_context(ZipFile(source_path))
+        metadata = (source_path if archive is None else root) / spec["metadata"]["file"]
+        if archive is not None:
+            metadata.write_bytes(archive.read(f"{ZIP_ROOT}/{metadata.name}"))
         cohort = list(scoped_rows(read_metadata(metadata, spec), protocol))
         rows = [row for row in cohort if row[0]["group"] in GROUPS]
         counts = Counter(scope["group"] for scope, _, _ in rows)
@@ -62,15 +65,18 @@ def prepare(archive_path, protocol, output, seed):
         bundle = root / "bundle"
         reviewer = bundle / "reviewer_pack"
         (reviewer / "images").mkdir(parents=True)
-        members = {scope["id"]: archive.getinfo(f"{ZIP_ROOT}/{scope['source_image']}")
-                   for scope, _, _ in rows}
+        ordered = rows
+        if archive is not None:
+            members = {scope["id"]: archive.getinfo(f"{ZIP_ROOT}/{scope['source_image']}")
+                       for scope, _, _ in rows}
+            # Read in ZIP order to keep reads from the mounted Drive reasonably sequential.
+            ordered = sorted(rows, key=lambda row: members[row[0]["id"]].header_offset)
         queue = []
-        # Read in ZIP order to keep reads from the mounted Drive reasonably sequential.
-        ordered = sorted(rows, key=lambda row: members[row[0]["id"]].header_offset)
         for scope, topics, candidates in ordered:
             image_id = scope["id"]
             relative = f"images/{image_id}.jpg"
-            data = archive.read(members[image_id])
+            data = ((source_path / scope["source_image"]).read_bytes() if archive is None
+                    else archive.read(members[image_id]))
             try:
                 with Image.open(BytesIO(data)) as image:
                     preview = ImageOps.exif_transpose(image).convert("RGB")
@@ -87,10 +93,14 @@ def prepare(archive_path, protocol, output, seed):
         write_csv(bundle / "scope.csv", [scope for scope, _, _ in rows], SCOPE_FIELDS)
         write_csv(bundle / "cohort.csv", [scope for scope, _, _ in cohort], SCOPE_FIELDS)
         provenance = dict(
-            images_per_group=dict(counts), queue_seed=seed, archive=archive_path.name,
+            images_per_group=dict(counts), queue_seed=seed,
             metadata_sha256=sha256(metadata), class_map_sha256=sha256(protocol / "class_map.csv"),
             households_sha256=sha256(protocol / "households.csv"),
         )
+        if archive is None:
+            provenance["data_dir"] = str(source_path)
+        else:
+            provenance["archive"] = source_path.name
         (bundle / "source.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
         bundle.rename(output)
     print(f"Prepared {len(rows)} review rows in {output}")
@@ -147,7 +157,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     pack = commands.add_parser("prepare")
-    pack.add_argument("--archive", type=Path, required=True)
+    source = pack.add_mutually_exclusive_group(required=True)
+    source.add_argument("--archive", type=Path)
+    source.add_argument("--data-dir", type=Path)
     pack.add_argument("--protocol", type=Path, default=Path("protocol/dollarstreet"))
     pack.add_argument("--output", type=Path, required=True)
     pack.add_argument("--seed", type=int, default=20261124)
@@ -161,7 +173,7 @@ def main():
     check.add_argument("--audit", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "prepare":
-        prepare(args.archive, args.protocol, args.output, args.seed)
+        prepare(args.data_dir or args.archive, args.protocol, args.output, args.seed)
     elif args.command == "merge":
         merge(args.queue, args.review_a, args.review_b, args.output, args.reviewer_a, args.reviewer_b)
     else:

@@ -46,9 +46,9 @@ chỉ có header. [Gate A](../gate_a/README.md) lưu các lượt pilot trước
 1. Mở [notebook E1](../../notebooks/e1_colab_kaggle.ipynb) trên runtime GPU có Internet và cấp
    notebook secret `GITHUB_TOKEN` có quyền đọc repo. Chọn `REPO_REF` theo commit hoặc tag chứa
    protocol của lượt chạy. Draft 2 được pin sẵn trong notebook.
-2. Trên Colab, notebook ưu tiên ZIP Dollar Street v4 trong `MyDrive/vlm-data/dollarstreet/` hoặc
-   thư mục con `official-v4/`. Khi chạy trên Kaggle hoặc Colab thiếu ZIP, notebook lấy CSV từ
-   Kaggle và ảnh từ Hugging Face. [Hướng dẫn nguồn dữ liệu](../../docs/DATA_FORMAT.md).
+2. Trên Colab, notebook ưu tiên đọc `images_v2.csv` và `assets/` trong
+   `MyDrive/vlm-data/dollarstreet/`. Thành viên thêm shortcut thư mục trước khi mount Drive.
+   Kaggle dùng CSV từ Kaggle và ảnh từ Hugging Face. [Hướng dẫn chia sẻ dữ liệu](../../docs/DATA_FORMAT.md).
 3. Chọn checkpoint trong `MODELS`. Để có kết quả đầu tiên, chạy `siglip2_b16` trên đủ cohort.
    Chạy `clip_l14` trên cùng đầu vào để đối chiếu độ bền theo checkpoint. Khi chia lô, kiểm tra
    hợp các ID sau gộp với manifest dự kiến.

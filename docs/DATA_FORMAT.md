@@ -2,10 +2,15 @@
 
 ## Nguồn dữ liệu E1
 
-E1 lấy metadata từ Dollar Street v4 và dùng class map để chọn cohort. Trên Colab, lưu
-`the-dollar-street-dataset.zip` dưới `MyDrive/vlm-data/dollarstreet/`. Notebook E1 đọc CSV
-và giải nén ảnh thuộc cohort vào đĩa tạm. Trên Kaggle hoặc Colab thiếu ZIP, notebook lấy
-CSV v4 từ Kaggle và ảnh từ bản mirror Hugging Face đã pin trong protocol.
+E1 lấy metadata từ Dollar Street v4 và dùng class map để chọn cohort. Trên Colab, notebook đọc
+trực tiếp `images_v2.csv` và `assets/` trong `MyDrive/vlm-data/dollarstreet/`. Notebook cũng
+nhận ZIP Dollar Street v4 trong thư mục này. Trên Kaggle, notebook dùng CSV v4 từ Kaggle và ảnh
+từ bản mirror Hugging Face đã pin trong protocol.
+
+Để dùng chung trên Colab, chủ thư mục cấp quyền **Viewer** cho tài khoản Google của từng thành
+viên. Thành viên thêm shortcut `vlm-data` vào thư mục gốc **My Drive**, rồi mount bằng chính
+tài khoản đó. Nếu chia sẻ riêng `dollarstreet`, đặt shortcut `dollarstreet` trong `My Drive/vlm-data/`.
+Notebook ghi kết quả vào Drive của người chạy. Chia sẻ thư mục kết quả cho nhóm sau khi chạy.
 
 [Dữ liệu của proposal trên Colab](../notebooks/download_proposal_data_colab.ipynb) tải từng bộ
 được bật trong `DATASETS`. Để chuẩn bị E1, chọn mục `dollarstreet`. Có thể đọc
