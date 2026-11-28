@@ -4,13 +4,14 @@
 giữ lại (coverage) và tỷ lệ sai trong các dự đoán giữ lại (risk) thay đổi bao nhiêu.
 **Đầu ra** gồm bảng chuyển ngưỡng, hình risk–coverage và đoạn diễn giải. Phần này chạy trên CPU.
 
-## Chuẩn bị khi Long1 đang chạy GPU
+## Việc làm ngay với kết quả SigLIP 2
 
-Chuẩn bị một notebook hoặc script đọc `fit.json`, `gaps.csv`, `summary.csv` và dựng bảng/hình.
-Thử trên dữ liệu mô phỏng hoặc kết quả từ `tests/test_analysis.py`. Chốt cùng Tuấn score MSP,
-coverage mục tiêu 0,8 trên L4-calib và các mốc so sánh coverage đã có trong protocol (0,5; 0,7; 0,9).
+Mở `fit.json`, `gaps.csv` và `summary.csv` trong [analysis/](https://drive.google.com/drive/folders/1tPUfzkgFtXPFaSjRFTUcdpYzoyQSabO5).
+Dùng [biểu đồ chính L1–L4-test](https://drive.google.com/file/d/1G4kh0tQwLisbflFM-PeUuVmdeSM1EMu1/view)
+cho biến thể `all`. Hai chấm đánh dấu nơi cùng ngưỡng MSP từ L4-calib hoạt động ở mỗi nhóm.
+Mã Matplotlib `plot_e1_siglip2.py` đặt cạnh hình.
 
-## Phân tích khi nhận thư mục kết quả
+## Lập bảng và diễn giải
 
 1. Với mỗi run, lấy ngưỡng từ `fit.json` theo `runs[run].variants.all.thresholds.msp.coverage_0.8`.
    Từ `gaps.csv`, chọn `variant=all`, `analysis=pooled`, `target=L1`, `score=msp`, lấy hai dòng
@@ -19,12 +20,11 @@ coverage mục tiêu 0,8 trên L4-calib và các mốc so sánh coverage đã c�
    MSP đồng hạng khiến không có ngưỡng thỏa mục tiêu với tập giữ lại khác rỗng, báo ngưỡng và
    các số đo liên quan là không xác định.
 2. Dùng các cặp `coverage_at_<c>` và `risk_at_<c>` trong `summary.csv` cho L4 và L1 để so sánh
-   tại các mức coverage mục tiêu. Hiển thị coverage thực đạt ở từng nhóm vì các điểm có thể lệch
+   tại các mốc 0,5, 0,7 và 0,9. Hiển thị coverage thực đạt ở từng nhóm vì các điểm có thể lệch
    nhẹ do cỡ mẫu hoặc đồng hạng. Đối chiếu với bảng accuracy và AUROC_f của Tuấn khi diễn giải.
-3. Dựng hình từ các điểm coverage/risk của biến thể `all` và đánh dấu điểm ứng với ngưỡng nguồn
-   trên mỗi nhóm. Nếu cần đường đầy đủ, tái dùng `curve` trong `src/vlm_probe/reliability.py`
-   với MSP đã tính theo protocol từ embeddings. Hình `risk_coverage.png` có sẵn dùng biến thể
-   lọc nên cần ghi rõ cohort nếu dùng hình đó.
+3. Dùng `siglip2_l1_l4_risk_coverage.png` để minh hoạ bảng chính. Hình `risk_coverage.png` có
+   sẵn từ `analyze` dùng biến thể lọc, nên ghi rõ cohort trong chú thích nếu đưa vào phân tích
+   độ nhạy. Dùng `plot_e1_siglip2.py --help` để biết cách dựng lại hình chính từ embeddings và fit.
 4. Bàn giao code dựng bảng/hình, bảng chuyển ngưỡng và đoạn kết luận có cỡ chênh lệch và CI.
    Các phép đo ở cùng ngưỡng cho biết điều gì xảy ra khi triển khai ngưỡng nguồn. Đọc risk ở
    coverage tương đương cùng accuracy và AUROC_f để đánh giá các nguyên nhân khả dĩ.

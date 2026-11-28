@@ -3,14 +3,20 @@
 **Đầu ra chính** là bảng thành phần dữ liệu và một bảng độ nhạy giải thích kết quả E1 còn giữ đến
 đâu sau lọc theo metadata và giới hạn về lớp chung.
 
-## Bắt đầu bằng metadata
+## Việc làm ngay với kết quả SigLIP 2
 
-1. Dùng CSV chính thức khớp SHA-256 trong protocol. Nếu máy chưa có CSV, lấy file
-   `dataset_dollarstreet/images_v2.csv` từ ZIP đã xác minh. Dùng class map và `households.csv`
-   cùng revision Long1 chọn. Kiểm tra ID duy nhất, mỗi hộ chỉ thuộc một vai trò, số ảnh và hộ theo
-   nhóm, số lớp, lớp chung L1/L4-test và số ảnh có cờ `multi_topic`.
-2. Dùng đoạn dưới để xuất bảng nhóm với CSV ở đường dẫn mặc định của repo. Có thể đổi `metadata`
-   sang đường dẫn CSV đã lấy từ ZIP. Cột `multi_topic` đếm ảnh có nhiều lớp ứng viên từ metadata.
+1. Mở `cohort_flow.json` và `duplicate_content.csv` ở [thư mục lượt chạy](https://drive.google.com/drive/folders/1bP0LZ1UxIbSNLWAI_12aV7YZhlEIbbq4).
+   Đối chiếu 5.210 ID ban đầu, 5.171 ảnh đã chạy và 39 ID bị loại. Tách các nhóm giữ một bản
+   cùng hộ cùng nhãn khỏi các nhóm bị loại toàn bộ do xung đột hộ hoặc nhãn.
+2. Dùng các dòng `images` trong `run.json` để đếm ảnh, hộ và lớp còn lại. Kiểm tra danh sách
+   ID bị loại và các nhóm bị ảnh hưởng. Dùng nhóm `L4` trong `groups.csv` để đọc L4-test.
+   [Run SigLIP 2](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj) · [Bảng phân tích](https://drive.google.com/drive/folders/1tPUfzkgFtXPFaSjRFTUcdpYzoyQSabO5).
+
+## Đối chiếu cohort trước xử lý trùng
+
+Dùng `images_v2.csv` từ `vlm-data/dollarstreet/`, cùng class map và `households.csv` theo
+snapshot `c9bdfa100011`. Đoạn dưới kiểm tra ID duy nhất, vai trò hộ, thành phần lớp và cờ
+`multi_topic` trước xử lý trùng. Đổi `metadata` theo vị trí CSV đã tải hoặc mount.
 
 ```bash
 uv run --locked python - <<'PY'
@@ -39,10 +45,10 @@ print('L1/L4-test shared classes:', len({r['class_id'] for r in by_group['L1']} 
 PY
 ```
 
-Draft 2 hiện cho 5.210 ID, 396 hộ, 15 lớp chung ở L1/L4-test và 72 ảnh có cờ `multi_topic` trên
-cả cohort, gồm 3 ở L1 và 10 ở L4-test. Kiểm tra lại các số này khi đầu vào đổi.
+Metadata Draft 2 có 5.210 ID, 396 hộ, 15 lớp chung ở L1/L4-test và 72 ảnh có cờ `multi_topic`
+trước xử lý trùng. Bảng chính của lượt SigLIP 2 lấy số đã ghi trong `groups.csv`.
 
-## Khi nhận run và thư mục phân tích từ Tuấn
+## Phân tích độ nhạy theo lớp
 
 - Dùng `groups.csv`, `exclusions.csv` và `gaps.csv` để ghi ảnh/hộ/lớp còn lại, số bỏ do metadata
   và số bỏ theo người chấm nếu có. Nếu `label_audit.csv` còn trống, gọi biến thể `audited` của code

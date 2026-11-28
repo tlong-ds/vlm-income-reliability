@@ -1,29 +1,24 @@
 # Tuấn · Phân tích error ranking và độ bất định
 
-**Đầu vào** gồm revision cấu hình và ít nhất một run đủ 5.210 ảnh nếu giữ Draft 2. Có thể bắt
-đầu từ bộ test trong khi Long1 chạy GPU. Dùng cùng cấu hình khi bổ sung checkpoint thứ hai.
+**Đầu vào đã có** gồm 5.171 ảnh đã chạy SigLIP 2 và kết quả phân tích CPU trên Drive. Đọc
+`gaps.csv`, `groups.csv` và `fit.json` trong [analysis/](https://drive.google.com/drive/folders/1tPUfzkgFtXPFaSjRFTUcdpYzoyQSabO5).
+Embeddings và `run.json` ở [run SigLIP 2](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj).
 
-## 1. Chuẩn bị trước khi có run
+## 1. Lập bảng chính từ kết quả đã có
 
-```bash
-uv sync --locked
-uv run --locked pytest -q tests/test_analysis.py tests/test_reliability.py
-```
+Dùng accuracy và AUROC_f của MSP ở biến thể `all` để lập bảng L4-test, L1 và chênh lệch
+L1 − L4-test với CI 95%. Trong `groups.csv`, nhóm `L4` là L4-test. Đối chiếu 415 ảnh ở 38 hộ L1
+và 678 ảnh ở 48 hộ L4-test. Báo số đúng, sai và số lượt bootstrap hợp lệ.
 
-Chuẩn bị bảng accuracy và AUROC_f có hàng L4-test, L1 và chênh lệch L1 − L4-test với CI 95%.
-Chốt score chính MSP với nhóm. Chuẩn bị đối chiếu số đúng, sai, số hộ và số lượt bootstrap hợp lệ
-để đánh giá độ ổn định của AUROC_f.
+## 2. Tái lập trên CPU khi cần
 
-## 2. Kiểm tra và chạy phân tích khi có kết quả
-
-Nhận run đầu tiên từ Long1, gồm embeddings và `run.json`. Kiểm tra revision của checkpoint,
-hash class map, số ID, nhãn và hộ. Notebook E1 có thể đã chạy `analyze`. Lệnh dưới tái lập
-trên CPU từ run SigLIP 2 đầu tiên. Chạy từ checkout chứa cùng protocol và đặt `runs_root`
-thành thư mục chứa run đã tải về hoặc đã mount.
+Kiểm tra checkpoint revision, hash class map và 5.171 ID trong `run.json`. Chạy từ checkout
+có protocol khớp `fit.json`, rồi đặt `runs_root` thành thư mục chứa run đã tải hoặc mount.
+Lệnh dưới đọc embeddings đã lưu và tạo lại các bảng, hình và khoảng tin cậy.
 
 ```bash
 runs_root="outputs/e1-runs"
-uv run --locked vlm-probe analyze \
+MPLBACKEND=Agg uv run --locked vlm-probe analyze \
   --run "$runs_root/siglip2_b16__dollarstreet__en3" \
   --protocol protocol/dollarstreet \
   --output outputs/e1-analysis-exploratory-siglip2
@@ -35,7 +30,7 @@ Trước khi phân tích chung, kiểm tra hai run dùng cùng thứ tự ID, cl
 Phân tích dùng L4-dev cho temperature/PID, L4-calib cho ngưỡng, L4-test và L1 cho phép so sánh
 chính. L2–L3 dùng để mô tả. Dùng tag, trạng thái Git và các hash trong `fit.json` để truy vết
 kết quả. CI hiện tại có điều kiện trên score và ngưỡng đã fit. [Bảng đầu ra E1](../README.md#đọc-đầu-ra-của-analyze).
-Gửi thư mục `analyze` chung và đường dẫn tới run gốc cho Hoà và Trang ngay khi có output.
+Khi bàn giao bảng chính, dẫn Hoà và Trang về thư mục phân tích đã dùng.
 
 ## 3. Hoàn thiện bảng và diễn giải
 

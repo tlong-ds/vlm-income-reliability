@@ -1,50 +1,45 @@
 # Workflow E1 cho nhóm
 
-Mục tiêu là hoàn tất E1 trên Dollar Street cho môn CV. Hai checkpoint dự kiến là SigLIP 2 B/16
-và CLIP ViT-L/14. Cả hai chạy zero-shot với trọng số pretrained giữ nguyên. Chạy SigLIP trước
-để có kết quả sớm và dùng cùng cohort, cấu hình đánh giá cho CLIP nếu kịp.
+## Kết quả đã có
 
-## Phân công theo đầu ra
+SigLIP 2 B/16 đã chạy trên Kaggle với Dollar Street v4. Có **5.210 ID đầu vào** và **5.171 ảnh
+được phân tích** sau khi xử lý trùng nội dung. Đã loại 39 ID, trong đó 27 thuộc nhóm trùng có
+xung đột hộ hoặc nhãn. Lượt này là kết quả thăm dò theo Draft 2.
 
-| Người | Việc bắt đầu ngay | Đầu ra người đó chịu trách nhiệm |
-|---|---|---|
-| [Long1](long1.md) | Chốt đầu vào với nhóm và chạy ngay một checkpoint trên toàn bộ E1 | Run GPU tái lập được, cùng embeddings, `run.json` và nhật ký đủ ID. Bổ sung checkpoint thứ hai nếu còn thời gian. |
-| [Hoà](hoa.md) | Kiểm tra cohort, household split, class map và cờ `multi_topic` bằng metadata | **Độ nhạy theo lớp và dữ liệu.** Bảng thành phần dữ liệu và AUROC_f trước/sau lọc, trên lớp chung và sau chuẩn hoá theo lớp. |
-| [Tuấn](tuan.md) | Kiểm thử `analyze` trên CPU và chuẩn bị bảng accuracy/AUROC_f | **Error ranking và độ bất định.** Chạy phân tích chung, bàn giao cả thư mục kết quả và sở hữu bảng accuracy, AUROC_f, số đúng/sai và CI theo hộ. |
-| [Trang](trang.md) | Chuẩn bị code hoặc notebook đọc bảng kết quả và dựng hình | **Threshold transfer.** Truy ngưỡng MSP đã chọn trên L4-calib, đo risk và coverage khi áp dụng sang L1, so sánh tại coverage tương đương và bàn giao bảng, hình, diễn giải. |
+Thư mục dùng chung là `vlm-data/results/e1/c9bdfa100011/kaggle-v4/`. Có thể mở trực tiếp các
+tệp. CLIP ViT-L/14 là checkpoint tiếp theo nếu nhóm còn thời gian.
+[Mở thư mục kết quả](https://drive.google.com/drive/folders/1bP0LZ1UxIbSNLWAI_12aV7YZhlEIbbq4).
 
-[Long2](../../../docs/proposal/long2.md) là pilot concept frequency do Long tự phụ trách. Long
-ưu tiên bàn giao run E1 đầu tiên theo Long1, sau đó có thể bắt đầu pilot trong khi nhóm phân tích E1.
-
-## Các mốc bàn giao
-
-1. **Chốt cấu hình lượt chạy.** Giữ class map Draft 2 và 5.210 ID, vai trò hộ, prompt pool, MSP và
-   mức coverage mục tiêu 80% trên L4-calib. Xác nhận từ metadata chính thức và ghi revision. So
-   sánh chính là L1 với L4-test. ZIP Dollar Street v4 đã có ở [Drive dữ liệu nguồn](https://drive.google.com/drive/folders/10zlDjvcBhFfBERNdStCqwuYlS70zmCRp).
-2. **Có kết quả đầu tiên.** Long1 chạy đủ 5.210 ảnh với SigLIP 2 B/16 rồi gửi run cho Tuấn. Tuấn
-   chia sẻ thư mục `analyze` cho cả nhóm, dùng lại kết quả từ notebook nếu đã chạy đúng revision.
-   Hoà, Tuấn và Trang dựng ba đầu ra trên CPU từ cùng kết quả. Đầu ra nộp tối thiểu là một
-   checkpoint hoàn chỉnh, một bảng chính, một hình risk–coverage và phần giới hạn. CLIP ViT-L/14
-   dùng cùng đầu vào nếu kịp. Với một checkpoint, giới hạn kết luận trong checkpoint đó.
-3. **Rà nhãn bổ sung theo thời gian còn lại.** Bảng chính dùng `all`, tức nhãn từ class map hiện
-   tại. Nếu nhóm còn thời gian, Trang và Hoà có thể chọn trước một mẫu nhỏ theo nhóm/lớp, rà độc
-   lập và báo số ảnh đã xem. Ví dụ, dùng 20 ảnh mỗi nhóm L1 và L4-test để mô tả các dạng lỗi.
-   Giới hạn kết luận rà nhãn trong mẫu đã xem. Rà toàn bộ 1.101 ảnh là phần mở rộng sau lượt nộp.
-4. **Chốt bài nộp.** Mỗi người viết đoạn phương pháp và kết quả cho phần mình phụ trách. Ghép
-   các bảng và hình trong một lượt review chung. Dùng nhãn `exploratory` khi chạy Draft 2. Nếu
-   `label_audit.csv` chỉ có header, cột `audited` trong output phản ánh lọc `multi_topic` theo metadata. Gọi
-   đúng là **lọc theo metadata** trong báo cáo. Để lại continuous income, phân tích trong cùng
-   nước và concept frequency sau khi có bảng chính. Chi tiết phân tích ở [README E1](../README.md).
-
-## File để ở đâu
-
-| Nơi lưu | File và vai trò |
+| Mở ở đâu | Nội dung |
 |---|---|
-| `MyDrive/vlm-data/` | Các bộ dữ liệu nguồn, gồm ZIP Dollar Street v4. |
-| `MyDrive/vlm-runs/e1/audit/<tên-bộ-audit>/` | Ảnh xem trước, CSV bàn giao, hai bản chấm và phiên bản audit đang xử lý. |
-| `MyDrive/vlm-runs/e1/<commit>/<nguồn>/` | Run đã hoàn tất, embeddings và kết quả `analyze`. |
-| [`protocol/`](../../../protocol/README.md) | Quy tắc đánh giá, class map, vai trò hộ và quyết định loại ảnh đã được nhóm duyệt. |
-| [`reports/`](../../../reports/README.md) | Bảng, hình, báo cáo nhỏ và đường dẫn tới run gốc. |
+| [Thư mục lượt chạy](https://drive.google.com/drive/folders/1bP0LZ1UxIbSNLWAI_12aV7YZhlEIbbq4) | `cohort_flow.json` đếm ảnh trước và sau xử lý trùng. `duplicate_content.csv` ghi ID bị loại và lý do. |
+| [analysis/](https://drive.google.com/drive/folders/1tPUfzkgFtXPFaSjRFTUcdpYzoyQSabO5) | `gaps.csv`, `groups.csv`, `exclusions.csv`, `summary.csv`, `fit.json`, báo cáo và hình. |
+| [Run SigLIP 2](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj) | `run.json`, `embeddings.npz`, `predictions.csv`, `metrics.json`. |
+| [Biểu đồ chính](https://drive.google.com/file/d/1G4kh0tQwLisbflFM-PeUuVmdeSM1EMu1/view) | `siglip2_l1_l4_risk_coverage.png` so sánh L1 với L4-test ở biến thể `all` và đánh dấu cùng ngưỡng nguồn. |
 
-Ghi đường dẫn hoặc tên phiên bản vào mỗi lần bàn giao. Chia sẻ ảnh audit trong phạm vi workspace
-của nhóm và chỉ commit CSV quyết định cùng bảng/hình phù hợp với điều khoản dữ liệu.
+## Việc làm ngay
+
+| Người | Việc tiếp theo | Đầu ra cần bàn giao |
+|---|---|---|
+| [Long1](long1.md) | Chốt thông tin lượt SigLIP 2 và xác nhận ID, nguồn dữ liệu, checkpoint | Link run, link bảng chung và thông tin truy vết. Nếu chạy CLIP, dùng đúng 5.171 ID của SigLIP 2. |
+| [Hoà](hoa.md) | Đối chiếu 39 ID bị loại và kiểm tra kết quả trên các lớp chung | Bảng trước/sau xử lý trùng và bảng độ nhạy theo lớp. |
+| [Tuấn](tuan.md) | Đọc bảng accuracy và AUROC_f từ `analysis/`, đối chiếu số hộ và CI | Bảng chênh lệch L1 − L4-test, kèm khoảng tin cậy và kết luận về error ranking. |
+| [Trang](trang.md) | Lấy risk và coverage tại ngưỡng L4-calib, dùng biểu đồ chính | Bảng chuyển ngưỡng, hình và đoạn diễn giải. |
+
+Ba phần phân tích có thể làm song song từ kết quả SigLIP 2. Mỗi người viết phương pháp và kết quả
+cho phần mình phụ trách. Nếu chỉ có một checkpoint, diễn giải trong phạm vi SigLIP 2.
+
+## Khi đưa kết quả vào báo cáo
+
+- Dùng `variant=all` cho bảng chính trên cohort 5.171 ảnh sau xử lý trùng. Với lượt hiện tại,
+  `audited` là biến thể lọc theo metadata. Ghi riêng kết quả rà nhãn thực tế nếu nhóm có thực hiện.
+- Báo chênh lệch L1 − L4-test cùng CI bootstrap theo hộ. Ghi phạm vi quan sát của kết quả và giữ
+  riêng diễn giải về error ranking với thay đổi risk và coverage khi chuyển ngưỡng.
+- Dùng thư mục trên Drive khi bàn giao. Bảng và hình được chọn cho bài nộp có thể đặt trong
+  [reports/](../../../reports/README.md). Dữ liệu nguồn nằm ở
+  [vlm-data/dollarstreet](https://drive.google.com/drive/folders/1f3uUGoA9lsp5UfHXjMXT1qn71OC8ea3q).
+- Nếu rà nhãn bổ sung, Hoà và Trang chọn cùng một mẫu từ các ID đã giữ trước khi xem dự đoán.
+  Ảnh xem trước và bản chấm có thể lưu trong `MyDrive/vlm-runs/e1/audit/`.
+
+[Hướng dẫn kỹ thuật E1](../README.md) ·
+[Long2 · Pilot concept frequency](../../../docs/proposal/long2.md)
