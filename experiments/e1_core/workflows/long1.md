@@ -1,28 +1,23 @@
 # Long1 · Bàn giao lượt chạy E1 Dollar Street
 
-## Lượt SigLIP 2 đã hoàn tất
+## Hai lượt chạy E1 đã hoàn tất
 
-Kaggle phiên bản 4 đã tạo embeddings cho **5.171 ảnh**, sau khi loại 39 ID trùng nội dung trên
-5.210 ID từ class map Draft 2. Phân tích CPU và biểu đồ đã hoàn tất từ cùng embeddings.
-[Mở lượt chạy Kaggle](https://www.kaggle.com/code/ltl1603/dollar-street-e1?scriptVersionId=374948729).
+CLIP ViT-L/14 và SigLIP 2 B/16 đã tạo embeddings trên GPU cho cùng **5.171 ảnh**, sau khi
+loại 39 ID trong bước xử lý trùng nội dung. Kaggle version 3 đã hoàn tất phân tích chung trên CPU
+từ embeddings đã lưu. [Kaggle Output](https://www.kaggle.com/code/ltl1603/dollar-street-e1-clip/output).
 
 Thông tin bàn giao cho Hoà, Tuấn và Trang nằm tại
 [`vlm-data/results/e1/c9bdfa100011/kaggle-v4/`](https://drive.google.com/drive/folders/1bP0LZ1UxIbSNLWAI_12aV7YZhlEIbbq4).
-Các tệp cần gửi gồm `cohort_flow.json`, `duplicate_content.csv`, thư mục
-[run SigLIP 2](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj) và
-[analysis/](https://drive.google.com/drive/folders/1tPUfzkgFtXPFaSjRFTUcdpYzoyQSabO5).
-Dùng `run.json` để đối chiếu checkpoint, revision, SHA-256 và thứ tự ID.
 
-## Nếu chạy thêm CLIP ViT-L/14
+- Mở `cohort_flow.json` và `duplicate_content.csv` ở cấp gốc để đối chiếu số ảnh và lý do loại.
+- Lấy `embeddings.npz`, `run.json`, `predictions.csv` và `metrics.json` từ thư mục của từng
+  checkpoint. [CLIP ViT-L/14](https://drive.google.com/drive/folders/1va3-ZJYRYQftKiR3rsaLAS8uZSjQX0DN) ·
+  [SigLIP 2 B/16](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj).
+- Dùng bảng và hình trong thư mục phân tích chung khi bàn giao. [So sánh hai model](https://drive.google.com/drive/folders/1MQQqB_MkanjtuJjnBevN6MbF-0hmBzMw).
 
-1. Giữ cùng snapshot protocol `c9bdfa100011`, nguồn Dollar Street v4, tập lớp và prompt pool.
-   Dùng `run.json` của SigLIP 2 làm danh sách 5.171 ID theo thứ tự. Giữ quyết định trong
-   `duplicate_content.csv` để hai lượt có cùng cohort.
-2. Chạy `clip_l14` trên GPU và đối chiếu thứ tự ID, class IDs và household trước khi đưa vào
-   `analyze` chung. Khi chạy Matplotlib trong notebook, dùng `MPLBACKEND=Agg` cho tiến trình phân tích.
-3. Bàn giao `embeddings.npz`, `run.json`, `predictions.csv` và `metrics.json` trong
-   `runs/clip_l14__dollarstreet__en3/`. Lưu phân tích hai checkpoint vào thư mục riêng có tên rõ
-   ràng để nhóm vẫn truy được bảng chỉ dùng SigLIP 2.
+Hai `run.json` ghi model ID và revision riêng. Bản Kaggle đã xác minh hai lượt khớp thứ tự
+ID, SHA-256 của ảnh, hộ, nhãn, tập lớp và prompts theo snapshot `c9bdfa100011`.
+Dùng các file này để truy vết khi nhóm trích kết quả hoặc tái lập phân tích.
 
 [Notebook E1](../../../notebooks/e1_colab_kaggle.ipynb) · [Workflow cả nhóm](README.md)
 
@@ -54,5 +49,5 @@ xem trước để audit, tối đa 1.024 px cạnh dài. Inference sẽ đọc 
 | `source.json` | Hash metadata, class map, bảng vai trò hộ và số ảnh theo nhóm. Gửi cùng tên phiên bản bộ audit. |
 
 Bộ audit đầy đủ theo metadata Draft 2 có 415 ảnh L1, 686 ảnh L4-test và `cohort.csv` có 5.210 ID.
-Khi rà nhãn để phân tích lượt SigLIP 2 hiện tại, chọn mẫu từ các ID giữ lại trong `run.json` và
+Khi rà nhãn cho lượt E1 hiện tại, chọn mẫu từ các ID giữ lại trong một trong hai `run.json` và
 dùng cùng danh sách cho hai reviewer.

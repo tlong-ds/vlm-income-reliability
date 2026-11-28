@@ -2,32 +2,32 @@
 
 ## Kết quả đã có
 
-SigLIP 2 B/16 đã chạy trên Kaggle với Dollar Street v4. Có **5.210 ID đầu vào** và **5.171 ảnh
-được phân tích** sau khi xử lý trùng nội dung. Đã loại 39 ID, trong đó 27 thuộc nhóm trùng có
-xung đột hộ hoặc nhãn. Lượt này là kết quả thăm dò theo Draft 2.
+CLIP ViT-L/14 và SigLIP 2 B/16 đã chạy trên cùng **5.171 ảnh Dollar Street v4**. Từ 5.210 ID
+đầu vào, bước xử lý trùng nội dung loại 39 ID, trong đó 27 thuộc nhóm trùng có xung đột hộ hoặc
+nhãn. Đây là kết quả thăm dò theo Draft 2.
 
-Thư mục dùng chung là `vlm-data/results/e1/c9bdfa100011/kaggle-v4/`. Có thể mở trực tiếp các
-tệp. CLIP ViT-L/14 là checkpoint tiếp theo nếu nhóm còn thời gian.
-[Mở thư mục kết quả](https://drive.google.com/drive/folders/1bP0LZ1UxIbSNLWAI_12aV7YZhlEIbbq4).
+Thư mục dùng chung là `vlm-data/results/e1/c9bdfa100011/kaggle-v4/`. Các file trên Drive
+mở trực tiếp. Bản Kaggle version 3 đã hoàn tất và có đủ kết quả của hai model.
+[Kaggle Output](https://www.kaggle.com/code/ltl1603/dollar-street-e1-clip/output).
 
 | Mở ở đâu | Nội dung |
 |---|---|
 | [Thư mục lượt chạy](https://drive.google.com/drive/folders/1bP0LZ1UxIbSNLWAI_12aV7YZhlEIbbq4) | `cohort_flow.json` đếm ảnh trước và sau xử lý trùng. `duplicate_content.csv` ghi ID bị loại và lý do. |
-| [analysis/](https://drive.google.com/drive/folders/1tPUfzkgFtXPFaSjRFTUcdpYzoyQSabO5) | `gaps.csv`, `groups.csv`, `exclusions.csv`, `summary.csv`, `fit.json`, báo cáo và hình. |
-| [Run SigLIP 2](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj) | `run.json`, `embeddings.npz`, `predictions.csv`, `metrics.json`. |
-| [Biểu đồ chính](https://drive.google.com/file/d/1G4kh0tQwLisbflFM-PeUuVmdeSM1EMu1/view) | `siglip2_l1_l4_risk_coverage.png` so sánh L1 với L4-test ở biến thể `all` và đánh dấu cùng ngưỡng nguồn. |
+| [CLIP ViT-L/14](https://drive.google.com/drive/folders/1va3-ZJYRYQftKiR3rsaLAS8uZSjQX0DN) | `runs/clip_l14__dollarstreet__en3/` chứa `run.json`, `embeddings.npz`, `predictions.csv` và `metrics.json` của CLIP. |
+| [SigLIP 2 B/16](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj) | `runs/siglip2_b16__dollarstreet__en3/` chứa bốn file tương ứng của SigLIP 2. |
+| [So sánh hai model](https://drive.google.com/drive/folders/1MQQqB_MkanjtuJjnBevN6MbF-0hmBzMw) | `analysis/paired-clip-siglip2/` chứa `gaps.csv`, `groups.csv`, `exclusions.csv`, `summary.csv`, `fit.json`, `report.md` và `risk_coverage.png`. Dùng cột `run` để chọn model trong bảng. |
 
 ## Việc làm ngay
 
 | Người | Việc tiếp theo | Đầu ra cần bàn giao |
 |---|---|---|
-| [Long1](long1.md) | Chốt thông tin lượt SigLIP 2 và xác nhận ID, nguồn dữ liệu, checkpoint | Link run, link bảng chung và thông tin truy vết. Nếu chạy CLIP, dùng đúng 5.171 ID của SigLIP 2. |
+| [Long1](long1.md) | Bàn giao hai lượt chạy đã khớp ID, nguồn dữ liệu, tập lớp và prompts | Link từng model, link phân tích chung và thông tin truy vết. |
 | [Hoà](hoa.md) | Đối chiếu 39 ID bị loại và kiểm tra kết quả trên các lớp chung | Bảng trước/sau xử lý trùng và bảng độ nhạy theo lớp. |
 | [Tuấn](tuan.md) | Đọc bảng accuracy và AUROC_f từ `analysis/`, đối chiếu số hộ và CI | Bảng chênh lệch L1 − L4-test, kèm khoảng tin cậy và kết luận về error ranking. |
-| [Trang](trang.md) | Lấy risk và coverage tại ngưỡng L4-calib, dùng biểu đồ chính | Bảng chuyển ngưỡng, hình và đoạn diễn giải. |
+| [Trang](trang.md) | Lấy risk và coverage tại ngưỡng L4-calib của từng model | Bảng chuyển ngưỡng, hình và đoạn diễn giải. |
 
-Ba phần phân tích có thể làm song song từ kết quả SigLIP 2. Mỗi người viết phương pháp và kết quả
-cho phần mình phụ trách. Nếu chỉ có một checkpoint, diễn giải trong phạm vi SigLIP 2.
+Hoà, Tuấn và Trang có thể làm song song từ bảng so sánh đã lưu. Mỗi người viết phương pháp và
+kết quả cho phần mình phụ trách.
 
 ## Khi đưa kết quả vào báo cáo
 

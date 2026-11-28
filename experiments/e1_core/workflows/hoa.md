@@ -3,14 +3,16 @@
 **Đầu ra chính** là bảng thành phần dữ liệu và một bảng độ nhạy giải thích kết quả E1 còn giữ đến
 đâu sau lọc theo metadata và giới hạn về lớp chung.
 
-## Việc làm ngay với kết quả SigLIP 2
+## Việc làm ngay với hai lượt chạy
 
 1. Mở `cohort_flow.json` và `duplicate_content.csv` ở [thư mục lượt chạy](https://drive.google.com/drive/folders/1bP0LZ1UxIbSNLWAI_12aV7YZhlEIbbq4).
    Đối chiếu 5.210 ID ban đầu, 5.171 ảnh đã chạy và 39 ID bị loại. Tách các nhóm giữ một bản
    cùng hộ cùng nhãn khỏi các nhóm bị loại toàn bộ do xung đột hộ hoặc nhãn.
-2. Dùng các dòng `images` trong `run.json` để đếm ảnh, hộ và lớp còn lại. Kiểm tra danh sách
-   ID bị loại và các nhóm bị ảnh hưởng. Dùng nhóm `L4` trong `groups.csv` để đọc L4-test.
-   [Run SigLIP 2](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj) · [Bảng phân tích](https://drive.google.com/drive/folders/1tPUfzkgFtXPFaSjRFTUcdpYzoyQSabO5).
+2. Dùng `images` trong `run.json` để đếm ảnh, hộ, lớp và đối chiếu các nhóm bị ảnh hưởng.
+   Hai lượt dùng cùng cohort. [CLIP ViT-L/14](https://drive.google.com/drive/folders/1va3-ZJYRYQftKiR3rsaLAS8uZSjQX0DN) ·
+   [SigLIP 2 B/16](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj).
+3. Dùng `groups.csv`, `exclusions.csv` và `gaps.csv` để đối chiếu số ảnh/hộ và độ nhạy.
+   `L4` trong `groups.csv` là L4-test. [Bảng phân tích hai model](https://drive.google.com/drive/folders/1MQQqB_MkanjtuJjnBevN6MbF-0hmBzMw).
 
 ## Đối chiếu cohort trước xử lý trùng
 
@@ -46,14 +48,15 @@ PY
 ```
 
 Metadata Draft 2 có 5.210 ID, 396 hộ, 15 lớp chung ở L1/L4-test và 72 ảnh có cờ `multi_topic`
-trước xử lý trùng. Bảng chính của lượt SigLIP 2 lấy số đã ghi trong `groups.csv`.
+trước xử lý trùng. Dùng `groups.csv` để lấy số sau xử lý trùng.
 
 ## Phân tích độ nhạy theo lớp
 
 - Dùng `groups.csv`, `exclusions.csv` và `gaps.csv` để ghi ảnh/hộ/lớp còn lại, số bỏ do metadata
   và số bỏ theo người chấm nếu có. Nếu `label_audit.csv` còn trống, gọi biến thể `audited` của code
   là **lọc theo metadata**. Các trường hợp có cả hai cờ chỉ tính một lần trong tổng số ảnh loại.
-- Trong `gaps.csv`, chọn `target=L1`, `score=msp` và `metric=auroc_f`. So `all/pooled` với
+- Trong `gaps.csv`, tách hai checkpoint theo cột `run`. Chọn `target=L1`, `score=msp` và
+  `metric=auroc_f` cho mỗi checkpoint. So `all/pooled` với
   `audited/pooled` để ghi độ nhạy của pipeline sau lọc. Trong cùng biến thể `audited`, so tiếp
   `pooled`, `common_classes` và `class_standardized`, kèm số lớp và `valid_resamples`. Khi quá ít
   hộ hoặc không đủ cả dự đoán đúng và sai trong một lớp, ghi giới hạn ngay trong bảng.

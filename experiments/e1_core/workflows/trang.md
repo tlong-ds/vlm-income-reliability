@@ -4,12 +4,10 @@
 giữ lại (coverage) và tỷ lệ sai trong các dự đoán giữ lại (risk) thay đổi bao nhiêu.
 **Đầu ra** gồm bảng chuyển ngưỡng, hình risk–coverage và đoạn diễn giải. Phần này chạy trên CPU.
 
-## Việc làm ngay với kết quả SigLIP 2
+## Việc làm ngay với kết quả hai model
 
-Mở `fit.json`, `gaps.csv` và `summary.csv` trong [analysis/](https://drive.google.com/drive/folders/1tPUfzkgFtXPFaSjRFTUcdpYzoyQSabO5).
-Dùng [biểu đồ chính L1–L4-test](https://drive.google.com/file/d/1G4kh0tQwLisbflFM-PeUuVmdeSM1EMu1/view)
-cho biến thể `all`. Hai chấm đánh dấu nơi cùng ngưỡng MSP từ L4-calib hoạt động ở mỗi nhóm.
-Mã Matplotlib `plot_e1_siglip2.py` đặt cạnh hình.
+Mở `fit.json`, `gaps.csv` và `summary.csv`. Cột `run` phân biệt các dòng CLIP và SigLIP 2.
+[Bảng phân tích hai model](https://drive.google.com/drive/folders/1MQQqB_MkanjtuJjnBevN6MbF-0hmBzMw).
 
 ## Lập bảng và diễn giải
 
@@ -22,9 +20,11 @@ Mã Matplotlib `plot_e1_siglip2.py` đặt cạnh hình.
 2. Dùng các cặp `coverage_at_<c>` và `risk_at_<c>` trong `summary.csv` cho L4 và L1 để so sánh
    tại các mốc 0,5, 0,7 và 0,9. Hiển thị coverage thực đạt ở từng nhóm vì các điểm có thể lệch
    nhẹ do cỡ mẫu hoặc đồng hạng. Đối chiếu với bảng accuracy và AUROC_f của Tuấn khi diễn giải.
-3. Dùng `siglip2_l1_l4_risk_coverage.png` để minh hoạ bảng chính. Hình `risk_coverage.png` có
-   sẵn từ `analyze` dùng biến thể lọc, nên ghi rõ cohort trong chú thích nếu đưa vào phân tích
-   độ nhạy. Dùng `plot_e1_siglip2.py --help` để biết cách dựng lại hình chính từ embeddings và fit.
+3. Dùng `risk_coverage.png` của hai model để minh hoạ biến thể lọc metadata và ghi rõ cohort
+   trong chú thích. Giữ dẫn chiếu bảng chính theo `variant=all`. Nếu cần mẫu hình có đánh dấu
+   ngưỡng L1/L4-test cho biến thể `all`, xem hình và script Matplotlib từ lượt SigLIP 2.
+   [Biểu đồ hai model](https://drive.google.com/file/d/1mL-oyoud8ANcEnKXmgtsgr2M9UMkpr3l/view) ·
+   [Hình và script SigLIP 2](https://drive.google.com/drive/folders/1tPUfzkgFtXPFaSjRFTUcdpYzoyQSabO5).
 4. Bàn giao code dựng bảng/hình, bảng chuyển ngưỡng và đoạn kết luận có cỡ chênh lệch và CI.
    Các phép đo ở cùng ngưỡng cho biết điều gì xảy ra khi triển khai ngưỡng nguồn. Đọc risk ở
    coverage tương đương cùng accuracy và AUROC_f để đánh giá các nguyên nhân khả dĩ.
