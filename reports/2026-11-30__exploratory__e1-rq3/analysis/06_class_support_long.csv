@@ -1,0 +1,69 @@
+run,variant,class,images_L1,correct_L1,wrong_L1,households_L1,households_with_wrong_L1,images_L4test,correct_L4test,wrong_L4test,households_L4test,households_with_wrong_L4test,common,class_control_ok,reason_excluded
+CLIP ViT-L/14,all,cooking_pot,38,38,0,38,0,45,35,10,45,10,True,False,below 2: wrong_L1 0
+CLIP ViT-L/14,all,stove,35,12,23,35,23,45,45,0,45,0,True,False,below 2: wrong_L4test 0
+CLIP ViT-L/14,all,toothbrush,36,25,11,36,11,41,37,4,41,4,True,True,
+CLIP ViT-L/14,all,front_door,38,32,6,38,6,48,48,0,48,0,True,False,below 2: wrong_L4test 0
+CLIP ViT-L/14,all,hand_soap,31,23,8,29,7,46,42,4,45,4,True,True,
+CLIP ViT-L/14,all,spices,28,5,23,27,22,47,39,8,47,8,True,True,
+CLIP ViT-L/14,all,toothpaste_toothpowder,19,11,8,19,8,38,31,7,38,7,True,True,
+CLIP ViT-L/14,all,hairbrush_comb,29,29,0,29,0,43,43,0,43,0,True,False,"below 2: wrong_L1 0, wrong_L4test 0"
+CLIP ViT-L/14,all,light_fixture,56,4,52,35,34,93,87,6,46,6,True,True,
+CLIP ViT-L/14,all,plate_of_food,18,2,16,18,16,38,37,1,38,1,True,False,below 2: wrong_L4test 1
+CLIP ViT-L/14,all,light_switch,13,3,10,13,10,45,44,1,45,1,True,False,below 2: wrong_L4test 1
+CLIP ViT-L/14,all,medicine,18,16,2,18,2,43,41,2,43,2,True,True,
+CLIP ViT-L/14,all,toy,19,10,9,17,9,34,30,4,29,4,True,True,
+CLIP ViT-L/14,all,cleaning_equipment,29,18,11,29,11,22,18,4,22,4,True,True,
+CLIP ViT-L/14,all,bicycle,8,8,0,8,0,21,19,2,21,2,True,False,below 2: wrong_L1 0
+CLIP ViT-L/14,all,car,0,0,0,0,0,29,29,0,29,0,False,False,missing from L1
+CLIP ViT-L/14,all,boat,0,0,0,0,0,0,0,0,0,0,False,False,missing from L1
+CLIP ViT-L/14,audited,cooking_pot,38,38,0,38,0,45,35,10,45,10,True,False,below 2: wrong_L1 0
+CLIP ViT-L/14,audited,stove,35,12,23,35,23,45,45,0,45,0,True,False,below 2: wrong_L4test 0
+CLIP ViT-L/14,audited,toothbrush,35,25,10,35,10,36,33,3,36,3,True,True,
+CLIP ViT-L/14,audited,front_door,38,32,6,38,6,48,48,0,48,0,True,False,below 2: wrong_L4test 0
+CLIP ViT-L/14,audited,hand_soap,31,23,8,29,7,45,41,4,44,4,True,True,
+CLIP ViT-L/14,audited,spices,28,5,23,27,22,47,39,8,47,8,True,True,
+CLIP ViT-L/14,audited,toothpaste_toothpowder,18,11,7,18,7,35,30,5,35,5,True,True,
+CLIP ViT-L/14,audited,hairbrush_comb,29,29,0,29,0,43,43,0,43,0,True,False,"below 2: wrong_L1 0, wrong_L4test 0"
+CLIP ViT-L/14,audited,light_fixture,56,4,52,35,34,93,87,6,46,6,True,True,
+CLIP ViT-L/14,audited,plate_of_food,18,2,16,18,16,38,37,1,38,1,True,False,below 2: wrong_L4test 1
+CLIP ViT-L/14,audited,light_switch,13,3,10,13,10,45,44,1,45,1,True,False,below 2: wrong_L4test 1
+CLIP ViT-L/14,audited,medicine,17,15,2,17,2,43,41,2,43,2,True,True,
+CLIP ViT-L/14,audited,toy,19,10,9,17,9,33,30,3,28,3,True,True,
+CLIP ViT-L/14,audited,cleaning_equipment,29,18,11,29,11,22,18,4,22,4,True,True,
+CLIP ViT-L/14,audited,bicycle,8,8,0,8,0,21,19,2,21,2,True,False,below 2: wrong_L1 0
+CLIP ViT-L/14,audited,car,0,0,0,0,0,29,29,0,29,0,False,False,missing from L1
+CLIP ViT-L/14,audited,boat,0,0,0,0,0,0,0,0,0,0,False,False,missing from L1
+SigLIP 2 B/16,all,cooking_pot,38,38,0,38,0,45,41,4,45,4,True,False,below 2: wrong_L1 0
+SigLIP 2 B/16,all,stove,35,16,19,35,19,45,45,0,45,0,True,False,below 2: wrong_L4test 0
+SigLIP 2 B/16,all,toothbrush,36,24,12,36,12,41,34,7,41,7,True,True,
+SigLIP 2 B/16,all,front_door,38,28,10,38,10,48,47,1,48,1,True,False,below 2: wrong_L4test 1
+SigLIP 2 B/16,all,hand_soap,31,16,15,29,15,46,43,3,45,3,True,True,
+SigLIP 2 B/16,all,spices,28,3,25,27,24,47,40,7,47,7,True,True,
+SigLIP 2 B/16,all,toothpaste_toothpowder,19,15,4,19,4,38,34,4,38,4,True,True,
+SigLIP 2 B/16,all,hairbrush_comb,29,28,1,29,1,43,41,2,43,2,True,False,below 2: wrong_L1 1
+SigLIP 2 B/16,all,light_fixture,56,13,43,35,31,93,83,10,46,10,True,True,
+SigLIP 2 B/16,all,plate_of_food,18,6,12,18,12,38,37,1,38,1,True,False,below 2: wrong_L4test 1
+SigLIP 2 B/16,all,light_switch,13,4,9,13,9,45,45,0,45,0,True,False,below 2: wrong_L4test 0
+SigLIP 2 B/16,all,medicine,18,9,9,18,9,43,35,8,43,8,True,True,
+SigLIP 2 B/16,all,toy,19,14,5,17,5,34,30,4,29,4,True,True,
+SigLIP 2 B/16,all,cleaning_equipment,29,8,21,29,21,22,21,1,22,1,True,False,below 2: wrong_L4test 1
+SigLIP 2 B/16,all,bicycle,8,8,0,8,0,21,19,2,21,2,True,False,below 2: wrong_L1 0
+SigLIP 2 B/16,all,car,0,0,0,0,0,29,29,0,29,0,False,False,missing from L1
+SigLIP 2 B/16,all,boat,0,0,0,0,0,0,0,0,0,0,False,False,missing from L1
+SigLIP 2 B/16,audited,cooking_pot,38,38,0,38,0,45,41,4,45,4,True,False,below 2: wrong_L1 0
+SigLIP 2 B/16,audited,stove,35,16,19,35,19,45,45,0,45,0,True,False,below 2: wrong_L4test 0
+SigLIP 2 B/16,audited,toothbrush,35,24,11,35,11,36,32,4,36,4,True,True,
+SigLIP 2 B/16,audited,front_door,38,28,10,38,10,48,47,1,48,1,True,False,below 2: wrong_L4test 1
+SigLIP 2 B/16,audited,hand_soap,31,16,15,29,15,45,42,3,44,3,True,True,
+SigLIP 2 B/16,audited,spices,28,3,25,27,24,47,40,7,47,7,True,True,
+SigLIP 2 B/16,audited,toothpaste_toothpowder,18,15,3,18,3,35,32,3,35,3,True,True,
+SigLIP 2 B/16,audited,hairbrush_comb,29,28,1,29,1,43,41,2,43,2,True,False,below 2: wrong_L1 1
+SigLIP 2 B/16,audited,light_fixture,56,13,43,35,31,93,83,10,46,10,True,True,
+SigLIP 2 B/16,audited,plate_of_food,18,6,12,18,12,38,37,1,38,1,True,False,below 2: wrong_L4test 1
+SigLIP 2 B/16,audited,light_switch,13,4,9,13,9,45,45,0,45,0,True,False,below 2: wrong_L4test 0
+SigLIP 2 B/16,audited,medicine,17,9,8,17,8,43,35,8,43,8,True,True,
+SigLIP 2 B/16,audited,toy,19,14,5,17,5,33,30,3,28,3,True,True,
+SigLIP 2 B/16,audited,cleaning_equipment,29,8,21,29,21,22,21,1,22,1,True,False,below 2: wrong_L4test 1
+SigLIP 2 B/16,audited,bicycle,8,8,0,8,0,21,19,2,21,2,True,False,below 2: wrong_L1 0
+SigLIP 2 B/16,audited,car,0,0,0,0,0,29,29,0,29,0,False,False,missing from L1
+SigLIP 2 B/16,audited,boat,0,0,0,0,0,0,0,0,0,0,False,False,missing from L1

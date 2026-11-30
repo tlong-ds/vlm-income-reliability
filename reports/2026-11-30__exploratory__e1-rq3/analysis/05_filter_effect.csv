@@ -1,0 +1,3 @@
+run,L1_all,L1_audited,L4test_all,L4test_audited,gap_all,gap_audited,gap_common,gap_class_std,d_L1_filter,d_L4test_filter,d_gap_filter,d_gap_common_vs_pooled
+CLIP ViT-L/14,0.8249,0.8266,0.9398,0.949,-0.1149,-0.1224,-0.1202,-0.1457,0.0017,0.0092,-0.0076,0.0023
+SigLIP 2 B/16,0.7906,0.7892,0.9152,0.9348,-0.1246,-0.1456,-0.1425,-0.2351,-0.0015,0.0195,-0.021,0.0031

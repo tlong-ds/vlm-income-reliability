@@ -1,0 +1,15 @@
+metric,value
+initial_ids_selected,5210
+households,396
+multi_topic_images_pre_dedup,72
+shared_classes_L1_L4_test_pre_dedup,15
+retained_images,5171
+excluded_ids,39
+duplicate_ids_removed_same_household_label,12
+duplicate_groups,12
+conflicting_ids_removed,27
+conflicting_sha256_groups,13
+households_with_conflicts,13
+conflicting_label_pairs,"cooking_pot / stove (1), hairbrush_comb / toothbrush (2), hand_soap / toothbrush (1), hand_soap / toothpaste_toothpowder (2), toothbrush / toothpaste_toothpowder (7)"
+multi_topic_images_among_excluded_ids,1
+multi_topic_images_retained,71

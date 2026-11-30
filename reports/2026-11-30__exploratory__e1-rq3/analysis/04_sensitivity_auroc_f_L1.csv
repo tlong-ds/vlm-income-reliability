@@ -1,0 +1,9 @@
+run,target,source,variant,analysis,target_value,source_value,delta,ci_low,ci_high,ci_width,ci_excludes_0,classes,valid_resamples
+CLIP ViT-L/14,L1,L4,all,pooled,0.8249,0.9398,-0.1149,-0.1611,-0.0732,0.0879,True,,2000
+CLIP ViT-L/14,L1,L4,audited,pooled,0.8266,0.949,-0.1224,-0.1692,-0.0793,0.0899,True,,2000
+CLIP ViT-L/14,L1,L4,audited,common_classes,0.8266,0.9467,-0.1202,-0.1671,-0.077,0.0901,True,15.0,2000
+CLIP ViT-L/14,L1,L4,audited,class_standardized,0.7964,0.9421,-0.1457,-0.2696,-0.0546,0.215,True,8.0,2000
+SigLIP 2 B/16,L1,L4,all,pooled,0.7906,0.9152,-0.1246,-0.1731,-0.0714,0.1017,True,,2000
+SigLIP 2 B/16,L1,L4,audited,pooled,0.7892,0.9348,-0.1456,-0.1923,-0.0975,0.0948,True,,2000
+SigLIP 2 B/16,L1,L4,audited,common_classes,0.7892,0.9316,-0.1425,-0.1893,-0.0942,0.0951,True,15.0,2000
+SigLIP 2 B/16,L1,L4,audited,class_standardized,0.6857,0.9207,-0.2351,-0.3556,-0.1299,0.2258,True,7.0,2000

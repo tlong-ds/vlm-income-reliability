@@ -1,0 +1,7 @@
+group,images_pre,households_pre,multi_pre,removed_total,removed_duplicate,removed_conflict,images_post,multi_post,households_post,classes_post
+L1,415,38,3,0,0,0,415,3,38,15
+L2,1221,99,15,7,4,3,1214,14,99,17
+L3,1513,114,27,15,3,12,1498,27,114,17
+dev,677,49,6,4,2,2,673,6,49,17
+calib,698,48,11,5,1,4,693,11,48,16
+L4-test,686,48,10,8,2,6,678,10,48,16

@@ -1,0 +1,17 @@
+run,variant,group,recomputed,gaps_csv,abs_diff
+CLIP ViT-L/14,all,L1,0.8249,0.8249,0.0
+CLIP ViT-L/14,all,L2,0.8253,0.8253,0.0
+CLIP ViT-L/14,all,L3,0.89,0.8899,0.0
+CLIP ViT-L/14,all,L4-test,0.9398,0.9398,0.0
+CLIP ViT-L/14,audited,L1,0.8266,0.8266,0.0
+CLIP ViT-L/14,audited,L2,0.8267,0.8267,0.0
+CLIP ViT-L/14,audited,L3,0.8964,0.8964,0.0
+CLIP ViT-L/14,audited,L4-test,0.949,0.949,0.0
+SigLIP 2 B/16,all,L1,0.7902,0.7906,0.00045
+SigLIP 2 B/16,all,L2,0.8326,0.8287,0.00383
+SigLIP 2 B/16,all,L3,0.8912,0.8897,0.00148
+SigLIP 2 B/16,all,L4-test,0.9182,0.9152,0.00294
+SigLIP 2 B/16,audited,L1,0.7887,0.7892,0.0005
+SigLIP 2 B/16,audited,L2,0.8346,0.8311,0.00359
+SigLIP 2 B/16,audited,L3,0.8963,0.8946,0.00175
+SigLIP 2 B/16,audited,L4-test,0.9386,0.9348,0.00386
