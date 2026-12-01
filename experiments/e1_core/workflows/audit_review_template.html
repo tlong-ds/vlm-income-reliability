@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rà nhãn E1</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #deded8;
+  --accent: #2f5fd0; --ok: #2e7d32; --bad: #c62828; --warn: #b26a00; --multi: #6a3fb5; --gray: #5f6368;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #20201e; --text: #ecece8; --muted: #a3a39c; --line: #3a3a36;
+    --accent: #7aa2ff; --ok: #66bb6a; --bad: #ef5350; --warn: #ffb74d; --multi: #b39ddb; --gray: #9aa0a6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
+header h1 { font-size: 16px; margin: 0 8px 0 0; }
+.bar { flex: 1 1 200px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 120px; }
+.bar > div { height: 100%; background: var(--accent); width: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; padding: 16px; max-width: 1500px; margin: 0 auto; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: center; justify-content: center; min-height: 60vh; overflow: auto; }
+.stage img { max-width: 100%; max-height: 78vh; object-fit: contain; display: block; }
+.stage.zoom img { max-width: none; max-height: none; }
+.stage .missing { color: var(--muted); padding: 40px; text-align: center; }
+aside { display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.label { font-size: 24px; font-weight: 650; line-height: 1.2; }
+.muted { color: var(--muted); font-size: 13px; }
+.flags { display: grid; gap: 6px; }
+.flags button { display: flex; gap: 10px; align-items: center; text-align: left; padding: 8px 10px; }
+.flags kbd { min-width: 22px; text-align: center; }
+.flags button.on { outline: 2px solid currentColor; outline-offset: -2px; font-weight: 650; }
+.f-ok { color: var(--ok); } .f-mismatch { color: var(--bad); } .f-ambiguous { color: var(--warn); }
+.f-multi_topic { color: var(--multi); } .f-unreadable { color: var(--gray); }
+kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: var(--bg); color: var(--text); }
+textarea { width: 100%; min-height: 56px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px; resize: vertical; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.keys { font-size: 13px; color: var(--muted); display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+td, th { border-top: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+.start { max-width: 760px; margin: 40px auto; padding: 0 16px; }
+.start input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); width: 260px; }
+.toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: .92; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="start" class="start">
+  <h1>Rà nhãn E1 · Dollar Street</h1>
+  <p class="muted">Gói <b id="packName"></b> · <span id="packCount"></span> ảnh. Không hiển thị nhóm thu nhập hay dự đoán của model.
+    Mỗi người chấm độc lập, không trao đổi kết quả trước khi gộp.</p>
+  <p><label>Tên người chấm: <input id="reviewer" placeholder="ví dụ: Trang" autocomplete="off"></label>
+    <button class="primary" id="go">Bắt đầu / tiếp tục</button></p>
+  <p class="muted">Tiến độ tự lưu trong trình duyệt này theo tên người chấm. Bấm <b>Xuất CSV</b> thường xuyên để có bản sao.
+    Muốn tiếp tục trên máy khác, mở trang rồi dùng <b>Nhập CSV</b>.</p>
+  <div class="card" id="rubric"></div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <h1>Rà nhãn E1</h1>
+    <span id="who" class="muted"></span>
+    <span id="pos"></span>
+    <div class="bar"><div id="barFill"></div></div>
+    <span id="done" class="muted"></span>
+    <button id="export" class="primary" title="Ctrl/Cmd + S">Xuất CSV</button>
+    <label class="muted"><input type="file" id="import" accept=".csv" class="hidden"><button id="importBtn">Nhập CSV</button></label>
+  </header>
+  <main>
+    <div class="stage" id="stage"></div>
+    <aside>
+      <div class="card">
+        <div class="muted">Nhãn ứng viên</div>
+        <div class="label" id="cand"></div>
+        <div class="muted" style="margin-top:6px">Topic gốc: <span id="topics"></span></div>
+        <div class="muted">ID: <span id="imgid"></span></div>
+      </div>
+      <div class="card flags" id="flags"></div>
+      <div class="card">
+        <div class="muted">Ghi chú <kbd>N</kbd> (Enter để lưu, Esc để thoát)</div>
+        <textarea id="note"></textarea>
+      </div>
+      <div class="card nav">
+        <button id="prev">← Trước</button><button id="next">Sau →</button>
+        <button id="nextOpen">Ảnh chưa chấm <kbd>U</kbd></button>
+        <button id="zoom">Phóng <kbd>Z</kbd></button>
+      </div>
+      <div class="card keys">
+        <kbd>1–5</kbd><span>chọn cờ và sang ảnh kế</span>
+        <kbd>← →</kbd><span>ảnh trước / sau</span>
+        <kbd>U</kbd><span>tới ảnh chưa chấm kế tiếp</span>
+        <kbd>N</kbd><span>viết ghi chú</span>
+        <kbd>Z</kbd><span>xem kích thước thật</span>
+        <kbd>⌘/Ctrl S</kbd><span>xuất CSV</span>
+      </div>
+      <details class="card"><summary>Rubric</summary><div id="rubric2"></div></details>
+    </aside>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PACK = /*__PACK__*/null;
+const FLAGS = [
+  ["ok", "ok", "Nhãn ứng viên mô tả hợp lý đối tượng chính nhìn thấy. Vật phụ trong nền vẫn có thể là ok."],
+  ["mismatch", "mismatch", "Đối tượng chính nhìn rõ và nhãn ứng viên sai."],
+  ["ambiguous", "ambiguous", "Ảnh hoặc định nghĩa lớp khiến đánh giá nhãn thiếu chắc chắn."],
+  ["multi_topic", "multi_topic", "Nhiều đối tượng chính thuộc các lớp ứng viên khác nhau, dùng một nhãn trở nên mơ hồ."],
+  ["unreadable", "unreadable", "Ảnh thiếu, hỏng hoặc không thể quan sát để chấm. Nếu preview thiếu chi tiết, ghi note để xem ảnh gốc."],
+];
+const $ = (id) => document.getElementById(id);
+const Q = PACK.queue;
+let reviewer = "", state = {}, i = 0;
+
+const rubricHtml = "<table><tr><th>Phím</th><th>Cờ</th><th>Dùng khi</th></tr>" +
+  FLAGS.map((f, k) => `<tr><td><kbd>${k + 1}</kbd></td><td class="f-${f[0]}"><b>${f[1]}</b></td><td>${f[2]}</td></tr>`).join("") + "</table>";
+$("rubric").innerHTML = rubricHtml; $("rubric2").innerHTML = rubricHtml;
+$("packName").textContent = PACK.name; $("packCount").textContent = Q.length.toLocaleString("vi-VN");
+
+function storeKey() { return `e1audit:${PACK.fingerprint}:${reviewer.toLowerCase()}`; }
+function save() { try { localStorage.setItem(storeKey(), JSON.stringify({ state, i })); } catch (e) {} }
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(storeKey()) || "null"); if (s) { state = s.state || {}; i = s.i || 0; } } catch (e) {}
+}
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); }
+function doneCount() { return Q.reduce((n, r) => n + (state[r.id] && state[r.id].flag ? 1 : 0), 0); }
+
+function render() {
+  const r = Q[i], s = state[r.id] || {};
+  $("pos").textContent = `${i + 1} / ${Q.length}`;
+  const d = doneCount();
+  $("done").textContent = `đã chấm ${d} · còn ${Q.length - d}`;
+  $("barFill").style.width = `${(100 * d / Q.length).toFixed(1)}%`;
+  $("cand").textContent = r.candidate_labels;
+  $("topics").textContent = r.topics;
+  $("imgid").textContent = r.id;
+  $("stage").innerHTML = r.image
+    ? `<img src="${r.image}" alt="${r.id}" title="Bấm để mở ảnh trong tab mới">`
+    : `<div class="missing">Không có ảnh xem trước cho ID này.<br>Chọn <b>unreadable</b> hoặc ghi note để xem ảnh gốc.</div>`;
+  const img = $("stage").querySelector("img");
+  if (img) img.onclick = () => window.open(r.image, "_blank");
+  $("flags").innerHTML = FLAGS.map((f, k) =>
+    `<button class="f-${f[0]}${s.flag === f[0] ? " on" : ""}" data-flag="${f[0]}"><kbd>${k + 1}</kbd><span>${f[1]}</span></button>`).join("");
+  $("flags").querySelectorAll("button").forEach(b => b.onclick = () => setFlag(b.dataset.flag));
+  $("note").value = s.note || "";
+  // preload next image
+  if (Q[i + 1] && Q[i + 1].image) { const p = new Image(); p.src = Q[i + 1].image; }
+}
+function go(k) { i = Math.max(0, Math.min(Q.length - 1, k)); save(); render(); }
+function setFlag(flag) {
+  const r = Q[i]; state[r.id] = Object.assign(state[r.id] || {}, { flag }); save();
+  if (doneCount() === Q.length) { render(); toast("Đã chấm đủ. Bấm Xuất CSV."); return; }
+  go(i + 1 < Q.length ? i + 1 : i);
+}
+function nextOpen() {
+  for (let k = 1; k <= Q.length; k++) { const j = (i + k) % Q.length; if (!(state[Q[j].id] && state[Q[j].id].flag)) return go(j); }
+  toast("Không còn ảnh chưa chấm.");
+}
+function csvCell(v) { v = String(v ?? ""); return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }
+function exportCsv() {
+  const lines = ["id,flag,note"].concat(Q.map(r => { const s = state[r.id] || {}; return [r.id, s.flag || "", s.note || ""].map(csvCell).join(","); }));
+  const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `review_${reviewer.replace(/[^\p{L}\p{N}_-]+/gu, "_")}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  const d = doneCount();
+  toast(d === Q.length ? "Đã xuất bản đầy đủ." : `Đã xuất bản tạm (${d}/${Q.length}).`);
+}
+function parseCsv(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let k = 0; k < text.length; k++) {
+    const c = text[k];
+    if (q) { if (c === '"') { if (text[k + 1] === '"') { cell += '"'; k++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[k + 1] === "\n") k++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function importCsv(file) {
+  file.text().then(text => {
+    const rows = parseCsv(text.replace(/^﻿/, "")); const head = rows.shift() || [];
+    const ci = { id: head.indexOf("id"), flag: head.indexOf("flag"), note: head.indexOf("note") };
+    if (ci.id < 0 || ci.flag < 0) return toast("CSV cần cột id và flag.");
+    const ids = new Set(Q.map(r => r.id)), valid = new Set(FLAGS.map(f => f[0])); let n = 0, bad = 0;
+    rows.forEach(r => {
+      const id = r[ci.id], flag = (r[ci.flag] || "").trim(), note = ci.note >= 0 ? r[ci.note] || "" : "";
+      if (!ids.has(id)) { if (id) bad++; return; }
+      if (flag && !valid.has(flag)) { bad++; return; }
+      if (flag || note) { state[id] = { flag, note }; n++; }
+    });
+    save(); render(); toast(`Đã nhập ${n} dòng${bad ? `, bỏ qua ${bad} dòng không hợp lệ` : ""}.`);
+  });
+}
+
+$("go").onclick = () => {
+  reviewer = $("reviewer").value.trim();
+  if (!reviewer) { $("reviewer").focus(); return; }
+  load(); $("who").textContent = reviewer; $("start").classList.add("hidden"); $("app").classList.remove("hidden"); render();
+};
+$("reviewer").addEventListener("keydown", e => { if (e.key === "Enter") $("go").click(); });
+$("prev").onclick = () => go(i - 1); $("next").onclick = () => go(i + 1);
+$("nextOpen").onclick = nextOpen; $("zoom").onclick = () => $("stage").classList.toggle("zoom");
+$("export").onclick = exportCsv;
+$("importBtn").onclick = (e) => { e.preventDefault(); $("import").click(); };
+$("import").onchange = (e) => { if (e.target.files[0]) importCsv(e.target.files[0]); e.target.value = ""; };
+$("note").addEventListener("input", () => { const r = Q[i]; state[r.id] = Object.assign(state[r.id] || {}, { note: $("note").value }); save(); });
+$("note").addEventListener("keydown", e => { if ((e.key === "Enter" && !e.shiftKey) || e.key === "Escape") { e.preventDefault(); $("note").blur(); } });
+document.addEventListener("keydown", e => {
+  if ($("app").classList.contains("hidden")) return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") { e.preventDefault(); exportCsv(); return; }
+  if (document.activeElement === $("note") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k >= "1" && k <= "5") { setFlag(FLAGS[+k - 1][0]); }
+  else if (k === "ArrowRight") go(i + 1);
+  else if (k === "ArrowLeft") go(i - 1);
+  else if (k === "u" || k === "U") nextOpen();
+  else if (k === "z" || k === "Z") $("stage").classList.toggle("zoom");
+  else if (k === "n" || k === "N") { e.preventDefault(); $("note").focus(); }
+  else return;
+  e.preventDefault();
+});
+window.addEventListener("beforeunload", save);
+</script>
+</body>
+</html>
