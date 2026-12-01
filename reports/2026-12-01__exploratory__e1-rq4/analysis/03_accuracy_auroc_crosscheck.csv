@@ -1,0 +1,5 @@
+model,run,metric,l4test,l1,delta_l1_minus_l4test,ci_low,ci_high,valid_resamples
+CLIP ViT-L/14,clip_l14__dollarstreet__en3,accuracy,0.92182891,0.56867470,-0.35315421,-0.40190881,-0.30335151,2000
+CLIP ViT-L/14,clip_l14__dollarstreet__en3,auroc_f,0.93977358,0.82489821,-0.11487537,-0.16106777,-0.07317128,2000
+SigLIP 2 B/16,siglip2_b16__dollarstreet__en3,accuracy,0.92035398,0.55421687,-0.36613711,-0.41460475,-0.31631708,2000
+SigLIP 2 B/16,siglip2_b16__dollarstreet__en3,auroc_f,0.91524217,0.79064630,-0.12459587,-0.17305586,-0.07137995,2000
