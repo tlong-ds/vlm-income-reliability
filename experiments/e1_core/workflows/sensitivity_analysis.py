@@ -44,6 +44,7 @@ def auroc(pos_score, neg_score):
 
 
 groups=pd.read_csv(W / 'groups.csv'); gaps=pd.read_csv(W / 'gaps.csv'); excl=pd.read_csv(W / 'exclusions.csv')
+fit=json.load(open(W / 'fit.json'))   # temperature T fitted on L4-dev, per run and variant
 dup=pd.read_csv(W / 'duplicate_content.csv'); meta=pd.read_csv(W / 'images_v2.csv')
 cm=pd.read_csv(W / 'protocol' / 'dollarstreet' / 'class_map.csv'); h=households()
 cf=json.load(open(f'{W}/cohort_flow.json')); MIN=2     # protocol.json: class_control.min_per_outcome
@@ -153,13 +154,14 @@ for run in RUNS:                      # số lớp của class_standardized ph�
     cm_=int(au[(au.run==SHORT[run])].common.sum()); refc=int(gaps[(gaps.run==run)&(gaps.analysis=='common_classes')].classes.dropna().iloc[0])
     assert n==ref and cm_==refc,(run,n,ref,cm_,refc); print(SHORT[run],'common',cm_,'class_standardized',n,'-> khớp gaps.csv')
 
-# ---- E. Tái tạo AUROC_f từ embeddings (ensemble, MSP) để kiểm tra ----
+# ---- E. Tái tạo AUROC_f từ embeddings (ensemble, MSP = softmax(logits / T)) để kiểm tra ----
 chk=[]
 for run in RUNS:
     d,im,p,pr=load(run); c=im.correct.values.astype(bool)
     I=p['image'].astype(np.float64); T=p['text'].astype(np.float64).mean(0); T/=np.linalg.norm(T,axis=1,keepdims=True)
-    z=d['model']['logit_scale']*(I@T.T); z-=z.max(1,keepdims=True); pp=np.exp(z); pp/=pp.sum(1,keepdims=True); msp=pp.max(1)
+    z0=d['model']['logit_scale']*(I@T.T)   # logit_bias is constant across classes, so softmax ignores it
     for var,mask in [('all',np.ones(len(im),bool)),('audited',(im.multi_topic==0).values)]:
+        z=z0/fit['runs'][run]['variants'][var]['temperature']; z=z-z.max(1,keepdims=True); pp=np.exp(z); pp/=pp.sum(1,keepdims=True); msp=pp.max(1)
         for g in ['L1','L2','L3','L4-test']:
             s=(im.grp==g).values&mask; val=auroc(msp[s&c],msp[s&~c])
             col='source_value' if g=='L4-test' else 'target_value'; tg='L1' if g=='L4-test' else g

@@ -21,6 +21,7 @@ def test_sensitivity_workflow_outputs_are_reproducible(tmp_path):
         ROOT / "groups.csv",
         ROOT / "gaps.csv",
         ROOT / "exclusions.csv",
+        ROOT / "fit.json",
         ROOT / "duplicate_content.csv",
         ROOT / "cohort_flow.json",
         ROOT / "images_v2.csv",

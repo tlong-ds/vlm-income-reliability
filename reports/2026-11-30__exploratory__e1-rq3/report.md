@@ -32,7 +32,7 @@ Các kết quả chính như sau: Thứ nhất, bước lọc metadata chỉ lo�
 5. **Lỗi ở L1 tập trung vào vài lớp.** Bốn lớp nhiều lỗi nhất (`light_fixture`, `spices`, `stove`, `plate_of_food` với CLIP) chiếm 64% lỗi ở L1. Đây là hướng cần kiểm định thêm.
 6. **Với target L2 và L3, khoảng cách nhỏ dần**, rõ nhất ở SigLIP. Kết luận cho SigLIP ở L3 phụ thuộc vào bước lọc, vì khoảng tin cậy chứa 0 ở biến thể chưa lọc.
 
-**Giới hạn chính.** Chưa có rà soát nhãn bởi người, kết quả mang tính thăm dò, và tính lại AUROC_f của SigLIP từ embeddings lệch nhẹ (tối đa 0,004) so với `gaps.csv`.
+**Giới hạn chính.** Chưa có rà soát nhãn bởi người và kết quả mang tính thăm dò. AUROC_f tính lại từ embeddings khớp `gaps.csv` ở cả hai mô hình (mục 5).
 
 ## 1. Dữ liệu và phương pháp
 
@@ -241,7 +241,6 @@ Về cơ cấu lớp, kết quả theo lớp gợi ý một cách giải thích 
 2. **Đây là kiểm tra mô tả trên cohort thăm dò.** Protocol ở trạng thái Draft 2 và class map chưa được rà soát, nên báo cáo không đưa ra kết luận nhân quả.
 3. **Số hộ trong bảng là sau khi lọc theo topic.** L3 có 114 hộ và L4 có 49, 48 và 48 hộ, khác với phân bổ trước khi lọc trong CHANGELOG (118 hộ và 50, 48, 50 hộ).
 4. **Mỗi mô hình chỉ có một lần chạy**, nên chưa đo được độ biến thiên giữa các lần chạy.
-5. **Tính lại AUROC_f của SigLIP chưa khớp hoàn toàn** (mục 5).
 
 ## 5. Phụ lục: tính lại AUROC_f từ embeddings
 
@@ -255,16 +254,16 @@ Về cơ cấu lớp, kết quả theo lớp gợi ý một cách giải thích 
 | CLIP ViT-L/14 | audited | L2 | 0,827 | 0,827 | 0,0000 |
 | CLIP ViT-L/14 | audited | L3 | 0,896 | 0,896 | 0,0000 |
 | CLIP ViT-L/14 | audited | L4-test | 0,949 | 0,949 | 0,0000 |
-| SigLIP 2 B/16 | all | L1 | 0,790 | 0,791 | 0,0004 |
-| SigLIP 2 B/16 | all | L2 | 0,833 | 0,829 | 0,0038 |
-| SigLIP 2 B/16 | all | L3 | 0,891 | 0,890 | 0,0015 |
-| SigLIP 2 B/16 | all | L4-test | 0,918 | 0,915 | 0,0029 |
-| SigLIP 2 B/16 | audited | L1 | 0,789 | 0,789 | 0,0005 |
-| SigLIP 2 B/16 | audited | L2 | 0,835 | 0,831 | 0,0036 |
-| SigLIP 2 B/16 | audited | L3 | 0,896 | 0,895 | 0,0018 |
-| SigLIP 2 B/16 | audited | L4-test | 0,939 | 0,935 | 0,0039 |
+| SigLIP 2 B/16 | all | L1 | 0,791 | 0,791 | 0,0000 |
+| SigLIP 2 B/16 | all | L2 | 0,829 | 0,829 | 0,0000 |
+| SigLIP 2 B/16 | all | L3 | 0,890 | 0,890 | 0,0000 |
+| SigLIP 2 B/16 | all | L4-test | 0,915 | 0,915 | 0,0000 |
+| SigLIP 2 B/16 | audited | L1 | 0,789 | 0,789 | 0,0000 |
+| SigLIP 2 B/16 | audited | L2 | 0,831 | 0,831 | 0,0000 |
+| SigLIP 2 B/16 | audited | L3 | 0,895 | 0,895 | 0,0000 |
+| SigLIP 2 B/16 | audited | L4-test | 0,935 | 0,935 | 0,0000 |
 
-Với CLIP, giá trị tính lại khớp với `gaps.csv` đến 4 chữ số ở mọi nhóm. Điều này xác nhận cách chia nhóm, cờ `multi_topic` và cách tính AUROC_f. Với SigLIP, giá trị tính lại lệch từ 0,0004 đến 0,0039 (lớn nhất ở L2 và L4-test). Nguyên nhân chưa được xác định và có thể liên quan đến cách tính MSP của SigLIP. Độ lệch này nhỏ hơn nhiều so với độ rộng khoảng tin cậy (từ 0,09 trở lên) và không làm thay đổi kết luận nào ở trên.
+MSP được tính lại theo đúng định nghĩa của pipeline, `softmax(logits / T)`, với nhiệt độ T lấy từ `fit.json` (fit trên L4-dev): T = 1,0 với CLIP và T = 0,75 với SigLIP 2. Giá trị tính lại khớp với `gaps.csv` đến 4 chữ số ở mọi nhóm của cả hai mô hình, xác nhận cách chia nhóm, cờ `multi_topic` và cách tính AUROC_f. Bản trước của phụ lục này bỏ qua T nên SigLIP lệch 0,0004 đến 0,0039; CLIP không bị ảnh hưởng vì T = 1,0. `logit_bias` của SigLIP là hằng số trên mọi lớp nên không làm đổi softmax.
 
 ## 6. Kết luận
 

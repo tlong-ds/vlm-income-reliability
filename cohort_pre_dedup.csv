@@ -1,0 +1,7 @@
+group,images,households,classes,multi_topic
+L1,415,38,15,3
+L2,1221,99,17,15
+L3,1513,114,17,27
+L4-calib,698,48,16,11
+L4-dev,677,49,17,6
+L4-test,686,48,16,10
