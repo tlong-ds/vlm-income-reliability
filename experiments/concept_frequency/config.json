@@ -1,0 +1,54 @@
+{
+  "name": "concept-frequency-pilot-v1",
+  "frozen_utc": "2026-12-01T09:30:00Z",
+  "frozen_note": "Fixed before inference and before any per-image score was seen. Changes after this point go to README 'Deviations'.",
+  "dataset": {
+    "name": "imagenet-1k-val",
+    "hf_source": "ILSVRC/imagenet-1k",
+    "hf_revision": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+    "drive_folder": "vlm-data/imagenet-val/data",
+    "images": 50000,
+    "per_class": 50,
+    "candidate_classes": 1000
+  },
+  "counts": {
+    "source": "bethgelab/frequency_determines_performance",
+    "revision": "11ef009f9d0d9c0d190b4ede58e07d378ef79d32",
+    "primary": "search_counts/imagenet_laion400m_integrated_tlemmatized_i0.7_search_counts.json",
+    "sensitivity": "search_counts/imagenet_laion400m_rampp0.7_search_counts.json",
+    "published_accuracy": "zero_shot_evaluations/imagenet_ensemble_results.json",
+    "published_key": "backboneViT-B-32_pretrainedlaion400m",
+    "class_order": "authors' class-name list (1000 keys, same order as sorted WNIDs); differs from open_clip IMAGENET_CLASSNAMES only at index 744 'projectile' and 836 'sunglass', which keeps the 1000 names unique"
+  },
+  "model": {
+    "library": "open_clip_torch==3.2.0",
+    "architecture": "ViT-B-32",
+    "pretrained": "laion400m_e32",
+    "preprocess": "open_clip create_model_and_transforms(...)[2] (eval transform)",
+    "precision": "float32",
+    "device": "mps"
+  },
+  "prompts": {
+    "templates": "open_clip.zero_shot_metadata.OPENAI_IMAGENET_TEMPLATES (80)",
+    "classnames": "authors' class-name list (see counts.class_order)",
+    "ensemble": "L2-normalise each template embedding, mean over templates, L2-normalise"
+  },
+  "scores": {
+    "primary": "msp: max softmax(model.logit_scale.exp() * cosine)",
+    "secondary": "margin: top-1 minus top-2 ensemble cosine (temperature-free, same definition as E1)"
+  },
+  "split": {
+    "seed": 0,
+    "rule": "within each class, sort the 50 image IDs, permute with numpy default_rng(seed); first 25 = A (estimate class accuracy), last 25 = B (estimate within-class AUROC_f)"
+  },
+  "analysis": {
+    "outcome": "within-class AUROC_f of the primary score on split B; class is evaluable when B has >= 1 correct and >= 1 wrong prediction",
+    "baseline": "OLS: auroc_B ~ 1 + acc_A",
+    "full": "OLS: auroc_B ~ 1 + acc_A + log1p(count_primary)",
+    "cv": {"folds": 10, "seed": 0, "unit": "class", "same_folds_for_both_models": true},
+    "effect": "delta_mse = MSE_out_of_fold(baseline) - MSE_out_of_fold(full); positive means count adds predictive value",
+    "bootstrap": {"resamples": 2000, "seed": 0, "unit": "class"},
+    "descriptive_groups": "near-quartiles of count_primary over 1000 classes, ties kept in the same group",
+    "sensitivity": ["swap A and B", "count estimator rampp0.7", "margin score", "baseline adds acc_A^2"]
+  }
+}

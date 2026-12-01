@@ -1,0 +1,21 @@
+{
+  "sanity": {
+    "images": 50000,
+    "accuracy": 0.6024,
+    "published_full": 0.60238,
+    "classwise_mean_abs_diff": 0.0009399999999999999,
+    "classwise_max_abs_diff": 0.040000000000000036,
+    "classwise_pearson": 0.9998098032552336,
+    "classes_exact": 954
+  },
+  "group_cuts": [
+    5,
+    358,
+    4256
+  ],
+  "reliability": {
+    "classes": 962,
+    "spearman_auroc_A_vs_B": 0.5646950149438331,
+    "pearson_auroc_A_vs_B": 0.6125350265116023
+  }
+}

@@ -1,0 +1,6 @@
+setting,classes,mse_baseline,mse_full,delta_mse,delta_ci_low,delta_ci_high,delta_rel,beta_log1p_count,beta_ci_low,beta_ci_high,spearman_count_vs_baseline_residual,valid_resamples
+"primary: acc_A -> auroc_B, integrated, msp",978,0.015849,0.015856,-7e-06,-7.5e-05,5.6e-05,-0.000426,-0.0011,-0.003179,0.001185,-0.025304,2000
+swap A/B,974,0.015679,0.015689,-1e-05,-8.8e-05,6.5e-05,-0.00067,0.001303,-0.000905,0.003389,0.044966,2000
+count estimator rampp0.7,978,0.015849,0.015858,-9e-06,-7.5e-05,5.8e-05,-0.000548,-0.0012,-0.00351,0.001167,-0.012908,2000
+margin score,978,0.016809,0.016828,-1.8e-05,-4.9e-05,1.3e-05,-0.00108,-0.000413,-0.002598,0.002013,-0.002118,2000
+baseline + acc_A^2,978,0.015709,0.015715,-6e-06,-7.4e-05,5.6e-05,-0.000355,-0.001114,-0.00318,0.001144,-0.02382,2000
