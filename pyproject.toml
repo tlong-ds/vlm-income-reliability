@@ -28,7 +28,18 @@ vlm-probe = "vlm_probe.cli:main"
 packages = ["src/vlm_probe"]
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.14,<0.15", "pyarrow>=15"]
+concept = [
+    "open-clip-torch==3.2.0",
+]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.14,<0.15",
+    "pyarrow>=15",
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "tabulate>=0.9",
+    "scipy>=1.13",
+]
 
 [tool.ruff]
 line-length = 100
