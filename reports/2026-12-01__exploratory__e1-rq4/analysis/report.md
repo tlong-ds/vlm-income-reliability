@@ -4,12 +4,12 @@ Báo cáo này được sinh từ `fit.json`, `gaps.csv`, `summary.csv` và `gro
 
 ## Bảng chuyển ngưỡng
 
-| Model | Ngưỡng MSP | L4-test coverage | L1 coverage | Δ coverage | L4-test risk | L1 risk | Δ risk | CI 95% của Δ risk | n bootstrap |
-|-|-:|-:|-:|-:|-:|-:|-:|-|-:|
-| CLIP ViT-L/14 | 0.8473 | 0.798 | 0.460 | -0.338 | 0.011 | 0.157 | 0.146 | [0.094, 0.198] | 2000 |
-| SigLIP 2 B/16 | 0.9215 | 0.796 | 0.434 | -0.363 | 0.015 | 0.178 | 0.163 | [0.107, 0.217] | 2000 |
+| Model | Ngưỡng MSP | L4-test coverage | L1 coverage | Δ coverage | CI 95% của Δ coverage | L4-test risk | L1 risk | Δ risk | CI 95% của Δ risk | n bootstrap |
+|-|-:|-:|-:|-:|-|-:|-:|-:|-|-:|
+| CLIP ViT-L/14 | 0.8473 | 0.798 | 0.460 | -0.338 | [-0.396, -0.275] | 0.011 | 0.157 | 0.146 | [0.094, 0.198] | 2000 |
+| SigLIP 2 B/16 | 0.9215 | 0.796 | 0.434 | -0.363 | [-0.413, -0.307] | 0.015 | 0.178 | 0.163 | [0.107, 0.217] | 2000 |
 
-Coverage giảm mạnh khi chuyển ngưỡng nguồn từ L4-calib sang L1: CLIP ViT-L/14 từ 0.798 xuống 0.460 (Δ=-0.338); SigLIP 2 B/16 từ 0.796 xuống 0.434 (Δ=-0.363).
+Coverage giảm mạnh khi chuyển ngưỡng nguồn từ L4-calib sang L1: CLIP ViT-L/14 từ 0.798 xuống 0.460 (Δ=-0.338, CI [-0.396, -0.275]); SigLIP 2 B/16 từ 0.796 xuống 0.434 (Δ=-0.363, CI [-0.413, -0.307]).
 Risk tăng trên L1 ở cùng ngưỡng: CLIP ViT-L/14 từ 0.011 lên 0.157 (Δ=0.146, CI [0.094, 0.198]); SigLIP 2 B/16 từ 0.015 lên 0.178 (Δ=0.163, CI [0.107, 0.217]).
 
 ## So sánh tại coverage tương đương
@@ -24,6 +24,8 @@ Bảng dưới hiển thị coverage thực đạt (có thể lệch nhẹ do c�
 | SigLIP 2 B/16 | 0.5 | 0.500 | 0.003 | 0.499 | 0.213 |
 | SigLIP 2 B/16 | 0.7 | 0.699 | 0.002 | 0.699 | 0.334 |
 | SigLIP 2 B/16 | 0.9 | 0.900 | 0.041 | 0.899 | 0.402 |
+
+![Risk tại các mốc coverage, MSP, all/pooled; dải màu là CI 95% theo hộ](risk_coverage_grid.png)
 
 ## Đối chiếu accuracy và AUROC_f
 

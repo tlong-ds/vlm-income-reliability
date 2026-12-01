@@ -204,16 +204,17 @@ def write_report(output: Path, threshold: pd.DataFrame, grid: pd.DataFrame,
         "",
         "## Bảng chuyển ngưỡng",
         "",
-        "| Model | Ngưỡng MSP | L4-test coverage | L1 coverage | Δ coverage | L4-test risk | L1 risk | Δ risk | CI 95% của Δ risk | n bootstrap |",
-        "|-|-:|-:|-:|-:|-:|-:|-:|-|-:|",
+        "| Model | Ngưỡng MSP | L4-test coverage | L1 coverage | Δ coverage | CI 95% của Δ coverage | L4-test risk | L1 risk | Δ risk | CI 95% của Δ risk | n bootstrap |",
+        "|-|-:|-:|-:|-:|-|-:|-:|-:|-|-:|",
     ]
     for _, row in threshold.iterrows():
         if row.get("status") != "ok":
-            lines.append(f"| {row['model']} | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | - |")
+            lines.append(f"| {row['model']} | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | - |")
             continue
         lines.append(
             f"| {row['model']} | {fmt(row['threshold'], 4)} | {fmt(row['l4test_coverage'])} | "
             f"{fmt(row['l1_coverage'])} | {fmt(row['delta_coverage_l1_minus_l4test'])} | "
+            f"[{fmt(row['coverage_ci_low'])}, {fmt(row['coverage_ci_high'])}] | "
             f"{fmt(row['l4test_risk'])} | {fmt(row['l1_risk'])} | "
             f"{fmt(row['delta_risk_l1_minus_l4test'])} | "
             f"[{fmt(row['risk_ci_low'])}, {fmt(row['risk_ci_high'])}] | {int(row['valid_resamples'])} |"
@@ -225,7 +226,7 @@ def write_report(output: Path, threshold: pd.DataFrame, grid: pd.DataFrame,
         "Coverage giảm mạnh khi chuyển ngưỡng nguồn từ L4-calib sang L1: "
         + "; ".join(
             f"{row['model']} từ {fmt(row['l4test_coverage'])} xuống {fmt(row['l1_coverage'])} "
-            f"(Δ={fmt(row['delta_coverage_l1_minus_l4test'])})"
+            f"(Δ={fmt(row['delta_coverage_l1_minus_l4test'])}, CI [{fmt(row['coverage_ci_low'])}, {fmt(row['coverage_ci_high'])}])"
             for _, row in valid.iterrows()
         ) + ".",
         "Risk tăng trên L1 ở cùng ngưỡng: "
@@ -253,6 +254,8 @@ def write_report(output: Path, threshold: pd.DataFrame, grid: pd.DataFrame,
             )
 
     lines += [
+        "",
+        "![Risk tại các mốc coverage, MSP, all/pooled; dải màu là CI 95% theo hộ](risk_coverage_grid.png)",
         "",
         "## Đối chiếu accuracy và AUROC_f",
         "",
