@@ -1,0 +1,66 @@
+{
+  "imagenet | openclip_b32_laion400m": {
+    "images": 50000,
+    "accuracy": 0.6024,
+    "classes_usable": 978,
+    "split_half_reliability": 0.6125350265116023,
+    "spearman_count_vs_acc": 0.15056081626000603,
+    "mean_acc": 0.6024
+  },
+  "imagenet | clip_l14": {
+    "images": 50000,
+    "accuracy": 0.75522,
+    "classes_usable": 910,
+    "split_half_reliability": 0.5607402568099067,
+    "spearman_count_vs_acc": 0.010430671486340505,
+    "mean_acc": 0.75522
+  },
+  "imagenet | siglip2_b16": {
+    "images": 50000,
+    "accuracy": 0.69734,
+    "classes_usable": 805,
+    "split_half_reliability": 0.6392015876401012,
+    "spearman_count_vs_acc": 0.18240741930731633,
+    "mean_acc": 0.69734
+  },
+  "imagenet | siglip2_b16_canon": {
+    "images": 50000,
+    "accuracy": 0.78456,
+    "classes_usable": 901,
+    "split_half_reliability": 0.5811762776784989,
+    "spearman_count_vs_acc": 0.0385862012160254,
+    "mean_acc": 0.7845599999999999
+  },
+  "let-it-wag | openclip_b32_laion400m": {
+    "images": 130500,
+    "accuracy": 0.32904214559386974,
+    "classes_usable": 272,
+    "split_half_reliability": 0.8942809543651468,
+    "spearman_count_vs_acc": 0.14766650881924015,
+    "mean_acc": 0.32904214559386974
+  },
+  "let-it-wag | clip_l14": {
+    "images": 130500,
+    "accuracy": 0.4533103448275862,
+    "classes_usable": 269,
+    "split_half_reliability": 0.9324251892251587,
+    "spearman_count_vs_acc": 0.16197204206158042,
+    "mean_acc": 0.45331034482758625
+  },
+  "let-it-wag | siglip2_b16": {
+    "images": 130500,
+    "accuracy": 0.1543448275862069,
+    "classes_usable": 100,
+    "split_half_reliability": 0.9116487907405778,
+    "spearman_count_vs_acc": 0.22711568409567423,
+    "mean_acc": 0.1543448275862069
+  },
+  "let-it-wag | siglip2_b16_canon": {
+    "images": 130500,
+    "accuracy": 0.5539233716475096,
+    "classes_usable": 276,
+    "split_half_reliability": 0.8880619280616572,
+    "spearman_count_vs_acc": 0.2626150341858024,
+    "mean_acc": 0.5539233716475096
+  }
+}

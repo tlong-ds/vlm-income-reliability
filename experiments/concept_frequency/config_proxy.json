@@ -1,0 +1,46 @@
+{
+  "name": "concept-frequency-proxy-v1",
+  "frozen_utc": "2026-12-02T04:30:00Z",
+  "frozen_note": "Fixed before any proxy inference. Question, split, outcome, models of the incremental-value test and decision rule are those of config.json (ImageNet) and config_liw.json (Let It Wag!); only the checkpoint changes. Changes after this point go to README 'Deviations'.",
+  "purpose": "Proxy sensitivity: the E1 checkpoints were trained on private data (OpenAI CLIP: WIT; SigLIP 2: WebLI), for which no concept counts exist. LAION-400M counts are used as a proxy for their pretraining frequency.",
+  "proxy_caveats": [
+    "Udandarao et al. (2024) report strongly correlated concept distributions across public web corpora, which supports a proxy, but WIT and WebLI were never counted.",
+    "WIT was built from about 500,000 queries with at most 20,000 pairs per query, which flattens the long tail relative to LAION.",
+    "WebLI has about 10 billion images and 12 billion alt-texts in 109 languages, far larger and more multilingual than LAION-400M."
+  ],
+  "models": [
+    {
+      "name": "clip_l14",
+      "hf_id": "openai/clip-vit-large-patch14",
+      "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "pretraining": "WIT (private)"
+    },
+    {
+      "name": "siglip2_b16",
+      "hf_id": "google/siglip2-base-patch16-224",
+      "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "pretraining": "WebLI (private)"
+    }
+  ],
+  "encoding": "transformers AutoModel/AutoProcessor (use_fast=False) as in E1 (vlm_probe.model.Encoder): L2-normalised get_image_features/get_text_features; text padded to max_length (SigLIP is trained that way, CLIP unaffected); images encoded under fp16 autocast on a Kaggle T4",
+  "datasets": {
+    "imagenet": {
+      "source": "Kaggle competition imagenet-object-localization-challenge (ILSVRC2012 val JPEGs), same 50,000 images and class list as the ImageNet arm (CLASS_SHA256 cc7a979c...)",
+      "classnames": "authors' ImageNet class names (as config.json)",
+      "templates": "open_clip OPENAI_IMAGENET_TEMPLATES (80), as config.json"
+    },
+    "let-it-wag": {
+      "source": "bethgelab/Let-It-Wag @ e052bb4 (as config_liw.json)",
+      "classnames": "as config_liw.json",
+      "templates": "let_it_wag_combined (80), as config_liw.json"
+    }
+  },
+  "scores": {
+    "primary": "msp: max softmax(model.logit_scale.exp() * cosine) (temperature 1, no bias; a SigLIP bias does not change the softmax)",
+    "secondary": "margin: top-1 minus top-2 cosine"
+  },
+  "analysis": {
+    "per_dataset_and_model": "same per-class A/B split (seed 0) and incremental-value test as the pilot arm of that dataset; primary estimator integrated for ImageNet (config.json) and rampp0.7 for Let It Wag! (config_liw.json); sensitivities: swap A/B, other estimator, margin score, baseline + acc_A^2",
+    "decision": "count adds value for a checkpoint only if the primary delta_mse interval lies above 0"
+  }
+}

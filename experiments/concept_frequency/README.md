@@ -56,3 +56,50 @@ correct, confidence` cộng `msp`, `margin`), `embeddings.npz`, `text_protos.npy
   `run.json`. Khác biệt chỉ ở mức sai số dấu phẩy động.
 - Notebook Colab [`cf_pilot_colab.ipynb`](cf_pilot_colab.ipynb) đọc thẳng từ Drive, giữ lại làm
   phương án dự phòng khi Colab cấp được GPU.
+
+## Nhánh Let It Wag! (02/12/2026)
+
+Trả lời yêu cầu pilot của thầy về Let It Wag!, độ đủ dự đoán đúng/sai theo nhóm tần suất, và khác biệt
+giữa dataset. Cấu hình [`config_liw.json`](config_liw.json) được chốt trước khi chạy inference.
+
+| Mục | Giá trị |
+|---|---|
+| Dữ liệu | `bethgelab/Let-It-Wag` @ `e052bb4`, 290 lớp × 450 ảnh. Mã băm danh sách nhãn được kiểm tra trong lúc chạy |
+| Tên lớp và prompt | Như tác giả @ `11ef009`: tên thư mục bỏ hậu tố `_bird`/`_flowers`/`_aircraft`/`_food`, giữ dấu gạch dưới; 80 template `let_it_wag_combined` |
+| Checkpoint, score, tách ảnh | Như nhánh ImageNet: ViT-B-32 `laion400m_e32`, MSP (chính) và margin, mỗi lớp chia A/B (225/225), seed 0 |
+| Count | `rampp0.7` là estimator chính, vì với estimator integrated 224/288 lớp có count = 0. Integrated dùng làm độ nhạy. Count tra trên mọi bảng LAION-400M của tác giả; lớp thiếu count hoặc có count mâu thuẫn bị loại khỏi phân tích của estimator đó |
+| Phân tích chéo dataset | (1) gộp lớp ImageNet và Let It Wag! với biến chỉ dataset; (2) fit trên ImageNet, đánh giá trên Let It Wag! |
+
+Mapping (`cf_liw.py mapping`): với `rampp0.7`, 284 lớp hợp lệ (75 lớp count = 0), 5 lớp mâu thuẫn
+(`English_Setter`, `Japanese_Chin`, `Scottish_Terrier`, `Shih_Tzu`, `Staffordshire_Bull_Terrier`) và
+`stratified_texture` bị thiếu. Với integrated, 288 lớp hợp lệ (224 lớp count = 0), `Shih_Tzu` mâu thuẫn.
+
+```bash
+out=outputs/concept-frequency/liw-v1
+uv run --locked --group concept python experiments/concept_frequency/cf_liw.py mapping --vlm-data "$V" --out $out
+# inference: Kaggle notebook ltl1603/concept-frequency-pilot-let-it-wag (script cf_liw_kaggle.py, GPU T4)
+uv run --locked --group concept python experiments/concept_frequency/cf_liw.py analyze --out $out \
+  --imagenet reports/2026-12-01__exploratory__concept-frequency-pilot/analysis --report <thư mục báo cáo>
+```
+
+Chạy thử cục bộ trước khi đưa lên Kaggle: `LIW_LOCAL_SHARDS=<thư mục shard> LIW_LIMIT=300 python cf_liw_kaggle.py`
+(300 ảnh của một shard, chỉ để kiểm tra code; không dùng cho phân tích).
+
+## Phân tích proxy trên hai checkpoint của E1 (02/12/2026)
+
+Cấu hình [`config_proxy.json`](config_proxy.json) được chốt trước khi chạy: OpenAI CLIP ViT-L/14 và SigLIP 2
+B/16 (cùng revision với E1) trên ImageNet val và Let It Wag!, cùng tên lớp, prompt, mã ảnh và cách tách A/B như
+nhánh pilot. Count LAION-400M chỉ là proxy, vì WIT (CLIP) và WebLI (SigLIP 2) không công khai. Script:
+[`cf_proxy_kaggle.py`](cf_proxy_kaggle.py) (notebook `ltl1603/concept-frequency-proxy-imagenet` và
+`ltl1603/concept-frequency-proxy-let-it-wag`), phân tích [`cf_proxy.py`](cf_proxy.py).
+
+### Sai lệch so với cấu hình
+
+- **Notebook ImageNet, version 1** lỗi vì gắn dữ liệu cuộc thi qua API không có tác dụng; dữ liệu được gắn qua
+  giao diện Kaggle rồi chạy lại ở version 2. Mã nguồn không đổi.
+- **SigLIP 2: thêm biến thể `siglip2_b16_canon`** sau khi thấy accuracy theo cấu hình gốc. Đường chạy qua
+  transformers giữ nguyên chữ hoa, dấu gạch dưới và dấu câu trong prompt, trong khi mã đánh giá chính thức của
+  SigLIP (big_vision, và open_clip mà tác giả dùng) chuẩn hoá chữ: `_` thành dấu cách, bỏ dấu câu, chữ thường.
+  Theo cấu hình gốc, SigLIP 2 chỉ đạt 15,4% trên Let It Wag!, trong khi tác giả báo 54,6% cho SigLIP đời 1 cùng cỡ.
+  Biến thể mới áp đúng bước chuẩn hoá đó. Kết quả theo cấu hình gốc vẫn được báo cáo. E1 không bị ảnh hưởng đáng
+  kể: tên lớp E1 đã là chữ thường, khác biệt duy nhất là dấu chấm cuối prompt.

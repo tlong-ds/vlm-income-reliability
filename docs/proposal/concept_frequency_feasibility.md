@@ -93,3 +93,22 @@ dataset. Kết quả pilot phục vụ quyết định về thiết kế và ngu
 ảnh theo lớp quá thấp để dự báo AUROC_f ngoài mẫu, ưu tiên dataset có nhiều ảnh/lớp hoặc
 thu hẹp câu hỏi trước khi cam kết bài báo. Dollar Street có thể dùng bổ trợ để mô tả hình
 thái vật thể theo điều kiện sống, với bằng chứng riêng cho từng class và nhóm hộ.
+
+## Kết quả pilot (02/12/2026)
+
+| Yêu cầu của thầy | ImageNet-1k val | Let It Wag! |
+|---|---|---|
+| Dữ liệu và count đã công bố | Accuracy 60,24% so với 60,238% công bố; count ghép 1.000/1.000 lớp | Accuracy 32,904% so với 32,888%; count ghép 284/290 lớp (`rampp0.7`) |
+| Support đúng/sai theo nhóm tần suất | 4.400–8.100 mỗi loại mỗi nhóm; độ tin cậy chia đôi AUROC_f 0,61 | 8.300–23.900; độ tin cậy chia đôi 0,89 |
+| Giá trị dự báo tăng thêm của count | ΔMSE −0,000007 [−0,000075; 0,000056] | ΔMSE −0,000132 [−0,000319; 0,000061] |
+| Khác biệt giữa dataset | — | Cùng accuracy, AUROC_f thấp hơn 0,03; thêm count làm dự báo chéo dataset tệ hơn |
+
+Lặp lại trên hai checkpoint của E1 (OpenAI CLIP L/14, SigLIP 2 B/16), với count LAION-400M làm proxy vì WIT và WebLI
+không công khai: cũng không có giá trị dự báo thêm
+([báo cáo proxy](../../reports/2026-12-02__exploratory__concept-frequency-proxy/report.md)).
+
+**Quyết định:** dữ liệu và phương pháp đủ tốt, nhưng câu trả lời là âm ở cả hai dataset. Không phát triển câu
+hỏi hiện tại thành nghiên cứu chính. Báo cáo:
+[ImageNet](../../reports/2026-12-01__exploratory__concept-frequency-pilot/report.md) ·
+[Let It Wag!](../../reports/2026-12-02__exploratory__concept-frequency-liw/report.md).
+

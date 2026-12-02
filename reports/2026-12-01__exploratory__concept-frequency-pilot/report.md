@@ -90,7 +90,7 @@ về mặt thống kê, nhờ 978 lớp và CI hẹp, nhưng chỉ đúng trong 
 
 1. **Không mở rộng câu hỏi hiện tại trên ImageNet.** Nếu đưa vào báo cáo, trình bày như một kết quả
    âm có kiểm định ngoài mẫu.
-2. **Let It Wag!** là phép thử còn lại có ý nghĩa. Ở đó 224/288 lớp có count = 0 theo estimator integrated,
+2. **Let It Wag!** (đã làm 02/12, [báo cáo](../2026-12-02__exploratory__concept-frequency-liw/report.md): kết quả cũng âm, ΔMSE −0,000132 [−0,000319; 0,000061]) là phép thử còn lại có ý nghĩa. Ở đó 224/288 lớp có count = 0 theo estimator integrated,
    nên cần chọn estimator image-only `rampp0.7` (75 lớp count = 0) và xác thực mapping trước. Với
    450 ảnh/lớp, nửa B có nhiều ảnh hơn, nên trần dự báo cao hơn ImageNet.
 3. **Đổi câu hỏi:** thay vì AUROC_f, dự báo chênh lệch giữa confidence và accuracy (calibration gap)

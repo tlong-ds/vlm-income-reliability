@@ -1,0 +1,5 @@
+setting,classes,mse_baseline,mse_full,delta_mse,delta_ci_low,delta_ci_high,beta_log1p_count,beta_dataset,baseline_bias
+"pooled ImageNet + Let It Wag!, dataset indicator, count_rampp",1250,0.016058,0.016087,-2.9e-05,-5.4e-05,-4e-06,-0.000384,-0.029658,
+"fit on ImageNet, evaluate on Let It Wag!, count_rampp",272,0.018442,0.019099,-0.000657,-0.00091,-0.000429,-0.0012,,-0.038604
+"pooled ImageNet + Let It Wag!, dataset indicator, count_integrated",1254,0.016013,0.016026,-1.3e-05,-6.3e-05,3.4e-05,-0.001032,-0.028535,
+"fit on ImageNet, evaluate on Let It Wag!, count_integrated",276,0.018222,0.018602,-0.000381,-0.000534,-0.000236,-0.0011,,-0.037576

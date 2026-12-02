@@ -1,0 +1,35 @@
+{
+  "sanity": {
+    "images": 130500,
+    "accuracy": 0.32904214559386974,
+    "published_full": 0.3288812260536399,
+    "classwise_mean_abs_diff": 0.0014176245210728077,
+    "classwise_max_abs_diff": 0.011111111111111072,
+    "classwise_pearson": 0.9999506894203574,
+    "classes_within_1pt": 289
+  },
+  "group_cuts_rampp": [
+    0,
+    61,
+    1077
+  ],
+  "reliability": {
+    "classes": 275,
+    "pearson_auroc_A_vs_B": 0.8942809543651468,
+    "spearman_auroc_A_vs_B": 0.8962580421799718
+  },
+  "excluded": {
+    "count_missing_or_conflict_rampp": 6,
+    "no_outcome_B": 12,
+    "all_correct_B": 0,
+    "all_wrong_B": 12
+  },
+  "descriptive": {
+    "imagenet_mean_acc": 0.6024,
+    "liw_mean_acc": 0.32904214559386974,
+    "imagenet_mean_auroc_B": 0.7823042044989774,
+    "liw_mean_auroc_B": 0.6285660670411272,
+    "liw_spearman_count_rampp_vs_acc": 0.14766650881924015,
+    "liw_spearman_acc_vs_auroc_all": 0.7572489044380247
+  }
+}
