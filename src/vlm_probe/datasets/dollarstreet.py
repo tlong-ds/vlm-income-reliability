@@ -7,6 +7,7 @@ Every rule comes from protocol/dollarstreet/protocol.json; this module only appl
                          class_map.csv (draft for the human audit; never overwritten)
   fetch_hf_images        original image bytes of kept topics from the pinned HF mirror
   build_manifest         manifest.csv + classes.json + source.json from the audited class map
+  remove_duplicate_content  drops repeated image bytes from manifest.csv before `vlm-probe run`
 """
 import csv
 import json
@@ -265,3 +266,56 @@ def build_manifest(metadata, images_root, protocol_dir, output, allow_missing=Fa
                   note="license: check the dataset terms before redistributing images")
     (out / "source.json").write_text(json.dumps(source, ensure_ascii=False, indent=2), "utf-8")
     return out / "manifest.csv"
+
+
+DUPLICATE_FIELDS = ("id", "household", "label", "sha256", "kept_id", "reason")
+
+
+def remove_duplicate_content(manifest_csv, report_dir=None):
+    """Drop images whose bytes repeat another image, rewriting manifest.csv in place.
+
+    Rows are grouped by the sha256 of the image file. In a group whose rows share household and
+    label, the smallest id is kept and the others are `duplicate`. A group whose rows disagree on
+    household or label has no trustworthy metadata, so every row is `conflicting_metadata`.
+    Writes duplicate_content.csv (one row per removed id) and cohort_flow.json to report_dir
+    (default: the manifest folder) and records the counts in the manifest's source.json.
+    This is the rule of the E1 Kaggle run (notebook ltl1603/dollar-street-e1, version 4):
+    5,210 selected ids -> 5,171 kept, 12 duplicates and 27 conflicting ids removed.
+    """
+    manifest_csv = Path(manifest_csv)
+    report = Path(report_dir) if report_dir else manifest_csv.parent
+    if (report / "duplicate_content.csv").exists():
+        raise FileExistsError(f"{report / 'duplicate_content.csv'} exists; the manifest was "
+                              "already deduplicated")
+    with manifest_csv.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fields, rows = reader.fieldnames, list(reader)
+    if len({r["id"] for r in rows}) != len(rows):
+        raise ValueError(f"{manifest_csv} has duplicate ids")
+    by_hash = defaultdict(list)
+    for row in rows:
+        by_hash[row["sha256"]].append(row)
+    excluded = []
+    for group in by_hash.values():
+        if len(group) == 1:
+            continue
+        same = len({(r["household"], r["label"]) for r in group}) == 1
+        kept_id = min(r["id"] for r in group) if same else ""
+        excluded += [dict(id=r["id"], household=r["household"], label=r["label"],
+                          sha256=r["sha256"], kept_id=kept_id,
+                          reason="duplicate" if same else "conflicting_metadata")
+                     for r in group if r["id"] != kept_id]
+    removed = {r["id"] for r in excluded}
+    retained = [r for r in rows if r["id"] not in removed]
+    summary = dict(selected_ids=len(rows), retained_ids=len(retained), excluded_ids=len(removed),
+                   conflicting_ids=sum(r["reason"] == "conflicting_metadata" for r in excluded))
+    report.mkdir(parents=True, exist_ok=True)
+    write_csv(manifest_csv, retained, fields)
+    write_csv(report / "duplicate_content.csv", excluded, DUPLICATE_FIELDS)
+    (report / "cohort_flow.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    source_path = manifest_csv.parent / "source.json"
+    if source_path.exists():
+        source = json.loads(source_path.read_text(encoding="utf-8"))
+        source.update(images=len(retained), duplicate_content=summary)
+        source_path.write_text(json.dumps(source, ensure_ascii=False, indent=2), "utf-8")
+    return summary

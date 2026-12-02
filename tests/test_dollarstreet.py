@@ -6,8 +6,8 @@ from PIL import Image
 
 from vlm_probe.data import read_manifest
 from vlm_probe.datasets.dollarstreet import (
-    build_manifest, households, read_csv, read_metadata, write_parquet_images,
-    write_protocol_tables,
+    build_manifest, households, read_csv, read_metadata, remove_duplicate_content,
+    write_parquet_images, write_protocol_tables,
 )
 
 FIELDS = ("id", "country.name", "country.id", "region.id", "type", "imageRelPath", "topics",
@@ -163,3 +163,32 @@ def test_parquet_images_are_written_as_original_bytes(raw, tmp_path):
     assert (root / "assets/h1i2.jpg").read_bytes() == b"\xff\xd8\xffBB"
     write_parquet_images(pq.ParquetFile(tmp_path / "shard.parquet"), meta, root, counts)
     assert counts["present"] == 2 and counts["written"] == 2
+
+
+def test_remove_duplicate_content_keeps_one_copy_and_drops_conflicts(tmp_path):
+    rows = [  # b repeats a (same home, same label); c and d share bytes but disagree on the home
+        dict(id="b", label="stove", household="h1", sha256="A"),
+        dict(id="a", label="stove", household="h1", sha256="A"),
+        dict(id="c", label="toy", household="h2", sha256="B"),
+        dict(id="d", label="toy", household="h3", sha256="B"),
+        dict(id="e", label="toy", household="h3", sha256="C"),
+    ]
+    manifest = tmp_path / "manifest.csv"
+    with manifest.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    (tmp_path / "source.json").write_text(json.dumps({"images": 5}))
+
+    summary = remove_duplicate_content(manifest)
+
+    assert summary == dict(selected_ids=5, retained_ids=2, excluded_ids=3, conflicting_ids=2)
+    assert [r["id"] for r in read_csv(manifest)] == ["a", "e"]
+    removed = {r["id"]: (r["kept_id"], r["reason"]) for r in read_csv(tmp_path / "duplicate_content.csv")}
+    assert removed == {"b": ("a", "duplicate"), "c": ("", "conflicting_metadata"),
+                       "d": ("", "conflicting_metadata")}
+    assert json.loads((tmp_path / "cohort_flow.json").read_text()) == summary
+    source = json.loads((tmp_path / "source.json").read_text())
+    assert source["images"] == 2 and source["duplicate_content"] == summary
+    with pytest.raises(FileExistsError):  # a second pass would erase the record of removed ids
+        remove_duplicate_content(manifest)

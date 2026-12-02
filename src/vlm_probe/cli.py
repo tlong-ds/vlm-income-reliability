@@ -42,6 +42,11 @@ def main():
     df.add_argument("--images", required=True, help="output folder (files go to <imageRelPath>)")
     df.add_argument("--protocol", default="protocol/dollarstreet")
     df.add_argument("--topics", help="comma-separated HF topic splits (default: every kept topic)")
+    dd = sub.add_parser("dollarstreet-dedup",
+                        help="drop repeated image bytes from manifest.csv (in place) before run")
+    dd.add_argument("--manifest", required=True, help="manifest.csv from dollarstreet-manifest")
+    dd.add_argument("--report-dir",
+                    help="where duplicate_content.csv and cohort_flow.json go (default: manifest folder)")
     mr = sub.add_parser("merge-runs", help="one run from runs over image batches")
     mr.add_argument("--part", action="append", required=True, help="run folder; repeat")
     mr.add_argument("--output", required=True)
@@ -62,6 +67,9 @@ def main():
         from .datasets.dollarstreet import fetch_hf_images
         print(fetch_hf_images(a.metadata, a.protocol, a.images,
                               a.topics.split(",") if a.topics else None))
+    elif a.command == "dollarstreet-dedup":
+        from .datasets.dollarstreet import remove_duplicate_content
+        print(remove_duplicate_content(a.manifest, a.report_dir))
     elif a.command == "merge-runs":
         from .run import merge_runs
         print(merge_runs(a.part, a.output))
