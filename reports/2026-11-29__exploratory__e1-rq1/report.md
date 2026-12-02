@@ -1,67 +1,67 @@
-# E1 RQ1 · Confidence phân biệt đúng và sai theo nhóm thu nhập
+# E1 RQ1 · Does confidence separate correct from incorrect predictions across income groups?
 
-**Kết luận thăm dò.** Với cùng 5.171 ảnh Dollar Street v4, confidence phân biệt dự đoán đúng và sai kém hơn ở L1 so với L4-test trên cả hai checkpoint.
-Chênh lệch AUROC_f là **−0,125 với SigLIP 2 B/16** và **−0,115 với CLIP ViT-L/14**, với cả hai khoảng tin cậy 95% theo hộ nằm dưới 0.
-Kết quả cho thấy xu hướng lặp lại qua hai mô hình trên cùng tập hộ đã khảo sát.
-Cả 38 hộ L1 từng xuất hiện ở Gate A, nên cần hộ mới để kiểm chứng độc lập.
+**Exploratory conclusion.** On the same 5,171 Dollar Street v4 images, confidence separates correct from incorrect predictions less well on L1 than on L4-test, for both checkpoints.
+The AUROC_f gap is **−0.125 for SigLIP 2 B/16** and **−0.115 for CLIP ViT-L/14**, with both 95% household confidence intervals below 0.
+The pattern repeats across two models on the same households.
+All 38 L1 households already appeared in Gate A, so independent confirmation needs new households.
 
-## Bảng kết quả chính
+## Main results
 
-| Mô hình | Chỉ số | L4-test | L1 | L1 trừ L4-test | CI 95% của chênh lệch |
+| Model | Metric | L4-test | L1 | L1 minus L4-test | 95% CI of the gap |
 |---|---|---:|---:|---:|---:|
-| SigLIP 2 B/16 | Accuracy | 92,0% | 55,4% | −36,6 điểm % | [−41,5 đến −31,6] điểm % |
-| SigLIP 2 B/16 | AUROC_f | 0,915 | 0,791 | −0,125 | [−0,173 đến −0,071] |
-| CLIP ViT-L/14 | Accuracy | 92,2% | 56,9% | −35,3 điểm % | [−40,2 đến −30,3] điểm % |
-| CLIP ViT-L/14 | AUROC_f | 0,940 | 0,825 | −0,115 | [−0,161 đến −0,073] |
+| SigLIP 2 B/16 | Accuracy | 92.0% | 55.4% | −36.6 pp | [−41.5 to −31.6] pp |
+| SigLIP 2 B/16 | AUROC_f | 0.915 | 0.791 | −0.125 | [−0.173 to −0.071] |
+| CLIP ViT-L/14 | Accuracy | 92.2% | 56.9% | −35.3 pp | [−40.2 to −30.3] pp |
+| CLIP ViT-L/14 | AUROC_f | 0.940 | 0.825 | −0.115 | [−0.161 to −0.073] |
 
-L4-test có **678 ảnh từ 48 hộ**, với **624 đúng / 54 sai** cho SigLIP 2 và **625 đúng / 53 sai** cho CLIP.
-L1 có **415 ảnh từ 38 hộ**, với **230 đúng / 185 sai** cho SigLIP 2 và **236 đúng / 179 sai** cho CLIP.
-Mỗi chênh lệch trong bảng có **2.000/2.000 lượt bootstrap hợp lệ**.
+L4-test has **678 images from 48 households**, with **624 correct / 54 incorrect** for SigLIP 2 and **625 correct / 53 incorrect** for CLIP.
+L1 has **415 images from 38 households**, with **230 correct / 185 incorrect** for SigLIP 2 and **236 correct / 179 incorrect** for CLIP.
+Every gap in the table has **2,000/2,000 valid bootstrap draws**.
 
-Bảng dùng toàn bộ ảnh còn lại sau xử lý trùng (`all`), gộp các lớp (`pooled`) và dùng điểm softmax lớn nhất (MSP).
-AUROC_f đo xác suất một dự đoán đúng có confidence cao hơn một dự đoán sai, tính nửa điểm nếu hai giá trị bằng nhau.
-CI 95% lấy mẫu lại theo hộ với seed 0 và giữ cố định cấu hình confidence đã fit.
+The table uses all images left after deduplication (`all`), pools the classes (`pooled`) and uses the maximum softmax probability (MSP).
+AUROC_f is the probability that a correct prediction has higher confidence than an incorrect one, with ties counting one half.
+The 95% CI resamples households with seed 0 and keeps the fitted confidence configuration fixed.
 
-## Đối chiếu với chuyển ngưỡng và thành phần lớp
+## Threshold transfer and class composition
 
-- **RQ2 · Chuyển ngưỡng.** Dùng ngưỡng riêng của mỗi mô hình chọn trên L4-calib với mức giữ lại mục tiêu 80%, tỷ lệ sai trong số dự đoán được giữ tăng **16,3 điểm phần trăm** với SigLIP 2 và **14,6 điểm phần trăm** với CLIP khi chuyển sang L1.
-  Tỷ lệ giữ lại giảm từ **79,6% xuống 43,4%** và từ **79,8% xuống 46,0%**, tương ứng.
-- **RQ3 · Thành phần lớp.** Sau lọc theo metadata và giới hạn ở 15 lớp chung, chênh lệch AUROC_f vẫn âm ở cả hai mô hình (**−0,142** với SigLIP 2 và **−0,120** với CLIP).
-  Kết quả hiện có dùng cờ nhiều topic từ metadata.
-  Phần kết luận sau rà nhãn thủ công chờ phiếu chấm đã thống nhất và số ảnh đã rà theo từng nhóm.
+- **RQ2 · Threshold transfer.** With each model's threshold chosen on L4-calib for a target retention of 80%, the error rate among the predictions kept rises by **16.3 percentage points** for SigLIP 2 and **14.6 percentage points** for CLIP when moving to L1.
+  The retained share falls from **79.6% to 43.4%** and from **79.8% to 46.0%**, respectively.
+- **RQ3 · Class composition.** After the metadata filter and restricting to the 15 shared classes, the AUROC_f gap stays negative for both models (**−0.142** for SigLIP 2 and **−0.120** for CLIP).
+  These results use the multi-topic flag from the metadata.
+  The conclusion after a manual label audit awaited the agreed review sheets and the number of images reviewed per group.
 
-## Tái lập trên CPU
+## CPU reproduction
 
-Tái lập bằng `vlm-probe analyze` trên macOS arm64, với Python 3.11.15, NumPy 2.4.6 và mã nguồn tại commit `722d8b1`.
-Hai run khớp thứ tự 5.171 ảnh, SHA-256 ảnh, nhãn, hộ, tập lớp và prompt.
-Sáu mã băm protocol cũng khớp với bản xuất của nhóm.
-Lượt chạy dùng cùng Draft 2, seed 0 và 2.000 lượt bootstrap theo hộ.
+Reproduced with `vlm-probe analyze` on macOS arm64, with Python 3.11.15, NumPy 2.4.6 and the code at commit `722d8b1`.
+The two runs agree on the order of the 5,171 images, image SHA-256, labels, households, classes and prompts.
+The six protocol hashes also match the team's export.
+The run uses the same Draft 2, seed 0 and 2,000 household bootstrap draws.
 
-| Mô hình | Δ AUROC_f gốc | Δ AUROC_f trên CPU | CI 95% trên CPU |
+| Model | Original Δ AUROC_f | Δ AUROC_f on CPU | 95% CI on CPU |
 |---|---:|---:|---:|
-| SigLIP 2 B/16 | −0,124595867 | −0,124595867 | [−0,173055864 đến −0,071379950] |
-| CLIP ViT-L/14 | −0,114875375 | −0,114875375 | [−0,161067768 đến −0,073171276] |
+| SigLIP 2 B/16 | −0.124595867 | −0.124595867 | [−0.173055864 to −0.071379950] |
+| CLIP ViT-L/14 | −0.114875375 | −0.114875375 | [−0.161067768 to −0.073171276] |
 
-Số ảnh, hộ, dự đoán đúng/sai, lớp và lượt bootstrap hợp lệ khớp chính xác trong cả bốn CSV.
-Trong 2.388 dòng đối chiếu, **246 ô số lệch quá `1e-10`** gồm 156 ô trong `gaps.csv` và 90 ô trong `summary.csv`.
-Sai số tuyệt đối lớn nhất là **0,0001895903**, ở cận trên CI của chênh lệch risk CLIP giữa L2 và L4-test tại mức giữ lại khoảng 90%.
+Images, households, correct/incorrect predictions, classes and valid bootstrap draws match exactly in all four CSVs.
+Of the 2,388 rows compared, **246 numeric cells differ by more than `1e-10`**: 156 in `gaps.csv` and 90 in `summary.csv`.
+The largest absolute difference is **0.0001895903**, at the upper CI bound of CLIP's risk gap between L2 and L4-test at about 90% retention.
 
-- **RQ1.** Accuracy, AUROC_f và CI của các so sánh chính khớp trong ngưỡng `1e-10`.
-- **RQ2.** Risk và coverage tại ngưỡng L4-calib khớp ở độ chính xác báo cáo.
-  Ở phép đo gần 90% coverage của SigLIP 2 trên L4-test, cận trên CI của risk đổi từ **0,0597745** thành **0,0598056**.
-  Kết luận về chuyển ngưỡng giữ nguyên.
-- **RQ3.** Các chênh lệch AUROC_f và CI sau lọc metadata, trên lớp chung và sau chuẩn hóa theo lớp đều khớp trong ngưỡng `1e-10`.
-  Rà nhãn thủ công vẫn chờ dữ liệu đã thống nhất.
+- **RQ1.** Accuracy, AUROC_f and the CIs of the main comparisons match within `1e-10`.
+- **RQ2.** Risk and coverage at the L4-calib threshold match to the reported precision.
+  For SigLIP 2's measure near 90% coverage on L4-test, the upper CI bound of the risk changes from **0.0597745** to **0.0598056**.
+  The threshold-transfer conclusion is unchanged.
+- **RQ3.** The AUROC_f gaps and CIs after the metadata filter, on the shared classes and after class standardisation all match within `1e-10`.
+  The manual label audit was still awaiting agreed data.
 
-Lượt CPU tái lập kết luận chính của RQ1 trên cùng embeddings và cùng tập hộ.
-Lệnh chạy, log, CSV tái lập và danh sách các ô sai khác được lưu trong `outputs/e1-cpu-verification/`.
+The CPU run reproduces the main RQ1 conclusion on the same embeddings and households.
+The command, log, reproduced CSVs and the list of differing cells are in `outputs/e1-cpu-verification/`.
 
-## Truy vết
+## Provenance
 
-Đối chiếu chênh lệch và CI từ `gaps.csv`, giá trị từng nhóm từ `summary.csv`, số hộ và số đúng/sai từ `groups.csv`, và phạm vi loại ảnh từ `exclusions.csv`.
-Sáu mã băm protocol trong `fit.json` khớp với snapshot `c9bdfa100011` và các tệp protocol hiện tại.
-Trường Git commit trong bản xuất `fit.json` để trống.
-Bảng chính giữ số gốc từ Drive và đã được đối chiếu với kết quả CPU.
+Gaps and CIs come from `gaps.csv`, group values from `summary.csv`, household and correct/incorrect counts from `groups.csv`, and the exclusion scope from `exclusions.csv`.
+The six protocol hashes in `fit.json` match snapshot `c9bdfa100011` and the protocol files of that date.
+The Git commit field of the exported `fit.json` is empty.
+The main table keeps the original numbers from Drive, checked against the CPU results.
 
-- [Gaps CSV](https://drive.google.com/file/d/1Bsv_SgqnQeFwZNeO113HWsqWVkfFurq7/view) · [Summary CSV](https://drive.google.com/file/d/1_zCuccoQpYqqWHIjohy-FCIui4vIZjL8/view) · [Groups CSV](https://drive.google.com/file/d/1hHAZEga_RBUx-q6H525foYufDQwqYjFp/view) · [Exclusions CSV](https://drive.google.com/file/d/12_NPZCYRPLwC6M_sWgrXc-Vlkt0a4CCE/view) · [Fit JSON gốc](https://drive.google.com/file/d/12cUfOoyI-jVl4ZaG45xoCdfEp_noqrht/view)
-- [Run SigLIP 2](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj) · [Run CLIP](https://drive.google.com/drive/folders/1va3-ZJYRYQftKiR3rsaLAS8uZSjQX0DN) · [Biểu đồ risk–coverage sau lọc metadata](https://drive.google.com/file/d/1mL-oyoud8ANcEnKXmgtsgr2M9UMkpr3l/view)
+- [Gaps CSV](https://drive.google.com/file/d/1Bsv_SgqnQeFwZNeO113HWsqWVkfFurq7/view) · [Summary CSV](https://drive.google.com/file/d/1_zCuccoQpYqqWHIjohy-FCIui4vIZjL8/view) · [Groups CSV](https://drive.google.com/file/d/1hHAZEga_RBUx-q6H525foYufDQwqYjFp/view) · [Exclusions CSV](https://drive.google.com/file/d/12_NPZCYRPLwC6M_sWgrXc-Vlkt0a4CCE/view) · [Original fit JSON](https://drive.google.com/file/d/12cUfOoyI-jVl4ZaG45xoCdfEp_noqrht/view)
+- [SigLIP 2 run](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj) · [CLIP run](https://drive.google.com/drive/folders/1va3-ZJYRYQftKiR3rsaLAS8uZSjQX0DN) · [Risk–coverage figure after the metadata filter](https://drive.google.com/file/d/1mL-oyoud8ANcEnKXmgtsgr2M9UMkpr3l/view)

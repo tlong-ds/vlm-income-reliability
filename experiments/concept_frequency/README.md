@@ -1,107 +1,116 @@
-# Pilot concept frequency (Long2)
+# Concept-frequency pilot
 
-Câu hỏi: concept frequency trong pretraining có giúp dự báo khả năng confidence phân biệt dự đoán
-đúng–sai (AUROC_f trong lớp) **sau khi đã biết accuracy theo lớp** hay không. Thiết kế và tiêu chí
-quyết định: [concept_frequency_feasibility.md](../../docs/proposal/concept_frequency_feasibility.md) ·
-[workflow Long2](../../docs/proposal/long2.md). Đây là hướng sau môn, không thuộc bài nộp E1.
+Question: does concept frequency in pretraining help predict how well confidence separates correct
+from incorrect predictions (within-class AUROC_f) **once per-class accuracy is known**? Design and
+decision criteria: [concept_frequency_feasibility.md](../../docs/proposal/concept_frequency_feasibility.md).
+This is the track after the course, not part of the E1 submission.
 
-## Cấu hình đã chốt
+## Fixed configuration
 
-[`config.json`](config.json) được chốt trước khi chạy inference và trước khi xem score từng ảnh.
+[`config.json`](config.json) was fixed before inference and before looking at any per-image score.
 
-| Mục | Giá trị |
+| Item | Value |
 |---|---|
-| Dữ liệu | ImageNet-1k validation, 50.000 ảnh, 50 ảnh/lớp, đủ 1.000 lớp ứng viên (`ILSVRC/imagenet-1k` @ `49e2ee2`) |
-| Checkpoint | OpenCLIP `ViT-B-32` + `laion400m_e32`, `open_clip_torch==3.2.0`, float32 trên MPS |
-| Prompts | 80 template OpenAI, giống `ensemble_templates['imagenet']` của tác giả; tên lớp theo danh sách của tác giả |
-| Count | LAION-400M `integrated_tlemmatized_i0.7` (chính), `rampp0.7` (độ nhạy), repo tác giả @ `11ef009` |
-| Score | MSP (chính); margin cosine top-1 − top-2 (độ nhạy, cùng định nghĩa E1) |
-| Tách ảnh | Mỗi lớp: 25 ảnh A để ước lượng accuracy, 25 ảnh B để ước lượng AUROC_f trong lớp (seed 0) |
-| So sánh | OLS `auroc_B ~ acc_A` với `auroc_B ~ acc_A + log1p(count)`, CV 10-fold theo lớp, cùng fold; ΔMSE ngoài mẫu với CI bootstrap 2.000 lượt theo lớp |
+| Data | ImageNet-1k validation, 50,000 images, 50 per class, all 1,000 candidate classes (`ILSVRC/imagenet-1k` @ `49e2ee2`) |
+| Checkpoint | OpenCLIP `ViT-B-32` + `laion400m_e32`, `open_clip_torch==3.2.0`, float32 on MPS |
+| Prompts | The 80 OpenAI templates, as the authors' `ensemble_templates['imagenet']`; class names from the authors' list |
+| Count | LAION-400M `integrated_tlemmatized_i0.7` (main), `rampp0.7` (sensitivity), authors' repository @ `11ef009` |
+| Score | MSP (main); cosine margin top-1 − top-2 (sensitivity, same definition as E1) |
+| Image split | Per class: 25 images A to estimate accuracy, 25 images B to estimate within-class AUROC_f (seed 0) |
+| Comparison | OLS `auroc_B ~ acc_A` against `auroc_B ~ acc_A + log1p(count)`, 10-fold CV by class with the same folds; out-of-sample ΔMSE with a 2,000-draw class bootstrap CI |
 
-Checkpoint và tên lớp được chọn để khớp đúng thiết lập của Udandarao et al.:
-`src/zero_shot_eval.py` @ `11ef009` gọi `create_model_and_transforms('ViT-B-32', 'laion400m_e32')`.
-Trọng số này được huấn luyện với QuickGELU nên open_clip cảnh báo lệch kích hoạt. Pilot giữ nguyên
-thiết lập này để accuracy khớp bảng công bố (60,24%) đi cùng bảng count. Danh sách tên của tác giả
-chỉ khác `IMAGENET_CLASSNAMES` của open_clip ở hai lớp (`projectile`, `sunglass`), nhờ đó 1.000 tên
-không trùng nhau.
+The checkpoint and class names follow the setting of Udandarao et al.: `src/zero_shot_eval.py` @
+`11ef009` calls `create_model_and_transforms('ViT-B-32', 'laion400m_e32')`. These weights were
+trained with QuickGELU, so open_clip warns about an activation mismatch. The pilot keeps this setting
+so that the accuracy matches the published table (60.24%) that goes with the counts. The authors'
+name list differs from open_clip's `IMAGENET_CLASSNAMES` only in two classes (`projectile`,
+`sunglass`), which makes the 1,000 names unique.
 
-## Chạy lại
+## Rerunning
 
 ```bash
-V="<đường dẫn tới MyDrive>/vlm-data"
+V=data/raw          # filled by `vlm-probe fetch concept-frequency imagenet-val --root data/raw`
 out=outputs/concept-frequency/pilot-v1
 uv sync --locked --group concept
 uv run --locked --group concept python experiments/concept_frequency/cf_pilot.py mapping --vlm-data "$V" --out $out
 uv run --locked --group concept python experiments/concept_frequency/cf_pilot.py infer   --vlm-data "$V" --out $out
-uv run --locked --group concept python experiments/concept_frequency/cf_pilot.py analyze --out $out --report <thư mục báo cáo>
+uv run --locked --group concept python experiments/concept_frequency/cf_pilot.py analyze --out $out --report <report folder>
 ```
 
-`infer` chép từng shard parquet về đĩa máy rồi mới đọc (đọc trực tiếp qua Google Drive for desktop
-lỗi `Deserializing page header failed`), xoá shard sau khi xử lý. Đầu ra: `mapping.csv`,
-`mapping_report.json`, `predictions.csv` (schema `dataset, image_id, true_class, predicted_class,
-correct, confidence` cộng `msp`, `margin`), `embeddings.npz`, `text_protos.npy`, `run.json`.
+`infer` copies each parquet shard to the local disk before reading it (reading directly through
+Google Drive for desktop fails with `Deserializing page header failed`) and deletes the shard
+afterwards. Output: `mapping.csv`, `mapping_report.json`, `predictions.csv` (schema `dataset,
+image_id, true_class, predicted_class, correct, confidence` plus `msp`, `margin`), `embeddings.npz`,
+`text_protos.npy`, `run.json`.
 
-## Sai lệch so với cấu hình
+## Deviations from the configuration
 
-- Một lượt thử 1.024 ảnh (`outputs/concept-frequency/smoke`) được chạy để kiểm tra code inference
-  và phân tích trước lượt đầy đủ. Cấu hình không thay đổi sau lượt thử.
-- **Nơi chạy và nguồn ảnh.** Lượt đầy đủ chạy trên Kaggle GPU bằng [`cf_kaggle.py`](cf_kaggle.py),
-  notebook private `ltl1603/concept-frequency-pilot-imagenet`. Kaggle không đọc được Google Drive,
-  nên ảnh lấy từ dữ liệu cuộc thi `imagenet-object-localization-challenge`: JPEG gốc ILSVRC2012 val,
-  nhãn từ `LOC_val_solution.csv`, thay cho bản parquet HF @`49e2ee2` trên Drive. Cùng 50.000 ảnh,
-  cùng tên file và WNID. Danh sách lớp được kiểm tra bằng SHA-256 trùng với `mapping.csv` cục bộ.
-  Lượt chạy trên máy (MPS) bị dừng vì Drive tải quá chậm, chưa tạo ra kết quả nào.
-- **Thiết bị.** CUDA trên GPU Kaggle thay cho MPS; phiên bản torch theo môi trường Kaggle, ghi trong
-  `run.json`. Khác biệt chỉ ở mức sai số dấu phẩy động.
-- **Chạy lại ngoài Kaggle.** `bash scripts/run_all.sh cf-data cf-mapping cf-embed` chạy ba script
-  `cf_*_kaggle.py` trên dữ liệu do `vlm-probe fetch` tải về (biến `CF_IMAGENET_DIR`, `LIW_LOCAL_SHARDS`,
-  `CF_OUT`), rồi đối chiếu `mapping.csv` từng byte và dự đoán trong ngưỡng sai số
-  ([`cf_compare.py`](cf_compare.py)). Mã trên Kaggle chỉ khác ở các đường dẫn mặc định này.
+- A trial on 1,024 images (`outputs/concept-frequency/smoke`) checked the inference and analysis code
+  before the full run. The configuration did not change after it.
+- **Where it ran and the image source.** The full run ran on a Kaggle GPU with
+  [`cf_kaggle.py`](cf_kaggle.py), private notebook `ltl1603/concept-frequency-pilot-imagenet`. Kaggle
+  cannot read Google Drive, so the images came from the `imagenet-object-localization-challenge`
+  competition data: the original ILSVRC2012 val JPEGs with labels from `LOC_val_solution.csv`,
+  instead of the HF parquet copy @`49e2ee2`. Same 50,000 images, same file names and WNIDs. The class
+  list was checked by SHA-256 against the local `mapping.csv`. The local run (MPS) was stopped
+  because Drive was too slow and produced no result.
+- **Device.** CUDA on a Kaggle GPU instead of MPS; the torch version follows the Kaggle environment
+  and is recorded in `run.json`. The differences are at floating-point level.
+- **Rerunning outside Kaggle.** `bash scripts/run_all.sh cf-data cf-mapping cf-embed` runs the three
+  `cf_*_kaggle.py` scripts on the data that `vlm-probe fetch` downloads (variables `CF_IMAGENET_DIR`,
+  `LIW_LOCAL_SHARDS`, `CF_OUT`), then checks `mapping.csv` byte for byte and the predictions within
+  tolerance ([`cf_compare.py`](cf_compare.py)). The code on Kaggle differs only in these default
+  paths.
 
-## Nhánh Let It Wag! (02/12/2026)
+## Let It Wag! arm (02/12/2026)
 
-Trả lời yêu cầu pilot của thầy về Let It Wag!, độ đủ dự đoán đúng/sai theo nhóm tần suất, và khác biệt
-giữa dataset. Cấu hình [`config_liw.json`](config_liw.json) được chốt trước khi chạy inference.
+Answers the advisor's pilot requirements on Let It Wag!: enough correct and incorrect predictions per
+frequency group, and differences between datasets. [`config_liw.json`](config_liw.json) was fixed
+before inference.
 
-| Mục | Giá trị |
+| Item | Value |
 |---|---|
-| Dữ liệu | `bethgelab/Let-It-Wag` @ `e052bb4`, 290 lớp × 450 ảnh. Mã băm danh sách nhãn được kiểm tra trong lúc chạy |
-| Tên lớp và prompt | Như tác giả @ `11ef009`: tên thư mục bỏ hậu tố `_bird`/`_flowers`/`_aircraft`/`_food`, giữ dấu gạch dưới; 80 template `let_it_wag_combined` |
-| Checkpoint, score, tách ảnh | Như nhánh ImageNet: ViT-B-32 `laion400m_e32`, MSP (chính) và margin, mỗi lớp chia A/B (225/225), seed 0 |
-| Count | `rampp0.7` là estimator chính, vì với estimator integrated 224/288 lớp có count = 0. Integrated dùng làm độ nhạy. Count tra trên mọi bảng LAION-400M của tác giả; lớp thiếu count hoặc có count mâu thuẫn bị loại khỏi phân tích của estimator đó |
-| Phân tích chéo dataset | (1) gộp lớp ImageNet và Let It Wag! với biến chỉ dataset; (2) fit trên ImageNet, đánh giá trên Let It Wag! |
+| Data | `bethgelab/Let-It-Wag` @ `e052bb4`, 290 classes × 450 images. The hash of the label list is checked during the run |
+| Class names and prompts | As the authors @ `11ef009`: folder names without the `_bird`/`_flowers`/`_aircraft`/`_food` suffix, underscores kept; the 80 `let_it_wag_combined` templates |
+| Checkpoint, score, image split | As the ImageNet arm: ViT-B-32 `laion400m_e32`, MSP (main) and margin, A/B split per class (225/225), seed 0 |
+| Count | `rampp0.7` is the main estimator, since with the integrated estimator 224/288 classes have count = 0. Integrated is the sensitivity check. Counts are looked up in every LAION-400M table of the authors; a class with a missing or conflicting count is left out of that estimator's analysis |
+| Cross-dataset analysis | (1) pool ImageNet and Let It Wag! classes with a dataset indicator; (2) fit on ImageNet, evaluate on Let It Wag! |
 
-Mapping (`cf_liw.py mapping`): với `rampp0.7`, 284 lớp hợp lệ (75 lớp count = 0), 5 lớp mâu thuẫn
-(`English_Setter`, `Japanese_Chin`, `Scottish_Terrier`, `Shih_Tzu`, `Staffordshire_Bull_Terrier`) và
-`stratified_texture` bị thiếu. Với integrated, 288 lớp hợp lệ (224 lớp count = 0), `Shih_Tzu` mâu thuẫn.
+Mapping (`cf_liw.py mapping`): with `rampp0.7`, 284 valid classes (75 with count = 0), 5 conflicting
+(`English_Setter`, `Japanese_Chin`, `Scottish_Terrier`, `Shih_Tzu`, `Staffordshire_Bull_Terrier`) and
+`stratified_texture` missing. With integrated, 288 valid classes (224 with count = 0), `Shih_Tzu`
+conflicting.
 
 ```bash
 out=outputs/concept-frequency/liw-v1
 uv run --locked --group concept python experiments/concept_frequency/cf_liw.py mapping --vlm-data "$V" --out $out
-# inference: Kaggle notebook ltl1603/concept-frequency-pilot-let-it-wag (script cf_liw_kaggle.py, GPU T4)
+# inference: Kaggle notebook ltl1603/concept-frequency-pilot-let-it-wag (script cf_liw_kaggle.py, T4 GPU)
 uv run --locked --group concept python experiments/concept_frequency/cf_liw.py analyze --out $out \
-  --imagenet reports/2026-12-01__exploratory__concept-frequency-pilot/analysis --report <thư mục báo cáo>
+  --imagenet reports/2026-12-01__exploratory__concept-frequency-pilot/analysis --report <report folder>
 ```
 
-Chạy thử cục bộ trước khi đưa lên Kaggle: `LIW_LOCAL_SHARDS=<thư mục shard> LIW_LIMIT=300 python cf_liw_kaggle.py`
-(300 ảnh của một shard, chỉ để kiểm tra code; không dùng cho phân tích).
+Local trial before Kaggle: `LIW_LOCAL_SHARDS=<shard folder> LIW_LIMIT=300 python cf_liw_kaggle.py`
+(300 images of one shard, only to check the code; not used in the analysis).
 
-## Phân tích proxy trên hai checkpoint của E1 (02/12/2026)
+## Proxy analysis on the two E1 checkpoints (02/12/2026)
 
-Cấu hình [`config_proxy.json`](config_proxy.json) được chốt trước khi chạy: OpenAI CLIP ViT-L/14 và SigLIP 2
-B/16 (cùng revision với E1) trên ImageNet val và Let It Wag!, cùng tên lớp, prompt, mã ảnh và cách tách A/B như
-nhánh pilot. Count LAION-400M chỉ là proxy, vì WIT (CLIP) và WebLI (SigLIP 2) không công khai. Script:
-[`cf_proxy_kaggle.py`](cf_proxy_kaggle.py) (notebook `ltl1603/concept-frequency-proxy-imagenet` và
-`ltl1603/concept-frequency-proxy-let-it-wag`), phân tích [`cf_proxy.py`](cf_proxy.py).
+[`config_proxy.json`](config_proxy.json) was fixed before the run: OpenAI CLIP ViT-L/14 and SigLIP 2
+B/16 (same revisions as E1) on ImageNet val and Let It Wag!, with the class names, prompts, image IDs
+and A/B split of the pilot arms. LAION-400M counts are only a proxy, since WIT (CLIP) and WebLI
+(SigLIP 2) are not public. Script: [`cf_proxy_kaggle.py`](cf_proxy_kaggle.py) (notebooks
+`ltl1603/concept-frequency-proxy-imagenet` and `ltl1603/concept-frequency-proxy-let-it-wag`),
+analysis [`cf_proxy.py`](cf_proxy.py).
 
-### Sai lệch so với cấu hình
+### Deviations from the configuration
 
-- **Notebook ImageNet, version 1** lỗi vì gắn dữ liệu cuộc thi qua API không có tác dụng; dữ liệu được gắn qua
-  giao diện Kaggle rồi chạy lại ở version 2. Mã nguồn không đổi.
-- **SigLIP 2: thêm biến thể `siglip2_b16_canon`** sau khi thấy accuracy theo cấu hình gốc. Đường chạy qua
-  transformers giữ nguyên chữ hoa, dấu gạch dưới và dấu câu trong prompt, trong khi mã đánh giá chính thức của
-  SigLIP (big_vision, và open_clip mà tác giả dùng) chuẩn hoá chữ: `_` thành dấu cách, bỏ dấu câu, chữ thường.
-  Theo cấu hình gốc, SigLIP 2 chỉ đạt 15,4% trên Let It Wag!, trong khi tác giả báo 54,6% cho SigLIP đời 1 cùng cỡ.
-  Biến thể mới áp đúng bước chuẩn hoá đó. Kết quả theo cấu hình gốc vẫn được báo cáo. E1 không bị ảnh hưởng đáng
-  kể: tên lớp E1 đã là chữ thường, khác biệt duy nhất là dấu chấm cuối prompt.
+- **ImageNet notebook, version 1** failed because attaching the competition data through the API had
+  no effect; the data were attached in the Kaggle interface and the run repeated as version 2. The
+  code did not change.
+- **SigLIP 2: added variant `siglip2_b16_canon`** after seeing the accuracy of the original
+  configuration. The transformers path keeps capitals, underscores and punctuation in the prompts,
+  whereas the official SigLIP evaluation code (big_vision, and the open_clip the authors used)
+  normalises the text: `_` to a space, punctuation removed, lower case. With the original
+  configuration SigLIP 2 reaches only 15.4% on Let It Wag!, while the authors report 54.6% for the
+  first-generation SigLIP of the same size. The new variant applies that normalisation. The results
+  of the original configuration are still reported. E1 is not materially affected: E1 class names are
+  already lower case, and the only difference is the final full stop of the prompts.

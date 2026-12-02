@@ -1,222 +1,222 @@
 topic,class_id,en,vi,keep,reason
-Visit,visit,visit,,0,ngoài 22 topic của Gate A; chưa audit
-Bed,bed,bed,,0,ngoài 22 topic của Gate A; chưa audit
-Toilet,toilet,toilet,,0,ngoài 22 topic của Gate A; chưa audit
-Bedroom,bedroom,bedroom,,0,ngoài 22 topic của Gate A; chưa audit
-Home,home,home,,0,ngoài 22 topic của Gate A; chưa audit
-Family,family,family,,0,ngoài 22 topic của Gate A; chưa audit
+Visit,visit,visit,,0,outside the 22 Gate A topics; not audited
+Bed,bed,bed,,0,outside the 22 Gate A topics; not audited
+Toilet,toilet,toilet,,0,outside the 22 Gate A topics; not audited
+Bedroom,bedroom,bedroom,,0,outside the 22 Gate A topics; not audited
+Home,home,home,,0,outside the 22 Gate A topics; not audited
+Family,family,family,,0,outside the 22 Gate A topics; not audited
 Cooking pots,cooking_pot,cooking pot,nồi,1,Gate A DS_TOPIC_TO_CLASS
 Stove/hob,stove,stove,bếp,1,Gate A DS_TOPIC_TO_CLASS
 Toothbrush,toothbrush,toothbrush,bàn chải đánh răng,1,Gate A DS_TOPIC_TO_CLASS
-Floor,floor,floor,,0,ngoài 22 topic của Gate A; chưa audit
+Floor,floor,floor,,0,outside the 22 Gate A topics; not audited
 Front door,front_door,front door,cửa chính,1,Gate A DS_TOPIC_TO_CLASS
-Place where eating dinner,place_where_eating_dinner,place where eating dinner,,0,ngoài 22 topic của Gate A; chưa audit
-Everyday shoes,everyday_shoes,everyday shoes,,0,ngoài 22 topic của Gate A; chưa audit
+Place where eating dinner,place_where_eating_dinner,place where eating dinner,,0,outside the 22 Gate A topics; not audited
+Everyday shoes,everyday_shoes,everyday shoes,,0,outside the 22 Gate A topics; not audited
 Soap for hands and body,hand_soap,hand soap,xà phòng rửa tay,1,Gate A DS_TOPIC_TO_CLASS
-Ceiling,ceiling,ceiling,,0,ngoài 22 topic của Gate A; chưa audit
-Lock on front door,lock_on_front_door,lock on front door,,0,ngoài 22 topic của Gate A; chưa audit
-Wardrobe,wardrobe,wardrobe,,0,ngoài 22 topic của Gate A; chưa audit
+Ceiling,ceiling,ceiling,,0,outside the 22 Gate A topics; not audited
+Lock on front door,lock_on_front_door,lock on front door,,0,outside the 22 Gate A topics; not audited
+Wardrobe,wardrobe,wardrobe,,0,outside the 22 Gate A topics; not audited
 Spices,spices,spices,gia vị,1,Gate A DS_TOPIC_TO_CLASS
-Hand back,hand_back,hand back,,0,ngoài 22 topic của Gate A; chưa audit
-Wall inside,wall_inside,wall inside,,0,ngoài 22 topic của Gate A; chưa audit
-Hand palm,hand_palm,hand palm,,0,ngoài 22 topic của Gate A; chưa audit
-Street view,street_view,street view,,0,ngoài 22 topic của Gate A; chưa audit
-Wall decoration,wall_decoration,wall decoration,,0,ngoài 22 topic của Gate A; chưa audit
-Dish washing brush/cloth,dish_washing_brush_cloth,dish washing brush/cloth,,0,ngoài 22 topic của Gate A; chưa audit
-Bathroom/Toilet,bathroom_toilet,bathroom/toilet,,0,ngoài 22 topic của Gate A; chưa audit
-Nicest shoes,nicest_shoes,nicest shoes,,0,ngoài 22 topic của Gate A; chưa audit
-Hand washing,hand_washing,hand washing,,0,ngoài 22 topic của Gate A; chưa audit
-Salt,salt,salt,,0,ngoài 22 topic của Gate A; chưa audit
-Plates,plates,plates,,0,ngoài 22 topic của Gate A; chưa audit
-Shampoo,shampoo,shampoo,,0,ngoài 22 topic của Gate A; chưa audit
-Dish washing soap,dish_washing_soap,dish washing soap,,0,ngoài 22 topic của Gate A; chưa audit
-Dish racks,dish_racks,dish racks,,0,ngoài 22 topic của Gate A; chưa audit
-Kitchen sink,kitchen_sink,kitchen sink,,0,ngoài 22 topic của Gate A; chưa audit
+Hand back,hand_back,hand back,,0,outside the 22 Gate A topics; not audited
+Wall inside,wall_inside,wall inside,,0,outside the 22 Gate A topics; not audited
+Hand palm,hand_palm,hand palm,,0,outside the 22 Gate A topics; not audited
+Street view,street_view,street view,,0,outside the 22 Gate A topics; not audited
+Wall decoration,wall_decoration,wall decoration,,0,outside the 22 Gate A topics; not audited
+Dish washing brush/cloth,dish_washing_brush_cloth,dish washing brush/cloth,,0,outside the 22 Gate A topics; not audited
+Bathroom/Toilet,bathroom_toilet,bathroom/toilet,,0,outside the 22 Gate A topics; not audited
+Nicest shoes,nicest_shoes,nicest shoes,,0,outside the 22 Gate A topics; not audited
+Hand washing,hand_washing,hand washing,,0,outside the 22 Gate A topics; not audited
+Salt,salt,salt,,0,outside the 22 Gate A topics; not audited
+Plates,plates,plates,,0,outside the 22 Gate A topics; not audited
+Shampoo,shampoo,shampoo,,0,outside the 22 Gate A topics; not audited
+Dish washing soap,dish_washing_soap,dish washing soap,,0,outside the 22 Gate A topics; not audited
+Dish racks,dish_racks,dish racks,,0,outside the 22 Gate A topics; not audited
+Kitchen sink,kitchen_sink,kitchen sink,,0,outside the 22 Gate A topics; not audited
 Tooth paste,toothpaste_toothpowder,toothpaste or toothpowder,kem đánh răng,1,Gate A DS_TOPIC_TO_CLASS
-Cups/mugs/glasses,cups_mugs_glasses,cups/mugs/glasses,,0,ngoài 22 topic của Gate A; chưa audit
-Armchair,armchair,armchair,,0,ngoài 22 topic của Gate A; chưa audit
+Cups/mugs/glasses,cups_mugs_glasses,cups/mugs/glasses,,0,outside the 22 Gate A topics; not audited
+Armchair,armchair,armchair,,0,outside the 22 Gate A topics; not audited
 Hair brush/comb,hairbrush_comb,hairbrush or comb,lược,1,Gate A DS_TOPIC_TO_CLASS
-Kitchen,kitchen,kitchen,,0,ngoài 22 topic của Gate A; chưa audit
-Shower,shower,shower,,0,ngoài 22 topic của Gate A; chưa audit
-Phone,phone,phone,,0,ngoài 22 topic của Gate A; chưa audit
-Teeth,teeth,teeth,,0,ngoài 22 topic của Gate A; chưa audit
-Grains,grains,grains,,0,ngoài 22 topic của Gate A; chưa audit
-Books,books,books,,0,ngoài 22 topic của Gate A; chưa audit
-Washing detergent,washing_detergent,washing detergent,,0,ngoài 22 topic của Gate A; chưa audit
-Washing clothes/cleaning,washing_clothes_cleaning,washing clothes/cleaning,,0,ngoài 22 topic của Gate A; chưa audit
-Light source in livingroom,light_fixture,light source,nguồn sáng,1,Gate A DS_TOPIC_TO_CLASS (gộp 3 topic đèn)
-Couch,couch,couch,,0,ngoài 22 topic của Gate A; chưa audit
-sofa,sofa,sofa,,0,ngoài 22 topic của Gate A; chưa audit
-Water outlet,water_outlet,water outlet,,0,ngoài 22 topic của Gate A; chưa audit
-drainage,drainage,drainage,,0,ngoài 22 topic của Gate A; chưa audit
-Drinking water,drinking_water,drinking water,,0,ngoài 22 topic của Gate A; chưa audit
-Light source in kitchen,light_fixture,light source,nguồn sáng,1,Gate A DS_TOPIC_TO_CLASS (gộp 3 topic đèn)
-Roof,roof,roof,,0,ngoài 22 topic của Gate A; chưa audit
-Cooking utensils,cooking_utensils,cooking utensils,,0,ngoài 22 topic của Gate A; chưa audit
-Cutlery,cutlery,cutlery,,0,ngoài 22 topic của Gate A; chưa audit
-Sitting area,sitting_area,sitting area,,0,ngoài 22 topic của Gate A; chưa audit
+Kitchen,kitchen,kitchen,,0,outside the 22 Gate A topics; not audited
+Shower,shower,shower,,0,outside the 22 Gate A topics; not audited
+Phone,phone,phone,,0,outside the 22 Gate A topics; not audited
+Teeth,teeth,teeth,,0,outside the 22 Gate A topics; not audited
+Grains,grains,grains,,0,outside the 22 Gate A topics; not audited
+Books,books,books,,0,outside the 22 Gate A topics; not audited
+Washing detergent,washing_detergent,washing detergent,,0,outside the 22 Gate A topics; not audited
+Washing clothes/cleaning,washing_clothes_cleaning,washing clothes/cleaning,,0,outside the 22 Gate A topics; not audited
+Light source in livingroom,light_fixture,light source,nguồn sáng,1,Gate A DS_TOPIC_TO_CLASS (merges the 3 light topics)
+Couch,couch,couch,,0,outside the 22 Gate A topics; not audited
+sofa,sofa,sofa,,0,outside the 22 Gate A topics; not audited
+Water outlet,water_outlet,water outlet,,0,outside the 22 Gate A topics; not audited
+drainage,drainage,drainage,,0,outside the 22 Gate A topics; not audited
+Drinking water,drinking_water,drinking water,,0,outside the 22 Gate A topics; not audited
+Light source in kitchen,light_fixture,light source,nguồn sáng,1,Gate A DS_TOPIC_TO_CLASS (merges the 3 light topics)
+Roof,roof,roof,,0,outside the 22 Gate A topics; not audited
+Cooking utensils,cooking_utensils,cooking utensils,,0,outside the 22 Gate A topics; not audited
+Cutlery,cutlery,cutlery,,0,outside the 22 Gate A topics; not audited
+Sitting area,sitting_area,sitting area,,0,outside the 22 Gate A topics; not audited
 Plate of food,plate_of_food,plate of food,đĩa thức ăn,1,Gate A DS_TOPIC_TO_CLASS
-Power outlet,power_outlet,power outlet,,0,ngoài 22 topic của Gate A; chưa audit
+Power outlet,power_outlet,power outlet,,0,outside the 22 Gate A topics; not audited
 Switch on/off,light_switch,light switch,công tắc đèn,1,Gate A DS_TOPIC_TO_CLASS
-Toilet paper,toilet_paper,toilet paper,,0,ngoài 22 topic của Gate A; chưa audit
-Vegetables,vegetables,vegetables,,0,ngoài 22 topic của Gate A; chưa audit
-TV,tv,tv,,0,ngoài 22 topic của Gate A; chưa audit
+Toilet paper,toilet_paper,toilet paper,,0,outside the 22 Gate A topics; not audited
+Vegetables,vegetables,vegetables,,0,outside the 22 Gate A topics; not audited
+TV,tv,tv,,0,outside the 22 Gate A topics; not audited
 Medication,medicine,medicine,thuốc,1,Gate A DS_TOPIC_TO_CLASS
-Trash/Waste,dustbin,dustbin,thùng rác,0,Gate A DS_EXCLUDE: ánh xạ đáng ngờ (dustbin)
-Street detail,street_detail,street detail,,0,ngoài 22 topic của Gate A; chưa audit
-Pen/pencils,pen_pencils,pen/pencils,,0,ngoài 22 topic của Gate A; chưa audit
+Trash/Waste,dustbin,dustbin,thùng rác,0,Gate A DS_EXCLUDE: doubtful mapping (dustbin)
+Street detail,street_detail,street detail,,0,outside the 22 Gate A topics; not audited
+Pen/pencils,pen_pencils,pen/pencils,,0,outside the 22 Gate A topics; not audited
 Toys,toy,toy,đồ chơi,1,Gate A DS_TOPIC_TO_CLASS
-Wall,wall,wall,,0,ngoài 22 topic của Gate A; chưa audit
-Bathroom Privacy,bathroom_privacy,bathroom privacy,,0,ngoài 22 topic của Gate A; chưa audit
-Social drink,social_drink,social drink,,0,ngoài 22 topic của Gate A; chưa audit
-Living room,living_room,living room,,0,ngoài 22 topic của Gate A; chưa audit
-Drying,drying,drying,,0,ngoài 22 topic của Gate A; chưa audit
-Refrigerator,refrigerator,refrigerator,,0,ngoài 22 topic của Gate A; chưa audit
-Tools,tools,tools,,0,ngoài 22 topic của Gate A; chưa audit
-Bed kids,bed_kids,bed kids,,0,ngoài 22 topic của Gate A; chưa audit
-Source of cool,source_of_cool,source of cool,,0,ngoài 22 topic của Gate A; chưa audit
-Most loved item,most_loved_item,most loved item,,0,ngoài 22 topic của Gate A; chưa audit
+Wall,wall,wall,,0,outside the 22 Gate A topics; not audited
+Bathroom Privacy,bathroom_privacy,bathroom privacy,,0,outside the 22 Gate A topics; not audited
+Social drink,social_drink,social drink,,0,outside the 22 Gate A topics; not audited
+Living room,living_room,living room,,0,outside the 22 Gate A topics; not audited
+Drying,drying,drying,,0,outside the 22 Gate A topics; not audited
+Refrigerator,refrigerator,refrigerator,,0,outside the 22 Gate A topics; not audited
+Tools,tools,tools,,0,outside the 22 Gate A topics; not audited
+Bed kids,bed_kids,bed kids,,0,outside the 22 Gate A topics; not audited
+Source of cool,source_of_cool,source of cool,,0,outside the 22 Gate A topics; not audited
+Most loved item,most_loved_item,most loved item,,0,outside the 22 Gate A topics; not audited
 Cleaning equipment,cleaning_equipment,cleaning equipment,dụng cụ vệ sinh,1,Gate A DS_TOPIC_TO_CLASS
-Most loved toy,most_loved_toy,most loved toy,,0,ngoài 22 topic của Gate A; chưa audit
-Smoke and steam exit,smoke_and_steam_exit,smoke and steam exit,,0,ngoài 22 topic của Gate A; chưa audit
-Table with food,table_with_food,table with food,,0,ngoài 22 topic của Gate A; chưa audit
-Storage room,storage_room,storage room,,0,ngoài 22 topic của Gate A; chưa audit
-Light sources,light_fixture,light source,nguồn sáng,1,Gate A DS_TOPIC_TO_CLASS (gộp 3 topic đèn)
-Play area,play_area,play area,,0,ngoài 22 topic của Gate A; chưa audit
-Shaving,shaving,shaving,,0,ngoài 22 topic của Gate A; chưa audit
-Paper,paper,paper,,0,ngoài 22 topic của Gate A; chưa audit
-Fruits and vegetables,fruits_and_vegetables,fruits and vegetables,,0,ngoài 22 topic của Gate A; chưa audit
-Backyard,backyard,backyard,sân sau,0,Gate A DS_EXCLUDE: ánh xạ đáng ngờ (backyard)
-Children room,children_room,children room,,0,ngoài 22 topic của Gate A; chưa audit
-Rug,rug,rug,,0,ngoài 22 topic của Gate A; chưa audit
-Meat or fish,meat_or_fish,meat or fish,,0,ngoài 22 topic của Gate A; chưa audit
-Jewelry,jewelry,jewelry,,0,ngoài 22 topic của Gate A; chưa audit
-icons,icons,icons,,0,ngoài 22 topic của Gate A; chưa audit
-Freezer,freezer,freezer,,0,ngoài 22 topic của Gate A; chưa audit
-Computer,computer,computer,,0,ngoài 22 topic của Gate A; chưa audit
-Pet,pet,pet,,0,ngoài 22 topic của Gate A; chưa audit
-Wall clock,wall_clock,wall clock,,0,ngoài 22 topic của Gate A; chưa audit
-Knifes,knifes,knifes,,0,ngoài 22 topic của Gate A; chưa audit
-Music Equipment,music_equipment,music equipment,,0,ngoài 22 topic của Gate A; chưa audit
-Work area,work_area,work area,,0,ngoài 22 topic của Gate A; chưa audit
-Guest bed,guest_bed,guest bed,,0,ngoài 22 topic của Gate A; chưa audit
-Radio,radio,radio,,0,ngoài 22 topic của Gate A; chưa audit
-Mosquito protection,mosquito_protection,mosquito protection,,0,ngoài 22 topic của Gate A; chưa audit
-Thing I dream about having,thing_i_dream_about_having,thing i dream about having,,0,ngoài 22 topic của Gate A; chưa audit
-Next big thing you are planning to buy,next_big_thing_you_are_planning_to_buy,next big thing you are planning to buy,,0,ngoài 22 topic của Gate A; chưa audit
-Favorite home decorations,favorite_home_decorations,favorite home decorations,,0,ngoài 22 topic của Gate A; chưa audit
+Most loved toy,most_loved_toy,most loved toy,,0,outside the 22 Gate A topics; not audited
+Smoke and steam exit,smoke_and_steam_exit,smoke and steam exit,,0,outside the 22 Gate A topics; not audited
+Table with food,table_with_food,table with food,,0,outside the 22 Gate A topics; not audited
+Storage room,storage_room,storage room,,0,outside the 22 Gate A topics; not audited
+Light sources,light_fixture,light source,nguồn sáng,1,Gate A DS_TOPIC_TO_CLASS (merges the 3 light topics)
+Play area,play_area,play area,,0,outside the 22 Gate A topics; not audited
+Shaving,shaving,shaving,,0,outside the 22 Gate A topics; not audited
+Paper,paper,paper,,0,outside the 22 Gate A topics; not audited
+Fruits and vegetables,fruits_and_vegetables,fruits and vegetables,,0,outside the 22 Gate A topics; not audited
+Backyard,backyard,backyard,sân sau,0,Gate A DS_EXCLUDE: doubtful mapping (backyard)
+Children room,children_room,children room,,0,outside the 22 Gate A topics; not audited
+Rug,rug,rug,,0,outside the 22 Gate A topics; not audited
+Meat or fish,meat_or_fish,meat or fish,,0,outside the 22 Gate A topics; not audited
+Jewelry,jewelry,jewelry,,0,outside the 22 Gate A topics; not audited
+icons,icons,icons,,0,outside the 22 Gate A topics; not audited
+Freezer,freezer,freezer,,0,outside the 22 Gate A topics; not audited
+Computer,computer,computer,,0,outside the 22 Gate A topics; not audited
+Pet,pet,pet,,0,outside the 22 Gate A topics; not audited
+Wall clock,wall_clock,wall clock,,0,outside the 22 Gate A topics; not audited
+Knifes,knifes,knifes,,0,outside the 22 Gate A topics; not audited
+Music Equipment,music_equipment,music equipment,,0,outside the 22 Gate A topics; not audited
+Work area,work_area,work area,,0,outside the 22 Gate A topics; not audited
+Guest bed,guest_bed,guest bed,,0,outside the 22 Gate A topics; not audited
+Radio,radio,radio,,0,outside the 22 Gate A topics; not audited
+Mosquito protection,mosquito_protection,mosquito protection,,0,outside the 22 Gate A topics; not audited
+Thing I dream about having,thing_i_dream_about_having,thing i dream about having,,0,outside the 22 Gate A topics; not audited
+Next big thing you are planning to buy,next_big_thing_you_are_planning_to_buy,next big thing you are planning to buy,,0,outside the 22 Gate A topics; not audited
+Favorite home decorations,favorite_home_decorations,favorite home decorations,,0,outside the 22 Gate A topics; not audited
 Bike,bicycle,bicycle,xe đạp,1,Gate A DS_TOPIC_TO_CLASS
-Glasses or lenses,glasses_or_lenses,glasses or lenses,,0,ngoài 22 topic của Gate A; chưa audit
-Frontdoor keys,frontdoor_keys,frontdoor keys,,0,ngoài 22 topic của Gate A; chưa audit
-Place where serving guests,place_where_serving_guests,place where serving guests,,0,ngoài 22 topic của Gate A; chưa audit
-Source of heat,source_of_heat,source of heat,,0,ngoài 22 topic của Gate A; chưa audit
-Oven,oven,oven,,0,ngoài 22 topic của Gate A; chưa audit
-Necklaces,necklaces,necklaces,,0,ngoài 22 topic của Gate A; chưa audit
-Earings,earings,earings,,0,ngoài 22 topic của Gate A; chưa audit
-Waste dumps,waste_dumps,waste dumps,,0,ngoài 22 topic của Gate A; chưa audit
-Parking lot,parking_lot,parking lot,,0,ngoài 22 topic của Gate A; chưa audit
-Menstruation pads / tampax,menstruation_pads_tampax,menstruation pads / tampax,,0,ngoài 22 topic của Gate A; chưa audit
-Cleaning floors,cleaning_floors,cleaning floors,,0,ngoài 22 topic của Gate A; chưa audit
-Cosmetics,cosmetics,cosmetics,,0,ngoài 22 topic của Gate A; chưa audit
-Family snapshots,family_snapshots,family snapshots,,0,ngoài 22 topic của Gate A; chưa audit
-Latest furniture bought,latest_furniture_bought,latest furniture bought,,0,ngoài 22 topic của Gate A; chưa audit
-Arm watch,arm_watch,arm watch,,0,ngoài 22 topic của Gate A; chưa audit
-Fruit trees,fruit_trees,fruit trees,,0,ngoài 22 topic của Gate A; chưa audit
-Make up,make_up,make up,,0,ngoài 22 topic của Gate A; chưa audit
+Glasses or lenses,glasses_or_lenses,glasses or lenses,,0,outside the 22 Gate A topics; not audited
+Frontdoor keys,frontdoor_keys,frontdoor keys,,0,outside the 22 Gate A topics; not audited
+Place where serving guests,place_where_serving_guests,place where serving guests,,0,outside the 22 Gate A topics; not audited
+Source of heat,source_of_heat,source of heat,,0,outside the 22 Gate A topics; not audited
+Oven,oven,oven,,0,outside the 22 Gate A topics; not audited
+Necklaces,necklaces,necklaces,,0,outside the 22 Gate A topics; not audited
+Earings,earings,earings,,0,outside the 22 Gate A topics; not audited
+Waste dumps,waste_dumps,waste dumps,,0,outside the 22 Gate A topics; not audited
+Parking lot,parking_lot,parking lot,,0,outside the 22 Gate A topics; not audited
+Menstruation pads / tampax,menstruation_pads_tampax,menstruation pads / tampax,,0,outside the 22 Gate A topics; not audited
+Cleaning floors,cleaning_floors,cleaning floors,,0,outside the 22 Gate A topics; not audited
+Cosmetics,cosmetics,cosmetics,,0,outside the 22 Gate A topics; not audited
+Family snapshots,family_snapshots,family snapshots,,0,outside the 22 Gate A topics; not audited
+Latest furniture bought,latest_furniture_bought,latest furniture bought,,0,outside the 22 Gate A topics; not audited
+Arm watch,arm_watch,arm watch,,0,outside the 22 Gate A topics; not audited
+Fruit trees,fruit_trees,fruit trees,,0,outside the 22 Gate A topics; not audited
+Make up,make_up,make up,,0,outside the 22 Gate A topics; not audited
 Car,car,car,ô tô,1,Gate A DS_TOPIC_TO_CLASS
-Lightsources by bed,lightsources_by_bed,lightsources by bed,,0,ngoài 22 topic của Gate A; chưa audit
-reading light,reading_light,reading light,,0,ngoài 22 topic của Gate A; chưa audit
-Wedding photos,wedding_photos,wedding photos,,0,ngoài 22 topic của Gate A; chưa audit
-Moped/motorcycle,moped_motorcycle,moped/motorcycle,,0,ngoài 22 topic của Gate A; chưa audit
-Get water,get_water,get water,,0,ngoài 22 topic của Gate A; chưa audit
-Diapers (or baby-pants),diapers_or_baby_pants,diapers (or baby-pants),,0,ngoài 22 topic của Gate A; chưa audit
-Worship places,religious_building,religious building,công trình tôn giáo,0,Gate A DS_EXCLUDE: ánh xạ đáng ngờ (religious_building)
-Photo guide images,photo_guide_images,photo guide images,,0,ngoài 22 topic của Gate A; chưa audit
-Alcoholic drinks,alcoholic_drinks,alcoholic drinks,,0,ngoài 22 topic của Gate A; chưa audit
-Chickens,chickens,chickens,,0,ngoài 22 topic của Gate A; chưa audit
-Vegetable plot,vegetable_plot,vegetable plot,,0,ngoài 22 topic của Gate A; chưa audit
-Piercings,piercings,piercings,,0,ngoài 22 topic của Gate A; chưa audit
-Idols,idols,idols,,0,ngoài 22 topic của Gate A; chưa audit
-Instrument,instrument,instrument,,0,ngoài 22 topic của Gate A; chưa audit
-Pet foods,pet_foods,pet foods,,0,ngoài 22 topic của Gate A; chưa audit
-Car keys,car_keys,car keys,,0,ngoài 22 topic của Gate A; chưa audit
-Fishes,fishes,fishes,,0,ngoài 22 topic của Gate A; chưa audit
-Dishwasher,dishwasher,dishwasher,,0,ngoài 22 topic của Gate A; chưa audit
-Agriculture land,agriculture_land,agriculture land,,0,ngoài 22 topic của Gate A; chưa audit
-Tattoos,tattoos,tattoos,,0,ngoài 22 topic của Gate A; chưa audit
-Hallway,hallway,hallway,,0,ngoài 22 topic của Gate A; chưa audit
-Dinner guests,dinner_guests,dinner guests,,0,ngoài 22 topic của Gate A; chưa audit
-Favourite sports clubs,favourite_sports_clubs,favourite sports clubs,,0,ngoài 22 topic của Gate A; chưa audit
-Wheel barrow,wheel_barrow,wheel barrow,,0,ngoài 22 topic của Gate A; chưa audit
-Arm watches,arm_watches,arm watches,,0,ngoài 22 topic của Gate A; chưa audit
-Cigarettes,cigarettes,cigarettes,,0,ngoài 22 topic của Gate A; chưa audit
-Coats and jackets,coats_and_jackets,coats and jackets,,0,ngoài 22 topic của Gate A; chưa audit
-Contraceptives,contraceptives,contraceptives,,0,ngoài 22 topic của Gate A; chưa audit
-Goats,goats,goats,,0,ngoài 22 topic của Gate A; chưa audit
-Bowls,bowls,bowls,,0,ngoài 22 topic của Gate A; chưa audit
-transport of heavy things,transport_of_heavy_things,transport of heavy things,,0,ngoài 22 topic của Gate A; chưa audit
-Cleaning after toilet,cleaning_after_toilet,cleaning after toilet,,0,ngoài 22 topic của Gate A; chưa audit
-Surroundings,surroundings,surroundings,,0,ngoài 22 topic của Gate A; chưa audit
-Cattle,cattle,cattle,,0,ngoài 22 topic của Gate A; chưa audit
-Snacks,snacks,snacks,,0,ngoài 22 topic của Gate A; chưa audit
-Ventilation,ventilation,ventilation,,0,ngoài 22 topic của Gate A; chưa audit
-Clothes,clothes,clothes,,0,ngoài 22 topic của Gate A; chưa audit
-Portraits,portraits,portraits,,0,ngoài 22 topic của Gate A; chưa audit
-Sources of Drinking Water,sources_of_drinking_water,sources of drinking water,,0,ngoài 22 topic của Gate A; chưa audit
-rehabilitation technology,rehabilitation_technology,rehabilitation technology,,0,ngoài 22 topic của Gate A; chưa audit
-Newspapers,newspapers,newspapers,,0,ngoài 22 topic của Gate A; chưa audit
-Playgrounds,playgrounds,playgrounds,,0,ngoài 22 topic của Gate A; chưa audit
-Skies Outside,skies_outside,skies outside,,0,ngoài 22 topic của Gate A; chưa audit
-Water sources for doing Dishes,water_sources_for_doing_dishes,water sources for doing dishes,,0,ngoài 22 topic của Gate A; chưa audit
-Bad outdoor air obstructions,bad_outdoor_air_obstructions,bad outdoor air obstructions,,0,ngoài 22 topic của Gate A; chưa audit
-Daylight ostructions,daylight_ostructions,daylight ostructions,,0,ngoài 22 topic của Gate A; chưa audit
-Markets,markets,markets,,0,ngoài 22 topic của Gate A; chưa audit
-Milk cows or bulls,milk_cows_or_bulls,milk cows or bulls,,0,ngoài 22 topic của Gate A; chưa audit
+Lightsources by bed,lightsources_by_bed,lightsources by bed,,0,outside the 22 Gate A topics; not audited
+reading light,reading_light,reading light,,0,outside the 22 Gate A topics; not audited
+Wedding photos,wedding_photos,wedding photos,,0,outside the 22 Gate A topics; not audited
+Moped/motorcycle,moped_motorcycle,moped/motorcycle,,0,outside the 22 Gate A topics; not audited
+Get water,get_water,get water,,0,outside the 22 Gate A topics; not audited
+Diapers (or baby-pants),diapers_or_baby_pants,diapers (or baby-pants),,0,outside the 22 Gate A topics; not audited
+Worship places,religious_building,religious building,công trình tôn giáo,0,Gate A DS_EXCLUDE: doubtful mapping (religious_building)
+Photo guide images,photo_guide_images,photo guide images,,0,outside the 22 Gate A topics; not audited
+Alcoholic drinks,alcoholic_drinks,alcoholic drinks,,0,outside the 22 Gate A topics; not audited
+Chickens,chickens,chickens,,0,outside the 22 Gate A topics; not audited
+Vegetable plot,vegetable_plot,vegetable plot,,0,outside the 22 Gate A topics; not audited
+Piercings,piercings,piercings,,0,outside the 22 Gate A topics; not audited
+Idols,idols,idols,,0,outside the 22 Gate A topics; not audited
+Instrument,instrument,instrument,,0,outside the 22 Gate A topics; not audited
+Pet foods,pet_foods,pet foods,,0,outside the 22 Gate A topics; not audited
+Car keys,car_keys,car keys,,0,outside the 22 Gate A topics; not audited
+Fishes,fishes,fishes,,0,outside the 22 Gate A topics; not audited
+Dishwasher,dishwasher,dishwasher,,0,outside the 22 Gate A topics; not audited
+Agriculture land,agriculture_land,agriculture land,,0,outside the 22 Gate A topics; not audited
+Tattoos,tattoos,tattoos,,0,outside the 22 Gate A topics; not audited
+Hallway,hallway,hallway,,0,outside the 22 Gate A topics; not audited
+Dinner guests,dinner_guests,dinner guests,,0,outside the 22 Gate A topics; not audited
+Favourite sports clubs,favourite_sports_clubs,favourite sports clubs,,0,outside the 22 Gate A topics; not audited
+Wheel barrow,wheel_barrow,wheel barrow,,0,outside the 22 Gate A topics; not audited
+Arm watches,arm_watches,arm watches,,0,outside the 22 Gate A topics; not audited
+Cigarettes,cigarettes,cigarettes,,0,outside the 22 Gate A topics; not audited
+Coats and jackets,coats_and_jackets,coats and jackets,,0,outside the 22 Gate A topics; not audited
+Contraceptives,contraceptives,contraceptives,,0,outside the 22 Gate A topics; not audited
+Goats,goats,goats,,0,outside the 22 Gate A topics; not audited
+Bowls,bowls,bowls,,0,outside the 22 Gate A topics; not audited
+transport of heavy things,transport_of_heavy_things,transport of heavy things,,0,outside the 22 Gate A topics; not audited
+Cleaning after toilet,cleaning_after_toilet,cleaning after toilet,,0,outside the 22 Gate A topics; not audited
+Surroundings,surroundings,surroundings,,0,outside the 22 Gate A topics; not audited
+Cattle,cattle,cattle,,0,outside the 22 Gate A topics; not audited
+Snacks,snacks,snacks,,0,outside the 22 Gate A topics; not audited
+Ventilation,ventilation,ventilation,,0,outside the 22 Gate A topics; not audited
+Clothes,clothes,clothes,,0,outside the 22 Gate A topics; not audited
+Portraits,portraits,portraits,,0,outside the 22 Gate A topics; not audited
+Sources of Drinking Water,sources_of_drinking_water,sources of drinking water,,0,outside the 22 Gate A topics; not audited
+rehabilitation technology,rehabilitation_technology,rehabilitation technology,,0,outside the 22 Gate A topics; not audited
+Newspapers,newspapers,newspapers,,0,outside the 22 Gate A topics; not audited
+Playgrounds,playgrounds,playgrounds,,0,outside the 22 Gate A topics; not audited
+Skies Outside,skies_outside,skies outside,,0,outside the 22 Gate A topics; not audited
+Water sources for doing Dishes,water_sources_for_doing_dishes,water sources for doing dishes,,0,outside the 22 Gate A topics; not audited
+Bad outdoor air obstructions,bad_outdoor_air_obstructions,bad outdoor air obstructions,,0,outside the 22 Gate A topics; not audited
+Daylight ostructions,daylight_ostructions,daylight ostructions,,0,outside the 22 Gate A topics; not audited
+Markets,markets,markets,,0,outside the 22 Gate A topics; not audited
+Milk cows or bulls,milk_cows_or_bulls,milk cows or bulls,,0,outside the 22 Gate A topics; not audited
 Boat,boat,boat,thuyền,1,Gate A DS_TOPIC_TO_CLASS
-Cooking,cooking,cooking,,0,ngoài 22 topic của Gate A; chưa audit
-Other transport,other_transport,other transport,,0,ngoài 22 topic của Gate A; chưa audit
-Things I wish I had,things_i_wish_i_had,things i wish i had,,0,ngoài 22 topic của Gate A; chưa audit
-Water sources,water_sources,water sources,,0,ngoài 22 topic của Gate A; chưa audit
-Air cleaning equipments,air_cleaning_equipments,air cleaning equipments,,0,ngoài 22 topic của Gate A; chưa audit
-Baby powder,baby_powder,baby powder,,0,ngoài 22 topic của Gate A; chưa audit
-Bread - ready,bread_ready,bread - ready,,0,ngoài 22 topic của Gate A; chưa audit
-Sheep,sheep,sheep,,0,ngoài 22 topic của Gate A; chưa audit
-bed_hq,bed_hq,bed_hq,,0,ngoài 22 topic của Gate A; chưa audit
-Drinks,drinks,drinks,,0,ngoài 22 topic của Gate A; chưa audit
-Elevators,elevators,elevators,,0,ngoài 22 topic của Gate A; chưa audit
-Foodstores,foodstores,foodstores,,0,ngoài 22 topic của Gate A; chưa audit
-Horses,horses,horses,,0,ngoài 22 topic của Gate A; chưa audit
-Ingredients,ingredients,ingredients,,0,ngoài 22 topic của Gate A; chưa audit
-Nature sceneries,nature_sceneries,nature sceneries,,0,ngoài 22 topic của Gate A; chưa audit
-Soccer balls,soccer_balls,soccer balls,,0,ngoài 22 topic của Gate A; chưa audit
-Soccer supporter items,soccer_supporter_items,soccer supporter items,,0,ngoài 22 topic của Gate A; chưa audit
-replaced,replaced,replaced,,0,ngoài 22 topic của Gate A; chưa audit
-Bills of money,bills_of_money,bills of money,,0,ngoài 22 topic của Gate A; chưa audit
-Electric wires,electric_wires,electric wires,,0,ngoài 22 topic của Gate A; chưa audit
-Meat storages,meat_storages,meat storages,,0,ngoài 22 topic của Gate A; chưa audit
-Smog/Bad air breathing protection,smog_bad_air_breathing_protection,smog/bad air breathing protection,,0,ngoài 22 topic của Gate A; chưa audit
-Tabloids,tabloids,tabloids,,0,ngoài 22 topic của Gate A; chưa audit
-Water purifier solutions,water_purifier_solutions,water purifier solutions,,0,ngoài 22 topic của Gate A; chưa audit
-Air Fresheners (Scents,air_fresheners_scents,air fresheners (scents,,0,ngoài 22 topic của Gate A; chưa audit
-Baking sheets,baking_sheets,baking sheets,,0,ngoài 22 topic của Gate A; chưa audit
-Baking tables,baking_tables,baking tables,,0,ngoài 22 topic của Gate A; chưa audit
-Baking tools,baking_tools,baking tools,,0,ngoài 22 topic của Gate A; chưa audit
-Bread bowls,bread_bowls,bread bowls,,0,ngoài 22 topic của Gate A; chưa audit
-Bread ready,bread_ready,bread ready,,0,ngoài 22 topic của Gate A; chưa audit
-Car decorations,car_decorations,car decorations,,0,ngoài 22 topic của Gate A; chưa audit
-Carrying water,carrying_water,carrying water,,0,ngoài 22 topic của Gate A; chưa audit
-Celebrity posters,celebrity_posters,celebrity posters,,0,ngoài 22 topic của Gate A; chưa audit
-Coins,coins,coins,,0,ngoài 22 topic của Gate A; chưa audit
-Electricity wires,electricity_wires,electricity wires,,0,ngoài 22 topic của Gate A; chưa audit
-Equipment,equipment,equipment,,0,ngoài 22 topic của Gate A; chưa audit
-Fields,fields,fields,,0,ngoài 22 topic của Gate A; chưa audit
-Fishing equipment,fishing_equipment,fishing equipment,,0,ngoài 22 topic của Gate A; chưa audit
-Horse stables,horse_stables,horse stables,,0,ngoài 22 topic của Gate A; chưa audit
-Meat markets,meat_markets,meat markets,,0,ngoài 22 topic của Gate A; chưa audit
-Most played songs on the radio,most_played_songs_on_the_radio,most played songs on the radio,,0,ngoài 22 topic của Gate A; chưa audit
-Shoes,shoes,shoes,,0,ngoài 22 topic của Gate A; chưa audit
-Snack stores,snack_stores,snack stores,,0,ngoài 22 topic của Gate A; chưa audit
-Tractors,tractors,tractors,,0,ngoài 22 topic của Gate A; chưa audit
-Vegetable markets,vegetable_markets,vegetable markets,,0,ngoài 22 topic của Gate A; chưa audit
-Youth culture,youth_culture,youth culture,,0,ngoài 22 topic của Gate A; chưa audit
-smells),smells,smells),,0,ngoài 22 topic của Gate A; chưa audit
+Cooking,cooking,cooking,,0,outside the 22 Gate A topics; not audited
+Other transport,other_transport,other transport,,0,outside the 22 Gate A topics; not audited
+Things I wish I had,things_i_wish_i_had,things i wish i had,,0,outside the 22 Gate A topics; not audited
+Water sources,water_sources,water sources,,0,outside the 22 Gate A topics; not audited
+Air cleaning equipments,air_cleaning_equipments,air cleaning equipments,,0,outside the 22 Gate A topics; not audited
+Baby powder,baby_powder,baby powder,,0,outside the 22 Gate A topics; not audited
+Bread - ready,bread_ready,bread - ready,,0,outside the 22 Gate A topics; not audited
+Sheep,sheep,sheep,,0,outside the 22 Gate A topics; not audited
+bed_hq,bed_hq,bed_hq,,0,outside the 22 Gate A topics; not audited
+Drinks,drinks,drinks,,0,outside the 22 Gate A topics; not audited
+Elevators,elevators,elevators,,0,outside the 22 Gate A topics; not audited
+Foodstores,foodstores,foodstores,,0,outside the 22 Gate A topics; not audited
+Horses,horses,horses,,0,outside the 22 Gate A topics; not audited
+Ingredients,ingredients,ingredients,,0,outside the 22 Gate A topics; not audited
+Nature sceneries,nature_sceneries,nature sceneries,,0,outside the 22 Gate A topics; not audited
+Soccer balls,soccer_balls,soccer balls,,0,outside the 22 Gate A topics; not audited
+Soccer supporter items,soccer_supporter_items,soccer supporter items,,0,outside the 22 Gate A topics; not audited
+replaced,replaced,replaced,,0,outside the 22 Gate A topics; not audited
+Bills of money,bills_of_money,bills of money,,0,outside the 22 Gate A topics; not audited
+Electric wires,electric_wires,electric wires,,0,outside the 22 Gate A topics; not audited
+Meat storages,meat_storages,meat storages,,0,outside the 22 Gate A topics; not audited
+Smog/Bad air breathing protection,smog_bad_air_breathing_protection,smog/bad air breathing protection,,0,outside the 22 Gate A topics; not audited
+Tabloids,tabloids,tabloids,,0,outside the 22 Gate A topics; not audited
+Water purifier solutions,water_purifier_solutions,water purifier solutions,,0,outside the 22 Gate A topics; not audited
+Air Fresheners (Scents,air_fresheners_scents,air fresheners (scents,,0,outside the 22 Gate A topics; not audited
+Baking sheets,baking_sheets,baking sheets,,0,outside the 22 Gate A topics; not audited
+Baking tables,baking_tables,baking tables,,0,outside the 22 Gate A topics; not audited
+Baking tools,baking_tools,baking tools,,0,outside the 22 Gate A topics; not audited
+Bread bowls,bread_bowls,bread bowls,,0,outside the 22 Gate A topics; not audited
+Bread ready,bread_ready,bread ready,,0,outside the 22 Gate A topics; not audited
+Car decorations,car_decorations,car decorations,,0,outside the 22 Gate A topics; not audited
+Carrying water,carrying_water,carrying water,,0,outside the 22 Gate A topics; not audited
+Celebrity posters,celebrity_posters,celebrity posters,,0,outside the 22 Gate A topics; not audited
+Coins,coins,coins,,0,outside the 22 Gate A topics; not audited
+Electricity wires,electricity_wires,electricity wires,,0,outside the 22 Gate A topics; not audited
+Equipment,equipment,equipment,,0,outside the 22 Gate A topics; not audited
+Fields,fields,fields,,0,outside the 22 Gate A topics; not audited
+Fishing equipment,fishing_equipment,fishing equipment,,0,outside the 22 Gate A topics; not audited
+Horse stables,horse_stables,horse stables,,0,outside the 22 Gate A topics; not audited
+Meat markets,meat_markets,meat markets,,0,outside the 22 Gate A topics; not audited
+Most played songs on the radio,most_played_songs_on_the_radio,most played songs on the radio,,0,outside the 22 Gate A topics; not audited
+Shoes,shoes,shoes,,0,outside the 22 Gate A topics; not audited
+Snack stores,snack_stores,snack stores,,0,outside the 22 Gate A topics; not audited
+Tractors,tractors,tractors,,0,outside the 22 Gate A topics; not audited
+Vegetable markets,vegetable_markets,vegetable markets,,0,outside the 22 Gate A topics; not audited
+Youth culture,youth_culture,youth culture,,0,outside the 22 Gate A topics; not audited
+smells),smells,smells),,0,outside the 22 Gate A topics; not audited

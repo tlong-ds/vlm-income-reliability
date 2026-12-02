@@ -1,11 +1,12 @@
-# Mã nguồn và kiểm tra nhanh
+# Code and quick checks
 
-`src/vlm_probe/` triển khai hai bước. Encoder dùng checkpoint cố định để tạo embeddings ảnh
-và văn bản. Phân tích E1 chạy lại trên CPU từ embeddings cùng metadata và protocol của lượt chạy.
+`src/vlm_probe/` has two steps. The encoder turns images and text into embeddings with a pinned
+checkpoint. The E1 analysis then runs on a CPU from those embeddings, with the run's metadata and
+protocol.
 
-## Cài đặt và kiểm tra
+## Installation and checks
 
-Cần Python 3.11 hoặc 3.12 và `uv`. Chạy từ thư mục gốc repo.
+Needs Python 3.11 or 3.12 and `uv`. Run from the repository root.
 
 ```bash
 uv sync --locked
@@ -13,9 +14,9 @@ uv run --locked pytest -q
 uv run --locked ruff check .
 ```
 
-Để thử inference trên CPU, tạo dữ liệu demo và chạy CLIP B/32. Lần đầu cần tải 20 ảnh gallery
-CIFAR-10 và checkpoint. Để kiểm tra đọc đầu ra với embeddings có sẵn trong Git, dùng
-[run smoke mẫu](../examples/smoke/README.md).
+To try inference on a CPU, build the demo data and run CLIP B/32. The first run downloads 20
+CIFAR-10 gallery images and the checkpoint. To check reading the output with embeddings already in
+Git, use the [sample smoke runs](../examples/smoke/README.md).
 
 ```bash
 uv run --locked vlm-probe prepare-demo --output outputs/smoke-data
@@ -23,20 +24,21 @@ uv run --locked vlm-probe run --config configs/clip_b32.json \
   --manifest outputs/smoke-data/manifest.csv --output outputs/clip-smoke --device cpu
 ```
 
-## Luồng xử lý
+## Processing steps
 
-| Bước | Thành phần | Trách nhiệm |
+| Step | Module | Role |
 |---|---|---|
-| Chọn ảnh | `datasets/dollarstreet.py`, `data.py` | Áp class map, tạo và kiểm tra manifest, lưu ID cùng hash ảnh |
-| Mã hoá | `model.py`, `prompts.py`, `run.py` | Tải checkpoint, chuẩn hoá embeddings, đối chiếu logits với forward pass và lưu run |
-| Tính confidence | `scores.py` | Dựng ensemble theo ngôn ngữ từ embeddings, fit tham số trên L4-dev |
-| Đánh giá | `analysis.py`, `reliability.py`, `bootstrap.py` | Chọn ngưỡng trên L4-calib, đo chỉ số theo nhóm, ước lượng khoảng tin cậy theo hộ |
-| Chạy từ terminal | `cli.py` | Điểm vào `vlm-probe` cho chuẩn bị dữ liệu, inference và phân tích |
-| Hằng số E1 | `e1.py` | Tên hai run, nhãn model và đường dẫn bản export Kaggle v4 cho các script phân tích E1 |
+| Image selection | `datasets/dollarstreet.py`, `data.py` | Apply the class map, build and check the manifest, record IDs and image hashes |
+| Encoding | `model.py`, `prompts.py`, `run.py` | Load the checkpoint, normalise embeddings, check logits against a forward pass and save the run |
+| Confidence | `scores.py` | Build per-language ensembles from embeddings, fit parameters on L4-dev |
+| Evaluation | `analysis.py`, `reliability.py`, `bootstrap.py` | Choose thresholds on L4-calib, compute group metrics, household-level confidence intervals |
+| Command line | `cli.py` | The `vlm-probe` entry point for data preparation, inference and analysis |
+| Fetching data | `fetch.py` | `vlm-probe fetch`: Dollar Street, concept-frequency counts, ImageNet val and Let It Wag! at pinned revisions |
+| E1 constants | `e1.py` | Run names, model labels and the path of the Kaggle v4 export for the E1 analysis scripts |
 
-Một run lấy mọi dòng manifest theo mặc định. `--split` chỉ dùng cho manifest có cột split.
-Các vai trò hộ Dollar Street được ghép ở bước `analyze`. Phân tích chung hai checkpoint dùng
-cùng ID ảnh, class IDs, household và quyết định loại ảnh.
+A run takes every manifest row by default. `--split` applies only to manifests with a split column.
+Dollar Street household roles are joined in the `analyze` step. The joint analysis of the two
+checkpoints uses the same image IDs, class IDs, households and exclusion decisions.
 
-[Thí nghiệm E1](../experiments/e1_core/README.md) có lệnh chạy với Dollar Street.
-[Định dạng mô hình và đầu ra](MODEL.md) mô tả cách đọc và kiểm tra một run.
+[Experiment E1](../experiments/e1_core/README.md) has the Dollar Street commands.
+[Models and outputs](MODEL.md) explains how to read and check a run.

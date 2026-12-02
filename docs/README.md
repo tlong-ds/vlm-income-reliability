@@ -1,24 +1,22 @@
-# Tài liệu dự án
+# Project documentation
 
-## Nghiên cứu
+## Research
 
-| Tài liệu | Nội dung |
+| Document | Contents |
 |---|---|
-| [Đề xuất v3 tóm tắt](proposal/v3_brief.md) | Câu hỏi nghiên cứu, thiết kế và phạm vi kết luận |
-| [Đề xuất v3 đầy đủ](proposal/v3.md) | Giả thuyết, thiết kế thực nghiệm và tài liệu tham khảo |
-| [Ma trận nghiên cứu liên quan](literature/prior_work_matrix.md) | Bằng chứng trước đây và liên hệ với câu hỏi E1 |
-| [Pilot concept frequency](proposal/concept_frequency_feasibility.md) | Kiểm kê nguồn, thiết kế pilot và tiêu chí khả thi sau E1 |
+| [Proposal v3, short version](proposal/v3_brief.md) | Research question, design and scope of the claims |
+| [Proposal v3, full version](proposal/v3.md) | Hypotheses, experimental design and references |
+| [Prior work matrix](literature/prior_work_matrix.md) | Earlier evidence and how it bears on the E1 question |
+| [Concept-frequency pilot](proposal/concept_frequency_feasibility.md) | Source inventory, pilot design and feasibility criteria after E1 |
 
-## Tái lập
+## Reproduction
 
-| Tài liệu | Nội dung |
+| Document | Contents |
 |---|---|
-| [Thí nghiệm](../experiments/README.md) | E1, bằng chứng thăm dò Gate A và các hướng mở rộng |
-| [Protocol](../protocol/README.md) | Quy tắc chọn ảnh, chia hộ, rà nhãn và quản lý phiên bản |
-| [Dữ liệu](DATA_FORMAT.md) | Nguồn ảnh, manifest, class IDs và kiểm tra đầu vào |
-| [Mô hình và đầu ra](MODEL.md) | Checkpoint, confidence, embeddings và thông tin truy vết |
-| [Mã nguồn và kiểm tra nhanh](CODE.md) | Cài đặt, smoke test và luồng xử lý |
-| [Kiểm chứng](VALIDATION.md) | Phạm vi của các lần kiểm tra kỹ thuật và mốc lịch sử |
-| [Báo cáo](../reports/README.md) | Bảng, hình và thông tin cần lưu cho mỗi kết quả |
-
-[Tài liệu v1 được lưu trữ](archive/v1/README.md).
+| [Experiments](../experiments/README.md) | E1, the exploratory Gate A evidence and the planned extensions |
+| [Protocol](../protocol/README.md) | Image selection, household splits, label audit and versioning |
+| [Data](DATA_FORMAT.md) | Image sources, manifest, class IDs and input checks |
+| [Models and outputs](MODEL.md) | Checkpoints, confidence, embeddings and provenance |
+| [Code and quick checks](CODE.md) | Installation, smoke test and processing steps |
+| [Validation](VALIDATION.md) | Scope of the technical checks and their history |
+| [Reports](../reports/README.md) | Tables, figures and what to record for each result |

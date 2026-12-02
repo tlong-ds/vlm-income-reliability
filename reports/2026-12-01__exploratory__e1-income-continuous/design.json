@@ -4,10 +4,10 @@
     "clip_l14__dollarstreet__en3"
   ],
   "protocol_files": {
-    "class_map.csv": "e67351778ee922c619f49824e26f654dd936d0711739062edcf729b4cdeb5803",
+    "class_map.csv": "e13b84012d82b1055282290391509de5cffb7622e48b0d0b5747cee238c7acd0",
     "households.csv": "e4a02ff373dc803c9ce7018d45257b7b17c26b80e73ae620107befd5064d37be",
     "label_audit.csv": "e6f97c163d60dc9528f281d8e22797ff64a6e1ccd1f56cfc044107bbf04a27be",
-    "protocol.json": "d76427fb70c277ddac247eda6b0bce0b7a7952a2dabddc8ed34b90a31ae0c318",
+    "protocol.json": "62e46ef613c1f11e9d71b17aa3d0840f3756b3961efe418ce4a3fc7760628413",
     "topic_stats.csv": "c01e30d5b13bb82b620ddf825615462403ebae8202bd580d831098e0cdc609bb",
     "prompts:dollarstreet.json": "86a08f7e122246389cd739a63fa87ea80a2d33ef7837fbe19f9ae9961c2c45ae"
   },

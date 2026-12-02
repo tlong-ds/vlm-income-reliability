@@ -79,7 +79,7 @@ def households():
 
 
 def add_group(df, h=None):
-    """Gắn level/role từ protocol/dollarstreet/households.csv; grp: L1,L2,L3,dev,calib,L4-test."""
+    """Attach level/role from protocol/dollarstreet/households.csv; grp: L1,L2,L3,dev,calib,L4-test."""
     h = households() if h is None else h
     df = df.merge(h[["household", "level", "role"]], on="household", how="left")
     assert df.level.notna().all()
@@ -122,7 +122,7 @@ h = households()
 cf = json.load(open(EX / "cohort_flow.json"))
 MIN = 2  # protocol.json: class_control.min_per_outcome
 
-# ---- A. Cohort trước xử lý trùng: đối chiếu cohort_pre_dedup.csv với tính từ images_v2.csv + class_map.csv (type=image, >=1 topic keep=1) ----
+# ---- A. Cohort before deduplication: check cohort_pre_dedup.csv against images_v2.csv + class_map.csv (type=image, >=1 topic keep=1) ----
 keep = cm[cm.keep == 1].set_index("topic").class_id.to_dict()
 
 
@@ -149,7 +149,7 @@ d0, img0, _, _ = load([n for n in RUNS if FAMILY[n] == "clip"][0])
 assert (
     set(img0.id) <= set(m.id)
     and (img0.set_index("id").label == m.set_index("id").label.reindex(img0.id)).all()
-)  # nhãn khớp run.json
+)  # labels match run.json
 conf = dup[dup.reason == "conflicting_metadata"]
 dd = dup[dup.reason == "duplicate"]
 assert (
@@ -188,7 +188,7 @@ pre = m.groupby("grp").agg(
 )
 ref = (
     pd.read_csv(PRE).set_index("group").rename(index={"L4-calib": "calib", "L4-dev": "dev"})
-)  # file cung cấp
+)  # file written by vlm-probe dollarstreet-dedup
 cls_pre = m.groupby("grp").label.nunique()
 for g in order:
     assert (
@@ -202,7 +202,7 @@ for g in order:
         cls_pre[g],
         pre.loc[g, "multi_pre"],
     ), g
-print("cohort_pre_dedup.csv khớp bảng tính từ images_v2.csv + class_map.csv")
+print("cohort_pre_dedup.csv matches the table computed from images_v2.csv + class_map.csv")
 rm = dm.groupby("grp").agg(
     removed_total=("id", "size"),
     removed_duplicate=("reason", lambda s: (s == "duplicate").sum()),
@@ -228,7 +228,7 @@ assert (t2.images_pre - t2.removed_total == t2.images_post).all() and (
 ).all()
 t2.to_csv(f"{OUT}/02_dedup_by_group.csv", index=False)
 
-# ---- B. Bảng thành phần (groups.csv) + kiểm tra với dữ liệu dựng lại ----
+# ---- B. Composition tables (groups.csv), checked against the rebuilt data ----
 comp = groups.copy()
 assert (comp.images - comp.correct == comp.wrong).all()
 wide = comp.pivot_table(
@@ -246,7 +246,7 @@ wide["excluded_metadata_images"] = wide.images_all - wide.images_audited
 wide["excluded_share"] = (wide.excluded_metadata_images / wide.images_all).round(4)
 wide["households_lost"] = wide.households_all - wide.households_audited
 wide["classes_lost"] = wide.classes_all - wide.classes_audited
-for run in RUNS:  # groups.csv phải khớp ảnh/hộ/lớp/đúng tính lại từ run.json + households.csv
+for run in RUNS:  # groups.csv must match images/households/classes/correct recomputed from run.json + households.csv
     d, im, _, _ = load(run)
     for var, x in [("all", im), ("audited", im[im.multi_topic == 0])]:
         t = x.groupby("grp").agg(
@@ -298,7 +298,7 @@ assert (
     and (excl.label_audit == 0).all()
 )
 
-# ---- C. Bảng độ nhạy AUROC_f ----
+# ---- C. AUROC_f sensitivity tables ----
 a = gaps[(gaps.score == "msp") & (gaps.metric == "auroc_f")].copy()
 a["run"] = a.run.map(SHORT)
 a["ci_excludes_0"] = (a.ci_high < 0) | (a.ci_low > 0)
@@ -353,7 +353,7 @@ sh["d_gap_filter"] = sh.gap_audited - sh.gap_all
 sh["d_gap_common_vs_pooled"] = sh.gap_common - sh.gap_audited
 sh.round(4).to_csv(f"{OUT}/05_filter_effect.csv", index=False)
 
-# ---- D. Support theo lớp: L1 và L4-test, class control (>=2 đúng và >=2 sai ở cả hai nhóm) ----
+# ---- D. Support per class: L1 and L4-test, class control (>=2 correct and >=2 wrong in both groups) ----
 rows = []
 for run in RUNS:
     d, im, _, _ = load(run)
@@ -394,7 +394,7 @@ sp = pd.DataFrame(rows)
 sp.to_csv(f"{OUT}/06_class_support_long.csv", index=False)
 au = sp[sp.variant == "audited"]
 au.to_csv(f"{OUT}/06_class_support_audited.csv", index=False)
-for run in RUNS:  # số lớp của class_standardized phải khớp gaps.csv
+for run in RUNS:  # the class count of class_standardized must match gaps.csv
     n = int(au[(au.run == SHORT[run])].class_control_ok.sum())
     ref = int(
         gaps[(gaps.run == run) & (gaps.analysis == "class_standardized")].classes.dropna().iloc[0]
@@ -404,9 +404,9 @@ for run in RUNS:  # số lớp của class_standardized phải khớp gaps.csv
         gaps[(gaps.run == run) & (gaps.analysis == "common_classes")].classes.dropna().iloc[0]
     )
     assert n == ref and cm_ == refc, (run, n, ref, cm_, refc)
-    print(SHORT[run], "common", cm_, "class_standardized", n, "-> khớp gaps.csv")
+    print(SHORT[run], "common", cm_, "class_standardized", n, "-> matches gaps.csv")
 
-# ---- E. Tái tạo AUROC_f từ embeddings (ensemble, MSP = softmax(logits / T)) để kiểm tra ----
+# ---- E. Recompute AUROC_f from the embeddings (ensemble, MSP = softmax(logits / T)) as a check ----
 chk = []
 for run in RUNS:
     d, im, p, pr = load(run)
@@ -494,7 +494,7 @@ ax2.grid(axis="y", alpha=0.25)
 fig.savefig(OUT / "sensitivity_summary.png", dpi=180)
 plt.close(fig)
 
-# ---- F. Gộp các bảng vào một workbook Excel ----
+# ---- F. Collect the tables in one Excel workbook ----
 SHEETS = [
     ("1_Cohort_Reconciliation", "01_cohort_reconciliation.csv"),
     ("2_Dedup_By_Group", "02_dedup_by_group.csv"),

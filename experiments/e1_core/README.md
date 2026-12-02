@@ -1,62 +1,68 @@
-# E1 · Độ tin cậy dưới thay đổi nhóm thu nhập
+# E1 · Reliability under an income-group shift
 
-E1 so sánh **L1 và L4-test trên Dollar Street** với CLIP ViT-L/14 và SigLIP 2 B/16. Hai
-checkpoint dùng cùng ảnh, lớp ứng viên và prompt pool. Phân tích tách ba đại lượng.
+E1 compares **L1 and L4-test on Dollar Street** with CLIP ViT-L/14 and SigLIP 2 B/16. Both
+checkpoints use the same images, candidate classes and prompt pool. The analysis separates three
+quantities.
 
-| Đại lượng | Cách đọc |
+| Quantity | Meaning |
 |---|---|
-| Accuracy | Tỷ lệ đúng trên toàn bộ ảnh của nhóm |
-| AUROC_f | Xác suất một dự đoán đúng có confidence cao hơn một dự đoán sai, cộng nửa trọng số cho đồng hạng |
-| Risk và coverage tại ngưỡng nguồn | Tỷ lệ sai trong số dự đoán giữ lại và tỷ lệ dự đoán được giữ khi dùng cùng ngưỡng trên L4-test và L1 |
+| Accuracy | Share of correct predictions over all images of the group |
+| AUROC_f | Probability that a correct prediction has higher confidence than an incorrect one, ties counting one half |
+| Risk and coverage at the source threshold | Error rate among the predictions kept, and share of predictions kept, with the same threshold on L4-test and L1 |
 
-Rank tốt hơn giúp ưu tiên loại dự đoán sai. Hiệu quả khi chuyển ngưỡng còn phụ thuộc vào phân
-phối confidence và accuracy của từng nhóm. Báo cả ba đại lượng để kiểm tra các cách giải thích.
+A better ranking helps drop incorrect predictions first. How well a threshold transfers also depends
+on the confidence distribution and accuracy of each group. Report all three to test the competing
+explanations.
 
-## Phạm vi và trạng thái
+## Scope and status
 
-Draft 2 dùng các mốc thu nhập hộ 60, 240 và 960 USD/tháng. L4-dev dùng để fit tham số score.
-L4-calib dùng để chọn ngưỡng. L4-test và L1 là hai nhóm đánh giá chính. L2–L3 phục vụ mô tả.
-[Protocol E1](../../protocol/README.md) ghi quy tắc chọn và cố định các tập theo hộ.
+Draft 2 uses household income cut-offs of 60, 240 and 960 USD/month. L4-dev fits score parameters,
+L4-calib chooses the threshold, L4-test and L1 are the two main evaluation groups, and L2–L3 are
+descriptive. The [E1 protocol](../../protocol/README.md) records how the household sets are chosen
+and fixed.
 
-Số dưới đây tính từ metadata đã kiểm tra SHA-256 và class map Draft 2, trước kiểm tra tệp
-ảnh và rà nhãn.
+The counts below come from the SHA-256-checked metadata and the Draft 2 class map, before the image
+files are checked and labels are audited.
 
-| Tập | Ảnh | Hộ | Lớp có nhãn |
+| Set | Images | Households | Labelled classes |
 |---|---:|---:|---:|
 | L1 | 415 | 38 | 15 |
-| L2 | 1.221 | 99 | 17 |
-| L3 | 1.513 | 114 | 17 |
+| L2 | 1,221 | 99 | 17 |
+| L3 | 1,513 | 114 | 17 |
 | L4-dev | 677 | 49 | 17 |
 | L4-calib | 698 | 48 | 16 |
 | L4-test | 686 | 48 | 16 |
-| **Tổng** | **5.210** | **396** | **17** |
+| **Total** | **5,210** | **396** | **17** |
 
-L1 và L4-test có 15 lớp chung. Hai nhóm chỉ có hộ ở cùng hai nước, gồm Ấn Độ (3/8 hộ) và
-Tanzania (1/1 hộ), theo thứ tự L1/L4-test. So sánh trong cùng nước chỉ dùng để mô tả với cỡ mẫu
-hiện tại. Thu nhập và địa lý cùng thay đổi trong cohort này.
+L1 and L4-test share 15 classes. The two groups have households in only two common countries: India
+(3/8 households) and Tanzania (1/1), as L1/L4-test. Within-country comparisons are only descriptive
+at the current sample size. Income and geography change together in this cohort.
 
-Notebook và pipeline phân tích đã có. Draft 2 đang ở giai đoạn thăm dò, bảng audit ảnh hiện
-chỉ có header. [Gate A](../gate_a/README.md) lưu các lượt pilot trước E1 dùng ngưỡng GeoDE châu
-Âu. [Reports](../../reports/README.md) là nơi công bố các bảng và hình có thể truy vết.
+The pipeline and analysis are in place. Draft 2 is exploratory, and the image audit table
+(`protocol/dollarstreet/label_audit.csv`) still holds only its header. [Gate A](../gate_a/README.md)
+keeps the pilot runs before E1, with European GeoDE thresholds. [Reports](../../reports/README.md)
+publishes the traceable tables and figures.
 
-## Chạy E1
+## Running E1
 
-### Một lệnh
+### One command
 
 ```bash
 bash scripts/run_all.sh e1-data e1-cohort e1-embed e1-analyze
 ```
 
-Bốn bước này tải Dollar Street, dựng manifest và loại ảnh trùng, chạy hai checkpoint rồi phân tích.
-Mỗi bước đối chiếu đầu ra với file của lượt chạy trong bài (`outputs/kaggle-e1-clip-saved/.../kaggle-v4`):
-file cohort phải trùng từng byte; embedding và dự đoán phải khớp trong ngưỡng sai số
-([`e1_compare_runs.py`](workflows/e1_compare_runs.py)). Đầu ra nằm ở `outputs/pipeline/e1/`. Biến môi
-trường và các bước khác: đầu file [`scripts/run_all.sh`](../../scripts/run_all.sh).
+These four stages download Dollar Street, build the manifest and remove duplicate images, run both
+checkpoints and analyse them. Each stage checks its output against the files of the run in the
+paper (`outputs/kaggle-e1-clip-saved/.../kaggle-v4`): cohort files must match byte for byte;
+embeddings and predictions must agree within tolerance
+([`e1_compare_runs.py`](workflows/e1_compare_runs.py)). Output goes to `outputs/pipeline/e1/`.
+Environment variables and the other stages are listed at the top of
+[`scripts/run_all.sh`](../../scripts/run_all.sh).
 
-### Dòng lệnh
+### Single commands
 
-Tại thư mục gốc repo, lưu CSV v4 chính thức ở đường dẫn `metadata` bên dưới. Các lệnh minh hoạ
-một lượt SigLIP 2 dùng ảnh từ Hugging Face. Phần phân tích chạy trên CPU từ run đã lưu.
+From the repository root, save the official v4 CSV at the `metadata` path below. The commands show
+one SigLIP 2 run with images from Hugging Face. The analysis runs on a CPU from the saved run.
 
 ```bash
 uv sync --locked --extra fetch
@@ -76,63 +82,72 @@ uv run --locked vlm-probe analyze --run "$run_dir" \
   --protocol protocol/dollarstreet --output outputs/e1-analysis-exploratory
 ```
 
-Với CLIP, dùng `configs/clip_l14.json` và một thư mục run riêng. Thêm một `--run` cho
-checkpoint thứ hai khi phân tích chung. Các run phải khớp thứ tự ID ảnh, lớp và hộ. Chọn một
-thư mục đầu ra mới cho mỗi lần chạy phân tích.
+For CLIP, use `configs/clip_l14.json` and a separate run folder. Add a second `--run` to analyse
+both checkpoints together. The runs must agree on the order of image IDs, classes and households.
+Use a new output folder for each analysis.
 
-Khi tải theo lô, dùng `dollarstreet-fetch --topics` và `dollarstreet-manifest --allow-missing`
-cho từng lô, rồi gộp bằng `vlm-probe merge-runs --part RUN_1 --part RUN_2 --output RUN_GỘP`.
-Các lô phải rời nhau theo ID. Đối chiếu đủ ID sau gộp; ghi số ảnh thiếu và lý do theo nhóm, lớp.
+To download in batches, use `dollarstreet-fetch --topics` and `dollarstreet-manifest
+--allow-missing` per batch, then merge with `vlm-probe merge-runs --part RUN_1 --part RUN_2 --output
+RUN_MERGED`. Batches must not share IDs. Check that every ID is present after the merge; record
+missing images and their reasons by group and class.
 
-## Đọc đầu ra của analyze
+## Reading the output of analyze
 
-Bảng chính dùng `variant=all`, `analysis=pooled`, `target=L1` và `score=msp`. E1 fit
-temperature trên L4-dev và chọn ngưỡng MSP với coverage mục tiêu 80% trên L4-calib. Bảng chuyển
-ngưỡng ghi coverage thực đạt cùng risk của từng nhóm.
+The main table uses `variant=all`, `analysis=pooled`, `target=L1` and `score=msp`. E1 fits the
+temperature on L4-dev and chooses the MSP threshold for 80% target coverage on L4-calib. The
+threshold-transfer table gives the achieved coverage and the risk of each group.
 
-| File | Dùng để |
+| File | Use |
 |---|---|
-| `gaps.csv` | Ước lượng L1 − L4-test và CI theo hộ cho accuracy, AUROC_f và các phép đo chuyển ngưỡng |
-| `summary.csv` | Metric theo nhóm. `risk_at_<c>` và `coverage_at_<c>` cho so sánh ở coverage tương đương |
-| `groups.csv`, `exclusions.csv` | Số ảnh, hộ, đúng/sai và số ảnh loại theo nhóm |
-| `fit.json` | Revision, hash protocol, tham số confidence, ngưỡng và cấu hình bootstrap |
-| `risk_coverage.png` | Đường MSP trên biến thể lọc. Ghi cohort trong chú thích nếu dùng hình này cạnh bảng chính |
+| `gaps.csv` | L1 − L4-test estimates and household CIs for accuracy, AUROC_f and the threshold-transfer measures |
+| `summary.csv` | Metrics per group. `risk_at_<c>` and `coverage_at_<c>` compare at matched coverage |
+| `groups.csv`, `exclusions.csv` | Images, households, correct/incorrect and excluded images per group |
+| `fit.json` | Revisions, protocol hashes, confidence parameters, thresholds and bootstrap settings |
+| `risk_coverage.png` | MSP curves on the filtered variant. Name the cohort in the caption if this figure sits next to the main table |
 
-Các dòng `coverage_0.8_risk` và `coverage_0.8_coverage` trong `gaps.csv` giữ cố định ngưỡng từ
-L4-calib. So sánh tại coverage tương đương dùng ngưỡng riêng theo nhóm và mô tả một phép đo khác.
+The `coverage_0.8_risk` and `coverage_0.8_coverage` rows of `gaps.csv` keep the L4-calib threshold
+fixed. The comparison at matched coverage uses a separate threshold per group and is a different
+measure.
 
-## Các kiểm tra độ nhạy
+## Sensitivity checks
 
-- **Lọc ảnh.** `audited` áp các cờ loại từ protocol. Khi bảng audit chỉ có header, đây là lọc cờ
-  `multi_topic` từ metadata. Nếu rà nhãn một mẫu, ghi số và phạm vi ảnh thật sự đã xem. Cohort
-  1.101 ảnh ở L1 và L4-test là phạm vi cho lượt rà đầy đủ. Chọn ID và tiêu chí rà trước khi
-  xem dự đoán của mô hình.
-- **Thành phần lớp.** Trong biến thể lọc, so `pooled`, `common_classes` và `class_standardized`.
-  Tập lớp chung vẫn có thể khác tỷ trọng. Bản chuẩn hóa lấy trung bình AUROC_f trong lớp theo
-  trọng số chung ở điểm ước lượng. Mỗi draw bootstrap bỏ lớp khi thiếu một outcome và chuẩn hóa
-  lại trọng số, nên cần kiểm tra support trước khi diễn giải CI theo lớp.
-- **Tham số.** `analyze` fit lại confidence và ngưỡng theo từng biến thể, nên chênh lệch giữa
-  chúng đo độ nhạy của cả pipeline. Muốn cô lập tác động lọc ảnh đánh giá, giữ score và ngưỡng
-  đã fit cố định. `margin`, `entropy`, `agreement` và `pid` hỗ trợ kiểm tra độ nhạy theo score.
+- **Image filtering.** `audited` applies the exclusion flags of the protocol. While the audit table
+  holds only its header, this is the `multi_topic` flag from the metadata. If a sample of labels is
+  audited, report the number and scope of the images actually reviewed. The 1,101 images of L1 and
+  L4-test are the scope of a full audit. Fix the IDs and audit criteria before looking at model
+  predictions.
+- **Class composition.** In the filtered variant, compare `pooled`, `common_classes` and
+  `class_standardized`. The shared classes can still differ in weight. The standardised version
+  averages within-class AUROC_f with shared weights at the point estimate. Each bootstrap draw drops
+  a class that lacks an outcome and renormalises the weights, so check the support before reading
+  per-class CIs.
+- **Parameters.** `analyze` refits confidence and threshold for each variant, so the differences
+  between variants measure the sensitivity of the whole pipeline. To isolate the effect of filtering
+  the evaluation images, keep the fitted score and threshold fixed. `margin`, `entropy`, `agreement`
+  and `pid` support sensitivity checks on the score.
 
-## Suy luận và độ bất định
+## Inference and uncertainty
 
-Báo CI 95%, số lượt bootstrap hợp lệ, số hộ và số đúng/sai. Bootstrap lấy mẫu lại theo hộ và giữ
-cố định tham số cùng ngưỡng đã fit. Với 38 hộ L1, CI rộng có thể tương thích với cả suy giảm
-đáng kể lẫn mức gần 0. Khi đó ghi chưa đủ bằng chứng để xác định mức suy giảm. Hai checkpoint
-dùng chung các hộ, nên kết quả đối chiếu phản ánh độ bền theo mô hình trên cohort này.
+Report the 95% CI, the number of valid bootstrap draws, the number of households and the
+correct/incorrect counts. The bootstrap resamples households and keeps the fitted parameters and
+threshold fixed. With 38 L1 households a wide CI can be compatible with both a large drop and a value
+near 0; in that case write that the evidence is not enough to fix the size of the drop. Both
+checkpoints share the households, so the comparison shows robustness across models on this cohort.
 
-## Bổ sung thu nhập liên tục
+## Continuous income
 
-Metadata có thu nhập dương và hữu hạn ở 403 hộ. Class map giữ ảnh của 396 hộ, gồm tối đa
-299 hộ đánh giá trong L1–L3 và L4-test. Tính `log2(income)` để biểu diễn mỗi lần thu nhập tăng
-gấp đôi. Đây là phần bổ sung có thể tính từ embeddings và `households.csv` trên CPU.
+The metadata has a positive, finite income for 403 households. The class map keeps images of 396
+households, including at most 299 evaluation households in L1–L3 and L4-test. `log2(income)` makes
+one unit a doubling of income. This analysis can be computed from the embeddings and
+`households.csv` on a CPU.
 
-1. Trên các hộ đánh giá, ước lượng xác suất đúng theo confidence, `log2(income)`, tương tác
-   giữa hai biến và hiệu ứng cố định theo lớp. Báo CI theo hộ và mô tả accuracy theo thu nhập.
-   Tương tác đo thay đổi trong liên hệ giữa confidence và đúng/sai.
-2. Với phân tích thăm dò trên mọi hộ còn ảnh, có thể dùng cosine margin, một score tính trực tiếp
-   từ độ tương đồng cosine. Báo cỡ mẫu và độ bất định; dùng biểu đồ mô tả nếu support quá thấp.
+1. On the evaluation households, model the probability of a correct prediction by confidence,
+   `log2(income)`, their interaction and class fixed effects. Report household CIs and describe
+   accuracy by income. The interaction measures the change in the link between confidence and
+   correctness.
+2. For an exploratory analysis over every household with images, use the cosine margin, a score
+   computed directly from cosine similarity. Report the sample size and uncertainty; use a
+   descriptive plot if the support is too low.
 
-Mô hình thu nhập liên tục và bảng đúng/sai theo từng lớp là phần phân tích bổ sung ngoài đầu ra
-hiện tại của `analyze`.
+The continuous-income model and the per-class correct/incorrect table are analyses beyond the
+current output of `analyze`.

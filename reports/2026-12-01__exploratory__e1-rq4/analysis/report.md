@@ -1,22 +1,22 @@
-# E1 · Chuyển ngưỡng abstention (Trang)
+# E1 · Abstention threshold transfer
 
-Báo cáo này được sinh từ `fit.json`, `gaps.csv`, `summary.csv` và `groups.csv` bằng `experiments/e1_core/workflows/e1_abstention_threshold_transfer.py`. Phân tích dùng `variant=all`, `analysis=pooled`, score MSP; ngưỡng được chọn ở L4-calib và áp dụng cố định khi đọc các dòng `coverage_0.8_*`.
+This report is generated from `fit.json`, `gaps.csv`, `summary.csv` and `groups.csv` by `experiments/e1_core/workflows/e1_abstention_threshold_transfer.py`. The analysis uses `variant=all`, `analysis=pooled` and the MSP score; the threshold is chosen on L4-calib and held fixed in the `coverage_0.8_*` rows.
 
-## Bảng chuyển ngưỡng
+## Threshold transfer
 
-| Model | Ngưỡng MSP | L4-test coverage | L1 coverage | Δ coverage | CI 95% của Δ coverage | L4-test risk | L1 risk | Δ risk | CI 95% của Δ risk | n bootstrap |
+| Model | MSP threshold | L4-test coverage | L1 coverage | Δ coverage | 95% CI of Δ coverage | L4-test risk | L1 risk | Δ risk | 95% CI of Δ risk | bootstrap n |
 |-|-:|-:|-:|-:|-|-:|-:|-:|-|-:|
 | CLIP ViT-L/14 | 0.8473 | 0.798 | 0.460 | -0.338 | [-0.396, -0.275] | 0.011 | 0.157 | 0.146 | [0.094, 0.198] | 2000 |
 | SigLIP 2 B/16 | 0.9215 | 0.796 | 0.434 | -0.363 | [-0.413, -0.307] | 0.015 | 0.178 | 0.163 | [0.107, 0.217] | 2000 |
 
-Coverage giảm mạnh khi chuyển ngưỡng nguồn từ L4-calib sang L1: CLIP ViT-L/14 từ 0.798 xuống 0.460 (Δ=-0.338, CI [-0.396, -0.275]); SigLIP 2 B/16 từ 0.796 xuống 0.434 (Δ=-0.363, CI [-0.413, -0.307]).
-Risk tăng trên L1 ở cùng ngưỡng: CLIP ViT-L/14 từ 0.011 lên 0.157 (Δ=0.146, CI [0.094, 0.198]); SigLIP 2 B/16 từ 0.015 lên 0.178 (Δ=0.163, CI [0.107, 0.217]).
+Coverage drops sharply when the source threshold moves from L4-calib to L1: CLIP ViT-L/14 from 0.798 to 0.460 (Δ=-0.338, CI [-0.396, -0.275]); SigLIP 2 B/16 from 0.796 to 0.434 (Δ=-0.363, CI [-0.413, -0.307]).
+Risk rises on L1 at the same threshold: CLIP ViT-L/14 from 0.011 to 0.157 (Δ=0.146, CI [0.094, 0.198]); SigLIP 2 B/16 from 0.015 to 0.178 (Δ=0.163, CI [0.107, 0.217]).
 
-## So sánh tại coverage tương đương
+## Comparison at matched coverage
 
-Bảng dưới hiển thị coverage thực đạt (có thể lệch nhẹ do cỡ mẫu hoặc đồng hạng) và risk ở các mốc yêu cầu 0,5; 0,7; 0,9.
+The table shows the achieved coverage (slightly off the target with small samples or ties) and the risk at the requested levels 0.5, 0.7 and 0.9.
 
-| Model | Mốc | L4-test coverage | L4-test risk | L1 coverage | L1 risk |
+| Model | Level | L4-test coverage | L4-test risk | L1 coverage | L1 risk |
 |-|-:|-:|-:|-:|-:|
 | CLIP ViT-L/14 | 0.5 | 0.500 | 0.000 | 0.499 | 0.179 |
 | CLIP ViT-L/14 | 0.7 | 0.699 | 0.004 | 0.699 | 0.293 |
@@ -25,11 +25,11 @@ Bảng dưới hiển thị coverage thực đạt (có thể lệch nhẹ do c�
 | SigLIP 2 B/16 | 0.7 | 0.699 | 0.002 | 0.699 | 0.334 |
 | SigLIP 2 B/16 | 0.9 | 0.900 | 0.041 | 0.899 | 0.402 |
 
-![Risk tại các mốc coverage, MSP, all/pooled; dải màu là CI 95% theo hộ](risk_coverage_grid.png)
+![Risk at each coverage level, MSP, all/pooled; bands are household 95% CIs](risk_coverage_grid.png)
 
-## Đối chiếu accuracy và AUROC_f
+## Accuracy and AUROC_f
 
-Ở `all/pooled`, accuracy và AUROC_f đều giảm ở L1 so với L4-test; đây là bối cảnh cần giữ khi diễn giải risk tăng, vì thay đổi risk không chỉ là thay đổi coverage.
+In `all/pooled`, accuracy and AUROC_f both fall on L1 relative to L4-test. Keep this in mind when reading the rise in risk: a change in risk is not only a change in coverage.
 
 | Model | Metric | L4-test | L1 | Δ L1 − L4-test | CI 95% |
 |-|-|-:|-:|-:|-|
@@ -38,10 +38,10 @@ Bảng dưới hiển thị coverage thực đạt (có thể lệch nhẹ do c�
 | SigLIP 2 B/16 | accuracy | 0.920 | 0.554 | -0.366 | [-0.415, -0.316] |
 | SigLIP 2 B/16 | auroc_f | 0.915 | 0.791 | -0.125 | [-0.173, -0.071] |
 
-## Giới hạn và nguồn hình
+## Limits and figure sources
 
-Support ảnh dùng trong bảng chính: CLIP ViT-L/14: L1 415 ảnh, L4-test 678 ảnh; SigLIP 2 B/16: L1 415 ảnh, L4-test 678 ảnh. CI là bootstrap theo hộ với ngưỡng đã cố định; bất định của bước chọn ngưỡng không nằm trong CI.
+Image support of the main table: CLIP ViT-L/14: L1 415 images, L4-test 678 images; SigLIP 2 B/16: L1 415 images, L4-test 678 images. CIs are household bootstraps with the threshold held fixed; the uncertainty of choosing the threshold is not in the CI.
 
-`risk_coverage.png` nguồn là hình của pipeline, gồm biến thể `audited` (lọc metadata) và các cohort L4, L1, L2, L3. Bảng chính ở trên vẫn giữ `variant=all` theo workflow.
+The source `risk_coverage.png` is the pipeline figure, with the `audited` variant (metadata filter) and the L4, L1, L2 and L3 cohorts. The main table above keeps `variant=all`.
 
-![Risk–coverage nguồn](risk_coverage_source.png)
+![Source risk–coverage](risk_coverage_source.png)

@@ -3,7 +3,9 @@
 Checks, in order:
   1. the runs agree with each other on image order, image SHA-256, label, household, classes
      and prompts (they are analysed as a pair);
-  2. the protocol file hashes recorded in the exported fit.json equal the current protocol's;
+  2. the protocol file hashes recorded in the exported fit.json equal the current protocol's, or
+     differ only by a class_map revision recorded in protocol.json (`class_map_revisions`: a
+     change of the free-text reason column, with the decision columns unchanged);
   3. `vlm-probe analyze` on the same runs, in the same order, reproduces gaps.csv, summary.csv,
      groups.csv and exclusions.csv: text cells must be equal, numeric cells within --tol.
 Writes <output>/cpu/ (the new analysis), diffs.csv (every cell outside tolerance) and
@@ -16,6 +18,7 @@ verification.json (all checks, environment and the largest difference).
 """
 import argparse
 import csv
+import hashlib
 import importlib.metadata
 import json
 import math
@@ -27,6 +30,7 @@ from pathlib import Path
 
 from vlm_probe.analysis import load_protocol
 from vlm_probe.data import sha256
+from vlm_probe.datasets.dollarstreet import class_map_matches
 from vlm_probe.run import git_state, load_run
 
 TABLES = ("gaps.csv", "summary.csv", "groups.csv", "exclusions.csv")
@@ -65,6 +69,17 @@ def compare(name, original, new, tol):
     return dict(rows=len(a), numeric_cells=numeric, cells_outside_tol=len(diffs)), diffs
 
 
+def revised(name, exported_sha, protocol_dir, spec):
+    """True if a protocol file differs from the export only by a recorded class_map revision."""
+    if name == "class_map.csv":
+        return class_map_matches(exported_sha, protocol_dir / name, spec)
+    if name == "protocol.json":  # the same file without the revision record
+        rest = {k: v for k, v in spec.items() if k != "class_map_revisions"}
+        text = json.dumps(rest, ensure_ascii=False, indent=2) + "\n"
+        return hashlib.sha256(text.encode("utf-8")).hexdigest() == exported_sha
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--original", type=Path, required=True)
@@ -101,9 +116,12 @@ def main():
         raise ValueError(f"Run order differs from the export: {list(fit['runs'])}")
     current = load_protocol(a.protocol)["files"]
     exported = fit["protocol"]["files"]
-    report["protocol_hashes"] = {k: {"export": exported.get(k), "current": current.get(k),
-                                     "match": exported.get(k) == current.get(k)}
-                                 for k in sorted(set(exported) | set(current))}
+    spec = load_protocol(a.protocol)["spec"]
+    report["protocol_hashes"] = {
+        k: {"export": exported.get(k), "current": current.get(k),
+            "match": exported.get(k) == current.get(k) or
+            revised(k, exported.get(k), a.protocol, spec)}
+        for k in sorted(set(exported) | set(current))}
 
     cmd = ["vlm-probe", "analyze", *[x for r in a.run for x in ("--run", str(r))],
            "--protocol", str(a.protocol), "--output", str(cpu)]

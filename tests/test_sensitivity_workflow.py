@@ -1,4 +1,4 @@
-"""Regression tests for the Hoà E1 sensitivity workflow."""
+"""Regression tests for the E1 sensitivity workflow (RQ3)."""
 
 import csv
 import subprocess

@@ -17,4 +17,4 @@ Cleaning equipment,cleaning_equipment,cleaning equipment,ok,
 Light sources,light_fixture,light fixture,ok,
 Bike,bicycle,bicycle,ok,
 Car,car,car,ok,
-Boat,boat,boat,not_judged,"không có ảnh L1 hay L4-test (L2 2, L3 2, L4-dev 1)"
+Boat,boat,boat,not_judged,"no L1 or L4-test images (L2 2, L3 2, L4-dev 1)"

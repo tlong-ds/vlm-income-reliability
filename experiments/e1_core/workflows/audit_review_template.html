@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rà nhãn E1</title>
+<title>E1 label audit</title>
 <style>
 :root {
   --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #deded8;
@@ -54,52 +54,52 @@ td, th { border-top: 1px solid var(--line); padding: 4px 6px; text-align: left; 
 </head>
 <body>
 <div id="start" class="start">
-  <h1>Rà nhãn E1 · Dollar Street</h1>
-  <p class="muted">Gói <b id="packName"></b> · <span id="packCount"></span> ảnh. Không hiển thị nhóm thu nhập hay dự đoán của model.
-    Mỗi người chấm độc lập, không trao đổi kết quả trước khi gộp.</p>
-  <p><label>Tên người chấm: <input id="reviewer" placeholder="ví dụ: Trang" autocomplete="off"></label>
-    <button class="primary" id="go">Bắt đầu / tiếp tục</button></p>
-  <p class="muted">Tiến độ tự lưu trong trình duyệt này theo tên người chấm. Bấm <b>Xuất CSV</b> thường xuyên để có bản sao.
-    Muốn tiếp tục trên máy khác, mở trang rồi dùng <b>Nhập CSV</b>.</p>
+  <h1>E1 label audit · Dollar Street</h1>
+  <p class="muted">Pack <b id="packName"></b> · <span id="packCount"></span> images. Income groups and model predictions are not shown.
+    Each reviewer works independently and shares no results before the merge.</p>
+  <p><label>Reviewer name: <input id="reviewer" placeholder="e.g. A" autocomplete="off"></label>
+    <button class="primary" id="go">Start / continue</button></p>
+  <p class="muted">Progress is saved in this browser under the reviewer name. Click <b>Export CSV</b> often to keep a copy.
+    To continue on another machine, open the page and use <b>Import CSV</b>.</p>
   <div class="card" id="rubric"></div>
 </div>
 
 <div id="app" class="hidden">
   <header>
-    <h1>Rà nhãn E1</h1>
+    <h1>E1 label audit</h1>
     <span id="who" class="muted"></span>
     <span id="pos"></span>
     <div class="bar"><div id="barFill"></div></div>
     <span id="done" class="muted"></span>
-    <button id="export" class="primary" title="Ctrl/Cmd + S">Xuất CSV</button>
-    <label class="muted"><input type="file" id="import" accept=".csv" class="hidden"><button id="importBtn">Nhập CSV</button></label>
+    <button id="export" class="primary" title="Ctrl/Cmd + S">Export CSV</button>
+    <label class="muted"><input type="file" id="import" accept=".csv" class="hidden"><button id="importBtn">Import CSV</button></label>
   </header>
   <main>
     <div class="stage" id="stage"></div>
     <aside>
       <div class="card">
-        <div class="muted">Nhãn ứng viên</div>
+        <div class="muted">Candidate label</div>
         <div class="label" id="cand"></div>
-        <div class="muted" style="margin-top:6px">Topic gốc: <span id="topics"></span></div>
+        <div class="muted" style="margin-top:6px">Original topics: <span id="topics"></span></div>
         <div class="muted">ID: <span id="imgid"></span></div>
       </div>
       <div class="card flags" id="flags"></div>
       <div class="card">
-        <div class="muted">Ghi chú <kbd>N</kbd> (Enter để lưu, Esc để thoát)</div>
+        <div class="muted">Note <kbd>N</kbd> (Enter saves, Esc leaves)</div>
         <textarea id="note"></textarea>
       </div>
       <div class="card nav">
-        <button id="prev">← Trước</button><button id="next">Sau →</button>
-        <button id="nextOpen">Ảnh chưa chấm <kbd>U</kbd></button>
-        <button id="zoom">Phóng <kbd>Z</kbd></button>
+        <button id="prev">← Previous</button><button id="next">Next →</button>
+        <button id="nextOpen">Next unreviewed <kbd>U</kbd></button>
+        <button id="zoom">Zoom <kbd>Z</kbd></button>
       </div>
       <div class="card keys">
-        <kbd>1–5</kbd><span>chọn cờ và sang ảnh kế</span>
-        <kbd>← →</kbd><span>ảnh trước / sau</span>
-        <kbd>U</kbd><span>tới ảnh chưa chấm kế tiếp</span>
-        <kbd>N</kbd><span>viết ghi chú</span>
-        <kbd>Z</kbd><span>xem kích thước thật</span>
-        <kbd>⌘/Ctrl S</kbd><span>xuất CSV</span>
+        <kbd>1–5</kbd><span>choose a flag and move to the next image</span>
+        <kbd>← →</kbd><span>previous / next image</span>
+        <kbd>U</kbd><span>go to the next unreviewed image</span>
+        <kbd>N</kbd><span>write a note</span>
+        <kbd>Z</kbd><span>view at full size</span>
+        <kbd>⌘/Ctrl S</kbd><span>export CSV</span>
       </div>
       <details class="card"><summary>Rubric</summary><div id="rubric2"></div></details>
     </aside>
@@ -110,17 +110,17 @@ td, th { border-top: 1px solid var(--line); padding: 4px 6px; text-align: left; 
 <script>
 const PACK = /*__PACK__*/null;
 const FLAGS = [
-  ["ok", "ok", "Nhãn ứng viên mô tả hợp lý đối tượng chính nhìn thấy. Vật phụ trong nền vẫn có thể là ok."],
-  ["mismatch", "mismatch", "Đối tượng chính nhìn rõ và nhãn ứng viên sai."],
-  ["ambiguous", "ambiguous", "Ảnh hoặc định nghĩa lớp khiến đánh giá nhãn thiếu chắc chắn."],
-  ["multi_topic", "multi_topic", "Nhiều đối tượng chính thuộc các lớp ứng viên khác nhau, dùng một nhãn trở nên mơ hồ."],
-  ["unreadable", "unreadable", "Ảnh thiếu, hỏng hoặc không thể quan sát để chấm. Nếu preview thiếu chi tiết, ghi note để xem ảnh gốc."],
+  ["ok", "ok", "The candidate label fairly describes the main visible object. Secondary objects in the background can still be ok."],
+  ["mismatch", "mismatch", "The main object is clearly visible and the candidate label is wrong."],
+  ["ambiguous", "ambiguous", "The image or the class definition makes the label judgement uncertain."],
+  ["multi_topic", "multi_topic", "Several main objects belong to different candidate classes, so a single label is ambiguous."],
+  ["unreadable", "unreadable", "The image is missing, broken or cannot be judged. If the preview lacks detail, write a note to check the original."],
 ];
 const $ = (id) => document.getElementById(id);
 const Q = PACK.queue;
 let reviewer = "", state = {}, i = 0;
 
-const rubricHtml = "<table><tr><th>Phím</th><th>Cờ</th><th>Dùng khi</th></tr>" +
+const rubricHtml = "<table><tr><th>Key</th><th>Flag</th><th>Use when</th></tr>" +
   FLAGS.map((f, k) => `<tr><td><kbd>${k + 1}</kbd></td><td class="f-${f[0]}"><b>${f[1]}</b></td><td>${f[2]}</td></tr>`).join("") + "</table>";
 $("rubric").innerHTML = rubricHtml; $("rubric2").innerHTML = rubricHtml;
 $("packName").textContent = PACK.name; $("packCount").textContent = Q.length.toLocaleString("vi-VN");
@@ -137,14 +137,14 @@ function render() {
   const r = Q[i], s = state[r.id] || {};
   $("pos").textContent = `${i + 1} / ${Q.length}`;
   const d = doneCount();
-  $("done").textContent = `đã chấm ${d} · còn ${Q.length - d}`;
+  $("done").textContent = `reviewed ${d} · left ${Q.length - d}`;
   $("barFill").style.width = `${(100 * d / Q.length).toFixed(1)}%`;
   $("cand").textContent = r.candidate_labels;
   $("topics").textContent = r.topics;
   $("imgid").textContent = r.id;
   $("stage").innerHTML = r.image
-    ? `<img src="${r.image}" alt="${r.id}" title="Bấm để mở ảnh trong tab mới">`
-    : `<div class="missing">Không có ảnh xem trước cho ID này.<br>Chọn <b>unreadable</b> hoặc ghi note để xem ảnh gốc.</div>`;
+    ? `<img src="${r.image}" alt="${r.id}" title="Click to open the image in a new tab">`
+    : `<div class="missing">No preview for this ID.<br>Choose <b>unreadable</b> or write a note to check the original.</div>`;
   const img = $("stage").querySelector("img");
   if (img) img.onclick = () => window.open(r.image, "_blank");
   $("flags").innerHTML = FLAGS.map((f, k) =>
@@ -157,12 +157,12 @@ function render() {
 function go(k) { i = Math.max(0, Math.min(Q.length - 1, k)); save(); render(); }
 function setFlag(flag) {
   const r = Q[i]; state[r.id] = Object.assign(state[r.id] || {}, { flag }); save();
-  if (doneCount() === Q.length) { render(); toast("Đã chấm đủ. Bấm Xuất CSV."); return; }
+  if (doneCount() === Q.length) { render(); toast("All images reviewed. Click Export CSV."); return; }
   go(i + 1 < Q.length ? i + 1 : i);
 }
 function nextOpen() {
   for (let k = 1; k <= Q.length; k++) { const j = (i + k) % Q.length; if (!(state[Q[j].id] && state[Q[j].id].flag)) return go(j); }
-  toast("Không còn ảnh chưa chấm.");
+  toast("No unreviewed image left.");
 }
 function csvCell(v) { v = String(v ?? ""); return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }
 function exportCsv() {
@@ -173,7 +173,7 @@ function exportCsv() {
   a.download = `review_${reviewer.replace(/[^\p{L}\p{N}_-]+/gu, "_")}.csv`;
   document.body.appendChild(a); a.click(); a.remove();
   const d = doneCount();
-  toast(d === Q.length ? "Đã xuất bản đầy đủ." : `Đã xuất bản tạm (${d}/${Q.length}).`);
+  toast(d === Q.length ? "Exported the complete file." : `Exported a partial file (${d}/${Q.length}).`);
 }
 function parseCsv(text) {
   const rows = []; let row = [], cell = "", q = false;
@@ -192,7 +192,7 @@ function importCsv(file) {
   file.text().then(text => {
     const rows = parseCsv(text.replace(/^﻿/, "")); const head = rows.shift() || [];
     const ci = { id: head.indexOf("id"), flag: head.indexOf("flag"), note: head.indexOf("note") };
-    if (ci.id < 0 || ci.flag < 0) return toast("CSV cần cột id và flag.");
+    if (ci.id < 0 || ci.flag < 0) return toast("The CSV needs id and flag columns.");
     const ids = new Set(Q.map(r => r.id)), valid = new Set(FLAGS.map(f => f[0])); let n = 0, bad = 0;
     rows.forEach(r => {
       const id = r[ci.id], flag = (r[ci.flag] || "").trim(), note = ci.note >= 0 ? r[ci.note] || "" : "";
@@ -200,7 +200,7 @@ function importCsv(file) {
       if (flag && !valid.has(flag)) { bad++; return; }
       if (flag || note) { state[id] = { flag, note }; n++; }
     });
-    save(); render(); toast(`Đã nhập ${n} dòng${bad ? `, bỏ qua ${bad} dòng không hợp lệ` : ""}.`);
+    save(); render(); toast(`Imported ${n} rows${bad ? `, skipped ${bad} invalid rows` : ""}.`);
   });
 }
 

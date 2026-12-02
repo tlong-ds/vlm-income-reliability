@@ -1,44 +1,44 @@
-# Checkpoint, confidence và đầu ra
+# Checkpoints, confidence and outputs
 
-## Checkpoint E1
+## E1 checkpoints
 
-| Checkpoint | ID | Cấu hình |
+| Checkpoint | ID | Config |
 |---|---|---|
 | CLIP ViT-L/14 | `openai/clip-vit-large-patch14` | [clip_l14.json](../configs/clip_l14.json) |
 | SigLIP 2 B/16 | `google/siglip2-base-patch16-224` | [siglip2_b16.json](../configs/siglip2_b16.json) |
 
-Hai checkpoint dùng trọng số pretrained cố định, cùng cohort, lớp ứng viên và template tiếng Anh.
-Revision được pin trong config. Encoder dùng preprocessing và tokenizer của checkpoint tương ứng.
-Mỗi lớp có một embedding ensemble từ trung bình embeddings của các prompt, sau đó chuẩn hoá L2.
+Both checkpoints use frozen pretrained weights, the same cohort, the same candidate classes and the
+same English templates. Revisions are pinned in the config. The encoder uses each checkpoint's own
+preprocessing and tokenizer. Each class has one ensemble embedding: the mean of its prompt
+embeddings, L2-normalised.
 
-## Định nghĩa confidence
+## Confidence
 
-Embeddings ảnh và text lưu ở dạng đã chuẩn hoá L2. Có thể dựng lại logits từ embeddings.
+Image and text embeddings are stored L2-normalised. Logits can be rebuilt from them:
 
 ```text
 logits = logit_scale * cosine(image, text) + logit_bias
 ```
 
-CLIP dùng bias bằng 0 trong công thức này. Với mỗi ảnh, nhãn dự đoán là lớp có ensemble logit
-lớn nhất. Điểm chính của E1 là **MSP**, giá trị lớn nhất của softmax trên ensemble logits sau
-khi chia cho temperature fit trên L4-dev. SigLIP 2 được huấn luyện với loss sigmoid theo cặp
-ảnh–text; E1 dùng softmax để định nghĩa cùng một score trên tập lớp ứng viên. Độ hiệu chuẩn
-của score trên nhóm đích cần được đánh giá riêng.
+CLIP has a zero bias here. For each image the predicted label is the class with the largest
+ensemble logit. The main E1 score is **MSP**, the largest softmax value of the ensemble logits after
+dividing by a temperature fitted on L4-dev. SigLIP 2 is trained with a pairwise sigmoid loss on
+image–text pairs; E1 uses the softmax to define the same score over the candidate classes. The
+calibration of the score on the target group has to be assessed separately.
 
-Các score bổ sung là entropy âm, chênh lệch cosine giữa hai lớp đứng đầu, mức đồng thuận giữa
-template và PID. Chi tiết phép tính nằm trong `src/vlm_probe/scores.py`. Ghi chú về nguồn gốc
-PID nằm trong [tài liệu v1](archive/v1/PID_PAPER_NOTES.md).
+The other scores are negative entropy, the cosine margin between the two top classes, agreement
+between templates, and PID. The formulas are in `src/vlm_probe/scores.py`.
 
-## Hợp đồng đầu ra
+## Output contract
 
-| File | Nội dung |
+| File | Contents |
 |---|---|
-| `embeddings.npz` | `image` có kích thước N × D. `text` có kích thước P × C × D, mỗi hàng P là một cặp ngôn ngữ và template. |
-| `run.json` | Revision, hệ số logit, thứ tự lớp và ảnh, nhãn, hash, prompt pool, nguồn dữ liệu và kết quả kiểm tra forward pass. |
-| `predictions.csv` | Một dòng mỗi ảnh và điều kiện prompt, có dự đoán, đúng/sai và cosine margin. |
-| `metrics.json` | Accuracy và macro F1 theo điều kiện. So sánh cặp ngôn ngữ được ghi khi prompt pool có đủ điều kiện. |
+| `embeddings.npz` | `image` is N × D. `text` is P × C × D; each of the P rows is one language and template pair. |
+| `run.json` | Revision, logit coefficients, class and image order, labels, hashes, prompt pool, data source and the forward-pass check. |
+| `predictions.csv` | One row per image and prompt condition, with the prediction, whether it is correct and the cosine margin. |
+| `metrics.json` | Accuracy and macro F1 per condition. Language pairs are compared when the prompt pool has both conditions. |
 
-Dùng `load_run` để giữ đúng thứ tự ảnh, lớp và template khi đọc embeddings.
+Use `load_run` to keep the image, class and template order when reading the embeddings.
 
 ```python
 from vlm_probe import load_run
@@ -47,12 +47,13 @@ run = load_run("examples/smoke/siglip2_b16")
 logits = run.logits(run.template_rows("en"))
 ```
 
-Mỗi run đối chiếu logits dựng lại với forward pass trên tối đa bốn ảnh đầu. Đầu ra được ghi
-vào thư mục tạm `<output>.partial` rồi đổi tên khi hoàn tất. Chọn thư mục mới cho mỗi lượt chạy.
+Every run checks the rebuilt logits against a forward pass on at most the first four images. The
+output is written to a temporary `<output>.partial` folder and renamed when complete. Use a new
+folder for each run.
 
-## Cache embeddings ảnh
+## Image embedding cache
 
-`--cache-dir` lưu vector theo checkpoint revision và SHA-256 ảnh, ghi sau mỗi lô tối đa 512
-ảnh mới. Dùng lại cache để tiếp tục sau khi runtime bị ngắt. Khi đổi preprocessing, dùng cache
-mới và giữ cache riêng cho các tiến trình chạy đồng thời cùng checkpoint. Text embeddings được
-tính cho prompt pool của mỗi run.
+`--cache-dir` stores vectors by checkpoint revision and image SHA-256, written after each batch of
+at most 512 new images. Reuse the cache to resume after a runtime is cut off. Use a new cache when
+the preprocessing changes, and a separate cache for concurrent processes with the same checkpoint.
+Text embeddings are computed for each run's prompt pool.

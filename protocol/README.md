@@ -1,63 +1,80 @@
-# Protocol Dollar Street E1
+# Dollar Street E1 protocol
 
-Protocol xác định cohort, vai trò từng hộ, prompt, phép đo và quy tắc phân tích. Mã phân tích
-đọc các lựa chọn từ các file dưới đây và ghi hash vào đầu ra. Trạng thái hiện tại là **Draft 2,
-thăm dò**. [Lịch sử thay đổi](CHANGELOG.md).
+The protocol fixes the cohort, the role of each household, the prompts, the measures and the
+analysis rules. The analysis code reads these choices from the files below and records their hashes
+in its output. Current status: **Draft 2, exploratory**. [Change history](CHANGELOG.md).
 
-## Các file nguồn
+## Source files
 
-| File | Vai trò |
+| File | Role |
 |---|---|
-| [protocol.json](dollarstreet/protocol.json) | Hash metadata, nguồn ảnh, mức thu nhập, quy tắc chia hộ và cấu hình phân tích |
-| [class_map.csv](dollarstreet/class_map.csv) | Quyết định topic → lớp, tên lớp, cờ giữ và lý do |
-| [label_audit.csv](dollarstreet/label_audit.csv) | Quyết định theo ID ảnh sau khi rà nhãn, gồm cờ và lý do loại |
-| [households.csv](dollarstreet/households.csv) | Hộ, nước, vùng, thu nhập, nhóm và vai trò phân tích |
-| [topic_stats.csv](dollarstreet/topic_stats.csv) | Số ảnh và hộ theo topic và nhóm thu nhập |
-| [Prompt pool](prompts/dollarstreet.json) | Các template tiếng Anh dùng chung cho hai checkpoint E1 |
+| [protocol.json](dollarstreet/protocol.json) | Metadata hash, image source, income levels, household split rules and analysis settings |
+| [class_map.csv](dollarstreet/class_map.csv) | Topic → class decisions, class names, keep flag and reason |
+| [label_audit.csv](dollarstreet/label_audit.csv) | Per-image decisions after the label audit, with flags and exclusion reasons |
+| [households.csv](dollarstreet/households.csv) | Household, country, region, income, group and analysis role |
+| [topic_stats.csv](dollarstreet/topic_stats.csv) | Images and households per topic and income group |
+| [Prompt pool](prompts/dollarstreet.json) | The English templates shared by both E1 checkpoints |
 
-`households.csv` và `topic_stats.csv` là bảng dẫn xuất từ metadata. Khi cần tái tạo chúng,
-chạy từ thư mục gốc repo với CSV chính thức ở đường dẫn dưới đây. Lệnh giữ lại `class_map.csv`
-đã có. Dùng `--imagenet-map` với JSON từ bộ dữ liệu để tạo lại cột gợi ý lớp.
+`households.csv` and `topic_stats.csv` are derived from the metadata. To rebuild them, run from the
+repository root with the official CSV at the path below. The command keeps the existing
+`class_map.csv`. Use `--imagenet-map` with the dataset's JSON to rebuild the class suggestion column.
 
 ```bash
 uv run --locked vlm-probe dollarstreet-protocol \
   --metadata data/raw/dollarstreet/images_v2.csv
 ```
 
-## Nhóm thu nhập và vai trò hộ
+The `vi` column of `class_map.csv` holds the Vietnamese class names of the Vietnamese prompt
+condition; it is data, not documentation.
 
-Các mức theo USD/tháng của hộ là L1 < 60, L2 từ 60 đến dưới 240, L3 từ 240 đến dưới 960,
-và L4 từ 960 trở lên. Mỗi hộ có đúng một vai trò, dùng chung cho mọi ảnh của hộ.
-Split ImageNet của Dollar Street có các hộ xuất hiện ở cả train và test, nên E1 dùng cách chia
-theo hộ riêng trong `households.csv`.
+### Hashes and revisions of the class map
 
-| Vai trò | Hộ | Dùng để |
+Every run records the SHA-256 of the `class_map.csv` it was built from, and `analyze` refuses a run
+built from another class map. A change that touches only the free-text `reason` column (such as its
+translation into English on 03/12/2026) keeps the released runs valid: `protocol.json` →
+`class_map_revisions` maps the earlier file's SHA-256 to the hash of its decision columns (`topic`,
+`class_id`, `en`, `vi`, `keep`), and a run with that earlier hash is accepted only while the current
+file's decision columns hash the same. A change to any decision column invalidates the runs, as
+before.
+
+## Income groups and household roles
+
+The levels in USD/month per household are L1 < 60, L2 from 60 to under 240, L3 from 240 to under
+960, and L4 from 960 up. Each household has exactly one role, shared by all its images. The Dollar
+Street ImageNet split puts some households in both train and test, so E1 uses its own household
+split in `households.csv`.
+
+| Role | Households | Use |
 |---|---|---|
-| L4-dev | Một phần L4 | Fit temperature và tham số PID |
-| L4-calib | Một phần L4 | Chọn ngưỡng theo coverage hoặc risk mục tiêu |
-| L4-test | Phần L4 giữ để đánh giá | Đo các chỉ số trên nhóm so sánh |
-| Target | Các hộ L1–L3 | Đánh giá ngoài nhóm thu nhập nguồn |
+| L4-dev | Part of L4 | Fit the temperature and PID parameters |
+| L4-calib | Part of L4 | Choose thresholds for a target coverage or risk |
+| L4-test | The L4 part held out for evaluation | Measure the comparison group |
+| Target | L1–L3 households | Evaluate outside the source income group |
 
-Khóa cấu hình từ dev và calib trước khi dùng nhãn ở các nhóm đánh giá. Bootstrap lấy mẫu lại theo hộ.
+Fix the configuration from dev and calib before using the labels of the evaluation groups. The
+bootstrap resamples households.
 
-## Rà nhãn và loại ảnh
+## Label audit and exclusions
 
-Class map yêu cầu cờ `keep` cho từng topic và lý do cho quyết định loại hoặc gộp. Manifest chọn
-lớp giữ lại đầu tiên theo thứ tự topic và đánh dấu `multi_topic` khi ảnh có nhiều lớp ứng viên.
+The class map needs a `keep` flag for every topic and a reason for each exclusion or merge. The
+manifest takes the first kept class in topic order and marks `multi_topic` when an image has several
+candidate classes.
 
-Khi có lượt rà nhãn ảnh, hai người chấm độc lập trên các ID đã chọn trước, với dự đoán của mô
-hình được ẩn. Ghi quyết định hợp nhất vào `label_audit.csv`. `exclude=1` tác động lên biến thể
-`audited`; mỗi checkpoint vẫn suy luận trên toàn bộ cohort. Báo số ảnh thực sự đã rà riêng với
-số ảnh được hệ thống đánh dấu từ metadata. [Hướng dẫn chuẩn bị audit](../experiments/e1_core/workflows/long1.md).
+In an image label audit, two reviewers work independently on IDs chosen in advance, with model
+predictions hidden. The merged decisions go into `label_audit.csv`. `exclude=1` affects the `audited`
+variant; each checkpoint still runs inference on the whole cohort. Report the number of images
+actually reviewed separately from the images flagged automatically from the metadata.
+[Label audit guide](../experiments/e1_core/workflows/audit_guide.md).
 
-## Phiên bản cho phân tích xác nhận
+## Versions for a confirmatory analysis
 
-1. Chốt class map, quyết định audit, split hộ, prompt, score và quy tắc chọn ngưỡng trước lượt
-   đánh giá xác nhận. Cập nhật trạng thái và ghi quyết định vào changelog.
-2. Commit cấu hình rồi tạo tag phiên bản, ví dụ `protocol-v1`. Dùng chính phiên bản đó để chạy
-   và đối chiếu `fit.json` với tag cùng các hash trước khi công bố.
-3. Ghi mọi thay đổi sau khi xem kết quả thành một biến thể mới và báo lại các kết quả liên quan.
-   Giữ nhãn **thăm dò** cho những lượt chạy theo Draft 2 hoặc dùng các lựa chọn hậu nghiệm.
+1. Fix the class map, audit decisions, household split, prompts, score and threshold rule before the
+   confirmatory evaluation. Update the status and record the decision in the changelog.
+2. Commit the configuration and create a version tag, for example `protocol-v1`. Run with exactly that
+   version and check `fit.json` against the tag and the hashes before publishing.
+3. Record every change made after seeing results as a new variant and report the affected results
+   again. Keep the **exploratory** label for runs under Draft 2 or with post hoc choices.
 
-Gate A đã quan sát cả 38 hộ L1 có trong metadata. Phiên bản cấu hình mới giúp truy vết quyết định
-phân tích. Bằng chứng xác nhận độc lập cần các hộ đánh giá độc lập với những lượt thăm dò trước.
+Gate A has already observed all 38 L1 households in the metadata. A new configuration version makes
+analysis decisions traceable. Independent confirmatory evidence needs evaluation households
+independent of the earlier exploratory runs.

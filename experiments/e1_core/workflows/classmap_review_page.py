@@ -18,8 +18,8 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
-PAGE = """<!doctype html><html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Rà class map E1</title>
+PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>E1 class map review</title>
 <style>
 :root {{ color-scheme: light dark; --bg:#fff; --fg:#1b1b1b; --muted:#666; --line:#ddd; --card:#f6f6f6; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg:#161616; --fg:#eee; --muted:#aaa; --line:#333; --card:#202020; }} }}
@@ -31,12 +31,12 @@ body {{ background:var(--bg); color:var(--fg); font:15px/1.45 system-ui, sans-se
 input[type=text] {{ flex:1; min-width:220px; padding:6px; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; }}
 button {{ padding:8px 14px; border-radius:8px; border:0; background:#257de0; color:#fff; font-weight:600; cursor:pointer; }}
 </style></head><body>
-<h1>Rà class map E1 · {n} topic</h1>
-<p>Với mỗi topic Dollar Street, xét xem <b>tên lớp dùng trong prompt</b> có mô tả đúng vật mà topic ghi lại ở mọi mức
-thu nhập không. <b>ok</b>: tên đúng. <b>rename</b>: ghi tên tốt hơn vào note. <b>drop</b>: topic không nên dùng làm lớp
-(ví dụ quá mơ hồ). Ảnh mẫu ngẫu nhiên, không có dự đoán của mô hình.</p>
+<h1>E1 class map review · {n} topics</h1>
+<p>For each Dollar Street topic, judge whether the <b>class name used in the prompt</b> describes the object the topic
+records at every income level. <b>ok</b>: the name fits. <b>rename</b>: write a better name in the note. <b>drop</b>: the
+topic should not be a class (for example, too vague). Sample images are random; no model prediction is shown.</p>
 {rows}
-<p><button onclick="exportCsv()">Xuất CSV</button> <span class="meta" id="status"></span></p>
+<p><button onclick="exportCsv()">Export CSV</button> <span class="meta" id="status"></span></p>
 <script>
 const topics = {topics_json};
 function exportCsv() {{
@@ -47,12 +47,12 @@ function exportCsv() {{
     if (!d) missing++;
     out.push([t.topic, t.class_id, t.en, d ? d.value : "", document.getElementById("n" + i).value]);
   }});
-  if (missing) {{ document.getElementById("status").textContent = `Còn ${{missing}} topic chưa chọn.`; return; }}
+  if (missing) {{ document.getElementById("status").textContent = `${{missing}} topics still have no decision.`; return; }}
   const csv = out.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(",")).join("\\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {{type: "text/csv"}}));
   a.download = "classmap_review.csv"; a.click();
-  document.getElementById("status").textContent = "Đã xuất classmap_review.csv";
+  document.getElementById("status").textContent = "Exported classmap_review.csv";
 }}
 </script></body></html>"""
 
@@ -95,14 +95,14 @@ def main():
             pick = rng.sample(ids, min(a.per_group, len(ids)))
             imgs = "".join(f'<img loading="lazy" src="{html.escape(str(base / preview[x]))}" alt="">'
                            for x in pick)
-            blocks.append(f'<div class="g">{g}: {c[g]} ảnh</div><div class="thumbs">{imgs or "không có ảnh"}</div>')
+            blocks.append(f'<div class="g">{g}: {c[g]} images</div><div class="thumbs">{imgs or "no image"}</div>')
         levels = ", ".join(f"{g} {c[g]}" for g in ("L1", "L2", "L3", "L4-dev", "L4-calib", "L4-test"))
         radios = "".join(f'<label><input type="radio" name="d{i}" value="{v}"> {v}</label>'
                          for v in ("ok", "rename", "drop"))
-        rows.append(f'<div class="row"><b>{i + 1}. {html.escape(t)}</b> → lớp <code>{r["class_id"]}</code>, '
+        rows.append(f'<div class="row"><b>{i + 1}. {html.escape(t)}</b> → class <code>{r["class_id"]}</code>, '
                     f'prompt "<b>{html.escape(r["en"])}</b>"<div class="meta">{levels}</div>'
                     f'{"".join(blocks)}<div class="ctl">{radios}'
-                    f'<input type="text" id="n{i}" placeholder="note / tên đề xuất"></div></div>')
+                    f'<input type="text" id="n{i}" placeholder="note / proposed name"></div></div>')
     topics = [dict(topic=r["topic"], class_id=r["class_id"], en=r["en"]) for r in kept]
     a.output.write_text(PAGE.format(n=len(kept), rows="\n".join(rows),
                                      topics_json=json.dumps(topics, ensure_ascii=False)),

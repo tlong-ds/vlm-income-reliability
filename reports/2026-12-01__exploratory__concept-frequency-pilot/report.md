@@ -1,104 +1,110 @@
-# Pilot concept frequency · ImageNet-1k × OpenCLIP ViT-B/32 (LAION-400M)
+# Concept-frequency pilot · ImageNet-1k × OpenCLIP ViT-B/32 (LAION-400M)
 
-> **Câu hỏi.** Concept frequency trong pretraining có giúp dự báo khả năng confidence phân biệt dự
-> đoán đúng–sai (AUROC_f trong lớp) **sau khi đã biết accuracy theo lớp** hay không?
-> Đây là pilot thăm dò cho hướng bài báo sau môn, không thuộc bài nộp E1.
-> Thiết kế chốt trước khi chạy: [`config.json`](../../experiments/concept_frequency/config.json) ·
-> [README và các điểm lệch](../../experiments/concept_frequency/README.md).
+> **Question.** Does concept frequency in pretraining help predict how well confidence separates correct from
+> incorrect predictions (within-class AUROC_f) **once per-class accuracy is known**?
+> This is an exploratory pilot for the paper track after the course, not part of the E1 submission.
+> Design fixed before the run: [`config.json`](../../experiments/concept_frequency/config.json) ·
+> [README and deviations](../../experiments/concept_frequency/README.md).
 
-## Kết luận ngắn
+## Summary
 
-- **Tái lập đúng thiết lập của tác giả.** Accuracy 60,24% trên 50.000 ảnh, so với 60,238% công bố.
-  Accuracy theo lớp tương quan 0,9998 với bảng công bố, 954/1.000 lớp trùng khớp hoàn toàn.
-- **Chưa thấy giá trị dự báo tăng thêm của frequency.** Khi thêm `log1p(count)` vào mô hình chỉ dùng accuracy,
-  ΔMSE ngoài mẫu là −0,000007, CI 95% [−0,000075; 0,000056]. Cả bốn phân tích độ nhạy cũng có CI chứa 0.
-- **Accuracy theo lớp có giá trị dự báo.** Mô hình nền giải thích 39% phương sai ngoài mẫu. Tương quan AUROC_f
-  giữa hai nửa ảnh là 0,61.
-- **Quyết định.** Dữ liệu và support đủ để chạy pilot trên ImageNet. Kết quả hiện tại chưa ủng hộ việc mở rộng
-  nghiên cứu với thiết kế này (mục 5).
+- **The authors' setting is reproduced.** Accuracy 60.24% on 50,000 images, against 60.238% published.
+  Per-class accuracy correlates 0.9998 with the published table; 954/1,000 classes match exactly.
+- **No incremental predictive value of frequency.** Adding `log1p(count)` to the accuracy-only model gives an
+  out-of-sample ΔMSE of −0.000007, 95% CI [−0.000075, 0.000056]. All four sensitivity analyses also have CIs that
+  contain 0.
+- **Per-class accuracy is predictive.** The baseline model explains 39% of the out-of-sample variance. The split-half
+  AUROC_f correlation is 0.61.
+- **Decision.** The data and support are enough to run the pilot on ImageNet. The current results do not support
+  extending the study with this design (section 5).
 
-## 1. Thiết lập
+## 1. Setting
 
-| Mục | Giá trị |
+| Item | Value |
 |---|---|
-| Dữ liệu | ImageNet-1k validation, 50.000 ảnh, 50 ảnh/lớp, 1.000 lớp ứng viên. JPEG gốc ILSVRC2012 lấy từ dữ liệu cuộc thi Kaggle |
-| Checkpoint | OpenCLIP `ViT-B-32` + `laion400m_e32`, giống `zero_shot_eval.py` của tác giả @ `11ef009` |
-| Prompts | 80 template OpenAI, tên lớp theo danh sách của tác giả |
-| Count | LAION-400M `integrated_tlemmatized_i0.7` (chính, 184 lớp có count = 0), `rampp0.7` (độ nhạy, 33 lớp có count = 0) |
-| Score | MSP (chính), margin cosine (độ nhạy) |
-| Tách ảnh | Mỗi lớp: 25 ảnh A để ước lượng accuracy, 25 ảnh B để tính AUROC_f trong lớp, seed 0 |
-| Mô hình so sánh | OLS `auroc_B ~ acc_A` so với `auroc_B ~ acc_A + log1p(count)`, CV 10-fold theo lớp, cùng fold cho hai mô hình |
-| Suy luận | CI bootstrap 2.000 lượt theo lớp. Với ΔMSE, lấy mẫu lại chênh lệch sai số trên các dự đoán ngoài fold đã tính. |
-| Chạy | Kaggle T4, torch 2.11, open_clip 3.2.0 (`ltl1603/concept-frequency-pilot-imagenet`, version 5); phân tích trên CPU |
+| Data | ImageNet-1k validation, 50,000 images, 50 per class, 1,000 candidate classes. Original ILSVRC2012 JPEGs from the Kaggle competition data |
+| Checkpoint | OpenCLIP `ViT-B-32` + `laion400m_e32`, as in the authors' `zero_shot_eval.py` @ `11ef009` |
+| Prompts | The 80 OpenAI templates, class names from the authors' list |
+| Count | LAION-400M `integrated_tlemmatized_i0.7` (main, 184 classes with count = 0), `rampp0.7` (sensitivity, 33 classes with count = 0) |
+| Score | MSP (main), cosine margin (sensitivity) |
+| Image split | Per class: 25 images A to estimate accuracy, 25 images B for within-class AUROC_f, seed 0 |
+| Compared models | OLS `auroc_B ~ acc_A` against `auroc_B ~ acc_A + log1p(count)`, 10-fold CV by class, same folds for both models |
+| Inference | 2,000-draw class bootstrap CIs. For ΔMSE, the differences in error over the computed out-of-fold predictions are resampled. |
+| Run | Kaggle T4, torch 2.11, open_clip 3.2.0 (`ltl1603/concept-frequency-pilot-imagenet`, version 5); analysis on a CPU |
 
-## 2. Support theo nhóm count
+## 2. Support per count group
 
-Bốn nhóm gần tứ phân vị theo count, các lớp có count bằng nhau nằm cùng nhóm. Cách chia trùng với
-bảng support dự kiến trong đề cương.
+Four groups near the count quartiles, with tied counts in the same group. The split matches the expected support
+table of the proposal.
 
-| Count | Lớp | Đúng | Sai | Accuracy | Lớp đủ đúng và sai (50 ảnh) | Lớp dùng được ở nửa B | AUROC_f gộp [CI 95%] | AUROC_f trung bình trong lớp |
+| Count | Classes | Correct | Incorrect | Accuracy | Classes with both (50 images) | Classes usable in half B | Pooled AUROC_f [95% CI] | Mean within-class AUROC_f |
 |---|---:|---:|---:|---:|---:|---:|---|---:|
-| 0–5 | 254 | 7.090 | 5.610 | 55,8% | 249 | 245 | 0,805 [0,786; 0,822] | 0,767 |
-| 6–358 | 246 | 7.095 | 5.205 | 57,7% | 245 | 243 | 0,797 [0,778; 0,813] | 0,765 |
-| 362–4.256 | 250 | 7.795 | 4.705 | 62,4% | 247 | 243 | 0,819 [0,803; 0,834] | 0,791 |
-| 4.308–500.147 | 250 | 8.140 | 4.360 | 65,1% | 249 | 247 | 0,826 [0,812; 0,840] | 0,808 |
+| 0–5 | 254 | 7,090 | 5,610 | 55.8% | 249 | 245 | 0.805 [0.786, 0.822] | 0.767 |
+| 6–358 | 246 | 7,095 | 5,205 | 57.7% | 245 | 243 | 0.797 [0.778, 0.813] | 0.765 |
+| 362–4,256 | 250 | 7,795 | 4,705 | 62.4% | 247 | 243 | 0.819 [0.803, 0.834] | 0.791 |
+| 4,308–500,147 | 250 | 8,140 | 4,360 | 65.1% | 249 | 247 | 0.826 [0.812, 0.840] | 0.808 |
 
-Accuracy và AUROC_f trung bình trong lớp đều tăng nhẹ theo count. Tuy vậy, AUROC_f gộp chỉ mang tính mô tả,
-vì thang score có thể khác nhau giữa các lớp. Count tương quan yếu với accuracy (Spearman 0,15), còn
-accuracy tương quan mạnh với AUROC_f trong lớp (0,72).
+Accuracy and mean within-class AUROC_f both rise slightly with the count. Pooled AUROC_f is only descriptive,
+because the score scale can differ between classes. The count correlates weakly with accuracy (Spearman 0.15),
+whereas accuracy correlates strongly with within-class AUROC_f (0.72).
 
-Có 22 lớp bị loại khỏi phân tích chính vì nửa B không có đủ cả dự đoán đúng lẫn sai: 9 / 3 / 7 / 3 lớp
-theo bốn nhóm count. Phần lớn là lớp toàn đúng (14) hoặc toàn sai (8), không dồn vào nhóm count nào.
+22 classes are left out of the main analysis because half B lacks either correct or incorrect predictions: 9 / 3 /
+7 / 3 classes across the four count groups. Most are all correct (14) or all incorrect (8), and they are not
+concentrated in any count group.
 
-## 3. Giá trị dự báo tăng thêm (kết quả chính)
+## 3. Incremental predictive value (main result)
 
-| Thiết lập | Lớp | MSE nền | MSE thêm count | ΔMSE [CI 95%] | Hệ số `log1p(count)` [CI 95%] |
+| Setting | Classes | Baseline MSE | MSE with count | ΔMSE [95% CI] | `log1p(count)` coefficient [95% CI] |
 |---|---:|---:|---:|---|---|
-| **Chính:** acc_A → AUROC_f nửa B, integrated, MSP | 978 | 0,015849 | 0,015856 | −0,000007 [−0,000075; 0,000056] | −0,0011 [−0,0032; 0,0012] |
-| Đổi vai A/B | 974 | 0,015679 | 0,015689 | −0,000010 [−0,000088; 0,000065] | 0,0013 [−0,0009; 0,0034] |
-| Count `rampp0.7` | 978 | 0,015849 | 0,015858 | −0,000009 [−0,000075; 0,000058] | −0,0012 [−0,0035; 0,0012] |
-| Score margin | 978 | 0,016809 | 0,016828 | −0,000018 [−0,000049; 0,000013] | −0,0004 [−0,0026; 0,0020] |
-| Nền có thêm acc_A² | 978 | 0,015709 | 0,015715 | −0,000006 [−0,000074; 0,000056] | −0,0011 [−0,0032; 0,0011] |
+| **Main:** acc_A → half-B AUROC_f, integrated, MSP | 978 | 0.015849 | 0.015856 | −0.000007 [−0.000075, 0.000056] | −0.0011 [−0.0032, 0.0012] |
+| A/B roles swapped | 974 | 0.015679 | 0.015689 | −0.000010 [−0.000088, 0.000065] | 0.0013 [−0.0009, 0.0034] |
+| Count `rampp0.7` | 978 | 0.015849 | 0.015858 | −0.000009 [−0.000075, 0.000058] | −0.0012 [−0.0035, 0.0012] |
+| Margin score | 978 | 0.016809 | 0.016828 | −0.000018 [−0.000049, 0.000013] | −0.0004 [−0.0026, 0.0020] |
+| Baseline with acc_A² | 978 | 0.015709 | 0.015715 | −0.000006 [−0.000074, 0.000056] | −0.0011 [−0.0032, 0.0011] |
 
-ΔMSE dương nghĩa là count giúp dự báo. Mọi khoảng tin cậy đều chứa 0 và hẹp: cận trên tương ứng mức
-cải thiện tối đa khoảng 0,4% MSE nền. Hệ số của `log1p(count)` đổi dấu giữa các thiết lập. Một lần count
-tăng gấp e lần ứng với thay đổi AUROC_f dưới 0,004.
+A positive ΔMSE means the count helps prediction. Every confidence interval contains 0 and is narrow: the upper bound
+corresponds to an improvement of at most about 0.4% of the baseline MSE. The `log1p(count)` coefficient changes sign
+between settings. An e-fold increase in count corresponds to a change in AUROC_f below 0.004.
 
-**Trần dự báo.** Phương sai AUROC_f trong lớp ở nửa B là 0,0261. Riêng accuracy đã giải thích 39%
-phương sai ngoài mẫu. Tương quan AUROC_f giữa hai nửa ảnh của cùng lớp là 0,61 (Spearman 0,56). Vì vậy
-phần phương sai có thể dự báo bị giới hạn bởi nhiễu do mỗi lớp chỉ có 25 ảnh, và accuracy đã chiếm
-khoảng hai phần ba phần đó.
+**Prediction ceiling.** The variance of within-class AUROC_f in half B is 0.0261. Accuracy alone explains 39% of the
+out-of-sample variance. The AUROC_f correlation between the two halves of the same class is 0.61 (Spearman 0.56). So
+the predictable share of the variance is limited by the noise of having only 25 images per class, and accuracy
+already takes about two thirds of it.
 
-## 4. Đọc kết quả
+## 4. Reading the results
 
-Trên ImageNet với OpenCLIP ViT-B/32 LAION-400M, chưa có bằng chứng rằng thêm `log1p(count)` cải thiện
-dự báo AUROC_f ngoài mô hình dùng accuracy theo lớp. Cận trên của CI tương ứng khoảng 0,4% MSE nền
-với các dự đoán ngoài fold đã tính. Phạm vi diễn giải phụ thuộc vào thiết kế.
+On ImageNet with OpenCLIP ViT-B/32 LAION-400M, there is no evidence that adding `log1p(count)` improves the
+prediction of AUROC_f beyond the model with per-class accuracy. The upper CI bound is about 0.4% of the baseline MSE
+over the computed out-of-fold predictions. The scope of this reading depends on the design.
 
-- Chỉ có một checkpoint và một dataset. ImageNet chủ yếu gồm các concept phổ biến; chỉ 18% lớp có count = 0
-  theo estimator chính.
-- Count được dùng dưới dạng `log1p` tuyến tính trong OLS. Ngưỡng hoặc hiệu ứng phi tuyến ở vùng count rất
-  thấp chưa được kiểm tra riêng.
-- Mô hình nền dùng accuracy ước lượng trên 25 ảnh. Sai số đo của accuracy có thể khiến các biến tương
-  quan với nó, kể cả count, trông như có ích. Accuracy cũng chỉ đại diện một phần cho độ khó lớp.
-- Count là ước lượng theo tên concept. Sai số đếm làm suy giảm (attenuate) mọi mối liên hệ với count.
-- Lệch kích hoạt QuickGELU kế thừa từ thiết lập của tác giả. Giữ nguyên để accuracy khớp bảng công bố.
+- One checkpoint and one dataset only. ImageNet mostly has common concepts; only 18% of classes have count = 0 under
+  the main estimator.
+- The count enters as a linear `log1p` term in OLS. Thresholds or non-linear effects at very low counts are not
+  tested separately.
+- The baseline uses accuracy estimated on 25 images. Measurement error in accuracy can make variables correlated with
+  it, the count included, look useful. Accuracy is also only a partial stand-in for class difficulty.
+- The count is estimated from concept names. Counting error attenuates every association with the count.
+- The QuickGELU activation mismatch is inherited from the authors' setting and kept so that accuracy matches the
+  published table.
 
-## 5. Đề xuất
+## 5. Recommendations
 
-1. **ImageNet.** Bằng chứng ngoài mẫu chưa cho thấy giá trị dự báo tăng thêm của count theo thiết kế hiện tại.
-2. **Let It Wag!** (đã làm 02/12, [báo cáo](../2026-12-02__exploratory__concept-frequency-liw/report.md): kết quả cũng âm, ΔMSE −0,000132 [−0,000319; 0,000061]) là phép thử còn lại có ý nghĩa. Ở đó 224/288 lớp có count = 0 theo estimator integrated,
-   nên cần chọn estimator image-only `rampp0.7` (75 lớp count = 0) và xác thực mapping trước. Với
-   450 ảnh/lớp, nửa B có nhiều ảnh hơn, nên trần dự báo cao hơn ImageNet.
-3. **Đổi câu hỏi:** thay vì AUROC_f, dự báo chênh lệch giữa confidence và accuracy (calibration gap)
-   theo frequency. Hoặc dùng frequency như biến điều tiết cho thất bại khi chuyển phân phối (Dollar Street).
+1. **ImageNet.** The out-of-sample evidence shows no incremental predictive value of the count under the current
+   design.
+2. **Let It Wag!** (done on 02/12, [report](../2026-12-02__exploratory__concept-frequency-liw/report.md): also
+   negative, ΔMSE −0.000132 [−0.000319, 0.000061]) is the remaining meaningful test. There 224/288 classes have
+   count = 0 under the integrated estimator, so the image-only estimator `rampp0.7` (75 classes with count = 0) has
+   to be chosen and the mapping validated first. With 450 images per class, half B has more images, so the
+   prediction ceiling is higher than on ImageNet.
+3. **Change the question:** instead of AUROC_f, predict the gap between confidence and accuracy (calibration gap)
+   from frequency. Or use frequency as a moderator of failure under distribution shift (Dollar Street).
 
-## Truy vết
+## Provenance
 
-- Bảng: [`analysis/01_class_table.csv`](analysis/01_class_table.csv) (1.000 lớp),
+- Tables: [`analysis/01_class_table.csv`](analysis/01_class_table.csv) (1,000 classes),
   [`02_support_by_count_group.csv`](analysis/02_support_by_count_group.csv),
   [`03_incremental_value.csv`](analysis/03_incremental_value.csv),
   [`04_excluded_by_group.csv`](analysis/04_excluded_by_group.csv), [`summary.json`](analysis/summary.json).
-- Dự đoán từng ảnh, embeddings và `run.json`: output của notebook Kaggle
-  `ltl1603/concept-frequency-pilot-imagenet` version 5, bản sao cục bộ ở `outputs/concept-frequency/pilot-v1/`.
-- Chạy lại phân tích: `uv run --locked --group concept python experiments/concept_frequency/cf_pilot.py analyze --out outputs/concept-frequency/pilot-v1 --report <thư mục>`.
+- Per-image predictions, embeddings and `run.json`: output of the Kaggle notebook
+  `ltl1603/concept-frequency-pilot-imagenet` version 5, local copy in `outputs/concept-frequency/pilot-v1/`.
+- Rerun the analysis: `uv run --locked --group concept python experiments/concept_frequency/cf_pilot.py analyze --out outputs/concept-frequency/pilot-v1 --report <folder>`.

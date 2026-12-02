@@ -220,3 +220,29 @@ def test_dedup_writes_the_pre_dedup_cohort_table(raw, tmp_path):
     assert sum(int(r["images"]) for r in rows) == 16  # counted before any removal
     assert sum(int(r["multi_topic"]) for r in rows) == 8 and rows[0]["group"] == "L1"
     assert rows[0] == dict(group="L1", images="8", households="4", classes="2", multi_topic="4")
+
+
+def test_class_map_revision_accepts_only_unchanged_decisions(raw, tmp_path):
+    from vlm_probe.data import sha256
+    from vlm_probe.datasets.dollarstreet import class_map_decisions_sha256, class_map_matches
+
+    _, protocol = raw
+    decide(protocol)
+    cmap = protocol / "class_map.csv"
+    old = sha256(cmap)
+    spec = {"class_map_revisions": {old: {"decisions_sha256": class_map_decisions_sha256(cmap)}}}
+    rows = read_csv(cmap)
+    for r in rows:
+        r["reason"] = "translated note"
+    with cmap.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    assert sha256(cmap) != old and class_map_matches(old, cmap, spec)
+    assert not class_map_matches(old, cmap, {})  # without the recorded revision
+    rows[0]["keep"] = "0"  # a decision changes: the old runs no longer fit
+    with cmap.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    assert not class_map_matches(old, cmap, spec)

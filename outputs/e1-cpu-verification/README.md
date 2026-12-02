@@ -1,17 +1,18 @@
-# E1 · Tái lập phân tích trên CPU
+# E1 · Reproducing the analysis on a CPU
 
-Chạy lại phần kiểm tra của Tuấn trong `reports/2026-11-29__exploratory__e1-rq1/report.md`
-(mục "Tái lập trên CPU") trên một máy khác, ngày 02/12/2026.
+Repeats the check of the RQ1 report `reports/2026-11-29__exploratory__e1-rq1/report.md` (section
+"CPU reproduction") on another machine, on 02/12/2026.
 
-## Đối chiếu với gì
+## Compared against
 
-- **Bản gốc:** `vlm-data/results/e1/c9bdfa100011/kaggle-v4/analysis/paired-clip-siglip2/`
-  (`gaps.csv`, `summary.csv`, `groups.csv`, `exclusions.csv`, `fit.json`): 1.080 + 1.280 + 24 + 4 = 2.388 dòng.
-- **Run:** `vlm-data/results/e1/c9bdfa100011/kaggle-v4/runs/{siglip2_b16,clip_l14}__dollarstreet__en3`,
-  chép về máy trước khi đọc. SHA-256 của cả 8 file run có trong `verification.json`.
-- **Protocol:** `protocol/dollarstreet` (Draft 2) trong repo. Thứ tự run giống bản gốc: SigLIP 2 rồi CLIP.
+- **Original:** `vlm-data/results/e1/c9bdfa100011/kaggle-v4/analysis/paired-clip-siglip2/` (`gaps.csv`,
+  `summary.csv`, `groups.csv`, `exclusions.csv`, `fit.json`): 1,080 + 1,280 + 24 + 4 = 2,388 rows.
+- **Runs:** `vlm-data/results/e1/c9bdfa100011/kaggle-v4/runs/{siglip2_b16,clip_l14}__dollarstreet__en3`,
+  copied to the machine before reading. The SHA-256 of all 8 run files is in `verification.json`.
+- **Protocol:** `protocol/dollarstreet` (Draft 2) in the repository. Same run order as the original:
+  SigLIP 2, then CLIP.
 
-## Lệnh
+## Command
 
 ```bash
 uv run --locked python experiments/e1_core/workflows/e1_cpu_verify.py \
@@ -21,32 +22,39 @@ uv run --locked python experiments/e1_core/workflows/e1_cpu_verify.py \
   --output outputs/e1-cpu-verification
 ```
 
-Script gọi `vlm-probe analyze` (đầu ra trong `cpu/`, log trong `analyze.log`) rồi so từng ô với bản gốc.
-Ô chữ phải trùng khớp. Ô số được phép lệch tối đa `1e-10`.
+The script calls `vlm-probe analyze` (output in `cpu/`, log in `analyze.log`) and compares every cell
+with the original. Text cells must be equal; numeric cells may differ by at most `1e-10`.
 
-## Môi trường
+## Environment
 
-macOS arm64, Python 3.11.13, NumPy 2.4.6, SciPy 1.17.1. Phần mã phân tích (`src/`) trùng với commit
-`722d8b1` mà Tuấn đã dùng, kể cả cây làm việc.
+macOS arm64, Python 3.11.13, NumPy 2.4.6, SciPy 1.17.1. The analysis code (`src/`) is identical to
+commit `722d8b1` used for the RQ1 report, working tree included.
 
-## Kết quả
+## Results
 
-| Kiểm tra | Kết quả |
+| Check | Result |
 |---|---|
-| Hai run khớp thứ tự 5.171 ảnh, SHA-256 ảnh, nhãn, hộ, lớp và prompt | Khớp |
-| Sáu mã băm protocol trong `fit.json` gốc so với protocol hiện tại | Khớp cả sáu |
-| Ô chữ khác nhau | 0 |
-| Ô số lệch quá `1e-10` | **246** (156 trong `gaps.csv`, 90 trong `summary.csv`; 0 trong `groups.csv` và `exclusions.csv`) |
-| Sai số tuyệt đối lớn nhất | **0,0001895903**: `gaps.csv`, CLIP, `all`, L2 so với L4-test, MSP, cận trên CI của `risk_at_0.9` |
-| Ô của so sánh chính L1 so với L4-test (accuracy, AUROC_f) | Không ô nào lệch |
+| Both runs agree on the order of the 5,171 images, image SHA-256, labels, households, classes and prompts | Agree |
+| The six protocol hashes in the original `fit.json` against the current protocol | All six match |
+| Differing text cells | 0 |
+| Numeric cells off by more than `1e-10` | **246** (156 in `gaps.csv`, 90 in `summary.csv`; 0 in `groups.csv` and `exclusions.csv`) |
+| Largest absolute difference | **0.0001895903**: `gaps.csv`, CLIP, `all`, L2 against L4-test, MSP, upper CI bound of `risk_at_0.9` |
+| Cells of the main L1 against L4-test comparison (accuracy, AUROC_f) | None differ |
 
-Các ô lệch nằm ở AURC, AUGRC, AUROC_f và coverage/risk tại mức giữ lại cố định. Chúng chủ yếu thuộc các so sánh
-phụ với L2 và L3. Sai số AUROC_f lớn nhất là 2,3e-5. `diffs.csv` liệt kê từng ô lệch.
+The differing cells are AURC, AUGRC, AUROC_f and coverage/risk at a fixed retained share, mostly in
+the secondary comparisons with L2 and L3. The largest AUROC_f difference is 2.3e-5. `diffs.csv` lists
+every differing cell.
 
-**Kết luận:** khớp đúng báo cáo của Tuấn: cùng 246 ô, cùng ô lệch lớn nhất, cùng giá trị 0,0001895903.
-Kết luận RQ1–RQ3 không đổi.
+**Conclusion:** matches the RQ1 report exactly: the same 246 cells, the same largest cell, the same
+value 0.0001895903. The RQ1–RQ3 conclusions do not change.
 
-## Ghi chú về file
+The protocol hashes were checked on 02/12/2026. Since 03/12/2026 `class_map.csv` and `protocol.json`
+carry a recorded text revision (the `reason` column translated into English); `e1_cpu_verify.py`
+counts those two files as matching when the decision columns are unchanged
+([protocol README](../../protocol/README.md#hashes-and-revisions-of-the-class-map)).
 
-`original/` (bản chép của các file gốc trên Drive, kể cả hai run) chỉ có trên máy chạy, không đưa lại lên Drive.
-Đường dẫn trong `cpu/fit.json` đã đổi thành đường dẫn tương đối theo gốc repo.
+## About the files
+
+`original/` (the copy of the original Drive files, both runs included) exists only on the machine
+that ran the check and was not uploaded back to Drive. Paths in `cpu/fit.json` were changed to paths
+relative to the repository root.

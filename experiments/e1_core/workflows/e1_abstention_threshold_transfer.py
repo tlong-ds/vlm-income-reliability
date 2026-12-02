@@ -162,7 +162,7 @@ def accuracy_auroc_table(gaps: pd.DataFrame, fit: dict) -> pd.DataFrame:
 
 def fmt(value: object, digits: int = 3) -> str:
     if value is None or pd.isna(value):
-        return "không xác định"
+        return "undefined"
     return f"{float(value):.{digits}f}"
 
 
@@ -179,12 +179,12 @@ def write_grid_plot(grid: pd.DataFrame, output: Path) -> None:
                 group_frame["risk_ci_high"], color=colors[group], alpha=0.10,
             )
         ax.set_title(model)
-        ax.set_xlabel("Coverage thực đạt")
+        ax.set_xlabel("Achieved coverage")
         ax.set_xlim(0.47, 0.92)
         ax.grid(alpha=0.25)
         ax.legend(frameon=False)
     axes[0].set_ylabel("Risk")
-    fig.suptitle("MSP · all/pooled · các mốc coverage trong summary.csv")
+    fig.suptitle("MSP · all/pooled · coverage levels in summary.csv")
     fig.savefig(output, dpi=180)
     plt.close(fig)
 
@@ -193,21 +193,21 @@ def write_report(output: Path, threshold: pd.DataFrame, grid: pd.DataFrame,
                  accuracy_auroc: pd.DataFrame, groups: pd.DataFrame,
                  source_plot: Path | None) -> None:
     lines = [
-        "# E1 · Chuyển ngưỡng abstention (Trang)",
+        "# E1 · Abstention threshold transfer",
         "",
-        "Báo cáo này được sinh từ `fit.json`, `gaps.csv`, `summary.csv` và `groups.csv` "
-        "bằng `experiments/e1_core/workflows/e1_abstention_threshold_transfer.py`. Phân tích dùng `variant=all`, "
-        "`analysis=pooled`, score MSP; ngưỡng được chọn ở L4-calib và áp dụng cố định khi đọc "
-        "các dòng `coverage_0.8_*`.",
+        "This report is generated from `fit.json`, `gaps.csv`, `summary.csv` and `groups.csv` "
+        "by `experiments/e1_core/workflows/e1_abstention_threshold_transfer.py`. The analysis uses `variant=all`, "
+        "`analysis=pooled` and the MSP score; the threshold is chosen on L4-calib and held fixed in "
+        "the `coverage_0.8_*` rows.",
         "",
-        "## Bảng chuyển ngưỡng",
+        "## Threshold transfer",
         "",
-        "| Model | Ngưỡng MSP | L4-test coverage | L1 coverage | Δ coverage | CI 95% của Δ coverage | L4-test risk | L1 risk | Δ risk | CI 95% của Δ risk | n bootstrap |",
+        "| Model | MSP threshold | L4-test coverage | L1 coverage | Δ coverage | 95% CI of Δ coverage | L4-test risk | L1 risk | Δ risk | 95% CI of Δ risk | bootstrap n |",
         "|-|-:|-:|-:|-:|-|-:|-:|-:|-|-:|",
     ]
     for _, row in threshold.iterrows():
         if row.get("status") != "ok":
-            lines.append(f"| {row['model']} | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | không xác định | - |")
+            lines.append(f"| {row['model']} | undefined | undefined | undefined | undefined | undefined | undefined | undefined | undefined | undefined | - |")
             continue
         lines.append(
             f"| {row['model']} | {fmt(row['threshold'], 4)} | {fmt(row['l4test_coverage'])} | "
@@ -221,25 +221,25 @@ def write_report(output: Path, threshold: pd.DataFrame, grid: pd.DataFrame,
     valid = threshold[threshold.status == "ok"]
     lines += [
         "",
-        "Coverage giảm mạnh khi chuyển ngưỡng nguồn từ L4-calib sang L1: "
+        "Coverage drops sharply when the source threshold moves from L4-calib to L1: "
         + "; ".join(
-            f"{row['model']} từ {fmt(row['l4test_coverage'])} xuống {fmt(row['l1_coverage'])} "
+            f"{row['model']} from {fmt(row['l4test_coverage'])} to {fmt(row['l1_coverage'])} "
             f"(Δ={fmt(row['delta_coverage_l1_minus_l4test'])}, CI [{fmt(row['coverage_ci_low'])}, {fmt(row['coverage_ci_high'])}])"
             for _, row in valid.iterrows()
         ) + ".",
-        "Risk tăng trên L1 ở cùng ngưỡng: "
+        "Risk rises on L1 at the same threshold: "
         + "; ".join(
-            f"{row['model']} từ {fmt(row['l4test_risk'])} lên {fmt(row['l1_risk'])} "
+            f"{row['model']} from {fmt(row['l4test_risk'])} to {fmt(row['l1_risk'])} "
             f"(Δ={fmt(row['delta_risk_l1_minus_l4test'])}, CI [{fmt(row['risk_ci_low'])}, {fmt(row['risk_ci_high'])}])"
             for _, row in valid.iterrows()
         ) + ".",
         "",
-        "## So sánh tại coverage tương đương",
+        "## Comparison at matched coverage",
         "",
-        "Bảng dưới hiển thị coverage thực đạt (có thể lệch nhẹ do cỡ mẫu hoặc đồng hạng) và risk "
-        "ở các mốc yêu cầu 0,5; 0,7; 0,9.",
+        "The table shows the achieved coverage (slightly off the target with small samples or ties) "
+        "and the risk at the requested levels 0.5, 0.7 and 0.9.",
         "",
-        "| Model | Mốc | L4-test coverage | L4-test risk | L1 coverage | L1 risk |",
+        "| Model | Level | L4-test coverage | L4-test risk | L1 coverage | L1 risk |",
         "|-|-:|-:|-:|-:|-:|",
     ]
     for model in grid["model"].drop_duplicates():
@@ -253,12 +253,12 @@ def write_report(output: Path, threshold: pd.DataFrame, grid: pd.DataFrame,
 
     lines += [
         "",
-        "![Risk tại các mốc coverage, MSP, all/pooled; dải màu là CI 95% theo hộ](risk_coverage_grid.png)",
+        "![Risk at each coverage level, MSP, all/pooled; bands are household 95% CIs](risk_coverage_grid.png)",
         "",
-        "## Đối chiếu accuracy và AUROC_f",
+        "## Accuracy and AUROC_f",
         "",
-        "Ở `all/pooled`, accuracy và AUROC_f đều giảm ở L1 so với L4-test; đây là bối cảnh cần "
-        "giữ khi diễn giải risk tăng, vì thay đổi risk không chỉ là thay đổi coverage.",
+        "In `all/pooled`, accuracy and AUROC_f both fall on L1 relative to L4-test. Keep this in mind "
+        "when reading the rise in risk: a change in risk is not only a change in coverage.",
         "",
         "| Model | Metric | L4-test | L1 | Δ L1 − L4-test | CI 95% |",
         "|-|-|-:|-:|-:|-|",
@@ -271,22 +271,22 @@ def write_report(output: Path, threshold: pd.DataFrame, grid: pd.DataFrame,
 
     support = groups[(groups.variant == "all") & (groups.group.isin(["L1", "L4"]))]
     support_bits = "; ".join(
-        f"{LABELS.get(run, run)}: L1 {int(support[(support.run == run) & (support.group == 'L1')].images.iloc[0])} ảnh, "
-        f"L4-test {int(support[(support.run == run) & (support.group == 'L4')].images.iloc[0])} ảnh"
+        f"{LABELS.get(run, run)}: L1 {int(support[(support.run == run) & (support.group == 'L1')].images.iloc[0])} images, "
+        f"L4-test {int(support[(support.run == run) & (support.group == 'L4')].images.iloc[0])} images"
         for run in threshold.run
     )
     lines += [
         "",
-        "## Giới hạn và nguồn hình",
+        "## Limits and figure sources",
         "",
-        f"Support ảnh dùng trong bảng chính: {support_bits}. CI là bootstrap theo hộ với ngưỡng "
-        "đã cố định; bất định của bước chọn ngưỡng không nằm trong CI.",
+        f"Image support of the main table: {support_bits}. CIs are household bootstraps with the "
+        "threshold held fixed; the uncertainty of choosing the threshold is not in the CI.",
         "",
-        "`risk_coverage.png` nguồn là hình của pipeline, gồm biến thể `audited` (lọc metadata) "
-        "và các cohort L4, L1, L2, L3. Bảng chính ở trên vẫn giữ `variant=all` theo workflow.",
+        "The source `risk_coverage.png` is the pipeline figure, with the `audited` variant (metadata "
+        "filter) and the L4, L1, L2 and L3 cohorts. The main table above keeps `variant=all`.",
     ]
     if source_plot is not None:
-        lines += ["", "![Risk–coverage nguồn](risk_coverage_source.png)"]
+        lines += ["", "![Source risk–coverage](risk_coverage_source.png)"]
     (output / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

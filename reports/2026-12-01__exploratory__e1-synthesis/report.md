@@ -1,294 +1,303 @@
-# E1 · Báo cáo tổng hợp
+# E1 · Synthesis report
 
-**Độ tin cậy chọn lọc của VLM zero-shot khi chuyển từ hộ thu nhập cao (L4) sang hộ thu nhập thấp (L1) trên Dollar Street**
+**Selective reliability of zero-shot VLMs when moving from high-income (L4) to low-income (L1) households on Dollar Street**
 
-> **Trạng thái 02/12/2026.** Bản tổng hợp ba báo cáo thành viên, cộng thêm phân tích thu nhập liên tục
-> và rà nhãn (VLM sàng lọc, người quyết định). [Bản IEEE](../../paper/e1-ieee/main.pdf) ·
-> [Tài liệu bổ sung có tệp đính kèm](../../paper/e1-ieee/supplement.pdf). Số liệu E1 lấy từ lượt chạy Kaggle v4 trên snapshot
-> `c9bdfa100011`, protocol Draft 2, biến thể `all` trừ khi ghi khác. Báo cáo gốc:
-> [RQ1 · Tuấn](../2026-11-29__exploratory__e1-rq1/report.md) ·
-> [RQ2 · Trang](../2026-12-01__exploratory__e1-rq4/analysis/report.md) (thư mục đặt tên `rq4`) ·
-> [RQ3 · Hoà](../2026-11-30__exploratory__e1-rq3/report.md) ·
-> [Thu nhập liên tục](../2026-12-01__exploratory__e1-income-continuous/) ·
-> [Rà nhãn](../2026-12-01__exploratory__e1-label-audit/report.md) ·
-> [CI có fit lại](../2026-12-02__exploratory__e1-calibration-bootstrap/report.md) ·
+> **Status 02/12/2026.** Synthesis of the three RQ reports, plus the continuous-income analysis
+> and the label audit (VLM screening, human decision). [IEEE paper](../../paper/e1-ieee/main.pdf) ·
+> [Supplement with attachments](../../paper/e1-ieee/supplement.pdf). E1 numbers come from the Kaggle v4 run on snapshot
+> `c9bdfa100011`, protocol Draft 2, variant `all` unless stated otherwise. Source reports:
+> [RQ1](../2026-11-29__exploratory__e1-rq1/report.md) ·
+> [RQ2](../2026-12-01__exploratory__e1-rq4/analysis/report.md) (folder named `rq4`) ·
+> [RQ3](../2026-11-30__exploratory__e1-rq3/report.md) ·
+> [Continuous income](../2026-12-01__exploratory__e1-income-continuous/) ·
+> [Label audit](../2026-12-01__exploratory__e1-label-audit/report.md) ·
+> [Refitted CIs](../2026-12-02__exploratory__e1-calibration-bootstrap/report.md) ·
 > [E-AURC](../2026-12-02__exploratory__e1-eaurc/report.md) ·
-> pilot concept frequency: [ImageNet](../2026-12-01__exploratory__concept-frequency-pilot/report.md),
+> concept-frequency pilot: [ImageNet](../2026-12-01__exploratory__concept-frequency-pilot/report.md),
 > [Let It Wag!](../2026-12-02__exploratory__concept-frequency-liw/report.md),
-> [proxy trên checkpoint E1](../2026-12-02__exploratory__concept-frequency-proxy/report.md).
+> [proxy on the E1 checkpoints](../2026-12-02__exploratory__concept-frequency-proxy/report.md).
 
-## Tóm tắt
+## Summary
 
-Trên cùng 5.171 ảnh Dollar Street và hai checkpoint (CLIP ViT-L/14, SigLIP 2 B/16):
+On the same 5,171 Dollar Street images and two checkpoints (CLIP ViT-L/14, SigLIP 2 B/16):
 
-- **Accuracy** giảm khoảng 35–37 điểm phần trăm từ L4-test xuống L1.
-- **Error ranking (RQ1).** AUROC_f của MSP thấp hơn ở L1: −0,115 với CLIP và −0,125 với SigLIP 2. CI 95% theo hộ của cả hai đều nằm dưới 0.
-- **Chuyển ngưỡng (RQ2).** Ngưỡng chọn trên L4-calib cho coverage 80% chỉ giữ lại 43–46% ảnh L1. Risk trong phần giữ lại tăng từ khoảng 1% lên 16–18%.
-- **Độ bền (RQ3).** Khoảng cách gộp vẫn âm sau lọc metadata, giới hạn vào 15 lớp chung và rà nhãn. Sau khi kết hợp rà nhãn với chuẩn hoá theo lớp, mỗi model còn 6 lớp. CI chứa 0 với CLIP và nằm dưới 0 với SigLIP 2.
-- **Thu nhập liên tục.** Tương tác confidence × log2(thu nhập) dương ở cả hai mô hình: +0,163 [0,106; 0,225] với CLIP
-  và +0,153 [0,091; 0,218] với SigLIP 2. Khi thu nhập tăng gấp đôi, độ dốc giữa MSP chuẩn hoá và log-odds dự đoán đúng tăng theo các hệ số này.
-- **Nhãn.** Hai VLM sàng lọc 1.101 ảnh, người quyết định cả 326 ảnh bị gắn cờ. Người loại 22% ảnh L1 so với 3%
-  ảnh L4-test. Sau rà nhãn, khoảng cách AUROC_f vẫn là −0,104 [−0,154; −0,054] (CLIP) và
-  −0,141 [−0,193; −0,089] (SigLIP 2).
-- **Phạm vi.** Kết quả là thăm dò. Draft 2 kế thừa ngưỡng thu nhập, nguồn ảnh và class map từ Gate A, vốn đã bao gồm cả 38 hộ L1.
-- **Hướng sau môn (concept frequency).** Pilot trên ImageNet và Let It Wag! chưa cho thấy giá trị dự báo tăng thêm của count LAION-400M ngoài accuracy theo lớp trong các thiết lập đã thử. Chưa nên phát triển câu hỏi này thành nghiên cứu chính (mục 9).
+- **Accuracy** falls by about 35–37 percentage points from L4-test to L1.
+- **Error ranking (RQ1).** MSP's AUROC_f is lower on L1: −0.115 with CLIP and −0.125 with SigLIP 2. Both 95% household CIs are below 0.
+- **Threshold transfer (RQ2).** The threshold chosen on L4-calib for 80% coverage keeps only 43–46% of L1 images. The risk among those kept rises from about 1% to 16–18%.
+- **Robustness (RQ3).** The pooled gap stays negative after the metadata filter, the restriction to the 15 shared classes and the label audit. With the label audit and class standardisation combined, each model keeps 6 classes. The CI contains 0 for CLIP and is below 0 for SigLIP 2.
+- **Continuous income.** The confidence × log2(income) interaction is positive for both models: +0.163 [0.106, 0.225] with CLIP
+  and +0.153 [0.091, 0.218] with SigLIP 2. When income doubles, the slope between standardised MSP and the log-odds of a correct prediction rises by these coefficients.
+- **Labels.** Two VLMs screened 1,101 images and a person decided all 326 flagged images. The reviewer excluded 22% of L1 images against 3%
+  of L4-test images. After the audit the AUROC_f gap is still −0.104 [−0.154, −0.054] (CLIP) and
+  −0.141 [−0.193, −0.089] (SigLIP 2).
+- **Scope.** The results are exploratory. Draft 2 inherits the income cut-offs, image source and class map from Gate A, which already covered all 38 L1 households.
+- **After the course (concept frequency).** The pilot on ImageNet and Let It Wag! shows no incremental predictive value of LAION-400M counts beyond per-class accuracy in the settings tried. This question should not become a main study (section 9).
 
-## 1. Câu hỏi nghiên cứu
+## 1. Research questions
 
-Theo [đề cương v3](../../docs/proposal/v3.md):
+From [proposal v3](../../docs/proposal/v3.md):
 
-- **RQ1 · Error ranking.** AUROC_f của confidence trên hộ L1 có thấp hơn L4 không? Chênh lệch còn
-  lại bao nhiêu sau rà nhãn, kiểm soát lớp và suy luận theo cụm hộ? Kết quả có nhất quán giữa các
-  checkpoint không?
-- **RQ2 · Chuyển ngưỡng.** Ngưỡng abstention chọn ở L4 có giữ được risk và coverage trên L1 không?
-- **RQ3 · Độ bền.** Ước lượng thay đổi bao nhiêu sau lọc nhãn và kiểm soát thành phần lớp?
-  Khoảng tin cậy cho phép kết luận tới đâu?
+- **RQ1 · Error ranking.** Is the AUROC_f of confidence lower on L1 households than on L4? How much of the gap
+  remains after the label audit, class control and household-cluster inference? Is the result consistent across
+  checkpoints?
+- **RQ2 · Threshold transfer.** Does an abstention threshold chosen on L4 keep its risk and coverage on L1?
+- **RQ3 · Robustness.** How much do the estimates change after label filtering and class-composition control?
+  How far do the confidence intervals allow conclusions?
 
-## 2. Dữ liệu và protocol
+## 2. Data and protocol
 
-| Thành phần | Thiết lập |
+| Component | Setting |
 |---|---|
-| Dữ liệu | Dollar Street `images_v2.csv` (sha256 `8ad3e162…`), ảnh gốc từ HF `iamshnoo/dollarstreet` @ `57026cad` |
-| Lớp | 19 topic ánh xạ vào 17 lớp theo class map của Gate A ([CHANGELOG](../../protocol/CHANGELOG.md)). Rà lại ngày 02/12: 18 ánh xạ đúng, `boat` không có ảnh L1/L4-test ([báo cáo rà nhãn](../2026-12-01__exploratory__e1-label-audit/report.md), mục 5) |
-| Mức thu nhập | Mức tiêu dùng ước tính theo tháng trên một người trưởng thành tương đương, tính bằng USD điều chỉnh theo sức mua. Các mốc 60 / 240 / 960 chia L1–L4, với L4 ≥ 960. [Dollar Street, §4.2](https://proceedings.neurips.cc/paper_files/paper/2022/file/5474d9d43c0519aa176276ff2c1ca528-Paper-Datasets_and_Benchmarks.pdf#page=5) |
-| Vai trò L4 | Chia theo hộ thành dev (fit nhiệt độ), calib (chọn ngưỡng), test (so sánh), phân tầng theo vùng, seed 20261124 |
-| Cohort | 5.210 ID / 396 hộ → **5.171 ảnh** sau xử lý trùng nội dung (bỏ 12 bản sao cùng hộ cùng nhãn và 27 ID thuộc 13 nhóm xung đột nhãn) |
-| Mô hình | `openai/clip-vit-large-patch14` @ `32bd6428`; `google/siglip2-base-patch16-224` @ `75de2d55` |
-| Prompts | Ensemble ba template tiếng Anh: "a photo of a {label}.", "a picture of a {label}.", "an image of a {label}." |
-| Score | MSP = max softmax(logits / T), T fit trên L4-dev: 1,0 (CLIP) và 0,75 (SigLIP 2) |
-| Ngưỡng | Coverage mục tiêu 80% trên L4-calib, riêng cho từng checkpoint |
-| Suy luận | Chênh lệch L1 − L4-test, CI 95% bootstrap 2.000 lượt theo hộ, seed 0. CI có điều kiện trên T và ngưỡng đã fit |
+| Data | Dollar Street `images_v2.csv` (sha256 `8ad3e162…`), original images from HF `iamshnoo/dollarstreet` @ `57026cad` |
+| Classes | 19 topics mapped to 17 classes by the Gate A class map ([CHANGELOG](../../protocol/CHANGELOG.md)). Reviewed again on 02/12: 18 mappings correct, `boat` has no L1/L4-test image ([label-audit report](../2026-12-01__exploratory__e1-label-audit/report.md), section 5) |
+| Income levels | Estimated monthly consumption per adult equivalent, in purchasing-power-adjusted USD. The cut-offs 60 / 240 / 960 split L1–L4, with L4 ≥ 960. [Dollar Street, §4.2](https://proceedings.neurips.cc/paper_files/paper/2022/file/5474d9d43c0519aa176276ff2c1ca528-Paper-Datasets_and_Benchmarks.pdf#page=5) |
+| L4 roles | Split by household into dev (temperature fit), calib (threshold choice) and test (comparison), stratified by region, seed 20261124 |
+| Cohort | 5,210 IDs / 396 households → **5,171 images** after content deduplication (12 copies with the same household and label dropped, and 27 IDs in 13 groups with conflicting labels) |
+| Models | `openai/clip-vit-large-patch14` @ `32bd6428`; `google/siglip2-base-patch16-224` @ `75de2d55` |
+| Prompts | Ensemble of three English templates: "a photo of a {label}.", "a picture of a {label}.", "an image of a {label}." |
+| Score | MSP = max softmax(logits / T), T fitted on L4-dev: 1.0 (CLIP) and 0.75 (SigLIP 2) |
+| Threshold | 80% target coverage on L4-calib, separately for each checkpoint |
+| Inference | L1 − L4-test gap, 95% CI from a 2,000-draw household bootstrap, seed 0. CIs are conditional on the fitted T and threshold |
 
-### Thành phần dữ liệu ở hai nhóm so sánh chính
+### Data composition of the two main groups
 
-| Nhóm | Ảnh | Hộ | Nước | Lớp | Ảnh trước xử lý trùng | Cờ `multi_topic` | Sai (CLIP / SigLIP 2) |
+| Group | Images | Households | Countries | Classes | Images before deduplication | `multi_topic` flags | Errors (CLIP / SigLIP 2) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | L1 | 415 | 38 | 15 | 15 | 415 | 3 | 179 / 185 |
 | L4-test | 678 | 48 | 23 | 16 | 686 | 10 | 53 / 54 |
 
-L2 có 31 nước, L3 có 37, L4-dev có 23 và L4-calib có 27. Hai nước có hộ ở cả L1 và L4-test là
-Ấn Độ (3 hộ / 38 ảnh so với 8 hộ / 113 ảnh) và Tanzania (1 hộ mỗi nhóm). Support này chỉ đủ để mô tả.
-Xem [thành phần từng lớp theo nhóm](../2026-11-30__exploratory__e1-rq3/analysis/06_class_support_long.csv)
-và [CI theo từng nhóm](../../outputs/e1-audit/human/analysis/summary.csv).
+L2 has 31 countries, L3 37, L4-dev 23 and L4-calib 27. The two countries with households in both L1 and L4-test are
+India (3 households / 38 images against 8 households / 113 images) and Tanzania (1 household in each group). This
+support is only enough for description. See the [class composition by group](../2026-11-30__exploratory__e1-rq3/analysis/06_class_support_long.csv)
+and the [CIs by group](../../outputs/e1-audit/human/analysis/summary.csv).
 
-L1 không mất ảnh nào khi xử lý trùng. Lớp `car` chỉ xuất hiện ở L4-test. Chi tiết cho L2, L3,
-L4-dev và L4-calib nằm trong báo cáo RQ3, mục 2.2–2.3.
+L1 loses no image in deduplication. The class `car` appears only in L4-test. Details for L2, L3, L4-dev and L4-calib
+are in the RQ3 report, sections 2.2–2.3.
 
-## 3. RQ1 · Accuracy và error ranking
+## 3. RQ1 · Accuracy and error ranking
 
-| Mô hình | Chỉ số | L4-test | L1 | L1 − L4-test | CI 95% |
+| Model | Metric | L4-test | L1 | L1 − L4-test | 95% CI |
 |---|---|---:|---:|---:|---:|
-| CLIP ViT-L/14 | Accuracy | 92,2% | 56,9% | −35,3 điểm % | [−40,2; −30,3] |
-| CLIP ViT-L/14 | AUROC_f | 0,940 | 0,825 | −0,115 | [−0,161; −0,073] |
-| SigLIP 2 B/16 | Accuracy | 92,0% | 55,4% | −36,6 điểm % | [−41,5; −31,6] |
-| SigLIP 2 B/16 | AUROC_f | 0,915 | 0,791 | −0,125 | [−0,173; −0,071] |
+| CLIP ViT-L/14 | Accuracy | 92.2% | 56.9% | −35.3 pp | [−40.2, −30.3] |
+| CLIP ViT-L/14 | AUROC_f | 0.940 | 0.825 | −0.115 | [−0.161, −0.073] |
+| SigLIP 2 B/16 | Accuracy | 92.0% | 55.4% | −36.6 pp | [−41.5, −31.6] |
+| SigLIP 2 B/16 | AUROC_f | 0.915 | 0.791 | −0.125 | [−0.173, −0.071] |
 
-L4-test: 678 ảnh, 48 hộ, 625 đúng / 53 sai (CLIP) và 624 / 54 (SigLIP 2). L1: 415 ảnh, 38 hộ,
-236 / 179 (CLIP) và 230 / 185 (SigLIP 2). Mọi chênh lệch có 2.000/2.000 lượt bootstrap hợp lệ.
+L4-test: 678 images, 48 households, 625 correct / 53 incorrect (CLIP) and 624 / 54 (SigLIP 2). L1: 415 images, 38
+households, 236 / 179 (CLIP) and 230 / 185 (SigLIP 2). Every gap has 2,000/2,000 valid bootstrap draws.
 
-**Diễn giải.** Accuracy và error ranking là hai phép đo riêng. Accuracy giảm mạnh ở L1. Ngoài ra,
-MSP phân biệt dự đoán đúng với sai kém hơn ở L1: một dự đoán đúng có confidence cao hơn một dự
-đoán sai với xác suất khoảng 0,79–0,83 ở L1, so với 0,92–0,94 ở L4-test. Cả hai CI loại 0 và không
-chứa các giá trị gần 0, nên dữ liệu cho thấy **suy giảm error ranking** trên tập hộ đã khảo sát.
-Hai checkpoint dùng chung ảnh và hộ. Kiểm tra bỏ lần lượt một hộ ở L1 hoặc L4-test giữ chênh lệch AUROC_f
-trong khoảng −0,120 đến −0,107 (CLIP) và −0,137 đến −0,114 (SigLIP 2), với nhiệt độ đã fit giữ nguyên.
+**Interpretation.** Accuracy and error ranking are separate measures. Accuracy falls sharply on L1. In addition, MSP
+separates correct from incorrect predictions less well on L1: a correct prediction has higher confidence than an
+incorrect one with probability about 0.79–0.83 on L1, against 0.92–0.94 on L4-test. Both CIs exclude 0 and values
+near 0, so the data show an **error-ranking degradation** on the households studied. The two checkpoints share the
+images and households. Leaving out one L1 or L4-test household at a time keeps the AUROC_f gap between −0.120 and
+−0.107 (CLIP) and −0.137 and −0.114 (SigLIP 2), with the fitted temperature held fixed.
 
-**AUGRC và các score khác** (biến thể `all`, gộp lớp; số từ `gaps.csv` của lượt phân tích chung):
+**AUGRC and other scores** (variant `all`, pooled classes; numbers from the `gaps.csv` of the joint analysis):
 
 | Score | ΔAUROC_f CLIP | ΔAUROC_f SigLIP 2 | ΔAUGRC CLIP | ΔAUGRC SigLIP 2 |
 |---|---|---|---|---|
-| MSP (chính) | −0,115 [−0,161; −0,073] | −0,125 [−0,173; −0,071] | +0,129 [0,105; 0,152] | +0,142 [0,118; 0,164] |
-| Entropy | −0,102 [−0,150; −0,059] | −0,131 [−0,182; −0,074] | +0,127 [0,104; 0,150] | +0,143 [0,119; 0,165] |
-| Margin (cosine top-1 − top-2) | −0,126 [−0,172; −0,083] | −0,118 [−0,167; −0,064] | +0,131 [0,108; 0,155] | +0,142 [0,118; 0,165] |
-| PID (nghịch đảo bất đồng giữa template) | −0,091 [−0,145; −0,041] | −0,107 [−0,168; −0,040] | +0,135 [0,111; 0,158] | +0,146 [0,120; 0,169] |
-| Agreement (tỷ lệ template trùng ensemble) | −0,030 [−0,100; 0,035] | −0,028 [−0,089; 0,027] | +0,165 [0,138; 0,191] | +0,174 [0,151; 0,197] |
+| MSP (main) | −0.115 [−0.161, −0.073] | −0.125 [−0.173, −0.071] | +0.129 [0.105, 0.152] | +0.142 [0.118, 0.164] |
+| Entropy | −0.102 [−0.150, −0.059] | −0.131 [−0.182, −0.074] | +0.127 [0.104, 0.150] | +0.143 [0.119, 0.165] |
+| Margin (cosine top-1 − top-2) | −0.126 [−0.172, −0.083] | −0.118 [−0.167, −0.064] | +0.131 [0.108, 0.155] | +0.142 [0.118, 0.165] |
+| PID (inverse of disagreement between templates) | −0.091 [−0.145, −0.041] | −0.107 [−0.168, −0.040] | +0.135 [0.111, 0.158] | +0.146 [0.120, 0.169] |
+| Agreement (share of templates matching the ensemble) | −0.030 [−0.100, 0.035] | −0.028 [−0.089, 0.027] | +0.165 [0.138, 0.191] | +0.174 [0.151, 0.197] |
 
-AUGRC của MSP: 0,007 → 0,136 (CLIP) và 0,009 → 0,151 (SigLIP 2) từ L4-test sang L1. Với agreement, CI chứa 0 nên **chưa đủ bằng chứng** để nói có hay không có khoảng
-cách; score này chỉ có bốn giá trị (ba template) và xếp lỗi kém ở mọi nhóm (AUROC_f 0,56–0,61, kể cả ở L4).
+MSP's AUGRC: 0.007 → 0.136 (CLIP) and 0.009 → 0.151 (SigLIP 2) from L4-test to L1. For agreement the CI contains 0,
+so there is **not enough evidence** either way about a gap; this score has only four values (three templates) and
+ranks errors poorly in every group (AUROC_f 0.56–0.61, L4 included).
 
-## 4. RQ2 · Chuyển ngưỡng abstention
+## 4. RQ2 · Abstention threshold transfer
 
-Ngưỡng MSP chọn trên L4-calib cho coverage mục tiêu 80%: **0,8473** (CLIP) và **0,9215** (SigLIP 2).
+MSP threshold chosen on L4-calib for 80% target coverage: **0.8473** (CLIP) and **0.9215** (SigLIP 2).
 
-| Mô hình | Coverage L4-test → L1 | Δ coverage [CI 95%] | Risk L4-test → L1 | Δ risk [CI 95%] |
+| Model | Coverage L4-test → L1 | Δ coverage [95% CI] | Risk L4-test → L1 | Δ risk [95% CI] |
 |---|---|---:|---|---:|
-| CLIP ViT-L/14 | 0,798 → 0,460 | −0,338 [−0,396; −0,275] | 0,011 → 0,157 | +0,146 [0,094; 0,198] |
-| SigLIP 2 B/16 | 0,796 → 0,434 | −0,363 [−0,413; −0,307] | 0,015 → 0,178 | +0,163 [0,107; 0,217] |
+| CLIP ViT-L/14 | 0.798 → 0.460 | −0.338 [−0.396, −0.275] | 0.011 → 0.157 | +0.146 [0.094, 0.198] |
+| SigLIP 2 B/16 | 0.796 → 0.434 | −0.363 [−0.413, −0.307] | 0.015 → 0.178 | +0.163 [0.107, 0.217] |
 
-Risk tại coverage tương đương (coverage thực đạt lệch tối đa 0,001):
+Risk at matched coverage (achieved coverage off by at most 0.001):
 
-| Mô hình | Coverage | Risk L4-test | Risk L1 |
+| Model | Coverage | L4-test risk | L1 risk |
 |---|---:|---:|---:|
-| CLIP ViT-L/14 | 0,5 / 0,7 / 0,9 | 0,000 / 0,004 / 0,028 | 0,179 / 0,293 / 0,399 |
-| SigLIP 2 B/16 | 0,5 / 0,7 / 0,9 | 0,003 / 0,002 / 0,041 | 0,213 / 0,334 / 0,402 |
+| CLIP ViT-L/14 | 0.5 / 0.7 / 0.9 | 0.000 / 0.004 / 0.028 | 0.179 / 0.293 / 0.399 |
+| SigLIP 2 B/16 | 0.5 / 0.7 / 0.9 | 0.003 / 0.002 / 0.041 | 0.213 / 0.334 / 0.402 |
 
-![Risk theo coverage, MSP, all/pooled](../2026-12-01__exploratory__e1-rq4/analysis/risk_coverage_grid.png)
+![Risk by coverage, MSP, all/pooled](../2026-12-01__exploratory__e1-rq4/analysis/risk_coverage_grid.png)
 
-**Diễn giải.** Ở cùng ngưỡng nguồn, coverage trên L1 giảm gần một nửa và tỷ lệ sai trong số dự đoán
-giữ lại cao hơn khoảng 12–14 lần. Tỷ lệ sai nền tăng từ khoảng 8% lên 43–45%. AUROC_f giảm là bằng chứng
-riêng về xếp hạng lỗi. Ở coverage khoảng 50%, risk của L1 là 18–21% và của L4-test gần 0.
+**Interpretation.** At the same source threshold, L1 coverage falls by almost half and the error rate among the
+predictions kept is about 12–14 times higher. The base error rate rises from about 8% to 43–45%. The fall in
+AUROC_f is separate evidence about error ranking. At about 50% coverage, L1 risk is 18–21% and L4-test risk near 0.
 
-**Đủ ba ngưỡng đã chốt trong protocol, áp cho mọi mức thu nhập** (risk, coverage trong ngoặc; biến thể `all`, MSP):
+**All three thresholds fixed in the protocol, applied to every income level** (risk, coverage in brackets; variant `all`, MSP):
 
-| Quy tắc (ngưỡng) | L4-test | L3 | L2 | L1 |
+| Rule (threshold) | L4-test | L3 | L2 | L1 |
 |---|---|---|---|---|
-| CLIP · coverage 80% (0,847) | 0,011 (0,80) | 0,026 (0,67) | 0,083 (0,56) | 0,157 (0,46) |
-| CLIP · coverage 50% (0,987) | 0,000 (0,50) | 0,000 (0,29) | 0,009 (0,18) | 0,015 (0,16) |
-| CLIP · risk 20% (0,316) | 0,076 (0,99) | 0,144 (0,99) | 0,256 (0,98) | 0,419 (0,95) |
-| SigLIP 2 · coverage 80% (0,922) | 0,015 (0,80) | 0,026 (0,70) | 0,074 (0,57) | 0,178 (0,43) |
-| SigLIP 2 · coverage 50% (0,997) | 0,003 (0,49) | 0,006 (0,36) | 0,031 (0,24) | 0,039 (0,18) |
-| SigLIP 2 · risk 20% (0,305) | 0,080 (1,00) | 0,134 (1,00) | 0,251 (0,98) | 0,437 (0,98) |
+| CLIP · coverage 80% (0.847) | 0.011 (0.80) | 0.026 (0.67) | 0.083 (0.56) | 0.157 (0.46) |
+| CLIP · coverage 50% (0.987) | 0.000 (0.50) | 0.000 (0.29) | 0.009 (0.18) | 0.015 (0.16) |
+| CLIP · risk 20% (0.316) | 0.076 (0.99) | 0.144 (0.99) | 0.256 (0.98) | 0.419 (0.95) |
+| SigLIP 2 · coverage 80% (0.922) | 0.015 (0.80) | 0.026 (0.70) | 0.074 (0.57) | 0.178 (0.43) |
+| SigLIP 2 · coverage 50% (0.997) | 0.003 (0.49) | 0.006 (0.36) | 0.031 (0.24) | 0.039 (0.18) |
+| SigLIP 2 · risk 20% (0.305) | 0.080 (1.00) | 0.134 (1.00) | 0.251 (0.98) | 0.437 (0.98) |
 
-- Ngưỡng chặt (coverage 50%) giữ risk L1 ở 1,5–3,9% nhưng chỉ trả lời 16–18% ảnh L1.
-- Quy tắc chọn ngưỡng với risk thực nghiệm ≤ 20% trên L4-calib giữ 95–98% ảnh L1, với risk quan sát 42–44%.
-- Risk tại ngưỡng chính tăng đều qua từng bậc thu nhập ở cả hai mô hình.
-- **Phân rã mô tả với E-AURC.** Phần tăng của E-AURC bằng 40% [34%; 46%] tổng mức tăng AURC với CLIP và
-  45% [37%; 52%] với SigLIP 2. Phần còn lại là mức tăng của AURC dưới thứ tự hoàn hảo. E-AURC thay đổi theo
-  cả tỷ lệ lỗi và chất lượng xếp hạng
-  ([báo cáo](../2026-12-02__exploratory__e1-eaurc/report.md)).
-- Gộp cả 3.805 ảnh đánh giá (L1–L3 và L4-test), ngưỡng chính giữ 63–65% ảnh với risk chỉ 4,9% (CLIP) và 4,8% (SigLIP 2):
-  con số gộp che mất mức 16–18% ở L1, nên phải báo risk theo từng nhóm.
+- The strict threshold (coverage 50%) keeps L1 risk at 1.5–3.9% but answers only 16–18% of L1 images.
+- The rule that picks the threshold with empirical risk ≤ 20% on L4-calib keeps 95–98% of L1 images, with an observed
+  risk of 42–44%.
+- Risk at the main threshold rises steadily across income levels for both models.
+- **Descriptive decomposition with E-AURC.** The rise in E-AURC is 40% [34%, 46%] of the total rise in AURC with CLIP
+  and 45% [37%, 52%] with SigLIP 2. The rest is the rise of AURC under a perfect ordering. E-AURC changes with both the
+  error rate and the ranking quality ([report](../2026-12-02__exploratory__e1-eaurc/report.md)).
+- Pooling all 3,805 evaluation images (L1–L3 and L4-test), the main threshold keeps 63–65% of the images with a risk of
+  only 4.9% (CLIP) and 4.8% (SigLIP 2): the pooled figure hides the 16–18% on L1, so risk must be reported per group.
 
-**Lỗi theo lớp ở L1** (biến thể `all`): CLIP đúng 7% `light_fixture`, 11% `plate_of_food`, 18% `spices`, 23%
-`light_switch`, 34% `stove`. Mọi ảnh `stove` CLIP đoán sai đều thành `cooking_pot` (23 ảnh); `light_fixture` hay bị
-đoán thành `stove` (18), `plate_of_food` thành `cooking_pot` (14). Lỗi với MSP ≥ 0,9: L1 có 21 (CLIP) và 39 (SigLIP 2)
-trên 415 ảnh, L4-test có 3 và 11 trên 678 ảnh, tức gấp khoảng 6–11 lần tính trên mỗi ảnh.
+**Errors by class on L1** (variant `all`): CLIP is right on 7% of `light_fixture`, 11% of `plate_of_food`, 18% of
+`spices`, 23% of `light_switch` and 34% of `stove`. Every `stove` image CLIP gets wrong is predicted as `cooking_pot`
+(23 images); `light_fixture` is often predicted as `stove` (18), `plate_of_food` as `cooking_pot` (14). Errors with
+MSP ≥ 0.9: L1 has 21 (CLIP) and 39 (SigLIP 2) among 415 images, L4-test 3 and 11 among 678 images, about 6–11 times
+more per image.
 
-## 5. RQ3 · Độ bền theo lọc nhãn và thành phần lớp
+## 5. RQ3 · Robustness to label filtering and class composition
 
-Chênh lệch AUROC_f L1 − L4-test, MSP:
+L1 − L4-test AUROC_f gap, MSP:
 
-| Thiết lập | CLIP ViT-L/14 | SigLIP 2 B/16 |
+| Setting | CLIP ViT-L/14 | SigLIP 2 B/16 |
 |---|---:|---:|
-| `all` / pooled | −0,115 [−0,161; −0,073] | −0,125 [−0,173; −0,071] |
-| Lọc metadata / pooled | −0,122 [−0,169; −0,079] | −0,146 [−0,192; −0,098] |
-| Lọc metadata / 15 lớp chung | −0,120 [−0,167; −0,077] | −0,142 [−0,189; −0,094] |
-| Lọc metadata / chuẩn hoá theo lớp | −0,146 [−0,270; −0,055], 8 lớp | −0,235 [−0,356; −0,130], 7 lớp |
-| Lọc metadata + rà nhãn (người quyết định) / pooled | −0,104 [−0,154; −0,054] | −0,141 [−0,193; −0,089] |
-| Lọc metadata + rà nhãn / chuẩn hoá theo lớp | −0,115 [−0,252; +0,001], 6 lớp | −0,193 [−0,346; −0,063], 6 lớp |
-| `all` / pooled, bỏ lớp `light_fixture` (hậu kiểm) | −0,113 [−0,157; −0,069] | −0,108 [−0,164; −0,051] |
-| `all` / pooled, prompt "light source" (hậu kiểm) | −0,110 [−0,157; −0,067] | −0,108 [−0,153; −0,057] |
+| `all` / pooled | −0.115 [−0.161, −0.073] | −0.125 [−0.173, −0.071] |
+| Metadata filter / pooled | −0.122 [−0.169, −0.079] | −0.146 [−0.192, −0.098] |
+| Metadata filter / 15 shared classes | −0.120 [−0.167, −0.077] | −0.142 [−0.189, −0.094] |
+| Metadata filter / class standardisation | −0.146 [−0.270, −0.055], 8 classes | −0.235 [−0.356, −0.130], 7 classes |
+| Metadata filter + label audit (human decision) / pooled | −0.104 [−0.154, −0.054] | −0.141 [−0.193, −0.089] |
+| Metadata filter + label audit / class standardisation | −0.115 [−0.252, +0.001], 6 classes | −0.193 [−0.346, −0.063], 6 classes |
+| `all` / pooled, without class `light_fixture` (post hoc) | −0.113 [−0.157, −0.069] | −0.108 [−0.164, −0.051] |
+| `all` / pooled, "light source" prompt (post hoc) | −0.110 [−0.157, −0.067] | −0.108 [−0.153, −0.057] |
 
-- **Lọc theo metadata** (cờ `multi_topic`) loại 71 ảnh (1,4%), trong đó L1 chỉ mất 3 ảnh. Ảnh bị loại
-  ở L4-test có tỷ lệ sai cao, nên AUROC_f của L4-test tăng và khoảng cách rộng thêm 0,008 (CLIP),
-  0,021 (SigLIP 2). Hướng và mức ý nghĩa không đổi.
-- **Thành phần lớp.** Giới hạn vào lớp chung làm khoảng cách đổi dưới 0,004. Chuẩn hoá lấy trung bình
-  AUROC_f trong lớp với trọng số theo số ảnh gộp hai nhóm, trên lớp có ít nhất hai dự đoán đúng và hai sai
-  ở mỗi nhóm. Sau rà nhãn, CI của CLIP còn tương thích với khoảng cách gần 0 lẫn suy giảm lớn. CI của
-  SigLIP 2 vẫn âm trên các lớp đủ support. Khi một lớp mất hết dự đoán đúng hoặc sai trong một lượt
-  bootstrap, trọng số được chuẩn hoá lại trên các lớp còn lại. Hai nhóm có tập lớp khác nhau ở 739/2.000
-  lượt của CLIP và 723/2.000 lượt của SigLIP 2. Đây là phân tích độ nhạy trên support hẹp.
-- **Lỗi ở L1 tập trung vào vài lớp.** Bốn lớp nhiều lỗi nhất chiếm 64% lỗi L1 của CLIP (`light_fixture`,
-  `spices`, `stove`, `plate_of_food`) và 59% của SigLIP 2. Lỗi trải trên nhiều hộ, ví dụ 34/35 hộ L1
-  có ảnh `light_fixture` bị CLIP dự đoán sai.
-- **Theo mức thu nhập**, khoảng cách nhỏ dần từ L1 tới L3 (SigLIP 2 sau lọc: −0,146 / −0,104 / −0,040).
-  Với CLIP, L1 và L2 ngang nhau (−0,122). Kết luận cho SigLIP 2 ở L3 phụ thuộc bước lọc vì CI của
-  biến thể `all` chứa 0.
-- **Bỏ lần lượt từng lớp** (hậu kiểm): khoảng cách nằm trong [−0,150; −0,083] với CLIP và [−0,167; −0,094]
-  với SigLIP 2, mọi CI đều loại 0.
-- **Thu nhập liên tục.** Trên 299 hộ đánh giá, hệ số tương tác MSP chuẩn hoá × log2(thu nhập) là
-  +0,163 [0,106; 0,225] (CLIP) và +0,153 [0,091; 0,218] (SigLIP 2). Phân tích thăm dò trên toàn bộ 396 hộ
-  với cosine margin cũng cho hệ số dương (+0,321 và +0,273). AUROC_f theo năm nhóm thu nhập có xu hướng
-  tăng và có dao động giữa các nhóm liền kề. [Chi tiết](../2026-12-01__exploratory__e1-income-continuous/report.md)
+- **The metadata filter** (`multi_topic` flag) removes 71 images (1.4%), of which L1 loses only 3. The removed
+  L4-test images have a high error rate, so L4-test AUROC_f rises and the gap widens by 0.008 (CLIP) and 0.021
+  (SigLIP 2). Direction and significance do not change.
+- **Class composition.** Restricting to shared classes changes the gap by less than 0.004. Standardisation averages
+  within-class AUROC_f weighted by the pooled image count of both groups, over classes with at least two correct and
+  two incorrect predictions in each group. After the audit, the CLIP CI is compatible with both a gap near 0 and a
+  large drop. The SigLIP 2 CI stays negative on the classes with enough support. When a class loses all its correct or
+  all its incorrect predictions in a bootstrap draw, the weights are renormalised over the remaining classes. The two
+  groups have different class sets in 739/2,000 CLIP draws and 723/2,000 SigLIP 2 draws. This is a sensitivity
+  analysis on narrow support.
+- **L1 errors concentrate in a few classes.** The four classes with the most errors account for 64% of CLIP's L1
+  errors (`light_fixture`, `spices`, `stove`, `plate_of_food`) and 59% of SigLIP 2's. The errors spread over many
+  households: for example, 34/35 L1 households with `light_fixture` images have a CLIP error.
+- **By income level**, the gap shrinks from L1 to L3 (SigLIP 2 after filtering: −0.146 / −0.104 / −0.040). For CLIP,
+  L1 and L2 are equal (−0.122). The conclusion for SigLIP 2 on L3 depends on the filter, since the CI of the `all`
+  variant contains 0.
+- **Leaving out one class at a time** (post hoc): the gap lies in [−0.150, −0.083] for CLIP and [−0.167, −0.094] for
+  SigLIP 2, and every CI excludes 0.
+- **Continuous income.** On the 299 evaluation households, the interaction of standardised MSP × log2(income) is
+  +0.163 [0.106, 0.225] (CLIP) and +0.153 [0.091, 0.218] (SigLIP 2). An exploratory analysis on all 396 households with
+  the cosine margin also gives positive coefficients (+0.321 and +0.273). AUROC_f over five income groups tends to rise,
+  with some movement between adjacent groups. [Details](../2026-12-01__exploratory__e1-income-continuous/report.md)
 
-Phụ lục RQ3 tính lại AUROC_f từ embeddings với `softmax(logits / T)`: cả 16 giá trị của hai mô hình
-khớp `gaps.csv` tới 4 chữ số.
+The RQ3 appendix recomputes AUROC_f from the embeddings with `softmax(logits / T)`: all 16 values of the two models
+match `gaps.csv` to 4 digits.
 
-## 6. Rà nhãn: sàng lọc kép và phân xử
+## 6. Label audit: double screening and adjudication
 
-Chi tiết: [báo cáo rà nhãn](../2026-12-01__exploratory__e1-label-audit/report.md). Kết quả **không** được ghi vào
-`protocol/dollarstreet/label_audit.csv`; biến thể `audited` trong báo cáo của các thành viên vẫn chỉ là lọc metadata.
+Details: [label-audit report](../2026-12-01__exploratory__e1-label-audit/report.md). The result is **not** written to
+`protocol/dollarstreet/label_audit.csv`; the `audited` variant in the RQ reports is still only the metadata filter.
 
-- **Sàng lọc:** Qwen2.5-VL-7B và InternVL3-8B, khác họ với CLIP và SigLIP, chấm cả 1.101 ảnh L1 và L4-test theo
-  rubric 5 cờ. Hai mô hình thấy ảnh, nhãn ứng viên và topic gốc; không thấy nhóm thu nhập hay dự đoán của E1.
-- **Quyết định:** Long xem toàn bộ 326 ảnh bị ít nhất một mô hình gắn cờ (218 L1, 108 L4-test) trên trang chấm
-  offline. Trang không hiện nhóm hay cờ của mô hình, thứ tự đã xáo, tên lớp có kèm định nghĩa theo topic. Cờ của
-  người là quyết định cuối. 773 ảnh mà cả hai mô hình chấm `ok` được giữ nguyên.
-- **Kết quả:** loại 91/415 ảnh L1 (22%) và 20/678 ảnh L4-test (3%). Người bác 215/326 cờ của mô hình, phần lớn
-  vì mô hình chấm theo tên lớp, ví dụ đèn dầu dưới nhãn "light fixture".
-- **Độ nhất quán:** 21 ảnh trùng với mẫu 60 ảnh chấm trước đó; hai lần chấm khớp 16/21. Trong mẫu 60 ảnh, người
-  gắn cờ 2/12 ảnh L1 và 0/27 ảnh L4-test trong số ảnh cả hai mô hình đều cho qua.
-- **Độ nhạy với nhãn.** Các ảnh bị loại sau phân xử chiếm 40% / 36% lỗi L1 của CLIP / SigLIP 2. Trong số
-  đó, 4 và 6 lỗi có MSP ≥ 0,9, so với 17 và 33 trên ảnh L1 còn lại. Khi áp cả lọc metadata và audit,
-  còn 323 ảnh L1 và 648 ảnh L4-test. Khoảng cách accuracy thu hẹp trong khi khoảng cách ranking gộp vẫn âm.
-  So sánh này phụ thuộc vào các ảnh quy trình audit phát hiện và loại.
-- **Ảnh hưởng:** ΔAUROC_f −0,104 [−0,154; −0,054] (CLIP) và −0,141 [−0,193; −0,089] (SigLIP 2), so với −0,122
-  và −0,146 khi chỉ lọc metadata. ΔAccuracy còn −0,270 và −0,307. Risk tại ngưỡng L4-calib vẫn tăng
-  +0,120 [0,070; 0,170] và +0,151 [0,094; 0,206] trong phân tích fit lại sau lọc metadata. Khi giữ
-  nguyên nhiệt độ và ngưỡng gốc, chênh lệch risk sau audit vẫn là +12,6 [7,2; 18,1] và +14,5 [9,0; 19,8]
-  điểm phần trăm. [Kết quả giữ ngưỡng](../../paper/e1-ieee/supplement_checks.json)
-- **Lớp "light fixture":** prompt bằng tên topic "light source" giữ khoảng cách ở −0,110 và −0,108 (CI dưới 0),
-  nhưng làm accuracy L4-test giảm 3 và 7 điểm vì đèn trần bị đoán thành "light switch".
+- **Screening:** Qwen2.5-VL-7B and InternVL3-8B, from families other than CLIP and SigLIP, rated all 1,101 L1 and
+  L4-test images with the 5-flag rubric. The models saw the image, the candidate label and the original topic, but not
+  the income group or the E1 predictions.
+- **Decision:** Long reviewed all 326 images flagged by at least one model (218 L1, 108 L4-test) on the offline review
+  page. The page shows neither the group nor the model flags, the order is shuffled, and the class name comes with its
+  topic definition. The reviewer's flag is final. The 773 images both models rated `ok` were kept.
+- **Result:** 91/415 L1 images (22%) and 20/678 L4-test images (3%) excluded. The reviewer rejected 215/326 model flags,
+  mostly because the models judged by the class name, for example oil lamps under the label "light fixture".
+- **Consistency:** 21 images overlap with the 60-image sample reviewed earlier; the two reviews agree on 16/21. In the
+  60-image sample, the reviewer flagged 2/12 L1 images and 0/27 L4-test images among those both models passed.
+- **Sensitivity to labels.** The images excluded after adjudication hold 40% / 36% of CLIP's / SigLIP 2's L1 errors.
+  Of those, 4 and 6 errors have MSP ≥ 0.9, against 17 and 33 on the remaining L1 images. With both the metadata filter
+  and the audit, 323 L1 images and 648 L4-test images remain. The accuracy gap narrows while the pooled ranking gap
+  stays negative. This comparison depends on which images the audit procedure detects and excludes.
+- **Effect:** ΔAUROC_f −0.104 [−0.154, −0.054] (CLIP) and −0.141 [−0.193, −0.089] (SigLIP 2), against −0.122 and −0.146
+  with the metadata filter only. ΔAccuracy becomes −0.270 and −0.307. Risk at the L4-calib threshold still rises by
+  +0.120 [0.070, 0.170] and +0.151 [0.094, 0.206] in the analysis refitted after the metadata filter. Keeping the
+  original temperature and threshold, the risk gap after the audit is still +12.6 [7.2, 18.1] and +14.5 [9.0, 19.8]
+  percentage points. [Results with the threshold kept](../../paper/e1-ieee/supplement_checks.json)
+- **The "light fixture" class:** prompting with the topic name "light source" keeps the gap at −0.110 and −0.108 (CI
+  below 0), but lowers L4-test accuracy by 3 and 7 points because ceiling lamps are predicted as "light switch".
 
-## 7. Hạn chế
+## 7. Limitations
 
-1. **Thiết kế quan sát.** Quốc gia, khu vực và phong cách chụp thay đổi theo thu nhập. Ấn Độ và Tanzania là
-   hai nước có hộ ở cả L1 và L4-test, với support thấp ở hai nhóm. Khoảng cách mô tả các nhóm thu nhập đã khảo sát.
-2. **Bất định của bước fit (đã kiểm tra).** CI chính giữ nhiệt độ và ngưỡng cố định. Khi fit lại cả hai trong mỗi lượt
-   bootstrap, CI các so sánh chính rộng thêm tối đa 17% và không kết luận nào đổi
-   ([báo cáo](../2026-12-02__exploratory__e1-calibration-bootstrap/report.md)).
-3. **Ít hộ.** L1 chỉ có 38 hộ, nên CI của AUROC_f vào khoảng ±0,05.
-4. **Phạm vi hẹp.** Hai checkpoint, một bộ prompt tiếng Anh; các score đều tính hậu kiểm từ cùng logits zero-shot.
-5. **Nhãn.** Nhãn là topic Dollar Street ánh xạ sang 17 lớp; một class map thiết kế cho hộ thu nhập thấp có thể
-   làm ước lượng thay đổi.
-6. **Nguồn gốc thiết kế.** Ngưỡng thu nhập, nguồn ảnh và class map lấy từ pilot Gate A trên cùng tập ảnh;
-   protocol Draft 2 chưa freeze. Kết quả vì vậy là thăm dò.
+1. **Observational design.** Country, region and photographic style change with income. India and Tanzania are the two
+   countries with households in both L1 and L4-test, with low support in both groups. The gap describes the income
+   groups studied.
+2. **Uncertainty of the fitting step (checked).** The main CIs keep the temperature and threshold fixed. Refitting both
+   in each bootstrap draw widens the CIs of the main comparisons by at most 17% and changes no conclusion
+   ([report](../2026-12-02__exploratory__e1-calibration-bootstrap/report.md)).
+3. **Few households.** L1 has only 38 households, so the AUROC_f CIs are about ±0.05.
+4. **Narrow scope.** Two checkpoints and one English prompt set; all scores are computed post hoc from the same
+   zero-shot logits.
+5. **Labels.** Labels are Dollar Street topics mapped to 17 classes; a class map designed for low-income households
+   could change the estimates.
+6. **Origin of the design.** The income cut-offs, image source and class map come from the Gate A pilot on the same
+   images; protocol Draft 2 is not frozen. The results are therefore exploratory.
 
-## 8. Tái lập và truy vết
+## 8. Reproduction and provenance
 
-- **Lượt chạy gốc:** Kaggle v4, embeddings và bảng phân tích trên Drive
-  `vlm-data/results/e1/c9bdfa100011/kaggle-v4/` (đường dẫn chi tiết trong báo cáo RQ1, mục Truy vết).
-- **Tái lập trên CPU:**
-  - Tuấn (29/11, commit `722d8b1`): khớp mọi số chính trong ngưỡng `1e-10`, lệch tối đa 1,9e-4 ở một cận CI phụ.
-  - Long (01/12, commit `c1c8dae`): chạy lại `vlm-probe analyze` từ embeddings trên Drive, khớp 1.080/1.080 dòng `gaps.csv`. Mất khoảng 1 phút trên M1 Pro.
-  - Long (02/12): chạy lại đúng phép kiểm tra của Tuấn bằng `e1_cpu_verify.py`. Kết quả trùng khớp: 246 ô lệch quá
-    `1e-10`, lớn nhất 0,0001896, không ô nào thuộc so sánh chính L1–L4. Kết quả lưu trên Drive tại
-    `vlm-data/results/e1/c9bdfa100011/kaggle-v4/cpu-verification/`.
-- **Script bảng và hình:** `experiments/e1_core/workflows/e1_abstention_threshold_transfer.py` (RQ2),
-  `experiments/e1_core/workflows/sensitivity_analysis.py` (RQ3).
+- **Original run:** Kaggle v4, embeddings and analysis tables on Drive
+  `vlm-data/results/e1/c9bdfa100011/kaggle-v4/` (detailed paths in the RQ1 report, section Provenance); the copy in the
+  repository is `outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/`.
+- **CPU reproduction:**
+  - 29/11, commit `722d8b1`: every main number matches within `1e-10`, at most 1.9e-4 off at one secondary CI bound.
+  - 01/12, commit `c1c8dae`: `vlm-probe analyze` rerun from the Drive embeddings matches 1,080/1,080 rows of `gaps.csv`. About 1 minute on an M1 Pro.
+  - 02/12: the same check repeated with `e1_cpu_verify.py`. Identical result: 246 cells off by more than `1e-10`, the
+    largest 0.0001896, none in the main L1–L4 comparison. Results in `outputs/e1-cpu-verification/`.
+- **Table and figure scripts:** `experiments/e1_core/workflows/e1_abstention_threshold_transfer.py` (RQ2),
+  `experiments/e1_core/workflows/sensitivity_analysis.py` (RQ3). The whole paper is recomputed by
+  `bash scripts/run_all.sh paper`.
 
-## 9. Hướng sau môn: pilot concept frequency
+## 9. After the course: the concept-frequency pilot
 
-Thầy đề nghị làm pilot khả thi trước khi chọn concept frequency làm hướng nghiên cứu chính sau môn. Câu hỏi:
-**tần suất một concept xuất hiện trong dữ liệu pretraining có giúp dự báo AUROC_f trong lớp khi đã biết
-accuracy của lớp đó không?** Bản IEEE tóm tắt kết quả. Phần S3 của [tài liệu bổ sung](../../paper/e1-ieee/supplement.pdf)
-trình bày dữ liệu, bảng kết quả và các phân tích độ nhạy của pilot.
+The advisor asked for a feasibility pilot before choosing concept frequency as the main research direction after the
+course. The question: **does how often a concept appears in the pretraining data help predict within-class AUROC_f once
+the class's accuracy is known?** The IEEE paper summarises the result. Section S3 of the
+[supplement](../../paper/e1-ieee/supplement.pdf) gives the pilot's data, result tables and sensitivity analyses.
 
-**Thiết kế.** Dùng đúng checkpoint mà Udandarao et al. đã đếm concept: OpenCLIP ViT-B/32 huấn luyện trên
-LAION-400M. Với hai checkpoint E1, nhóm dùng count LAION-400M làm proxy trong phân tích độ nhạy.
-Với mỗi lớp, ảnh được chia đôi: một nửa để ước lượng accuracy, nửa còn lại để tính AUROC_f. Sau đó so sánh, ngoài
-mẫu (CV 10-fold theo lớp), mô hình chỉ dùng accuracy với mô hình thêm `log1p(count)`. Cấu hình của mỗi dataset được
-chốt trước khi chạy inference.
+**Design.** The checkpoint whose concepts Udandarao et al. counted: OpenCLIP ViT-B/32 trained on LAION-400M. For the
+two E1 checkpoints, the team uses LAION-400M counts as a proxy in a sensitivity analysis. Each class's images are split
+in two: one half to estimate accuracy, the other to compute AUROC_f. The accuracy-only model is then compared out of
+sample (10-fold CV by class) with the model that adds `log1p(count)`. Each dataset's configuration was fixed before
+inference.
 
-| Yêu cầu của thầy | ImageNet-1k val (50 ảnh/lớp) | Let It Wag! (450 ảnh/lớp) |
+| Advisor's requirement | ImageNet-1k val (50 images/class) | Let It Wag! (450 images/class) |
 |---|---|---|
-| 1. Dữ liệu và count đã công bố | Tái lập accuracy 60,24% (công bố 60,238%); count ghép 1.000/1.000 lớp | Tái lập 32,904% (công bố 32,888%); count ghép 284/290 lớp, 6 lớp mâu thuẫn hoặc thiếu được loại |
-| 2. Đủ dự đoán đúng/sai theo nhóm tần suất | Đúng 7.090–8.140, sai 4.360–5.610 mỗi nhóm. Dùng được 978 lớp, tương quan AUROC_f giữa hai nửa ảnh 0,61 | Đúng 8.267–12.028, sai 19.922–23.874 mỗi nhóm. Dùng được 272 lớp, tương quan 0,89 |
-| 3. Yếu tố gây nhiễu | Accuracy trên nửa ảnh riêng đại diện một phần cho độ khó lớp. Kiểm tra thêm acc², đổi estimator, dùng checkpoint khớp corpus | Cùng các kiểm tra và thêm so sánh theo dataset. Ở mức accuracy tương đương, AUROC_f thấp hơn ImageNet khoảng 0,03 |
-| **Giá trị dự báo thêm của count** | ΔMSE −0,000007 [−0,000075; 0,000056] | ΔMSE −0,000132 [−0,000319; 0,000061] |
+| 1. Published data and counts | Accuracy 60.24% reproduced (published 60.238%); counts matched for 1,000/1,000 classes | 32.904% reproduced (published 32.888%); counts matched for 284/290 classes, 6 conflicting or missing classes dropped |
+| 2. Enough correct/incorrect predictions per frequency group | 7,090–8,140 correct, 4,360–5,610 incorrect per group. 978 classes usable, split-half AUROC_f correlation 0.61 | 8,267–12,028 correct, 19,922–23,874 incorrect per group. 272 classes usable, correlation 0.89 |
+| 3. Confounders | Accuracy on a separate half of the images as a partial stand-in for class difficulty. Further checks with acc², another estimator and a corpus-matched checkpoint | The same checks plus a comparison across datasets. At the same accuracy, AUROC_f is about 0.03 below ImageNet |
+| **Incremental predictive value of the count** | ΔMSE −0.000007 [−0.000075, 0.000056] | ΔMSE −0.000132 [−0.000319, 0.000061] |
 
-**Đọc kết quả.**
-- CI của hai phân tích chính đều chứa 0 và chưa có cấu hình độ nhạy nào cho thấy giá trị dự báo tăng thêm.
-  Trong lượt dự báo từ ImageNet sang Let It Wag!, thêm count làm tăng sai số dự báo.
-- Mô hình nền dùng accuracy giải thích 56% phương sai ngoài mẫu ở Let It Wag!. Kết quả pilot chỉ đánh giá
-  phần cải thiện khi thêm `log1p(count)` vào mô hình đã dùng.
-- **Liên hệ với E1.** Lỗi ở L1 nằm *bên trong* lớp: bếp là đống lửa có nồi đặt lên, nguồn sáng là đèn dầu. Count ở cấp
-  lớp không phân biệt được các biến thể hình thái này, đúng như thầy lưu ý khi nói Dollar Street chỉ nên là case study.
+**Reading the results.**
+- The CIs of both main analyses contain 0 and no sensitivity setting shows incremental predictive value. When predicting
+  from ImageNet to Let It Wag!, adding the count increases the prediction error.
+- The accuracy baseline explains 56% of the out-of-sample variance on Let It Wag!. The pilot only assesses the
+  improvement from adding `log1p(count)` to that model.
+- **Link with E1.** The L1 errors lie *within* classes: a stove that is an open fire with a pot on it, a light source
+  that is an oil lamp. A class-level count cannot tell these visual variants apart, as the advisor noted in saying that
+  Dollar Street should only be a case study.
 
-**Kiểm tra trên chính hai checkpoint của E1** ([báo cáo proxy](../2026-12-02__exploratory__concept-frequency-proxy/report.md)).
-Dữ liệu huấn luyện của OpenAI CLIP (WIT) và SigLIP 2 (WebLI) không công khai, nên count LAION-400M chỉ dùng được
-như proxy. Kết quả giữ nguyên: không có CI nào nằm trên 0 (ImageNet: CLIP −0,000077 [−0,000115; −0,000038],
-SigLIP 2 −0,000002 [−0,000140; 0,000142]; Let It Wag!: CLIP −0,000067 [−0,000141; −0,000001], SigLIP 2
-+0,000106 [−0,000328; 0,000496]). SigLIP 2 cần chuẩn hoá chữ theo mã chính thức của SigLIP (chữ thường, bỏ `_`
-và dấu câu); thiếu bước này, accuracy trên Let It Wag! chỉ còn 15%.
+**Check on the two E1 checkpoints themselves** ([proxy report](../2026-12-02__exploratory__concept-frequency-proxy/report.md)).
+The training data of OpenAI CLIP (WIT) and SigLIP 2 (WebLI) are not public, so LAION-400M counts can only serve as a
+proxy. The result holds: no CI lies above 0 (ImageNet: CLIP −0.000077 [−0.000115, −0.000038], SigLIP 2 −0.000002
+[−0.000140, 0.000142]; Let It Wag!: CLIP −0.000067 [−0.000141, −0.000001], SigLIP 2 +0.000106 [−0.000328, 0.000496]).
+SigLIP 2 needs the text normalisation of the official SigLIP code (lower case, `_` and punctuation removed); without it,
+accuracy on Let It Wag! drops to 15%.
 
-**Quyết định.** Dữ liệu đủ để chạy pilot. Bằng chứng hiện tại chưa cho thấy giá trị dự báo tăng thêm của count
-trong các thiết lập đã thử, nên chưa ưu tiên phát triển câu hỏi này thành nghiên cứu chính.
+**Decision.** The data are enough to run the pilot. The current evidence shows no incremental predictive value of the
+count in the settings tried, so this question is not a priority as a main study.
 
-## 10. Kết luận
+## 10. Conclusion
 
-Trên cohort Dollar Street đã khảo sát, cả hai VLM zero-shot có accuracy và AUROC_f thấp hơn ở L1 so với L4-test.
-Ngưỡng chọn ở L4-calib cho coverage thấp hơn và selective risk cao hơn ở L1. Khoảng cách ranking gộp vẫn âm
-sau lọc metadata và rà nhãn (−0,104 và −0,141). Khi đồng thời rà nhãn và chuẩn hoá theo lớp, bằng chứng cho
-CLIP chưa đủ rõ, còn SigLIP 2 giữ chênh lệch âm trên sáu lớp đủ support. Các kết quả là thăm dò và dựa trên
-cùng các hộ đã khảo sát. Kiểm chứng rộng hơn cần dữ liệu hộ mới và độ chồng lấp địa lý tốt hơn.
+On the Dollar Street cohort studied, both zero-shot VLMs have lower accuracy and AUROC_f on L1 than on L4-test. The
+threshold chosen on L4-calib gives lower coverage and higher selective risk on L1. The pooled ranking gap stays negative
+after the metadata filter and the label audit (−0.104 and −0.141). With the label audit and class standardisation
+together, the evidence for CLIP is not clear enough, while SigLIP 2 keeps a negative gap on the six classes with enough
+support. The results are exploratory and rest on the same households. Broader confirmation needs new households and
+better geographic overlap.

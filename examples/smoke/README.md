@@ -1,23 +1,24 @@
-# Output mẫu (smoke)
+# Sample output (smoke)
 
-Hai run thật trên 20 ảnh gallery CIFAR-10 chính thức (10 lớp), CPU, FP32. Chỉ dùng để phát
-triển và kiểm tra selector/phân tích mà không phải tải model. **Không phải kết quả nghiên cứu**:
-20 ảnh được chọn sẵn, không có split held-out.
+Two real runs on the 20 official CIFAR-10 gallery images (10 classes), CPU, FP32. Only for
+developing and checking the selector and analysis without downloading a model. **Not research
+results**: the 20 images are fixed in advance, with no held-out split.
 
-| Thư mục | Checkpoint | `logit_bias` |
+| Folder | Checkpoint | `logit_bias` |
 |---|---|---|
-| `clip_b32/` | `openai/clip-vit-base-patch32` | không có |
-| `siglip2_b16/` | `google/siglip2-base-patch16-224` | có |
+| `clip_b32/` | `openai/clip-vit-base-patch32` | none |
+| `siglip2_b16/` | `google/siglip2-base-patch16-224` | yes |
 
-Mỗi thư mục là một run đầy đủ: `embeddings.npz`, `run.json`, `predictions.csv`, `metrics.json`.
-Không chứa ảnh; embedding ảnh là vector dẫn xuất.
+Each folder is a complete run: `embeddings.npz`, `run.json`, `predictions.csv`, `metrics.json`. No
+images; image embeddings are derived vectors. The Vietnamese prompts in `run.json` are the `vi`
+prompt condition.
 
 ```python
 from vlm_probe import load_run
 
 run = load_run("examples/smoke/siglip2_b16")
-logits = run.logits(run.template_rows("en"))   # T x N x C; chưa phải xác suất hiệu chuẩn
+logits = run.logits(run.template_rows("en"))   # T x N x C; not calibrated probabilities
 ```
 
-Tạo bằng `vlm-probe run --device cpu` (không `--cache-dir`) từ commit ghi trong
-`run.json` → `git`. Test không đọc thư mục này.
+Made with `vlm-probe run --device cpu` (no `--cache-dir`) at the commit recorded in `run.json` →
+`git`. Tests do not read this folder.

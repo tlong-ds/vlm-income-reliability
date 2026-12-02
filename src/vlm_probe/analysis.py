@@ -21,6 +21,7 @@ import numpy as np
 from . import scores as S
 from .bootstrap import cluster_draws, interval
 from .data import sha256
+from .datasets.dollarstreet import class_map_matches
 from .reliability import class_standardized_auroc, curve, statistics, threshold
 from .run import git_state, load_run, write_json
 
@@ -63,7 +64,7 @@ def prepare(run, protocol):
     source = (run.info.get("data") or {}).get("source") or {}
     cmap = protocol["dir"] / "class_map.csv"
     if source.get("class_map_sha256") and cmap.exists() and \
-            source["class_map_sha256"] != sha256(cmap):
+            not class_map_matches(source["class_map_sha256"], cmap, protocol["spec"]):
         raise ValueError(f"{run.path} was built from a different class_map.csv")
     if "household" not in run.extra:
         raise ValueError(f"{run.path} has no household column")

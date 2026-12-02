@@ -1,8 +1,8 @@
-# E2 — geometry (phân tích phụ)
+# E2 — geometry (secondary analysis)
 
-Image separability, text-anchor geometry và image–text alignment trên nguồn; so giá trị bổ sung
-với baseline (accuracy, class frequency, confidence nguồn). Gate A chưa thấy lợi ích rõ: báo
-negative result có giới hạn, không dùng E2 làm novelty mặc định (proposal v3 §6).
+Image separability, text-anchor geometry and image–text alignment on the source; compare the added
+value against baselines (accuracy, class frequency, source confidence). Gate A showed no clear
+benefit: report a bounded negative result and do not use E2 as the default novelty (proposal v3 §6).
 
-Trạng thái: chưa bắt đầu. Dùng lại embedding của run E1 (`load_run(...).image_emb`,
-`text_emb`); không cần chạy lại model.
+Status: not started. Reuse the embeddings of the E1 runs (`load_run(...).image_emb`, `text_emb`);
+no model needs to run again.

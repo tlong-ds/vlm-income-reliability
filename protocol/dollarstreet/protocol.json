@@ -108,5 +108,11 @@
       "resamples": 2000,
       "seed": 0
     }
+  },
+  "class_map_revisions": {
+    "e67351778ee922c619f49824e26f654dd936d0711739062edcf729b4cdeb5803": {
+      "decisions_sha256": "1f1f422d7ce51c6165a2cb2ae4fb30f0fc670e9cd6c0094bbdd3274e04f604bf",
+      "change": "reason column translated from Vietnamese to English on 03/12/2026; the decision columns (topic, class_id, en, vi, keep) are unchanged"
+    }
   }
 }

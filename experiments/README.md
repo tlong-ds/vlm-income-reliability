@@ -1,24 +1,22 @@
-# Thí nghiệm
+# Experiments
 
-E1 là thí nghiệm chính của đồ án Computer Vision. Các kết quả trong repo được đọc theo
-nguồn dữ liệu, cohort, checkpoint và phiên bản protocol của từng lượt chạy.
+E1 is the main experiment of the Computer Vision project. Results in the repository are read by the
+data source, cohort, checkpoint and protocol version of each run.
 
-| Thí nghiệm | Câu hỏi và trạng thái |
+| Experiment | Question and status |
 |---|---|
-| [E1 · Dollar Street](e1_core/README.md) | Đo error ranking và chuyển ngưỡng giữa L4 và L1. Notebook và phân tích đã triển khai. Draft 2 đang ở giai đoạn thăm dò. |
-| [Gate A](gate_a/README.md) | Pilot đã lưu kết quả. Các run lưu trữ chọn ngưỡng trên GeoDE châu Âu, khác nguồn ngưỡng của E1. |
-| [E2 · Hình học embedding](e2_geometry/README.md) | Hướng mở rộng sau E1 về khả năng phân tách lớp và alignment. |
-| [E3 · Nhãn và ngôn ngữ](e3_semantic/README.md) | Hướng mở rộng sau E1 về cách đặt tên lớp và prompt. |
+| [E1 · Dollar Street](e1_core/README.md) | Error ranking and threshold transfer between L4 and L1. Pipeline and analysis implemented; Draft 2 is exploratory. |
+| [Gate A](gate_a/README.md) | Pilot with saved results. Its archived runs chose thresholds on European GeoDE images, a different threshold source from E1. |
+| [E2 · Embedding geometry](e2_geometry/README.md) | Extension after E1: class separability and alignment. |
+| [E3 · Labels and language](e3_semantic/README.md) | Extension after E1: class naming and prompts. |
+| [Concept frequency](concept_frequency/README.md) | Pilot for the paper track after the course, with checkpoints and frequency tables that match the pretraining corpus. |
 
-[Pilot concept frequency](../docs/proposal/concept_frequency_feasibility.md) đánh giá khả thi
-cho hướng bài báo sau môn. Kế hoạch này dùng checkpoint và bảng tần suất khớp corpus pretraining.
+## Managing runs
 
-## Quản lý lượt chạy
+Name runs `<config>__<dataset>__<pool>`, for example `siglip2_b16__dollarstreet__en3`. Each E1 run
+holds one checkpoint and the whole fixed cohort. Keep full runs and analysis outputs in the data
+store; keep tables, figures and provenance in [reports](../reports/README.md).
 
-Đặt tên run theo `<config>__<dataset>__<pool>`, ví dụ
-`siglip2_b16__dollarstreet__en3`. Mỗi run E1 chứa một checkpoint và toàn bộ cohort đã chốt.
-Lưu run và đầu ra phân tích đầy đủ trên Drive. Lưu bảng, hình và thông tin truy vết trong
-[reports](../reports/README.md).
-
-Đọc [protocol](../protocol/README.md) trước khi cập nhật class map, prompt, score hay ngưỡng.
-Mỗi thay đổi sau khi xem nhóm đánh giá được ghi lại như một biến thể thăm dò mới.
+Read the [protocol](../protocol/README.md) before changing the class map, prompts, score or
+threshold. Any change made after looking at the evaluation groups is recorded as a new exploratory
+variant.

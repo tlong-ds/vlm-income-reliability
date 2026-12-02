@@ -23,6 +23,7 @@ import numpy as np
 from ..data import sha256
 
 CLASS_MAP_COLUMNS = ("topic", "class_id", "en", "vi", "keep", "reason")
+DECISION_COLUMNS = ("topic", "class_id", "en", "vi", "keep")  # all but the free-text reason
 
 
 def read_csv(path):
@@ -223,6 +224,24 @@ def copy_images(metadata, protocol_dir, source_root, images_root):
         os.replace(tmp, path)
         counts["written"] += 1
     return counts
+
+
+def class_map_decisions_sha256(path):
+    """sha256 of the class map columns that decide the cohort and the prompts (DECISION_COLUMNS),
+    one comma-joined line per row in file order; the free-text reason column is left out."""
+    import hashlib
+    text = "\n".join(",".join(r[c] for c in DECISION_COLUMNS) for r in read_csv(path))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def class_map_matches(recorded_sha256, path, spec):
+    """True if a run built from the class map with sha256 `recorded_sha256` used the decisions of
+    the class map at `path`: the same file, or an earlier revision listed in protocol.json
+    `class_map_revisions` whose decision columns hash like this file's (only `reason` changed)."""
+    if recorded_sha256 == sha256(path):
+        return True
+    revision = (spec.get("class_map_revisions") or {}).get(recorded_sha256)
+    return bool(revision) and revision["decisions_sha256"] == class_map_decisions_sha256(path)
 
 
 def read_class_map(path):

@@ -1,15 +1,16 @@
 # E3 — semantic diagnostic
 
-Functional labels, paraphrase, 2×2 template × class-name Anh/Việt, source-only image prototypes
-(proposal v3 §6). Chỉ so khi task/label mapping tương đương; báo absolute L1/L4 risk, AUROC_f,
-accuracy và matched-coverage risk. Gap thu hẹp vì L4 xấu đi không gọi là mitigation;
-target-supervised head chỉ là oracle.
+Functional labels, paraphrases, a 2×2 of template × class name in English and Vietnamese, and
+source-only image prototypes (proposal v3 §6). Compare only when the task and label mapping are
+equivalent; report absolute L1/L4 risk, AUROC_f, accuracy and matched-coverage risk. A gap that
+narrows because L4 gets worse is not mitigation; a target-supervised head is only an oracle.
 
-Trạng thái: chưa bắt đầu.
+Status: not started.
 
-- Mỗi biến thể nhãn/prompt là **một prompt pool** trong `protocol/prompts/` (và tên lớp `vi` trong
-  `class_map.csv` nếu cần); chạy `vlm-probe run --prompts <pool>` trên cùng manifest với cùng
-  `--cache-dir` thì ảnh không bị mã hoá lại. `analyze` kiểm tra run dùng đúng pool của
-  protocol, nên mỗi biến thể cần một protocol folder hoặc sửa `prompts` có ghi CHANGELOG.
-- Script nhãn chức năng cũ (`scripts/make_function_labels.py`) chưa có source trong git; xem
+- Each label or prompt variant is **one prompt pool** in `protocol/prompts/` (plus the `vi` class
+  names in `class_map.csv` if needed); `vlm-probe run --prompts <pool>` on the same manifest with
+  the same `--cache-dir` does not encode the images again. `analyze` checks that a run used the
+  protocol's pool, so each variant needs its own protocol folder or a `prompts` change recorded in
+  the CHANGELOG.
+- The old functional-label script (`scripts/make_function_labels.py`) has no source in git; see
   [gate_a/README.md](../gate_a/README.md).

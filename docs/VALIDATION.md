@@ -1,36 +1,38 @@
-# Kiểm chứng
+# Validation
 
-Phân biệt kiểm tra phần mềm, kiểm kê metadata và bằng chứng thực nghiệm. Các kiểm tra dưới
-đây mô tả đầu vào đã dùng và phần pipeline được kiểm tra.
+Software checks, metadata inventories and experimental evidence are kept apart. The checks below
+state the inputs used and the part of the pipeline they cover.
 
-## Phần mềm và dữ liệu mẫu
+## Software and sample data
 
-| Kiểm tra | Bằng chứng |
+| Check | Evidence |
 |---|---|
-| Pipeline tự động | `pytest` kiểm tra manifest, tạo run với encoder giả, cache, gộp lô và phân tích E1 trên dữ liệu tổng hợp. `ruff` kiểm tra mã nguồn và tests. |
-| Forward pass thật | Hai [run smoke](../examples/smoke/README.md) dùng 20 ảnh gallery CIFAR-10 trên CPU với CLIP B/32 và SigLIP 2 B/16. Sai lệch logits dựng lại so với forward pass lần lượt khoảng 2,5 × 10⁻⁵ và 3,0 × 10⁻⁵. |
-| Cache | Lượt CLIP B/32 đọc lại cache trúng 20/20 ảnh với embeddings giống lượt đầu. |
-| Chạy trên Apple MPS | SigLIP 2 B/16 trên 20 ảnh smoke và prompt pool tiếng Anh có sai lệch forward check khoảng 1,0 × 10⁻⁵. |
+| Automated pipeline | `pytest` covers manifests, runs with a fake encoder, the cache, batch merging and the E1 analysis on synthetic data. `ruff` checks the code and tests. |
+| Real forward pass | Two [smoke runs](../examples/smoke/README.md) on 20 CIFAR-10 gallery images on a CPU, with CLIP B/32 and SigLIP 2 B/16. Rebuilt logits differ from the forward pass by about 2.5 × 10⁻⁵ and 3.0 × 10⁻⁵. |
+| Cache | A second CLIP B/32 run hits the cache for 20/20 images, with the same embeddings as the first. |
+| Apple MPS | SigLIP 2 B/16 on the 20 smoke images with the English prompt pool has a forward-check difference of about 1.0 × 10⁻⁵. |
 
-Các run smoke kiểm tra việc tải checkpoint, mã hoá và đọc đầu ra. Tập ảnh nhỏ được chọn sẵn
-và phục vụ phát triển phần mềm.
+The smoke runs check loading the checkpoint, encoding and reading the output. The small image set is
+fixed in advance and serves software development.
 
-## Kiểm kê Draft 2
+## Draft 2 inventory
 
-- Metadata v4 cung cấp 403 hộ. Cách chia theo ngưỡng thu nhập cho 38, 99, 118 và 148 hộ ở L1–L4.
-  Class map Draft 2 giữ 5.210 ID ảnh từ 396 hộ trước khi đối chiếu tệp ảnh và rà nhãn.
-- Đã đối chiếu năm ảnh trong shard `boat` của mirror Hugging Face theo ID, thu nhập và hộ với
-  CSV chính thức. Kiểm tra này áp dụng cho shard và revision được lấy mẫu.
-- Đã thử notebook chuẩn bị audit với metadata thật và JPEG mô phỏng. Lượt thử tạo 1.101 mục
-  thuộc phạm vi rà L1/L4-test và manifest cohort 5.210 ID. Mức này kiểm tra luồng tạo bộ rà nhãn.
-- `scripts/run_all.sh` chạy E1 từ dữ liệu gốc và đối chiếu từng bước với lượt chạy trong bài: file cohort
-  trùng từng byte, embedding và dự đoán khớp trong ngưỡng sai số.
+- The v4 metadata has 403 households. The income cut-offs give 38, 99, 118 and 148 households in
+  L1–L4. The Draft 2 class map keeps 5,210 image IDs from 396 households before the image files are
+  checked and labels are audited.
+- Five images of the `boat` shard of the Hugging Face mirror were checked against the official CSV
+  for ID, income and household. This check covers the sampled shard and revision.
+- The audit preparation step (since removed with the notebooks) was tried on the real metadata with
+  simulated JPEGs. It produced 1,101 items in the L1/L4-test audit scope and a cohort manifest of
+  5,210 IDs. This checks how the audit set is built.
+- `scripts/run_all.sh` runs E1 from the raw data and checks each stage against the run in the paper:
+  cohort files byte for byte, embeddings and predictions within tolerance.
 
-## Bằng chứng nghiên cứu
+## Research evidence
 
-[Gate A](../experiments/gate_a/README.md) lưu các lượt thăm dò dùng ngưỡng GeoDE châu Âu.
-[Reports](../reports/README.md) quy định đầu ra cần lưu cho đánh giá E1 trên Dollar Street.
-Khi có lượt chạy E1, đối chiếu số ảnh và hộ thực tế với metadata, hash cấu hình, nguồn checkpoint
-và biến thể phân tích trước khi đưa kết quả vào báo cáo.
+[Gate A](../experiments/gate_a/README.md) keeps the exploratory runs with European GeoDE thresholds.
+[Reports](../reports/README.md) sets the outputs to keep for the E1 evaluation on Dollar Street.
+For each E1 run, check the actual image and household counts against the metadata, the config hash,
+the checkpoint source and the analysis variant before using the result in a report.
 
-[Lịch sử protocol](../protocol/CHANGELOG.md) ghi các phiên bản cohort và quy tắc chia hộ.
+The [protocol history](../protocol/CHANGELOG.md) records the cohort versions and household split rules.

@@ -1,19 +1,19 @@
-# Kết quả và quy ước báo cáo
+# Results and reporting conventions
 
-Kết quả E1 được công bố ở đây dưới dạng bảng, hình và mô tả có thể truy vết. Thư mục hiện chứa
-quy ước báo cáo. Các kết quả đã lưu từ pilot trước E1 nằm trong [Gate A](../experiments/gate_a/README.md).
+E1 results are published here as traceable tables, figures and descriptions. Saved results of the
+pilot before E1 are in [Gate A](../experiments/gate_a/README.md).
 
-## Mỗi báo cáo cần gì
+## What each report needs
 
-Dùng một thư mục `<YYYY-MM-DD>__<protocol-tag-hoặc-exploratory>__<mô-tả>/` cho mỗi phân tích.
+Use one folder `<YYYY-MM-DD>__<protocol-tag-or-exploratory>__<description>/` per analysis.
 
-| Nội dung | Dùng để |
+| Content | Purpose |
 |---|---|
-| Bảng chính và hình risk–coverage | Báo accuracy, AUROC_f, risk và coverage, cùng chênh lệch L1 − L4-test và CI theo hộ |
-| `gaps.csv`, `groups.csv`, `exclusions.csv` | Đối chiếu cỡ hiệu ứng, số hộ, số đúng/sai và phạm vi lọc |
-| `fit.json` nguyên bản | Nhận diện cấu hình, hash protocol, ngưỡng, phiên bản checkpoint và bootstrap |
-| Báo cáo ngắn | Ghi phạm vi audit, cohort, biến thể dùng cho từng bảng/hình và liên kết tới run gốc |
+| Main table and risk–coverage figure | Accuracy, AUROC_f, risk and coverage, with the L1 − L4-test gap and household CIs |
+| `gaps.csv`, `groups.csv`, `exclusions.csv` | Effect sizes, household counts, correct/incorrect counts and filtering scope |
+| The original `fit.json` | Configuration, protocol hashes, thresholds, checkpoint versions and bootstrap |
+| A short report | Audit scope, cohort, the variant behind each table or figure and links to the source run |
 
-Giữ ảnh, cache, trọng số và embeddings ở nơi lưu dữ liệu/lượt chạy. Liên kết trong báo cáo cần
-dẫn tới đúng thư mục chứa `run.json` và embeddings đã dùng. Ghi caption theo đúng biến thể
-`all` hoặc biến thể lọc. [Hướng dẫn đọc đầu ra E1](../experiments/e1_core/README.md#đọc-đầu-ra-của-analyze).
+Keep images, caches, weights and embeddings in the data or run store. Links in a report must lead
+to the folder holding the `run.json` and embeddings used. Captions name the variant: `all` or a
+filtered one. [Reading the E1 output](../experiments/e1_core/README.md#reading-the-output-of-analyze).
