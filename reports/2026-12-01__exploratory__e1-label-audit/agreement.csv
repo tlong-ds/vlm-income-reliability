@@ -1,0 +1,4 @@
+group,images,agree,agreement,kappa,kappa_ok_vs_not,to_adjudicate,excluded,ok_a,ok_b,mismatch_a,mismatch_b,ambiguous_a,ambiguous_b,multi_topic_a,multi_topic_b,unreadable_a,unreadable_b
+L1,415,356,0.858,0.724,0.753,59,159,217,228,191,179,6,0,0,4,1,4
+L4-test,686,611,0.891,0.472,0.530,75,35,592,625,75,42,19,0,0,19,0,0
+all,1101,967,0.878,0.682,0.716,134,194,809,853,266,221,25,0,0,23,1,4

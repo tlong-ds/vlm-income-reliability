@@ -17,17 +17,18 @@ mở trực tiếp. Bản Kaggle version 3 đã hoàn tất và có đủ kết 
 | [SigLIP 2 B/16](https://drive.google.com/drive/folders/1Yv_5HuOyDRBIuNc36GNKXgfTd45RMzbj) | `runs/siglip2_b16__dollarstreet__en3/` chứa bốn file tương ứng của SigLIP 2. |
 | [So sánh hai model](https://drive.google.com/drive/folders/1MQQqB_MkanjtuJjnBevN6MbF-0hmBzMw) | `analysis/paired-clip-siglip2/` chứa `gaps.csv`, `groups.csv`, `exclusions.csv`, `summary.csv`, `fit.json`, `report.md` và `risk_coverage.png`. Dùng cột `run` để chọn model trong bảng. |
 
-## Việc làm ngay
+## Trạng thái (02/12/2026)
 
-| Người | Việc tiếp theo | Đầu ra cần bàn giao |
+Các phần việc dưới đây đã xong. Bài nộp là `paper/e1-ieee/main.pdf`; số liệu tổng hợp nằm trong
+[báo cáo tổng hợp E1](../../../reports/2026-12-01__exploratory__e1-synthesis/report.md).
+
+| Người | Việc | Kết quả |
 |---|---|---|
-| [Long1](long1.md) | Bàn giao hai lượt chạy đã khớp ID, nguồn dữ liệu, tập lớp và prompts | Link từng model, link phân tích chung và thông tin truy vết. |
-| [Hoà](hoa.md) | Đối chiếu 39 ID bị loại và kiểm tra kết quả trên các lớp chung | Bảng trước/sau xử lý trùng và bảng độ nhạy theo lớp. |
-| [Tuấn](tuan.md) | Đọc bảng accuracy và AUROC_f từ `analysis/`, đối chiếu số hộ và CI | Bảng chênh lệch L1 − L4-test, kèm khoảng tin cậy và kết luận về error ranking. |
-| [Trang](trang.md) | Lấy risk và coverage tại ngưỡng L4-calib của từng model | Bảng chuyển ngưỡng, hình và đoạn diễn giải. |
-
-Hoà, Tuấn và Trang có thể làm song song từ bảng so sánh đã lưu. Mỗi người viết phương pháp và
-kết quả cho phần mình phụ trách.
+| [Long1](long1.md) | Bàn giao hai lượt chạy đã khớp ID, nguồn dữ liệu, tập lớp và prompts | Thư mục Drive ở bảng trên |
+| [Hoà](hoa.md) | Đối chiếu 39 ID bị loại, độ nhạy theo lớp (RQ3) | [Báo cáo RQ3](../../../reports/2026-11-30__exploratory__e1-rq3/report.md) |
+| [Tuấn](tuan.md) | Chênh lệch accuracy và AUROC_f L1 − L4-test, tái lập trên CPU (RQ1) | [Báo cáo RQ1](../../../reports/2026-11-29__exploratory__e1-rq1/report.md) |
+| [Trang](trang.md) | Risk và coverage tại ngưỡng L4-calib (RQ2) | [Báo cáo RQ2](../../../reports/2026-12-01__exploratory__e1-rq4/analysis/report.md) |
+| Long | Rà nhãn, thu nhập liên tục, tổng hợp và bài IEEE | [Rà nhãn](../../../reports/2026-12-01__exploratory__e1-label-audit/report.md) · [Thu nhập liên tục](../../../reports/2026-12-01__exploratory__e1-income-continuous/report.md) |
 
 ## Khi đưa kết quả vào báo cáo
 
@@ -38,8 +39,8 @@ kết quả cho phần mình phụ trách.
 - Dùng thư mục trên Drive khi bàn giao. Bảng và hình được chọn cho bài nộp có thể đặt trong
   [reports/](../../../reports/README.md). Dữ liệu nguồn nằm ở
   [vlm-data/dollarstreet](https://drive.google.com/drive/folders/1f3uUGoA9lsp5UfHXjMXT1qn71OC8ea3q).
-- Nếu rà nhãn bổ sung, Hoà và Trang chọn cùng một mẫu từ các ID đã giữ trước khi xem dự đoán.
-  Ảnh xem trước và bản chấm có thể lưu trong `MyDrive/vlm-runs/e1/audit/`.
+- Rà nhãn đã làm theo cách sàng lọc kép và phân xử; xem [báo cáo rà nhãn](../../../reports/2026-12-01__exploratory__e1-label-audit/report.md).
+  `protocol/dollarstreet/label_audit.csv` giữ nguyên, nên `audited` vẫn là biến thể lọc theo metadata.
 
 [Hướng dẫn kỹ thuật E1](../README.md) ·
 [Long2 · Pilot concept frequency](../../../docs/proposal/long2.md)

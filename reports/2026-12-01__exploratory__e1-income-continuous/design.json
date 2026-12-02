@@ -1,0 +1,35 @@
+{
+  "runs": [
+    "siglip2_b16__dollarstreet__en3",
+    "clip_l14__dollarstreet__en3"
+  ],
+  "protocol_files": {
+    "class_map.csv": "e67351778ee922c619f49824e26f654dd936d0711739062edcf729b4cdeb5803",
+    "households.csv": "e4a02ff373dc803c9ce7018d45257b7b17c26b80e73ae620107befd5064d37be",
+    "label_audit.csv": "e6f97c163d60dc9528f281d8e22797ff64a6e1ccd1f56cfc044107bbf04a27be",
+    "protocol.json": "d76427fb70c277ddac247eda6b0bce0b7a7952a2dabddc8ed34b90a31ae0c318",
+    "topic_stats.csv": "c01e30d5b13bb82b620ddf825615462403ebae8202bd580d831098e0cdc609bb",
+    "prompts:dollarstreet.json": "86a08f7e122246389cd739a63fa87ea80a2d33ef7837fbe19f9ae9961c2c45ae"
+  },
+  "resamples": 2000,
+  "seed": 0,
+  "bins": 5,
+  "C": 1000.0,
+  "income_centre_log2": 8.19360406877797,
+  "evaluation": {
+    "households": 299,
+    "images": 3805
+  },
+  "all_households": {
+    "households": 396,
+    "images": 5171
+  },
+  "bin_edges_usd_month": [
+    26.99458113,
+    83.838976232,
+    207.42033068,
+    397.80000000000007,
+    828.82055476,
+    10090.0
+  ]
+}

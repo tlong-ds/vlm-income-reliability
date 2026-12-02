@@ -12,6 +12,7 @@ with at least one kept topic, exactly as `e1_audit.py prepare` selects them; the
 must hash to IDS_SHA256 (computed from the local draft2 scope.csv).
 """
 import csv
+import gc
 import hashlib
 import json
 import os
@@ -30,8 +31,32 @@ TOPIC_SPLITS = ["cooking_pots", "stove_hob", "toothbrush", "front_door", "soap_f
                 "spices", "tooth_paste", "hair_brush_comb", "light_source_in_livingroom",
                 "light_source_in_kitchen", "plate_of_food", "switch_on_off", "medication", "toys",
                 "cleaning_equipment", "light_sources", "bike", "car"]
-REVIEWERS = [("qwen2.5-vl-7b", "Qwen/Qwen2.5-VL-7B-Instruct"),
-             ("internvl3-8b", "OpenGVLab/InternVL3-8B-hf")]
+REVIEWERS = [("qwen2.5-vl-7b", "Qwen/Qwen2.5-VL-7B-Instruct", "label"),
+             ("internvl3-8b", "OpenGVLab/InternVL3-8B-hf", "label"),
+             ("qwen3-vl-8b-def", "Qwen/Qwen3-VL-8B-Instruct", "definition")]
+RUN = ["qwen2.5-vl-7b", "internvl3-8b"]  # one model per session avoids GPU memory left by the other
+# Post hoc third reviewer (written after the first reviewer flagged L1 light sources as
+# "light fixture" mismatches): each class is described by the Dollar Street topics it covers,
+# and low-cost or improvised versions count.
+DEFINITIONS = {
+    "cooking pot": "a pot or pan used for cooking food (topic: Cooking pots)",
+    "stove": "the place or appliance where the household cooks: gas or electric stove or hob, charcoal or wood stove, or an open cooking fire (topic: Stove/hob)",
+    "toothbrush": "a tool used to brush or clean teeth, including chewing sticks (topic: Toothbrush)",
+    "front door": "the main entrance door or doorway of the home, of any material (topic: Front door)",
+    "hand soap": "soap used to wash hands and body, in any form (topic: Soap for hands and body)",
+    "spices": "spices or seasonings used in cooking, in any container or packaging (topic: Spices)",
+    "toothpaste or toothpowder": "toothpaste, tooth powder or another substance used to clean teeth (topic: Tooth paste)",
+    "hairbrush or comb": "a hairbrush or comb of any material (topic: Hair brush/comb)",
+    "light fixture": "any source of light used in the home: electric lamp, bulb or fixture, kerosene or oil lamp, candle, torch or flashlight, solar lamp, or a fire used for light (topics: Light sources, Light source in livingroom, Light source in kitchen)",
+    "plate of food": "a plate, bowl or pot holding a served meal (topic: Plate of food)",
+    "light switch": "a switch used to turn lights or power on and off (topic: Switch on/off)",
+    "medicine": "medicine or medical supplies, including traditional remedies (topic: Medication)",
+    "toy": "a child's toy or plaything, including homemade toys (topic: Toys)",
+    "cleaning equipment": "tools used to clean the home, such as a broom, mop, brush, bucket or cloth (topic: Cleaning equipment)",
+    "bicycle": "a bicycle (topic: Bike)",
+    "car": "a car or other passenger motor vehicle (topic: Car)",
+    "boat": "a boat (topic: Boat)",
+}
 FLAGS = ("ok", "mismatch", "ambiguous", "multi_topic", "unreadable")
 MAX_SIDE = 768
 PROMPT = """You are auditing labels in a dataset of household photos. The photo was assigned the candidate label(s) below.
@@ -43,6 +68,19 @@ ok: the candidate label reasonably describes the main visible object. A minor ob
 mismatch: the main object is clearly visible and the candidate label is wrong.
 ambiguous: the image or the class definition makes the label uncertain.
 multi_topic: several main objects belonging to different candidate labels make a single label ambiguous.
+unreadable: the image is missing, broken, or cannot be judged.
+
+Answer with only the flag."""
+PROMPT_DEF = """You are auditing labels in a dataset of household photos. The photo was assigned the candidate class(es) below; each class is defined by the dataset topic it covers, and low-cost, traditional or improvised versions belong to the class.
+Candidate class(es):
+{cand}
+Original topic tags: {topics}
+
+Choose exactly one flag:
+ok: the main visible object fits the definition of a candidate class. A minor object in the background can still be ok.
+mismatch: the main object is clearly visible and does not fit any candidate definition.
+ambiguous: the image makes it uncertain whether the object fits the definition.
+multi_topic: several main objects belonging to different candidate classes make a single label ambiguous.
 unreadable: the image is missing, broken, or cannot be judged.
 
 Answer with only the flag."""
@@ -58,6 +96,13 @@ def parse(answer):
     text = answer.lower().replace("multi-topic", "multi_topic").replace("multi topic", "multi_topic")
     hits = [(m.start(), f) for f in FLAGS for m in re.finditer(rf"\b{f}\b", text)]
     return (min(hits)[1], "") if hits else ("ambiguous", f"unparsed: {answer.strip()[:80]}")
+
+
+def prompt_text(mode, cand, topics):
+    if mode == "label":
+        return PROMPT.format(cand=cand, topics=topics)
+    lines = "\n".join(f"- {c}: {DEFINITIONS[c]}" for c in cand.split(" | "))
+    return PROMPT_DEF.format(cand=lines, topics=topics)
 
 
 def build_queue():
@@ -107,32 +152,34 @@ def main():
 
     raw = open(OUT / "raw.jsonl", "w")
     timing = {}
-    for name, repo in REVIEWERS:
+    for name, repo, mode in [r for r in REVIEWERS if r[0] in RUN]:
         try:
-            timing[name] = review(name, repo, queue, images, raw)
+            timing[name] = review(name, repo, mode, queue, images, raw)
         except Exception as e:  # keep the other reviewer's output if one model fails
             log(name, "FAILED", repr(e)[:300])
             timing[name] = f"error: {e!r}"[:300]
+        gc.collect()
         torch.cuda.empty_cache()
         subprocess.run(["rm", "-rf", "/tmp/hf/hub"], check=False)
     raw.close()
     (OUT / "run.json").write_text(json.dumps(dict(
-        reviewers=dict(REVIEWERS), images_source=f"{HF_REPO}@{HF_REVISION}", queue=len(queue),
+        reviewers={r[0]: r[1:] for r in REVIEWERS if r[0] in RUN}, images_source=f"{HF_REPO}@{HF_REVISION}", queue=len(queue),
         ids_sha256=ids_sha, matches_draft2=ids_sha == IDS_SHA256, missing_images=missing,
-        max_side=MAX_SIDE, prompt=PROMPT, decoding="greedy, max_new_tokens=8",
+        max_side=MAX_SIDE, prompt=PROMPT, prompt_definition=PROMPT_DEF, definitions=DEFINITIONS, decoding="greedy, max_new_tokens=8",
         torch=torch.__version__, transformers=transformers.__version__, seconds=timing,
         gpus=[torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]), indent=2) + "\n")
     log("done")
 
 
-def review(name, repo, queue, images, raw):
+def review(name, repo, mode, queue, images, raw):
     import torch
     from PIL import Image
     from transformers import AutoModelForImageTextToText, AutoProcessor
     t0 = time.time()
     processor = AutoProcessor.from_pretrained(repo)
     model = AutoModelForImageTextToText.from_pretrained(
-        repo, torch_dtype=torch.float16, device_map="auto").eval()
+        repo, dtype=torch.float16, device_map="auto",
+        max_memory={i: "13GiB" for i in range(torch.cuda.device_count())}).eval()
     rows = []
     for k, (image_id, topics, cand) in enumerate(queue):
         if image_id not in images:
@@ -147,7 +194,7 @@ def review(name, repo, queue, images, raw):
             continue
         messages = [{"role": "user", "content": [
             {"type": "image", "image": img},
-            {"type": "text", "text": PROMPT.format(cand=cand, topics=topics)}]}]
+            {"type": "text", "text": prompt_text(mode, cand, topics)}]}]
         inputs = processor.apply_chat_template(
             messages, add_generation_prompt=True, tokenize=True, return_dict=True,
             return_tensors="pt").to(model.device)

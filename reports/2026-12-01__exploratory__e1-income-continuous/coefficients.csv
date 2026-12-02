@@ -1,0 +1,15 @@
+run,model,setting,term,estimate,ci_low,ci_high,valid_resamples,images,households
+siglip2_b16__dollarstreet__en3,SigLIP 2 B/16,"primary: evaluation households, MSP",conf,1.1617830323844072,1.062636307547816,1.283572251094742,2000,3805,299
+siglip2_b16__dollarstreet__en3,SigLIP 2 B/16,"primary: evaluation households, MSP",log2_income,0.3817368723472735,0.3106121981490662,0.4589249840438161,2000,3805,299
+siglip2_b16__dollarstreet__en3,SigLIP 2 B/16,"primary: evaluation households, MSP",conf_x_log2_income,0.1533229816369363,0.09124814544991836,0.21788347867776475,2000,3805,299
+siglip2_b16__dollarstreet__en3,SigLIP 2 B/16,accuracy: evaluation households,log2_income,0.428799176699795,0.3681691689851718,0.49447846162283277,2000,3805,299
+siglip2_b16__dollarstreet__en3,SigLIP 2 B/16,"explore: all households, margin",conf,2.245212593869012,2.049210961143694,2.471600292503108,2000,5171,396
+siglip2_b16__dollarstreet__en3,SigLIP 2 B/16,"explore: all households, margin",log2_income,0.5076566801955228,0.38731787675669765,0.6307013762211114,2000,5171,396
+siglip2_b16__dollarstreet__en3,SigLIP 2 B/16,"explore: all households, margin",conf_x_log2_income,0.272617764563564,0.15716082520108962,0.3832590576899367,2000,5171,396
+clip_l14__dollarstreet__en3,CLIP ViT-L/14,"primary: evaluation households, MSP",conf,1.28734798909069,1.191818555353248,1.412969276901625,2000,3805,299
+clip_l14__dollarstreet__en3,CLIP ViT-L/14,"primary: evaluation households, MSP",log2_income,0.41957695792218375,0.3554470183251307,0.49499911340943403,2000,3805,299
+clip_l14__dollarstreet__en3,CLIP ViT-L/14,"primary: evaluation households, MSP",conf_x_log2_income,0.16322490506080842,0.10645334584378614,0.22460599019268138,2000,3805,299
+clip_l14__dollarstreet__en3,CLIP ViT-L/14,accuracy: evaluation households,log2_income,0.435430717260408,0.3790694677744533,0.501477456937874,2000,3805,299
+clip_l14__dollarstreet__en3,CLIP ViT-L/14,"explore: all households, margin",conf,2.4906413677400216,2.324636475491786,2.7159916185819832,2000,5171,396
+clip_l14__dollarstreet__en3,CLIP ViT-L/14,"explore: all households, margin",log2_income,0.5449147268414655,0.4535311200842422,0.6530423950887306,2000,5171,396
+clip_l14__dollarstreet__en3,CLIP ViT-L/14,"explore: all households, margin",conf_x_log2_income,0.32124980297783867,0.23265753531612962,0.41472015574821486,2000,5171,396
