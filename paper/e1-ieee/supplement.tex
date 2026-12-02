@@ -1,0 +1,225 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{embedfile}
+
+\hypersetup{pdftitle={Supplementary Materials: Threshold Transfer and Error Ranking},
+  pdfauthor={Thanh Long Ly, Anh Tuan Tran, Ngoc Hoa Dang, Thi Huyen Trang Duong}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thepage}{S\arabic{page}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\aurocf}{AUROC$_f$}
+\newcommand{\csvfile}[2]{\embedfile[filespec={#1},mimetype={text/csv}]{../../#2}}
+\newcommand{\reportfile}[2]{\embedfile[filespec={#1},mimetype={text/markdown}]{../../#2}}
+
+\begin{document}
+\csvfile{e1-gaps.csv}{outputs/e1-audit/human/analysis/gaps.csv}
+\csvfile{e1-group-metrics.csv}{outputs/e1-audit/human/analysis/summary.csv}
+\csvfile{e1-group-counts.csv}{outputs/e1-audit/human/analysis/groups.csv}
+\csvfile{e1-exclusions.csv}{outputs/e1-audit/human/analysis/exclusions.csv}
+\csvfile{e1-class-composition.csv}{reports/2026-11-30__exploratory__e1-rq3/analysis/06_class_support_long.csv}
+\csvfile{e1-threshold-transfer.csv}{reports/2026-12-01__exploratory__e1-rq4/analysis/01_threshold_transfer.csv}
+\csvfile{e1-matched-coverage.csv}{reports/2026-12-01__exploratory__e1-rq4/analysis/02_risk_coverage_grid.csv}
+\csvfile{e1-calibration-bootstrap.csv}{reports/2026-12-02__exploratory__e1-calibration-bootstrap/calibration_bootstrap.csv}
+\csvfile{e1-income-coefficients.csv}{reports/2026-12-01__exploratory__e1-income-continuous/coefficients.csv}
+\csvfile{e1-income-bins.csv}{reports/2026-12-01__exploratory__e1-income-continuous/bins.csv}
+\csvfile{e1-eaurc.csv}{reports/2026-12-02__exploratory__e1-eaurc/eaurc.csv}
+\csvfile{e1-class-map.csv}{protocol/dollarstreet/class_map.csv}
+\embedfile[filespec={e1-protocol.json},mimetype={application/json}]{../../protocol/dollarstreet/protocol.json}
+\embedfile[filespec={e1-supplement-checks.json},mimetype={application/json}]{supplement_checks.json}
+\reportfile{e1-label-audit.md}{reports/2026-12-01__exploratory__e1-label-audit/report.md}
+\csvfile{pilot-imagenet-support.csv}{reports/2026-12-01__exploratory__concept-frequency-pilot/analysis/02_support_by_count_group.csv}
+\csvfile{pilot-imagenet-incremental.csv}{reports/2026-12-01__exploratory__concept-frequency-pilot/analysis/03_incremental_value.csv}
+\reportfile{pilot-imagenet-report.md}{reports/2026-12-01__exploratory__concept-frequency-pilot/report.md}
+\csvfile{pilot-liw-support.csv}{reports/2026-12-02__exploratory__concept-frequency-liw/analysis/02_support_by_count_group.csv}
+\csvfile{pilot-liw-incremental.csv}{reports/2026-12-02__exploratory__concept-frequency-liw/analysis/03_incremental_value.csv}
+\csvfile{pilot-cross-dataset.csv}{reports/2026-12-02__exploratory__concept-frequency-liw/analysis/05_cross_dataset.csv}
+\reportfile{pilot-liw-report.md}{reports/2026-12-02__exploratory__concept-frequency-liw/report.md}
+\csvfile{pilot-proxy-incremental.csv}{reports/2026-12-02__exploratory__concept-frequency-proxy/analysis/incremental_value.csv}
+\reportfile{pilot-proxy-report.md}{reports/2026-12-02__exploratory__concept-frequency-proxy/report.md}
+
+{\LARGE\bfseries Supplementary Materials\par}
+\vspace{3pt}
+{\large Threshold Transfer and Error Ranking in Zero-Shot\\
+Vision--Language Models across Household Income\par}
+Thanh Long Ly, Anh Tuan Tran, Ngoc Hoa Dang, Thi Huyen Trang Duong
+
+The E1 tables use Dollar Street protocol Draft~2 and the Kaggle v4 runs associated with snapshot
+\texttt{c9bdfa100011}. The tables and notes below can be read directly in this PDF. The file index at
+the end lists the embedded CSV, JSON, and Markdown attachments.
+
+\section{Cohort, audit, and operating points}
+
+From 5,210 image IDs, deduplication removed 12 redundant copies and 27 IDs in conflicting duplicate
+groups. The final cohort contains 5,171 photos from 396 households. L4-dev fits temperature,
+L4-calib selects thresholds, and L4-test is the source evaluation group. L1 is the primary target.
+The 15 classes shared by L1 and L4-test are tabulated in the embedded class composition data.
+
+\begin{table}[ht]
+\centering
+\caption{Support before and after filtering the L1 and L4-test evaluation groups. Errors are counts for CLIP / SigLIP~2.}
+\begin{tabular}{llrrrr}
+\toprule
+Evaluation set & Group & Photos & Households & Classes & Errors \\
+\midrule
+All photos & L1 & 415 & 38 & 15 & 179 / 185 \\
+All photos & L4-test & 678 & 48 & 16 & 53 / 54 \\
+Metadata filter and audit & L1 & 323 & 38 & 15 & 107 / 118 \\
+Metadata filter and audit & L4-test & 648 & 48 & 16 & 40 / 38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Qwen2.5-VL and InternVL3 screened the pre-deduplication list of 1,101 photos. A blinded human
+reviewer adjudicated 326 flagged photos in the evaluation cohort and excluded 91 L1 and 20 L4-test
+photos. In a spot check of cases passed by both screeners, the reviewer flagged 2 of 12 L1 photos
+and 0 of 27 L4-test photos. The spot check and the main adjudication used different amounts of class
+definition detail. The combined filter also removes images whose metadata lists multiple candidate
+classes. The attachment \texttt{e1-label-audit.md} describes the rubric and decision flow.
+
+\begin{table}[ht]
+\centering
+\caption{Selective risk at comparable achieved coverage, all photos and maximum softmax probability (MSP).}
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{3}{c}{Risk on L4-test $\rightarrow$ risk on L1} \\
+\cmidrule(lr){2-4}
+Model & About 50\% coverage & About 70\% coverage & About 90\% coverage \\
+\midrule
+CLIP & 0.0\% $\rightarrow$ 17.9\% & 0.4\% $\rightarrow$ 29.3\% & 2.8\% $\rightarrow$ 39.9\% \\
+SigLIP~2 & 0.3\% $\rightarrow$ 21.3\% & 0.2\% $\rightarrow$ 33.4\% & 4.1\% $\rightarrow$ 40.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At matched coverage, each group has its own score cut-off. In the transfer comparison, both groups
+use the same cut-off from L4-calib. Risk is the fraction of retained predictions that are incorrect.
+
+\textbf{Transfer after audit with the original cut-off.} We keep the original temperature and
+80\%-coverage calibration threshold fixed and evaluate on the photos left after metadata filtering
+and label adjudication. The L1 minus L4-test coverage gap is $-26.2$ points for CLIP and $-29.0$
+for SigLIP~2. The risk gaps are $+12.6$ [7.2, 18.1] and $+14.5$ [9.0, 19.8] percentage points,
+respectively, with 95\% household-bootstrap intervals. This check changes the evaluation sample only.
+
+\clearpage
+\section{Uncertainty and sensitivity checks}
+
+The main intervals resample whole households within each evaluation group. We also refit the
+temperature on resampled L4-dev households and the threshold on resampled L4-calib households in each
+of 2,000 draws. Table~\ref{tab:refit} gives the refitted intervals for the main operating point.
+
+\begin{table}[ht]
+\centering
+\caption{L1 minus L4-test at the calibration target of 80\% coverage. Intervals include uncertainty from fitting temperature and threshold.}
+\label{tab:refit}
+\begin{tabular}{lccc}
+\toprule
+Model & $\Delta$\aurocf{} and 95\% CI & $\Delta$\,coverage and 95\% CI & $\Delta$\,risk and 95\% CI \\
+\midrule
+CLIP & $-.115\ [-.162,-.072]$ & $-.338\ [-.393,-.255]$ & $+.146\ [.098,.219]$ \\
+SigLIP~2 & $-.125\ [-.179,-.071]$ & $-.363\ [-.419,-.308]$ & $+.163\ [.107,.227]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Within-class support after label audit.} Each checkpoint has six eligible classes with at
+least two correct and two incorrect predictions per group in the observed data. The point estimate
+weights class-specific differences by pooled photo counts. The paper's procedure renormalizes weights
+within each group when a bootstrap draw makes a class AUROC undefined. In an additional exploratory
+check, we first retain only classes with both outcomes in both groups in each draw. A stricter check
+retains only draws in which all six classes are evaluable. The stricter intervals are conditional on
+that eligibility event. Both checks use the same household draws as the paper.
+
+The five classes eligible for both checkpoints are toothbrush, spices, toothpaste or toothpowder,
+medicine, and toy. The sixth class is cleaning equipment for CLIP and light fixture for SigLIP~2.
+
+\begin{table}[ht]
+\centering
+\caption{Bootstrap intervals for within-class $\Delta$\aurocf{} after label audit.}
+\begin{tabular}{lccc}
+\toprule
+Model & Paper procedure & Shared classes per draw & All six classes retained \\
+\midrule
+CLIP & $[-.252,+.001]$ & $[-.266,+.005]$ & $[-.243,+.003]$ (1,229 draws) \\
+SigLIP~2 & $[-.346,-.063]$ & $[-.344,-.038]$ & $[-.330,-.061]$ (1,265 draws) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{SigLIP~2 prompt punctuation.} We re-encoded 51 prompts after removing their trailing periods,
+reused the saved image embeddings, and refit on the original source splits. Old prompts reproduced
+the saved text embeddings within $1.3\times10^{-6}$ per coordinate. On the revised prompts, pooled
+$\Delta$\aurocf{} is $-0.103$ (95\% household-bootstrap CI $[-0.151,-0.051]$). At the corresponding
+80\%-coverage calibration threshold, risk is 2.0\% on L4-test and 19.0\% on L1, with coverage of
+80.5\% and 45.5\%. The size of the ranking gap varies with prompt punctuation.
+
+\textbf{Continuous income.} The logistic regression interacts standardized confidence with
+$\log_2$ income and includes class fixed effects. The MSP analysis on 299 held-out households yields
+interaction coefficients of $+0.163$ [$0.106$, $0.225$] for CLIP and $+0.153$ [$0.091$, $0.218$] for
+SigLIP~2. The cosine-margin analysis on all 396 households yields $+0.321$ [$0.233$, $0.415$] and
+$+0.273$ [$0.157$, $0.383$]. Each coefficient describes the change in the log-odds slope of confidence
+per doubling of income. Bootstrap intervals and five income-bin estimates are included in the attachments.
+
+The repository's \texttt{paper/e1-ieee/README.md} gives the command to reproduce the class-support,
+fixed-cut-off, and prompt checks. Their estimates are in \texttt{e1-supplement-checks.json}.
+
+\clearpage
+\section{Concept frequency feasibility pilot}
+
+We tested whether published LAION-400M counts from
+\href{https://proceedings.nips.cc/paper_files/paper/2024/hash/715b78ccfb6f4cada5528ac9b5278def-Abstract-Conference.html}{Udandarao et al. (2024)}
+improve out-of-sample prediction of within-class \aurocf{} beyond class accuracy. For the
+corpus-matched OpenCLIP ViT-B/32 checkpoint, each class was split into disjoint accuracy and
+\aurocf{} subsets. The baseline used accuracy and the augmented regression added
+$\log(1+\mathrm{count})$. Both models shared the same ten class-level folds.
+
+\begin{table}[ht]
+\centering
+\caption{Support and prediction results with the corpus-matched checkpoint. Positive $\Delta$MSE means improved prediction. The reported intervals resample held-out class error differences.}
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & Images & Classes mapped & Eligible classes & $\Delta$MSE and 95\% CI \\
+\midrule
+ImageNet-1k & 50,000 & 1,000/1,000 & 978 & $-.000007\ [-.000075,.000056]$ \\
+Let It Wag! & 130,500 & 284/290 & 272 & $-.000132\ [-.000319,.000061]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ImageNet frequency groups had 7,090--8,140 correct and 4,360--5,610 incorrect predictions per group.
+Let It Wag! groups had 8,267--12,028 correct and 19,922--23,874 incorrect predictions per group. The
+within-class split-half \aurocf{} correlation was 0.61 and 0.89, respectively. Let It Wag! uses the
+image-tag estimator as its primary count because the integrated estimator puts 224 of 288 mapped
+classes at zero. We checked both estimators.
+
+At comparable accuracy, the pooled model estimated \aurocf{} about 0.03 lower for Let It Wag!.
+Adding count increased error when transferring the regression from ImageNet to Let It Wag!.
+Accuracy captures part of class difficulty. The two E1 checkpoints use different pretraining
+corpora (WIT and WebLI), so their sensitivity analysis uses a LAION-400M proxy. The tested settings
+provided insufficient evidence that concept counts improve prediction beyond class accuracy.
+
+\section{Embedded files}
+
+Open this PDF in a viewer that supports attachments and use its \textbf{Attachments} panel to save
+the files. The filenames below identify the contents and correspond to the rendered tables above.
+
+{\small\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Topic & Attachment filenames \\
+\midrule
+Cohort and labels & \texttt{e1-group-counts.csv}, \texttt{e1-exclusions.csv}, \texttt{e1-class-composition.csv}, \texttt{e1-label-audit.md} \\
+E1 estimates & \texttt{e1-gaps.csv}, \texttt{e1-group-metrics.csv}, \texttt{e1-threshold-transfer.csv}, \texttt{e1-matched-coverage.csv}, \texttt{e1-eaurc.csv} \\
+Bootstrap and income & \texttt{e1-calibration-bootstrap.csv}, \texttt{e1-income-coefficients.csv}, \texttt{e1-income-bins.csv} \\
+Sensitivity checks & \texttt{e1-supplement-checks.json} \\
+Protocol & \texttt{e1-protocol.json}, \texttt{e1-class-map.csv} \\
+ImageNet pilot & \texttt{pilot-imagenet-support.csv}, \texttt{pilot-imagenet-incremental.csv}, \texttt{pilot-imagenet-report.md} \\
+Let It Wag! pilot & \texttt{pilot-liw-support.csv}, \texttt{pilot-liw-incremental.csv}, \texttt{pilot-liw-report.md}, \texttt{pilot-cross-dataset.csv} \\
+Proxy checks & \texttt{pilot-proxy-incremental.csv}, \texttt{pilot-proxy-report.md} \\
+\bottomrule
+\end{tabularx}\par}
+\end{document}

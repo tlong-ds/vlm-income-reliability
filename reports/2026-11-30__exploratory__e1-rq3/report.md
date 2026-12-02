@@ -4,7 +4,7 @@
 
 Nghiên cứu này kiểm tra mức độ bền vững của kết quả E1 khi thay đổi thành phần dữ liệu. E1 so sánh khả năng của điểm tin cậy MSP trong việc phân biệt dự đoán đúng và dự đoán sai giữa nhóm hộ thu nhập thấp nhất (L1) và nhóm hộ thu nhập cao nhất dùng để đánh giá (L4-test). Hai mô hình được khảo sát là CLIP ViT-L/14 và SigLIP 2 B/16, trên cùng 5.171 ảnh thuộc 396 hộ. Xem xét hai nguồn sensitivity: bước lọc ảnh theo metadata và việc giới hạn phép so sánh vào các lớp đối tượng chung giữa hai nhóm.
 
-Các kết quả chính như sau: Thứ nhất, bước lọc metadata chỉ loại 1,4% ảnh, hầu như không đổi AUROC_f của L1, nhưng làm AUROC_f của L4-test tăng (+0,009 với CLIP và +0,020 với SigLIP), vì các ảnh bị loại có tỉ lệ sai cao ở L4. Thứ hai, khoảng cách giữa L1 và L4-test luôn âm ở cả hai mô hình và mọi thiết lập, từ −0,115 đến −0,235, và khoảng tin cậy 95% đều không chứa 0. Thứ ba, cơ cấu lớp không giải thích được khoảng cách này: giới hạn vào 15 lớp chung chỉ làm khoảng cách đổi tối đa 0,003, còn chuẩn hoá theo lớp vẫn cho khoảng cách âm nhưng dựa trên rất ít lớp nên kém chắc chắn. Thứ tư, lỗi ở L1 tập trung vào một số ít lớp, đặc biệt là `light_fixture`, `spices`, `stove` và `plate_of_food`.
+Bước lọc metadata loại 1,4% ảnh. Sau khi lọc, AUROC_f của L1 thay đổi ít và AUROC_f của L4-test tăng 0,009 với CLIP và 0,020 với SigLIP 2. Trong 10 ảnh L4-test bị lọc, tỷ lệ sai là 40–50%, so với khoảng 8% trên toàn bộ L4-test. Các chênh lệch L1 − L4-test trong phân tích này đều âm. Giữ 15 lớp chung làm chênh lệch thay đổi dưới 0,004. Chuẩn hoá theo lớp giữ chênh lệch âm với khoảng tin cậy rộng hơn và chỉ dùng các lớp đủ đúng/sai. Lỗi ở L1 tập trung vào một số lớp, trong đó có `light_fixture`, `spices`, `stove` và `plate_of_food`.
 
 ## Tóm tắt kết quả
 
@@ -27,12 +27,12 @@ Các kết quả chính như sau: Thứ nhất, bước lọc metadata chỉ lo�
 
 1. **Cohort nhất quán.** Từ 5.210 ID còn 5.171 ảnh sau xử lý trùng (loại 39 ID), vẫn đủ 396 hộ. Nhóm L1 không bị ảnh hưởng. Bước lọc metadata loại 71 ảnh (1,4%), trong đó L1 chỉ mất 3 ảnh, và không làm mất hộ hay lớp nào.
 2. **Khoảng cách L1 so với L4-test là âm và có ý nghĩa ở mọi thiết lập.** Giá trị từ −0,115 đến −0,235, khoảng tin cậy 95% luôn không chứa 0. SigLIP có khoảng cách lớn hơn CLIP.
-3. **Bước lọc metadata làm khoảng cách rộng thêm chủ yếu qua L4-test.** Các ảnh bị loại có nhiều lỗi (4 đến 5 trên 10 ảnh ở L4-test), nên AUROC_f của L4-test tăng (+0,009 với CLIP, +0,020 với SigLIP), còn L1 gần như không đổi. Hướng và ý nghĩa của kết quả không đổi.
-4. **Cơ cấu lớp không giải thích khoảng cách.** Giữ 15 lớp chung chỉ làm khoảng cách đổi tối đa 0,003. Chuẩn hoá theo lớp vẫn cho khoảng cách âm, nhưng chỉ còn 7 đến 8 lớp và khoảng tin cậy rộng hơn hai lần, nên kết quả kém chắc chắn.
+3. **Khoảng cách rộng hơn sau lọc metadata.** AUROC_f của L4-test tăng 0,009 với CLIP và 0,020 với SigLIP 2, còn L1 gần như không đổi. CLIP dự đoán sai 4/10 ảnh L4-test bị lọc và SigLIP 2 sai 5/10.
+4. **Độ nhạy với thành phần lớp.** Giữ 15 lớp chung làm khoảng cách đổi dưới 0,004. Chuẩn hoá theo lớp vẫn cho khoảng cách âm trên 7–8 lớp đủ dữ liệu và CI rộng hơn hai lần.
 5. **Lỗi ở L1 tập trung vào vài lớp.** Bốn lớp nhiều lỗi nhất (`light_fixture`, `spices`, `stove`, `plate_of_food` với CLIP) chiếm 64% lỗi ở L1. Đây là hướng cần kiểm định thêm.
 6. **Với target L2 và L3, khoảng cách nhỏ dần**, rõ nhất ở SigLIP. Kết luận cho SigLIP ở L3 phụ thuộc vào bước lọc, vì khoảng tin cậy chứa 0 ở biến thể chưa lọc.
 
-**Giới hạn chính.** Chưa có rà soát nhãn bởi người và kết quả mang tính thăm dò. AUROC_f tính lại từ embeddings khớp `gaps.csv` ở cả hai mô hình (mục 5).
+**Giới hạn chính.** Báo cáo này dùng bộ lọc metadata. [Phân tích sau phân xử nhãn bởi người](../2026-12-01__exploratory__e1-label-audit/report.md) bổ sung kết quả khi kết hợp rà nhãn và chuẩn hoá theo lớp. AUROC_f tính lại từ embeddings khớp `gaps.csv` ở cả hai mô hình (mục 5).
 
 ## 1. Dữ liệu và phương pháp
 

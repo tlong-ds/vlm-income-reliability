@@ -7,7 +7,8 @@
 ## Mô hình chính (299 hộ đánh giá: L1–L3 và L4-test; 3.805 ảnh)
 
 Hồi quy logistic: `correct ~ conf + inc + conf × inc + hiệu ứng cố định theo lớp`. `conf` là MSP chuẩn hoá;
-`inc` là log2(thu nhập USD/tháng), trừ đi giá trị trung bình của hộ đánh giá.
+`inc` là log2(mức tiêu dùng tháng trên một người trưởng thành tương đương, tính bằng USD điều chỉnh sức mua),
+sau khi trừ trung bình log2 của các hộ đánh giá.
 
 | Hệ số | CLIP ViT-L/14 | SigLIP 2 B/16 |
 |---|---|---|
@@ -16,8 +17,9 @@ Hồi quy logistic: `correct ~ conf + inc + conf × inc + hiệu ứng cố đ�
 | **conf × log2(thu nhập)** | **0,163 [0,106; 0,225]** | **0,153 [0,091; 0,218]** |
 | log2(thu nhập), mô hình không có conf | 0,435 [0,379; 0,501] | 0,429 [0,368; 0,494] |
 
-Hệ số tương tác dương nghĩa là thu nhập càng cao, độ dốc giữa confidence và xác suất dự đoán đúng càng lớn:
-confidence phân biệt đúng–sai tốt hơn ở hộ giàu. Đây là cùng kết luận với RQ1 mà không cần chia mức thu nhập.
+Hệ số tương tác cho biết độ dốc giữa MSP chuẩn hoá và log-odds dự đoán đúng thay đổi bao nhiêu khi thu nhập
+tăng gấp đôi, giữ các hiệu ứng lớp cố định. Đây là bằng chứng bổ sung về mối liên hệ giữa score và correctness
+trên cohort đánh giá bằng biến thu nhập liên tục.
 
 ## Thăm dò: mọi hộ (396 hộ, 5.171 ảnh), score cosine margin
 
@@ -25,7 +27,7 @@ Tương tác bằng +0,321 [0,233; 0,415] (CLIP) và +0,273 [0,157; 0,383] (SigL
 
 ## Năm nhóm thu nhập bằng số hộ (`bins.csv`, `income_bins.png`)
 
-| Nhóm | Thu nhập (USD/tháng) | Hộ | Ảnh | Accuracy CLIP / SigLIP 2 | AUROC_f CLIP / SigLIP 2 |
+| Nhóm | Thu nhập tháng (USD điều chỉnh sức mua trên một người trưởng thành tương đương) | Hộ | Ảnh | Accuracy CLIP / SigLIP 2 | AUROC_f CLIP / SigLIP 2 |
 |---|---|---:|---:|---|---|
 | 1 | 27–84 | 60 | 659 | 0,604 / 0,599 | 0,829 / 0,802 |
 | 2 | 84–207 | 60 | 755 | 0,747 / 0,738 | 0,806 / 0,828 |
@@ -35,3 +37,5 @@ Tương tác bằng +0,321 [0,233; 0,415] (CLIP) và +0,273 [0,157; 0,383] (SigL
 
 Hồi quy dùng L2 rất yếu (C = 1.000) để hệ số của lớp không phân kỳ khi một lần lấy mẫu có lớp chỉ toàn đúng hoặc
 toàn sai.
+
+AUROC_f nhìn chung cao hơn ở các nhóm thu nhập cao, với dao động giữa vài nhóm liền kề. [Định nghĩa biến Dollar Street, §4.2](https://proceedings.neurips.cc/paper_files/paper/2022/file/5474d9d43c0519aa176276ff2c1ca528-Paper-Datasets_and_Benchmarks.pdf#page=5)

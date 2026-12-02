@@ -15,13 +15,11 @@
 - **Support đủ.** Mỗi nhóm tần suất có 8.300–12.000 dự đoán đúng và 19.900–23.900 dự đoán sai. Có 272/290 lớp
   dùng được cho AUROC_f trong lớp. AUROC_f với 225 ảnh mỗi nửa ổn định hơn nhiều so với ImageNet: độ tin cậy
   chia đôi r = 0,89, so với 0,61 ở ImageNet.
-- **Count không thêm giá trị dự báo.** ΔMSE = −0,000132, CI 95% [−0,000319; 0,000061]. Cận trên tương ứng
-  mức cải thiện tối đa 0,4% MSE nền. Kết quả không đổi qua bốn phân tích độ nhạy và cả hai estimator.
-- **Khác biệt giữa dataset có thật, nhưng count không giải thích được.** Ở cùng mức accuracy, AUROC_f của
-  Let It Wag! thấp hơn ImageNet khoảng 0,03. Mô hình học trên ImageNet đoán AUROC_f của Let It Wag! cao hơn thực
-  tế 0,039. Thêm count làm dự báo chéo dataset **tệ hơn**.
-- **Theo tiêu chí đã chốt** (count chỉ có ích nếu CI của ΔMSE nằm trên 0): câu trả lời là **không**, ở cả hai
-  dataset.
+- **Chưa thấy giá trị dự báo tăng thêm của count.** ΔMSE = −0,000132, CI 95% [−0,000319; 0,000061]. Cận trên
+  tương ứng khoảng 0,4% MSE nền trong phân tích chính. Các phân tích độ nhạy cũng chưa cho thấy cải thiện.
+- **Khác biệt giữa dataset.** Ở mức accuracy tương đương, mô hình gộp ước lượng AUROC_f của Let It Wag! thấp
+  hơn ImageNet khoảng 0,03. Mô hình học trên ImageNet dự báo AUROC_f trên Let It Wag! cao hơn quan sát 0,039.
+  Thêm count làm tăng sai số dự báo chéo dataset.
 
 ## 1. Thiết lập
 
@@ -64,9 +62,8 @@ bảng (`English_Setter`, `Japanese_Chin`, `Scottish_Terrier`, `Shih_Tzu`, `Staf
 ΔMSE dương nghĩa là count giúp dự báo. Không thiết lập nào cho CI nằm trên 0; với score margin, thêm count còn
 làm dự báo tệ đi một chút.
 
-**Trần dự báo.** Phương sai AUROC_f nửa B là 0,0363. Riêng accuracy giải thích 56% phương sai ngoài mẫu, tức
-khoảng 62% phần phương sai đáng tin cậy (độ tin cậy chia đôi 0,89). Như vậy vẫn còn khoảng một phần ba phương sai
-đáng tin cậy chưa được giải thích, nhưng count không giải thích được phần đó.
+**Phương sai ngoài mẫu.** Phương sai AUROC_f nửa B là 0,0363. Mô hình dùng accuracy giải thích 56% phương sai
+ngoài mẫu. Giá trị này phụ thuộc vào cách chia ảnh để đo accuracy và AUROC_f theo lớp.
 
 ## 4. Khác biệt giữa dataset (yêu cầu 3 của thầy)
 
@@ -87,15 +84,14 @@ làm dự báo chéo dataset kém hơn.
 |---|---|
 | 1. Kiểm tra dữ liệu và count đã công bố (ImageNet, Let It Wag!) | Xong cả hai. Accuracy khớp công bố (60,24% so với 60,238%; 32,904% so với 32,888%). Ghép count: ImageNet 1.000/1.000 lớp; Let It Wag! 284/290 (`rampp0.7`), lớp mâu thuẫn hoặc thiếu được liệt kê |
 | 2. Đủ dự đoán đúng/sai theo nhóm tần suất để tính AUROC_f | Đủ ở cả hai. Let It Wag!: hơn 8.000 dự đoán đúng và 19.000 dự đoán sai mỗi nhóm, độ tin cậy chia đôi 0,89 |
-| 3. Yếu tố gây nhiễu | **Độ khó lớp:** đưa accuracy ước lượng trên nửa riêng vào mô hình nền, thêm acc² để kiểm tra. **Estimator:** dùng cả `rampp0.7` và integrated. **Khớp checkpoint với corpus:** dùng đúng OpenCLIP LAION-400M. **Khác biệt dataset:** gộp có biến chỉ dataset và dự báo chéo dataset. Với hai checkpoint của E1 (OpenAI CLIP, SigLIP 2) không có bảng count khớp corpus, nên count chỉ là proxy |
+| 3. Yếu tố gây nhiễu | Dùng accuracy trên nửa ảnh riêng làm đại diện một phần cho độ khó lớp, kiểm tra thêm acc² và hai estimator count. Dùng OpenCLIP LAION-400M để khớp corpus. Dùng biến chỉ dataset trong mô hình gộp và kiểm tra dự báo chéo dataset. Với OpenAI CLIP và SigLIP 2, count LAION-400M là proxy. |
 
 ## 6. Đề xuất
 
-1. **Không phát triển câu hỏi hiện tại thành nghiên cứu chính.** Câu trả lời âm ở cả hai dataset, với thiết kế
-   đủ mạnh (CI hẹp, support lớn, độ tin cậy cao ở Let It Wag!). Nếu đưa vào báo cáo, trình bày như kết quả âm
-   có kiểm định ngoài mẫu và tái lập trên hai dataset.
-2. **Hướng có thể còn đáng xem:** phần phương sai AUROC_f đáng tin cậy mà accuracy chưa giải thích (khoảng một
-   phần ba ở Let It Wag!), và chênh lệch có hệ thống giữa dataset (−0,03 ở cùng accuracy). Cả hai cần biến giải
+1. **Chưa ưu tiên phát triển câu hỏi này thành nghiên cứu chính.** CI của phân tích chính chứa 0 ở cả hai
+   dataset. Bản IEEE tóm tắt kết quả như bằng chứng thăm dò ngoài mẫu trong các thiết lập đã thử.
+2. **Hướng có thể còn đáng xem.** Phương sai AUROC_f còn lại sau mô hình dùng accuracy và chênh lệch giữa
+   dataset (−0,03 ở cùng accuracy) có thể gợi ý các biến giải
    thích khác ngoài tần suất cấp lớp, ví dụ độ khó chi tiết (fine-grained) hay khoảng cách giữa các lớp ứng viên.
 3. **Với Dollar Street:** đúng như thầy lưu ý, count ở cấp lớp không thể giải thích khác biệt hình thái *bên
    trong* một lớp. E1 cho thấy lỗi ở L1 nằm chính ở những biến thể như vậy (bếp lửa, đèn dầu).

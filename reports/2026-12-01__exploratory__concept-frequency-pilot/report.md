@@ -10,14 +10,12 @@
 
 - **Tái lập đúng thiết lập của tác giả.** Accuracy 60,24% trên 50.000 ảnh, so với 60,238% công bố.
   Accuracy theo lớp tương quan 0,9998 với bảng công bố, 954/1.000 lớp trùng khớp hoàn toàn.
-- **Không thấy giá trị dự báo tăng thêm của frequency.** Thêm `log1p(count)` vào mô hình chỉ dùng accuracy
-  không làm giảm sai số dự báo ngoài mẫu: ΔMSE = −0,000007, CI 95% [−0,000075; 0,000056], tức chưa
-  tới ±0,5% của MSE nền. Kết quả không đổi qua cả bốn phân tích độ nhạy.
-- **AUROC_f trong lớp có tín hiệu dự báo được, nhưng tín hiệu đó đi qua accuracy.** Riêng accuracy
-  giải thích 39% phương sai ngoài mẫu. Độ tin cậy chia đôi của AUROC_f giữa hai nửa ảnh là r = 0,61.
-- **Theo tiêu chí quyết định trong đề cương:** dữ liệu, support và thiết kế đều đạt (a)–(c). Câu trả lời trên
-  ImageNet với checkpoint này là **không**. Chưa nên cam kết bài báo theo câu hỏi hiện tại nếu không
-  đổi thiết kế (xem mục 5).
+- **Chưa thấy giá trị dự báo tăng thêm của frequency.** Khi thêm `log1p(count)` vào mô hình chỉ dùng accuracy,
+  ΔMSE ngoài mẫu là −0,000007, CI 95% [−0,000075; 0,000056]. Cả bốn phân tích độ nhạy cũng có CI chứa 0.
+- **Accuracy theo lớp có giá trị dự báo.** Mô hình nền giải thích 39% phương sai ngoài mẫu. Tương quan AUROC_f
+  giữa hai nửa ảnh là 0,61.
+- **Quyết định.** Dữ liệu và support đủ để chạy pilot trên ImageNet. Kết quả hiện tại chưa ủng hộ việc mở rộng
+  nghiên cứu với thiết kế này (mục 5).
 
 ## 1. Thiết lập
 
@@ -30,7 +28,7 @@
 | Score | MSP (chính), margin cosine (độ nhạy) |
 | Tách ảnh | Mỗi lớp: 25 ảnh A để ước lượng accuracy, 25 ảnh B để tính AUROC_f trong lớp, seed 0 |
 | Mô hình so sánh | OLS `auroc_B ~ acc_A` so với `auroc_B ~ acc_A + log1p(count)`, CV 10-fold theo lớp, cùng fold cho hai mô hình |
-| Suy luận | CI bootstrap 2.000 lượt theo lớp cho ΔMSE ngoài mẫu và hệ số của `log1p(count)` |
+| Suy luận | CI bootstrap 2.000 lượt theo lớp. Với ΔMSE, lấy mẫu lại chênh lệch sai số trên các dự đoán ngoài fold đã tính. |
 | Chạy | Kaggle T4, torch 2.11, open_clip 3.2.0 (`ltl1603/concept-frequency-pilot-imagenet`, version 5); phân tích trên CPU |
 
 ## 2. Support theo nhóm count
@@ -73,23 +71,22 @@ khoảng hai phần ba phần đó.
 
 ## 4. Đọc kết quả
 
-Trên ImageNet với OpenCLIP ViT-B/32 LAION-400M, frequency liên quan tới AUROC_f chủ yếu thông qua
-accuracy. Khi đã biết accuracy theo lớp, không còn thông tin dự báo nào đáng kể. Kết luận này chặt chẽ
-về mặt thống kê, nhờ 978 lớp và CI hẹp, nhưng chỉ đúng trong phạm vi thiết kế:
+Trên ImageNet với OpenCLIP ViT-B/32 LAION-400M, chưa có bằng chứng rằng thêm `log1p(count)` cải thiện
+dự báo AUROC_f ngoài mô hình dùng accuracy theo lớp. Cận trên của CI tương ứng khoảng 0,4% MSE nền
+với các dự đoán ngoài fold đã tính. Phạm vi diễn giải phụ thuộc vào thiết kế.
 
 - Chỉ có một checkpoint và một dataset. ImageNet chủ yếu gồm các concept phổ biến; chỉ 18% lớp có count = 0
   theo estimator chính.
 - Count được dùng dưới dạng `log1p` tuyến tính trong OLS. Ngưỡng hoặc hiệu ứng phi tuyến ở vùng count rất
   thấp chưa được kiểm tra riêng.
 - Mô hình nền dùng accuracy ước lượng trên 25 ảnh. Sai số đo của accuracy có thể khiến các biến tương
-  quan với nó, kể cả count, trông như có ích. Ở đây count không có ích, nên rủi ro này không ảnh hưởng.
+  quan với nó, kể cả count, trông như có ích. Accuracy cũng chỉ đại diện một phần cho độ khó lớp.
 - Count là ước lượng theo tên concept. Sai số đếm làm suy giảm (attenuate) mọi mối liên hệ với count.
 - Lệch kích hoạt QuickGELU kế thừa từ thiết lập của tác giả. Giữ nguyên để accuracy khớp bảng công bố.
 
 ## 5. Đề xuất
 
-1. **Không mở rộng câu hỏi hiện tại trên ImageNet.** Nếu đưa vào báo cáo, trình bày như một kết quả
-   âm có kiểm định ngoài mẫu.
+1. **ImageNet.** Bằng chứng ngoài mẫu chưa cho thấy giá trị dự báo tăng thêm của count theo thiết kế hiện tại.
 2. **Let It Wag!** (đã làm 02/12, [báo cáo](../2026-12-02__exploratory__concept-frequency-liw/report.md): kết quả cũng âm, ΔMSE −0,000132 [−0,000319; 0,000061]) là phép thử còn lại có ý nghĩa. Ở đó 224/288 lớp có count = 0 theo estimator integrated,
    nên cần chọn estimator image-only `rampp0.7` (75 lớp count = 0) và xác thực mapping trước. Với
    450 ảnh/lớp, nửa B có nhiều ảnh hơn, nên trần dự báo cao hơn ImageNet.

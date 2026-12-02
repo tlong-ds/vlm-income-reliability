@@ -9,13 +9,15 @@
 
 ## Tóm tắt
 
-- **Người quyết định loại 91/415 ảnh L1 (22%) và 20/678 ảnh L4-test (3%).** Nhãn L1 nhiễu hơn rõ rệt.
-- **Vai trò trong bài: loại trừ giải thích "do nhãn sai".** Nhãn sai có thể biến một dự đoán đúng thành lỗi
-  tự tin và làm AUROC_f L1 thấp giả tạo. Thực tế, ảnh bị loại chiếm 40% (CLIP) và 36% (SigLIP 2) lỗi ở L1,
+- **Người quyết định loại 91/415 ảnh L1 (22%) và 20/678 ảnh L4-test (3%).** Tỷ lệ loại ở L1 cao hơn theo quy trình này.
+- **Vai trò trong bài.** Rà nhãn kiểm tra độ nhạy của kết quả với ảnh bị gắn cờ vì nhãn không khớp hoặc mơ hồ.
+  Ảnh bị loại chiếm 40% (CLIP) và 36% (SigLIP 2) lỗi ở L1,
   nhưng đa số là lỗi **ít tự tin**: chỉ 4 và 6 lỗi có MSP ≥ 0,9, so với 17 và 33 lỗi tự tin trên các ảnh L1 còn
-  lại. Vì vậy nhãn sai giải thích một phần khoảng cách accuracy, không giải thích khoảng cách error ranking.
+  lại. Sau khi loại, chênh lệch accuracy thu hẹp và chênh lệch AUROC_f gộp vẫn âm.
 - **Sau rà nhãn, khoảng cách vẫn rõ:** ΔAUROC_f CLIP −0,104 [−0,154; −0,054], SigLIP 2 −0,141 [−0,193; −0,089].
   Risk tại ngưỡng L4-calib vẫn tăng +0,120 và +0,151.
+- **Kết hợp audit và chuẩn hoá theo lớp.** Còn sáu lớp đủ đúng/sai cho mỗi checkpoint. CI của CLIP chứa 0.
+  CI của SigLIP 2 vẫn nằm dưới 0, trên tập lớp hẹp và nhạy với support trong bootstrap.
 - **Phần lớn cờ của VLM bị người bác** (215/326), chủ yếu do VLM chấm theo *tên* lớp thay vì định nghĩa topic.
   Ví dụ đèn dầu dưới nhãn "light fixture". Vì vậy luật thuần VLM loại quá tay: luật đồng thuận loại 167 ảnh L1,
   so với 91 ảnh mà người loại.
@@ -80,6 +82,11 @@ Sau rà nhãn, accuracy L1 là 0,669 (CLIP) và 0,635 (SigLIP 2); ở L4-test l�
 ΔAUROC_f là −0,102 và −0,138. Chuẩn hoá theo lớp chỉ còn 6 lớp: CLIP −0,115 [−0,252; +0,001],
 SigLIP 2 −0,193 [−0,346; −0,063].
 
+CI của CLIP tương thích với cả suy giảm đáng kể và chênh lệch gần 0. Trong 739/2.000 lượt bootstrap của CLIP
+và 723/2.000 lượt của SigLIP 2, hai nhóm dùng các tập lớp khác nhau. Khi một lớp trong lượt lấy mẫu mất hết
+dự đoán đúng hoặc sai, AUROC_f của lớp đó không xác định và trọng số được chuẩn hoá lại trên các lớp còn lại
+trong từng nhóm. [Kết quả theo nhóm và biến thể](../../outputs/e1-audit/human/analysis/gaps.csv)
+
 **Tham khảo: các luật thuần VLM, không có người quyết định.** Các luật này chỉ dùng để so sánh, không phải kết quả rà nhãn.
 
 | Luật | Ảnh L1 / L4-test | ΔAUROC_f CLIP | ΔAUROC_f SigLIP 2 |
@@ -117,11 +124,10 @@ L2, L3, L4-dev) nên không đánh giá và không ảnh hưởng so sánh chín
 
 ## 6. Đọc kết quả
 
-- **Nhãn L1 nhiễu hơn**, và một phần khoảng cách accuracy đến từ đó: sau rà nhãn, ΔAccuracy giảm từ khoảng −0,36
-  xuống −0,27 và −0,31.
-- **Khoảng cách error ranking gần như không đổi** sau rà nhãn: −0,104 so với −0,122 (CLIP) và −0,141 so với
-  −0,146 (SigLIP 2) khi chỉ lọc metadata. CI loại 0 ở cả hai mô hình.
-- **Vì sao:** ảnh bị loại là lỗi ít tự tin. Ở L1, CLIP sai 71/91 ảnh bị loại nhưng chỉ 4 lỗi có MSP ≥ 0,9; trên 324
+- **Khoảng cách accuracy thu hẹp** sau khi loại ảnh theo audit. ΔAccuracy tiến từ khoảng −0,36 về −0,27 và −0,31.
+- **Khoảng cách error ranking gộp vẫn âm** sau rà nhãn, với CI nằm dưới 0 cho cả hai checkpoint. Các ảnh được
+  hai VLM cho qua vẫn có thể chứa nhãn mơ hồ. Sau khi đồng thời chuẩn hoá theo lớp, kết quả CLIP chưa đủ rõ.
+- **Confidence của ảnh bị loại.** Ở L1, CLIP sai 71/91 ảnh bị loại và chỉ 4 lỗi có MSP ≥ 0,9. Trên 324
   ảnh còn lại có 17 lỗi như vậy (SigLIP 2: 6 so với 33). AUROC_f L1 chỉ tăng từ 0,825 lên 0,845 (CLIP) và từ 0,791
   lên 0,805 (SigLIP 2) khi bỏ các ảnh này (biến thể `all`).
 - **VLM không thay được người trong việc quyết định nhãn:** nó chấm theo tên lớp và loại quá tay ở L1. VLM chỉ

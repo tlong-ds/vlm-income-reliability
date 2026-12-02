@@ -10,12 +10,10 @@
 
 ## Kết luận ngắn
 
-- **Không checkpoint nào cho thấy count có giá trị dự báo thêm.** Trên 3 checkpoint × 2 dataset, không phân tích
-  chính nào có CI của ΔMSE nằm trên 0. Với OpenAI CLIP, thêm count còn làm dự báo **tệ hơn một chút** ở cả hai dataset.
-- **Kết quả âm của pilot không phải do chọn checkpoint.** OpenCLIP (count khớp corpus) và hai checkpoint của E1
-  (count chỉ là proxy) cho cùng một câu trả lời.
-- **Giới hạn:** count chỉ là proxy cho WIT và WebLI. Kết quả âm này không loại trừ khả năng tần suất *thật* trong
-  hai tập đó có tác dụng.
+- **Chưa thấy giá trị dự báo tăng thêm của count.** Trên 3 checkpoint × 2 dataset, CI ΔMSE của các phân tích
+  chính đều chứa 0 hoặc nằm dưới 0. Với OpenAI CLIP, thêm count làm sai số dự báo tăng nhẹ ở cả hai dataset.
+- **Độ khớp corpus.** Các kết quả dùng count khớp corpus cho OpenCLIP và proxy LAION-400M cho hai checkpoint E1.
+  Tác động của tần suất đo trực tiếp trên WIT và WebLI vẫn chưa xác định.
 
 ## 1. Vì sao phải dùng proxy (đã kiểm chứng)
 
@@ -78,8 +76,8 @@ trên 0. Với CLIP L/14, 7/10 thiết lập cho CI nằm **dưới** 0, nghĩa 
 
 ## 4. Đọc kết quả
 
-- **Câu trả lời của pilot giữ nguyên trên chính các checkpoint của E1.** Khi đã biết accuracy theo lớp, tần suất
-  concept (proxy LAION-400M) không giúp dự báo khả năng xếp hạng lỗi của confidence.
+- **Hai checkpoint E1.** Chưa thấy lợi ích ngoài mẫu khi đưa proxy LAION-400M vào mô hình dự báo AUROC_f
+  trong lớp đã có accuracy theo lớp.
 - **Hệ số của count có xu hướng âm với SigLIP 2** ở cả hai dataset, nhưng CI chứa 0. Không đủ bằng chứng để nói gì
   thêm.
 - **Với E1:** không có cơ sở để quy khoảng cách L1–L4 cho tần suất concept ở cấp lớp. Phân tích này cũng không đo

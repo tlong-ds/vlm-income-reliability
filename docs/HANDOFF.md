@@ -4,9 +4,11 @@ Tình trạng dự án khi bàn giao cho nhóm. Chi tiết số liệu nằm tro
 
 ## 1. Bài nộp E1
 
-- **Bài IEEE:** `paper/e1-ieee/main.pdf`, 5 trang tính cả tài liệu tham khảo, không cảnh báo dàn trang.
+- **Bài IEEE:** [bản PDF](../paper/e1-ieee/main.pdf), 5 trang tính cả tài liệu tham khảo. Bản chính trích dẫn repository.
   Nguồn: `main.tex`, `ref.bib`, `figures/`; vẽ lại hình bằng `paper/e1-ieee/scripts/make_figures.py`
   (cách chạy trong `paper/e1-ieee/README.md`).
+- **Tài liệu bổ sung:** [Supplementary Materials](../paper/e1-ieee/supplement.pdf) chứa bảng hỗ trợ E1, phân tích
+  pilot và các tệp đính kèm. Nộp file này cùng bản IEEE. Có thể tải các tệp dữ liệu tổng hợp từ tab **Attachments**.
 - **Báo cáo tổng hợp:** [`reports/2026-12-01__exploratory__e1-synthesis/report.md`](../reports/2026-12-01__exploratory__e1-synthesis/report.md).
   Báo cáo này nối tới mọi báo cáo thành phần.
 
@@ -22,7 +24,8 @@ Tình trạng dự án khi bàn giao cho nhóm. Chi tiết số liệu nằm tro
 
 ## 2. Hướng sau môn: concept frequency
 
-Kết quả âm ở cả ba nhánh; quyết định nằm trong `docs/proposal/concept_frequency_feasibility.md`.
+Các phân tích hiện tại chưa cho thấy giá trị dự báo tăng thêm của count ngoài accuracy theo lớp.
+[Kết quả và quyết định sau pilot](proposal/concept_frequency_feasibility.md).
 
 | Nhánh | Báo cáo |
 |---|---|

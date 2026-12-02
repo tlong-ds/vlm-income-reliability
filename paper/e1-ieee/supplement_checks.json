@@ -1,0 +1,127 @@
+{
+  "comparison": "L1 minus L4-test",
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 0
+  },
+  "models": {
+    "clip_l14__dollarstreet__en3": {
+      "audit_with_original_cutoff": {
+        "temperature": 1.0,
+        "threshold": 0.8472567488226673,
+        "coverage": {
+          "target_value": 0.5572755417956656,
+          "source_value": 0.8194444444444444,
+          "delta": -0.2621689026487788,
+          "ci_low": -0.3191791175245879,
+          "ci_high": -0.20296049883818149,
+          "valid_resamples": 2000
+        },
+        "risk": {
+          "target_value": 0.13333333333333333,
+          "source_value": 0.007532956685499058,
+          "delta": 0.12580037664783428,
+          "ci_low": 0.07237050815206127,
+          "ci_high": 0.18098981435876962,
+          "valid_resamples": 2000
+        }
+      },
+      "audited_class_support": {
+        "eligible_classes": [
+          "toothbrush",
+          "spices",
+          "toothpaste_toothpowder",
+          "medicine",
+          "toy",
+          "cleaning_equipment"
+        ],
+        "delta": -0.11490139845856603,
+        "shared_classes_per_draw": {
+          "ci_low": -0.26576099860003133,
+          "ci_high": 0.004747585800899206,
+          "valid_resamples": 2000
+        },
+        "all_classes_retained": {
+          "ci_low": -0.2428232634855255,
+          "ci_high": 0.0031409090317272292,
+          "valid_resamples": 1229
+        }
+      }
+    },
+    "siglip2_b16__dollarstreet__en3": {
+      "audit_with_original_cutoff": {
+        "temperature": 0.75,
+        "threshold": 0.921540665691209,
+        "coverage": {
+          "target_value": 0.5294117647058824,
+          "source_value": 0.8194444444444444,
+          "delta": -0.29003267973856206,
+          "ci_low": -0.3413255910922147,
+          "ci_high": -0.23796711679788224,
+          "valid_resamples": 2000
+        },
+        "risk": {
+          "target_value": 0.15204678362573099,
+          "source_value": 0.007532956685499058,
+          "delta": 0.14451382694023193,
+          "ci_low": 0.08964828895346735,
+          "ci_high": 0.19763881598145297,
+          "valid_resamples": 2000
+        }
+      },
+      "audited_class_support": {
+        "eligible_classes": [
+          "toothbrush",
+          "spices",
+          "toothpaste_toothpowder",
+          "light_fixture",
+          "medicine",
+          "toy"
+        ],
+        "delta": -0.19268161005661,
+        "shared_classes_per_draw": {
+          "ci_low": -0.3437988532049583,
+          "ci_high": -0.03791817821530104,
+          "valid_resamples": 2000
+        },
+        "all_classes_retained": {
+          "ci_low": -0.33038274709361554,
+          "ci_high": -0.06136793982983353,
+          "valid_resamples": 1265
+        }
+      },
+      "prompt_punctuation": {
+        "prompts_changed": 51,
+        "old_embedding_max_abs_difference": 1.2498348951339722e-06,
+        "auroc_f": {
+          "target_value": 0.813705607697024,
+          "source_value": 0.9162702466073253,
+          "delta": -0.10256463891030121,
+          "ci_low": -0.15108961426152875,
+          "ci_high": -0.05107966304297729,
+          "valid_resamples": 2000
+        },
+        "operating_point": {
+          "temperature": 0.75,
+          "threshold": 0.9165816060832475,
+          "coverage": {
+            "target_value": 0.45542168674698796,
+            "source_value": 0.8053097345132744,
+            "delta": -0.3498880477662864,
+            "ci_low": -0.4030058377340868,
+            "ci_high": -0.29465689341547074,
+            "valid_resamples": 2000
+          },
+          "risk": {
+            "target_value": 0.19047619047619047,
+            "source_value": 0.020146520146520148,
+            "delta": 0.1703296703296703,
+            "ci_low": 0.11702526039609508,
+            "ci_high": 0.22076632227350873,
+            "valid_resamples": 2000
+          }
+        }
+      }
+    }
+  }
+}

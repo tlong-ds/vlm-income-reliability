@@ -15,8 +15,8 @@
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol}
 
-\title{When Confidence Stops Ranking Errors:\\
-Zero-Shot Vision--Language Models across Household Income}
+\title{Threshold Transfer and Error Ranking in Zero-Shot\\
+Vision--Language Models across Household Income}
 
 \author{\IEEEauthorblockN{Thanh Long Ly, Anh Tuan Tran, Ngoc Hoa Dang, Thi Huyen Trang Duong}
 \IEEEauthorblockA{\textit{National Economics University}, Hanoi, Vietnam\\
@@ -25,18 +25,17 @@ Zero-Shot Vision--Language Models across Household Income}
 \maketitle
 
 \begin{abstract}
-Zero-shot vision--language models are often deployed with a confidence threshold: the model answers
-when it is confident and defers to a person otherwise. The threshold is tuned on data from affluent
-settings; we test whether it still protects the poorest households. On 5{,}171 Dollar Street photos from 396 households, we fit the temperature
-and threshold of CLIP ViT-L/14 and SigLIP~2 B/16 on households earning more than \$960 a month (L4)
-and evaluate them on households earning less than \$60 (L1). Accuracy falls from 92\% to 55--57\%,
-but the more serious failure is that confidence stops separating right from wrong answers: the area
-under the ROC curve for this separation drops by 0.115 (CLIP, 95\% CI $[-0.161, -0.073]$) and 0.125
-(SigLIP~2, $[-0.173, -0.071]$). A threshold that keeps 80\% of high-income photos keeps 43--46\% of
-low-income ones, and the answers it keeps are wrong 16--18\% of the time instead of 1--1.5\%. The gap
-widens as income falls, holds for every informative confidence score and when any single class is removed,
-and is not explained by noisier labels: an audit removes 22\% of L1 photos, yet the gap remains
-$-0.104$ and $-0.141$.
+We test how confidence ranks prediction errors and whether a source-tuned abstention threshold
+transfers across income groups. The exploratory evaluation uses 5{,}171 Dollar Street photos from
+396 households and two frozen models, CLIP ViT-L/14 and SigLIP~2 B/16. We fit temperature and select
+thresholds on separate high-income (L4) households, then compare held-out L4 and low-income (L1)
+households. Accuracy falls from 92\% to 55--57\%. The area under the ROC curve for separating correct
+from incorrect predictions drops by 0.115 (CLIP, 95\% household-bootstrap confidence interval $[-0.161, -0.073]$ for
+the difference) and 0.125 (SigLIP~2, $[-0.173, -0.071]$). At the 80\%-coverage calibration threshold,
+coverage falls to 43--46\% and selective risk rises from 1.1--1.5\% to 15.7--17.8\%. Pooled ranking
+gaps persist after a label audit. Combining the audit with a within-class comparison leaves six
+eligible classes per model and yields an inconclusive result for CLIP. The pooled results show
+weaker error ranking as well as poor threshold transfer on the sampled L1 households.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -47,34 +46,27 @@ vision--language models, selective classification, failure detection, distributi
 
 Contrastive vision--language models (VLMs) like CLIP~\cite{radford2021clip} and
 SigLIP~\cite{zhai2023siglip,tschannen2025siglip2} can recognize objects from a text description alone. Because they still make
-mistakes, deployments usually add a safety net called selective classification: the model answers
-only when its confidence exceeds a threshold and passes the remaining cases to a
-person~\cite{geifman2017selective,hendrycks2017baseline}. The threshold is set on a validation set
-that the developer can label, and such data tend to come from affluent, well-photographed homes.
+mistakes, selective classification can accept predictions above a confidence threshold and defer
+the remaining cases~\cite{geifman2017selective,hendrycks2017baseline}. A threshold chosen on one
+group of households may behave differently on another group.
 
 Recognition is known to be worse on photos from low-income households and under-represented
 regions~\cite{devries2019objectrecognition,rojas2022dollarstreet,gustafson2023factor,ramaswamy2023geode},
-and VLMs share this weakness~\cite{nwatu2023bridging,pouget2024nofilter}. Lower accuracy by itself
-need not make the safety net useless. If confidence still separates right answers from wrong ones,
-the model abstains on the hard photos and a stricter threshold restores safety. The dangerous case is
-when confidence itself degrades, so that the model is confidently wrong. Then no threshold chosen on
-affluent data can be trusted on poorer homes. Jones et al.~\cite{jones2021selective} showed that
-selective classification can widen gaps between groups, but whether a confidence threshold breaks down
-along an income gradient, and how, has not been measured for zero-shot VLMs.
+and VLMs share this weakness~\cite{nwatu2023bridging,pouget2024nofilter}. A change in accuracy or in
+the distribution of confidence scores can change risk and coverage at a fixed threshold even if the
+score still ranks correct and incorrect predictions equally well. Selective classification can widen
+gaps between groups~\cite{jones2021selective}. We measure threshold transfer and error ranking
+separately so that the first result can be interpreted alongside the second.
 
-We measure it on Dollar Street~\cite{rojas2022dollarstreet}, which records the monthly income of
-every photographed household. We freeze two VLMs, fit every decision parameter on the richest
-households (L4), and evaluate on the poorest (L1), with uncertainty estimated by resampling whole
-households. We ask three questions. \textbf{RQ1:} does confidence separate right from wrong answers
-less well on L1 than on L4? \textbf{RQ2:} does a threshold chosen on L4 keep its promised coverage and
-error rate on L1? \textbf{RQ3:} do the answers survive changes to labels, classes and income bins?
+On Dollar Street~\cite{rojas2022dollarstreet}, we freeze two VLMs, fit confidence parameters on
+high-income households (L4), and estimate uncertainty by resampling whole households.
+\textbf{RQ1.} How does confidence-based error ranking differ between L1 and L4-test?
+\textbf{RQ2.} How do coverage and selective risk change when the L4-calib threshold is applied to L1?
+\textbf{RQ3.} How sensitive are the results to labels, class composition, and the income cut-offs?
 
-The answer to all three is unfavourable for the safety net. Our contributions are:
-(i)~an evaluation protocol that keeps calibration, threshold selection and testing on separate
-households and reports household-level uncertainty;
-(ii)~evidence from two models that error ranking, not only accuracy, degrades on the poorest
-households, so that a threshold set on affluent homes lets through ten times more errors;
-(iii)~an analysis of where the failures come from and how robust they are, including a label audit.
+We evaluate both checkpoints on the same photos and separate households used for temperature
+fitting, threshold selection, and evaluation. We use maximum softmax probability (MSP) as our
+primary score and test sensitivity to labels, class composition, and continuous income.
 
 \begin{figure*}[t]
 \centering
@@ -82,8 +74,8 @@ households, so that a threshold set on affluent homes lets through ten times mor
 \caption{Real Dollar Street photos for the four classes with the most CLIP ViT-L/14 errors on L1. Top:
 a correctly classified L4-test photo (median MSP among correct ones). Bottom: the L1 photo that CLIP
 gets wrong with the highest MSP. Titles give the true class, the prediction and its MSP. The model is
-as sure of the wrong L1 answers as of the right L4 ones. Examples follow this fixed rule, not hand
-selection. Photos: Gapminder Dollar Street, CC~BY~4.0.}
+as sure of these selected wrong L1 answers as of the selected right L4 ones. Photos from Gapminder
+Dollar Street, CC~BY~4.0.}
 \label{fig:examples}
 \end{figure*}
 
@@ -106,32 +98,31 @@ ranking~\cite{geifman2019biasreduced} or the AUGRC~\cite{traub2024overcoming}. R
 for covariate shift~\cite{heng2026abstain} and for VLMs~\cite{dong2025trustvlm}, and shows that a
 zero-shot VLM can meet its overall coverage guarantee while failing on individual classes under
 shift~\cite{sharma2026marginal}. We follow this line with a natural and continuous group variable,
-household income, and keep every decision fixed on the richest group.
+household income, with temperature and thresholds fitted on the L4 development and calibration sets.
 
 \section{Experimental Setup}
 
-\textbf{Data.} Dollar Street~\cite{rojas2022dollarstreet} photographs the same everyday objects
-(stoves, toothbrushes, light sources, front doors) in homes across the income range and records each
-household's monthly income. We use 19 topics that correspond to 17 object classes, for example
-``Stove/hob'' becomes \emph{stove} and three light-source topics become \emph{light fixture}, and the
-models choose among the 17 class names. Households are grouped by Gapminder's fixed income levels:
-below 60, 60--240, 240--960 and above 960~USD per month (L1--L4). After removing 39 duplicate photos,
-5{,}171 photos from 396 households remain (Table~\ref{tab:data}). The income levels, image source and class map come from an earlier pilot on the same
-images, so the analysis is exploratory. An author checked all 19 topic-to-class mappings against
-sample photos and found none to correct.
+\textbf{Data.} Dollar Street~\cite{rojas2022dollarstreet} photographs everyday objects in homes across
+income levels. Its income variable estimates monthly consumption per adult equivalent in
+purchasing-power-adjusted US dollars. We map 19 topics to 17 object classes, including three light-source
+topics mapped to \emph{light fixture}. One author reviewed the 18 topic mappings with L1 or L4-test
+examples. The \emph{boat} topic had no examples in either group. We apply cut-offs of 60, 240, and
+960 USD to form L1--L4. From 5{,}210 image IDs, we remove 12 redundant copies and 27 IDs in conflicting
+duplicate groups, leaving 5{,}171 photos from 396 households (Table~\ref{tab:data}). The income cut-offs,
+image source, and class map carry over from an earlier pilot that included all 38 L1 households. We
+report this analysis as exploratory under the Draft~2 protocol.
 
-\textbf{Label audit.} A Dollar Street label is the topic a photo was taken for, so some photos show the
-object poorly or show several objects. We audited every L1 and L4-test photo with double screening and
-adjudication. Two screeners, the open VLMs Qwen2.5-VL-7B~\cite{bai2025qwen25vl} and
-InternVL3-8B~\cite{zhu2025internvl3}, rated each photo with a five-flag rubric (ok, mismatch,
-ambiguous, multi-topic, unreadable). An author adjudicated every photo that either screener flagged,
-blind to the income group and to the screener flags, against topic-based class definitions. Photos that
-both screeners passed were kept.
+\textbf{Label audit.} A Dollar Street label gives the original photo topic. Qwen2.5-VL-7B~\cite{bai2025qwen25vl}
+and InternVL3-8B~\cite{zhu2025internvl3} screened all 1{,}101 L1 and L4-test IDs in the pre-deduplication
+list for mismatch, ambiguity, multiple topics, or unreadability. One author adjudicated the 326 flagged
+photos in the evaluation cohort, blinded to income group, screener decisions, and E1 predictions.
+Photos passed by both screeners were retained. In a separate spot check of such photos, the author
+flagged 2 of 12 from L1 and 0 of 27 from L4-test, indicating that the audit can miss cases.
 
 \begin{table}[t]
 \centering
-\caption{Evaluation cohort after deduplication. Income is in USD per month; errors are wrong
-zero-shot predictions of CLIP / SigLIP~2; Ctry.\ counts countries.}
+\caption{Cohort after deduplication. Income is monthly purchasing-power-adjusted USD per adult
+equivalent. Errors are counts for CLIP / SigLIP~2. Ctry.\ counts countries.}
 \label{tab:data}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -139,8 +130,8 @@ zero-shot predictions of CLIP / SigLIP~2; Ctry.\ counts countries.}
 Group & Income & Images & Househ. & Ctry. & Classes & Errors \\
 \midrule
 L1 & $<60$ & 415 & 38 & 15 & 15 & 179 / 185 \\
-L2 & 60--240 & 1{,}214 & 99 & 31 & 17 & 321 / 314 \\
-L3 & 240--960 & 1{,}498 & 114 & 37 & 17 & 226 / 203 \\
+L2 & $[60,240)$ & 1{,}214 & 99 & 31 & 17 & 321 / 314 \\
+L3 & $[240,960)$ & 1{,}498 & 114 & 37 & 17 & 226 / 203 \\
 L4-dev & $\geq 960$ & 673 & 49 & 23 & 17 & 58 / 48 \\
 L4-calib & $\geq 960$ & 693 & 48 & 27 & 16 & 62 / 54 \\
 L4-test & $\geq 960$ & 678 & 48 & 23 & 16 & 53 / 54 \\
@@ -160,49 +151,52 @@ each income level is then compared with L4-test using a household bootstrap.}
 SigLIP~2 B/16\footnote{\raggedright Hugging Face checkpoints \texttt{openai/clip-vit-large-patch14}
 (CLIP) and \texttt{google/siglip2-base-patch16-224} (SigLIP~2).}, with three English prompts (``a photo of
 a \{label\}.'', ``a picture of a \{label\}.'', ``an image of a \{label\}.'') averaged into one text
-embedding per class. Confidence is the MSP after temperature scaling~\cite{guo2017calibration}. As
+embedding per class. We use the MSP after temperature scaling as a selection score~\cite{guo2017calibration}. As
 checks, we also use the entropy of the same distribution, the cosine margin between the two best
 classes, and two scores that measure how much the three prompts agree.
 
 \textbf{Protocol.} The L4 households are split, stratified by region, into three disjoint sets
-(Fig.~\ref{fig:protocol}). L4-dev fixes the temperature ($T=1.0$ for CLIP, $0.75$ for SigLIP~2), and
-L4-calib fixes the threshold. Our main threshold keeps 80\% of L4-calib photos; we also report the two
+(Fig.~\ref{fig:protocol}). We minimize negative log-likelihood over a temperature grid on L4-dev
+($T=1.0$ for CLIP, $0.75$ for SigLIP~2) and select the threshold on L4-calib. Our main threshold targets
+80\% coverage on L4-calib. We also report the two
 other rules fixed in advance, keeping 50\% of photos and allowing at most 20\% errors. L4-test then
 shows how the frozen system behaves at home, and L1--L3 show how it travels.
 
-\textbf{Metrics.} A threshold can only help if wrong answers get lower confidence than right ones. We
-measure this with \aurocf{}~\cite{jaeger2023call}: pick one right and one wrong prediction at random;
-\aurocf{} is the probability that the right one has higher confidence (1 is perfect, 0.5 means
-confidence says nothing about correctness). At a threshold, coverage is the share of photos the model
+\textbf{Metrics.} To measure ranking across thresholds, we use \aurocf{}~\cite{jaeger2023call}.
+It is the probability that a randomly drawn correct prediction has higher confidence than a randomly
+drawn incorrect prediction, with half credit for ties. A value of 1 indicates perfect ranking,
+and 0.5 is the random-ranking benchmark. At a threshold, coverage is the share of photos the model
 answers and selective risk is the share of those answers that are wrong~\cite{geifman2017selective}.
-AUGRC summarizes the trade-off over all thresholds (lower is better)~\cite{traub2024overcoming}. All
-comparisons are L1 minus L4-test.
+The area under the generalized risk--coverage curve (AUGRC) summarizes accepted errors as a share
+of all photos across coverage levels (lower is better)~\cite{traub2024overcoming}. Main contrasts are
+L1 minus L4-test.
 
 \textbf{Uncertainty.} Photos from one home share a photographer, a setting and often the same
 objects, so they are not independent. We therefore resample whole households (2{,}000
 draws)~\cite{field2007bootstrapping} and report percentile 95\% intervals. The reported intervals hold the fitted temperature and
-threshold fixed; refitting both in every draw on resampled L4-dev and L4-calib households widens the
-main intervals by at most 17\% and changes no conclusion. Two independent reruns reproduced the main
-results exactly.
+threshold fixed. Refitting both on resampled L4-dev and L4-calib households widens the main intervals
+by at most 17\% and preserves the main findings. The pooled \aurocf{} gaps stay negative when omitting
+any single L1 or L4-test household (CLIP, $-0.120$ to $-0.107$; SigLIP~2, $-0.137$ to $-0.114$).
+CPU reruns from the same saved embeddings reproduced the main estimates to the reported precision.
 
 \section{Results}
 
 \subsection{RQ1: Confidence separates right from wrong less well on L1}
 
 Table~\ref{tab:main} gives the main comparison. Accuracy falls by 35--37 points from L4-test to L1,
-which confirms earlier reports~\cite{nwatu2023bridging,pouget2024nofilter}. The new finding is that
-confidence degrades too: \aurocf{} drops by 0.115 for CLIP and 0.125 for SigLIP~2, and both intervals
-stay well below zero. In practical terms, the chance that a random right--wrong pair is ordered the
-wrong way by confidence rises from 6--9\% on L4-test to 17--21\% on L1. The decline is gradual across
-income: relative to L4-test, \aurocf{} is lower by 0.050 [0.023, 0.078] on L3 and 0.114 on L2 for CLIP,
+consistent with earlier reports~\cite{nwatu2023bridging,pouget2024nofilter}. Ranking also degrades:
+\aurocf{} drops by 0.115 for CLIP and 0.125 for SigLIP~2, and both intervals stay below zero.
+The probability of a correct prediction outranking an incorrect one falls from 92--94\% on L4-test
+to 79--83\% on L1, counting ties as half. Relative to L4-test, \aurocf{} is lower by 0.050 [0.023, 0.078]
+on L3 and 0.114 on L2 for CLIP,
 and by 0.025 [$-0.011$, 0.063] and 0.086 [0.046, 0.130] for SigLIP~2, whose L3 interval includes zero and is
 therefore inconclusive.
 
-The result does not depend on the choice of MSP. Entropy, the cosine margin and the inverse
+Entropy, the cosine margin and the inverse
 disagreement between prompt distributions give gaps between $-0.091$ and $-0.131$, all with intervals
 below zero. The share of prompts that agree with the final prediction is inconclusive ($-0.030$ and $-0.028$,
 intervals spanning zero): with three prompts it takes four values and barely ranks errors in any group
-(\aurocf{} 0.56--0.61), so it cannot reveal a gap either way. AUGRC, which combines accuracy and ranking, rises by 0.13--0.14.
+(\aurocf{} 0.56--0.61). AUGRC, which combines accuracy and ranking, rises by 0.13--0.14.
 
 \begin{table}[t]
 \centering
@@ -237,33 +231,30 @@ models fail on largely the same few classes.}
 \label{fig:classes}
 \end{figure}
 
-\textbf{Where the errors come from.} The failures are concentrated rather than uniform
-(Fig.~\ref{fig:classes}). On L1, CLIP is right on 7\% of light fixtures, 11\% of plates of food, 18\%
+\textbf{Class-level errors.} Errors cluster in a few classes (Fig.~\ref{fig:classes}). On L1, CLIP is
+right on 7\% of light fixtures, 11\% of plates of food, 18\%
 of spices, 23\% of light switches and 34\% of stoves, against 83--100\% on L4-test, while cooking pots,
 combs and bicycles are recognized as well as in rich homes. SigLIP~2 fails on largely the same classes. The
 wrong answers follow a pattern. Every L1 stove that CLIP misses is called a cooking pot (23 photos),
 light fixtures are most often called stoves (18), and plates of food become cooking pots (14). In
-the poorest homes the stove is often an open fire with a pot on it, the same fire may light the room,
-and food is served in the pot it was cooked in, so the photo shows a second class just as well
-(Fig.~\ref{fig:examples}). These are also the model's most confident mistakes: an L1 photo is 6 to 11
+the selected L1 examples, images can show several candidate classes, such as a cooking pot
+on an open fire (Fig.~\ref{fig:examples}). An L1 photo is 6 to 11
 times as likely as an L4-test photo to receive a wrong answer with MSP above 0.9, and stove~$\to$~cooking
 pot and light fixture~$\to$~stove are among the most common such errors for both models.
 
 \subsection{RQ2: A threshold tuned on L4 does not transfer}
 
-Table~\ref{tab:thresholds} applies each threshold fixed on L4-calib to every income level. At the main
-threshold the models answer only 46\% (CLIP) and 43\% (SigLIP~2) of L1 photos instead of 80\%. This extra
-caution is not reassuring: the answers they still give are wrong 16\%
-and 18\% of the time, more than ten times the L4-test rate, and the error rate climbs at every step
-down the income ladder. The two other rules show the dilemma. The strict rule brings L1 risk down to
-1.5--3.9\%, but only by answering 16--18\% of L1 photos, so the poorest households would be handed to
-a human more than four times out of five. The rule that promises at most 20\% errors keeps almost every
-photo, and on L1 its answers are wrong 42--44\% of the time, twice the promise.
+Table~\ref{tab:thresholds} applies each threshold selected on L4-calib to every income level. At the
+main threshold, coverage drops from about 80\% on L4-test to 46\% (CLIP) and 43\% (SigLIP~2) on L1.
+Among accepted predictions, the error rate rises to 16--18\%, roughly 12--14 times the L4-test rate.
+The stricter threshold yields 1.5--3.9\% risk and 16--18\% coverage on L1. The third rule maximizes
+coverage subject to at most 20\% empirical risk on L4-calib. It accepts 95--98\% of L1 photos and
+has 42--44\% risk there.
 
 \begin{table}[t]
 \centering
-\caption{Selective risk, with coverage in brackets, when each threshold fixed on L4-calib is applied
-to every income level. The rules keep 80\% or 50\% of L4-calib, or allow 20\% errors on it.}
+\caption{Selective risk, with coverage in brackets, at thresholds selected on L4-calib using
+the stated coverage targets or the 20\% empirical risk limit.}
 \label{tab:thresholds}
 \setlength{\tabcolsep}{2.6pt}
 \begin{tabular}{@{}lllll@{}}
@@ -283,13 +274,14 @@ Risk 20\% (0.305) & .080 (1.0) & .134 (1.0) & .251 (.98) & .437 (.98) \\
 \end{tabular}
 \end{table}
 
-Fig.~\ref{fig:rc} shows that no operating point closes the gap: when both groups keep 50--90\% of their
-photos, L1 risk is 0.18--0.40 against at most 0.04 on L4-test. Lower accuracy and worse ranking both
-contribute: splitting the area under the risk--coverage curve into the minimum set by accuracy and the
-excess left by imperfect ranking (E-AURC~\cite{geifman2019biasreduced}) assigns 40\% [34, 46] (CLIP)
-and 45\% [37, 52] (SigLIP~2) of the L1 increase to ranking, a descriptive split since the excess also
-grows with the error rate. The most misleading
-case, a threshold that fails while ranking stays intact, does not occur here.
+At matched coverage of about 70\% (Fig.~\ref{fig:rc}), risk is 29.3--33.4\% on L1 and 0.2--0.4\%
+on L4-test. The gap persists at both the 50\% and 90\% coverage checks. The excess area under the
+risk--coverage curve (E-AURC~\cite{geifman2019biasreduced}), measured above the perfect-ranking curve
+for each group, accounts for 40\% [34\%, 46\%] (CLIP) and 45\% [37\%, 52\%] (SigLIP~2) of the L1
+increase in total area. This is a descriptive decomposition because the excess depends on the error
+rate as well as ranking. The decrease in \aurocf{} provides separate evidence of weaker ranking.
+Selective risk remains higher on L1 when we apply the original temperature and threshold to the
+audited evaluation photos (Supplement~S1).
 
 \begin{figure}[t]
 \centering
@@ -302,10 +294,13 @@ case, a threshold that fails while ranking stays intact, does not occur here.
 \subsection{RQ3: Robustness}
 
 \textbf{Classes.} Table~\ref{tab:robust} repeats the RQ1 comparison under alternative analyses.
-Removing the 71 photos whose metadata names several candidate classes (1.4\%, three of them in L1)
-widens the gap, because the removed L4-test photos are mostly errors. Keeping only the 15 classes
-present in both groups changes the gap by at most 0.003. Comparing groups within classes keeps the sign, although only seven or eight
-classes have enough right and wrong answers. Since a few classes carry many errors, we also left out one class at a time; the gap
+The gap widens after removing 71 photos whose metadata names several candidate classes (1.4\%, three
+from L1). Of the 10 removed L4-test photos, CLIP misclassifies four and SigLIP~2 misclassifies five,
+versus about 8\% errors on the full L4-test set. Restricting the analysis to the 15 shared classes
+changes the gap by less than 0.004. The within-class estimate averages class AUROCs
+using common weights proportional to pooled photo counts. Eligible classes have at least two correct
+and two incorrect predictions in each group. Only seven or eight classes qualify after filtering
+metadata. Since a few classes carry many errors, we also left out one class at a time. The gap
 stays between $-0.083$ and $-0.150$ for CLIP and between $-0.094$ and $-0.167$ for SigLIP~2, always with
 an interval below zero. Finally, because L1 light sources are often torches and kerosene lamps, we
 prompted with the topic name ``light source'' instead of ``light fixture''. The gap barely moves, and
@@ -313,9 +308,9 @@ L4-test accuracy drops by 3 and 7 points as ceiling lamps drift to \emph{light s
 
 \begin{table}[t]
 \centering
-\caption{\aurocf{} gap (L1 minus L4-test, 95\% household-bootstrap interval) under alternative
-analyses. Indented rows add to the metadata filter; shared classes are the 15 present in both groups,
-and the within-class comparison uses 8 (CLIP) and 7 (SigLIP~2) classes. The last two rows are post hoc checks.}
+\caption{\aurocf{} gap (L1 minus L4-test, 95\% household-bootstrap interval). Indented rows add to
+the metadata filter. Shared classes number 15. The within-class estimate uses 8 (CLIP) and 7 (SigLIP~2)
+classes before the audit and 6 per model after it. The last two rows are post hoc checks.}
 \label{tab:robust}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -327,81 +322,86 @@ All photos & $-.115$ [$-.161$, $-.073$] & $-.125$ [$-.173$, $-.071$] \\
 Metadata filter & $-.122$ [$-.169$, $-.079$] & $-.146$ [$-.192$, $-.098$] \\
 \hspace{0.5em}+ shared classes & $-.120$ [$-.167$, $-.077$] & $-.142$ [$-.189$, $-.094$] \\
 \hspace{0.5em}+ within-class & $-.146$ [$-.270$, $-.055$] & $-.235$ [$-.356$, $-.130$] \\
-\hspace{0.5em}+ label audit & $-.104$ [$-.154$, $-.054$] & $-.141$ [$-.193$, $-.089$] \\
+\hspace{0.5em}+ audit (pooled) & $-.104$ [$-.154$, $-.054$] & $-.141$ [$-.193$, $-.089$] \\
+\hspace{0.5em}+ audit \& within-class & $-.115$ [$-.252$, $+.001$] & $-.193$ [$-.346$, $-.063$] \\
 No \emph{light fixture} & $-.113$ [$-.157$, $-.069$] & $-.108$ [$-.164$, $-.051$] \\
 ``Light source'' prompt & $-.110$ [$-.157$, $-.067$] & $-.108$ [$-.153$, $-.057$] \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Label noise.} Noisy labels could manufacture the ranking gap: a mislabelled photo that the
-model recognizes correctly is counted as an error, possibly a confident one. The audit excludes 22\% of
-L1 photos but only 3\% of L4-test photos, so L1 labels are indeed noisier, and the excluded photos
-account for 40\% of CLIP's and 36\% of SigLIP~2's L1 errors. These errors, however, are mostly made with
-low confidence: only 4 and 6 of them have MSP above 0.9, against 17 and 33 such confident errors on the
-remaining L1 photos. Removing the excluded photos therefore narrows the accuracy gap from 0.36 to 0.27
-(CLIP) and 0.31 (SigLIP~2) but barely moves the ranking gap: $-0.104$ and $-0.141$, against $-0.122$
-and $-0.146$ with metadata filtering alone. Label noise explains part of the accuracy loss, not the
-failure of confidence to rank errors.
+\textbf{Label audit and class support.} Adjudication flags 91/415 L1 photos (22\%) and 20/678 L4-test
+photos (3\%). Applying both metadata and audit filters leaves 323 L1 and 648 L4-test photos. Among
+adjudication exclusions, 4 CLIP and 6 SigLIP~2 errors have MSP of at least 0.9, compared with 17 and 33
+among the remaining L1 photos. The accuracy gaps narrow to 0.27 (CLIP) and 0.31 (SigLIP~2).
+The pooled ranking gaps persist. After the audit, the within-class estimate covers six eligible classes
+per checkpoint, five of which are shared. The interval contains zero for CLIP and is below zero for
+SigLIP~2. In
+36--37\% of bootstrap draws, the groups retain different classes because \aurocf{} is undefined
+when a class loses either outcome. We renormalize weights over the classes available to each group
+in each draw, so the within-class intervals describe a limited sensitivity analysis.
 
-\textbf{Continuous income.} Because income levels are arbitrary cut-offs, we also model correctness on the 299 evaluation households (3{,}805 photos) with logistic
-regression on standardized MSP, $\log_2$ income, their interaction and class fixed effects. The
-interaction tells how much more informative confidence becomes when income doubles. It is positive
-for both models: $+0.163$ [$0.106$, $0.225$] for CLIP and $+0.153$ [$0.091$, $0.218$] for SigLIP~2.
-Each doubling of income also raises the log-odds of a correct
-answer by 0.43. Fig.~\ref{fig:income} shows the same pattern in five equal-size income bins, and a
-model on all 396 households with the temperature-free margin agrees ($+0.32$ and $+0.27$).
+\textbf{Continuous income.} On the 299 evaluation households (3{,}805 photos), we regress correctness
+on standardized MSP, $\log_2$ income, their interaction, and class fixed effects. For each doubling
+of income, the slope of log-odds of correctness against standardized MSP increases by $0.163$
+[$0.106$, $0.225$] for CLIP and $0.153$ [$0.091$, $0.218$] for SigLIP~2. The five income bins show a
+broad upward pattern with local variation (Fig.~\ref{fig:income}). An exploratory regression on all
+396 households (5{,}171 photos) with the temperature-free cosine margin also yields positive
+interactions: $+0.321$ [$0.233$, $0.415$] for CLIP and $+0.273$ [$0.157$, $0.383$] for SigLIP~2.
+These regressions describe associations in the sampled households.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_income.pdf}
-\caption{Accuracy and \aurocf{} in five equal-count bins of household income (299 evaluation
-households). Bars are 95\% household-bootstrap intervals; dashed lines mark the L1--L4 cut-offs.}
+\caption{Accuracy and \aurocf{} in five bins with approximately equal numbers of households
+(299 total). Bars show 95\% household-bootstrap intervals. Dashed lines mark the L1--L4 cut-offs.}
 \label{fig:income}
 \end{figure}
 
 \section{Discussion}
 
-\textbf{What the results mean for deployment.} Lower accuracy on poor households would be tolerable
-if confidence still flagged the errors, because the threshold could then be tightened. We find that
-confidence degrades as well, so a threshold tuned on affluent homes both refuses more of the poorest
-households' photos and lets more of their errors through. A deployer who looks only at coverage
-would read the extra abstention on L1 as appropriate care; the selective risk shows that it is not.
+\textbf{What the results mean for deployment.} At the main threshold, L1 has lower coverage and
+higher selective risk on both checkpoints. Across the 3{,}805 evaluation photos, the same threshold
+keeps 63--65\% of photos with an aggregate risk of 4.8--4.9\%. That pooled rate obscures 16--18\%
+risk on L1. Group-specific risk and coverage make the trade-off visible.
 
-\textbf{Why confidence fails.} The errors suggest a vocabulary problem as much as a vision problem.
-The class names describe single-purpose objects that look distinct in affluent homes. In the poorest
-homes one object often does several jobs, so a photo of a stove also shows a cooking pot and a light
-source can be a cooking fire. The model then matches a different class name with high confidence, and
-in a sense it is not wrong about what it sees. This fits factor analyses of income gaps~\cite{gustafson2023factor}, but
-our observational design cannot prove the mechanism.
+\textbf{Possible sources of error.} Some L1 examples show a pot on an open fire or a fire serving
+as a light source. These scenes can plausibly match several candidate class names. They suggest a
+role for ambiguity and differences in object appearance~\cite{gustafson2023factor}. The frequency of
+these scene features and their contribution to the gap remain open questions.
 
-\textbf{What a deployer can do.} The first step is to look at the right numbers: pooled over all
-3{,}805 evaluation photos, the main threshold keeps 63--65\% of them and only 4.8--4.9\% of the kept
-answers are wrong, a figure that would pass most reviews while hiding 16--18\% on L1. Coverage and
-selective risk must therefore be reported for each income group. Second, an error-rate promise holds
-only where it was checked: the rule that allowed 20\% errors on L4 delivered 42--44\% on L1. Checking it
-requires labelled photos from the poorest homes, and Table~\ref{tab:thresholds} suggests that matching
-the L4 error rate there means answering fewer than one L1 photo in five. That trade-off between refusing low-income users
-and accepting more errors for them should be chosen openly, not inherited from a threshold set elsewhere. Third, a better score alone is unlikely to suffice. Scores designed for
-shifted data~\cite{heng2026abstain,dong2025trustvlm} deserve testing, per class as well as
-overall~\cite{sharma2026marginal}, but many of our errors arise where the class names do not fit the
-scene, and renaming one class did not help. Class definitions and prompts should be written with the
-target homes in view.
+The stricter source threshold illustrates the cost in coverage of reducing L1 risk. Labelled target
+data would be needed to assess operating points for a particular deployment. Scores designed for
+shifted data and class-specific risk evaluation are possible follow-up tests
+\cite{heng2026abstain,dong2025trustvlm,sharma2026marginal}.
 
-\textbf{Limitations.} The design is observational. Income in Dollar Street is entangled with country,
-region and photographic style; only India has households in both L1 and L4-test (3 and 8), too few for
-a within-country comparison, so the gaps describe income groups rather than an effect of income
-itself. L1 has only 38 households, which keeps \aurocf{} intervals near $\pm0.05$. We test two
-checkpoints and one English prompt set. Finally, labels are Dollar Street topics
-mapped to 17 classes, and a class map designed with low-income homes in mind could shift the estimates.
+\textbf{Limitations.} Country, region, and photographic style vary with income. The groups overlap
+only in India (3 L1 and 8 L4-test households) and Tanzania (1 household per group), which limits
+within-country inference. The observational gaps describe the sampled income groups. With 38 L1
+households, the pooled \aurocf{} intervals have half-widths of about 0.05. Both checkpoints share
+the same test households and English prompts. The topic-based labels, differential audit exclusions,
+and sparse within-class support further limit inference.
 
+\clearpage
 \section{Conclusion}
 
-On the poorest Dollar Street households, two zero-shot VLMs tuned on the richest are less accurate
-and, more importantly, less able to tell when they are wrong, so a threshold that keeps errors near 1\%
-on rich homes lets 16--18\% through on poor ones. Future work will replicate the analysis on other
-income-annotated data, compare income levels within countries, and test scores built for shift.
+On the sampled Dollar Street households, both zero-shot VLMs are less accurate and rank errors less
+well in L1 than in L4-test. The threshold selected on L4-calib yields lower coverage and higher
+selective risk in L1. Pooled ranking gaps persist after label screening and adjudication, while the
+joint audit and within-class analysis is inconclusive for CLIP. Evaluation on new households with
+greater geographic overlap would help determine how widely these findings apply.
 
+\section*{Supplementary Materials and Code}
+
+The accompanying \texttt{supplement.pdf} contains E1 support and uncertainty tables, sensitivity
+checks, and the corresponding data and reports as embedded files. It also describes our feasibility
+pilot on ImageNet-1k and Let It Wag! using the concept frequency estimates of
+Udandarao et al.~\cite{udandarao2024frequency}. Both datasets had adequate support for the pilot.
+We found insufficient evidence that concept counts improve held-out prediction of within-class
+\aurocf{} beyond class accuracy. The project repository provides the code, protocol, and run
+documentation~\cite{e1repository}.
+
+\IEEEtriggeratref{8}
 \bibliographystyle{IEEEtran}
 \bibliography{ref}
 

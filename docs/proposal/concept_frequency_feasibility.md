@@ -7,7 +7,7 @@ run E1 đầu tiên cho nhóm trước khi chạy pilot. Dùng phương pháp v�
 Udandarao et al. (NeurIPS 2024) làm điểm xuất phát cho mối liên hệ với accuracy. Kiểm tra giá trị
 dự báo tăng thêm của frequency là câu hỏi tiếp theo của nhóm. [Bài báo](https://arxiv.org/abs/2404.04125).
 
-## Kiểm kê đã thực hiện
+## Kiểm kê trước inference
 
 Đối chiếu dữ liệu tại commit `11ef009f9d0d9c0d190b4ede58e07d378ef79d32` của repo tác giả. Cấu hình
 `backboneViT-B-32_pretrainedlaion400m` tương ứng OpenCLIP ViT-B/32, `laion400m_e32`. Bảng dùng
@@ -99,16 +99,17 @@ thái vật thể theo điều kiện sống, với bằng chứng riêng cho t�
 | Yêu cầu của thầy | ImageNet-1k val | Let It Wag! |
 |---|---|---|
 | Dữ liệu và count đã công bố | Accuracy 60,24% so với 60,238% công bố; count ghép 1.000/1.000 lớp | Accuracy 32,904% so với 32,888%; count ghép 284/290 lớp (`rampp0.7`) |
-| Support đúng/sai theo nhóm tần suất | 4.400–8.100 mỗi loại mỗi nhóm; độ tin cậy chia đôi AUROC_f 0,61 | 8.300–23.900; độ tin cậy chia đôi 0,89 |
+| Support đúng/sai theo nhóm tần suất | 7.090–8.140 đúng, 4.360–5.610 sai mỗi nhóm. Dùng được 978 lớp, tương quan AUROC_f giữa hai nửa ảnh 0,61 | 8.267–12.028 đúng, 19.922–23.874 sai mỗi nhóm. Dùng được 272 lớp, tương quan 0,89 |
 | Giá trị dự báo tăng thêm của count | ΔMSE −0,000007 [−0,000075; 0,000056] | ΔMSE −0,000132 [−0,000319; 0,000061] |
-| Khác biệt giữa dataset | — | Cùng accuracy, AUROC_f thấp hơn 0,03; thêm count làm dự báo chéo dataset tệ hơn |
+| Độ khó lớp và khác biệt dataset | Accuracy trên nửa ảnh riêng đại diện một phần cho độ khó. Đã kiểm tra thêm acc² và estimator khác | Ở mức accuracy tương đương, AUROC_f thấp hơn khoảng 0,03. Thêm count làm tăng sai số dự báo từ ImageNet sang Let It Wag! |
 
-Lặp lại trên hai checkpoint của E1 (OpenAI CLIP L/14, SigLIP 2 B/16), với count LAION-400M làm proxy vì WIT và WebLI
-không công khai: cũng không có giá trị dự báo thêm
+Phân tích độ nhạy trên hai checkpoint E1 (OpenAI CLIP L/14, SigLIP 2 B/16) dùng count LAION-400M làm proxy
+vì WIT và WebLI không công khai. Phân tích này cũng chưa cho thấy giá trị dự báo tăng thêm
 ([báo cáo proxy](../../reports/2026-12-02__exploratory__concept-frequency-proxy/report.md)).
 
-**Quyết định:** dữ liệu và phương pháp đủ tốt, nhưng câu trả lời là âm ở cả hai dataset. Không phát triển câu
-hỏi hiện tại thành nghiên cứu chính. Báo cáo:
+**Quyết định.** Dữ liệu đủ để chạy pilot. CI 95% của hai phân tích chính đều chứa 0. Cận trên tương ứng khoảng
+0,4% sai số bình phương trung bình của mô hình nền trong hai thiết lập chính. Chưa ưu tiên phát triển câu hỏi
+này thành nghiên cứu chính theo thiết kế hiện tại. Báo cáo gốc gồm
 [ImageNet](../../reports/2026-12-01__exploratory__concept-frequency-pilot/report.md) ·
 [Let It Wag!](../../reports/2026-12-02__exploratory__concept-frequency-liw/report.md).
 

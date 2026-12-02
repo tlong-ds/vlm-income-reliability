@@ -156,12 +156,12 @@ def income_bins(bins_csv):
             ax.axvline(np.log2(edge), color="#cccccc", lw=0.6, ls="--", zorder=0)
         ticks = [30, 120, 480, 1920]
         ax.set_xticks(np.log2(ticks), [str(t) for t in ticks])
-        ax.set_xlabel("Income (USD/month)")
         ax.set_title(title, loc="left")
         ax.grid(axis="y", color="#eeeeee", lw=0.5)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
     axes[0].legend(frameon=False, loc="lower right")
+    fig.supxlabel("Monthly consumption (PPP USD)", fontsize=8)
     fig.savefig(OUT / "fig_income.pdf")
     fig.savefig(OUT / "fig_income.png", dpi=220)
     plt.close(fig)
