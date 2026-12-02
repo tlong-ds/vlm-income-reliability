@@ -1,0 +1,19 @@
+{
+  "dataset": "let-it-wag",
+  "model": {
+    "name": "siglip2_b16_canon",
+    "hf_id": "google/siglip2-base-patch16-224",
+    "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+    "canonicalize": true
+  },
+  "device": "cuda",
+  "logit_scale": 112.66889953613281,
+  "images": 130500,
+  "classes": 290,
+  "accuracy": 0.5539233716475096,
+  "truncated_prompts": 0,
+  "max_text_len": 64,
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.1",
+  "python": "3.13.16"
+}

@@ -1,0 +1,1001 @@
+index,wnid,wordnet_name,classname,count_integrated,count_rampp,published_acc
+0,n01440764,"tench, Tinca tinca",tench,20,153,92.0
+1,n01443537,"goldfish, Carassius auratus",goldfish,4537,87475,84.0
+2,n01484850,"great white shark, white shark, man-eater, man-eating shark, Carcharodon carcharias",great white shark,5,160639,74.0
+3,n01491361,"tiger shark, Galeocerdo cuvieri",tiger shark,2,686,46.0
+4,n01494475,"hammerhead, hammerhead shark",hammerhead shark,2,22,70.0
+5,n01496331,"electric ray, crampfish, numbfish, torpedo",electric ray,6,8246,22.0
+6,n01498041,stingray,stingray,665,28145,62.0
+7,n01514668,cock,rooster,10917,244230,60.0
+8,n01514859,hen,hen,3914,52959,78.0
+9,n01518878,"ostrich, Struthio camelus",ostrich,3438,28294,88.0
+10,n01530575,"brambling, Fringilla montifringilla",brambling,0,0,84.0
+11,n01531178,"goldfinch, Carduelis carduelis",goldfinch,0,0,94.0
+12,n01532829,"house finch, linnet, Carpodacus mexicanus",house finch,171,1605,90.0
+13,n01534433,"junco, snowbird",junco,0,0,92.0
+14,n01537544,"indigo bunting, indigo finch, indigo bird, Passerina cyanea",indigo bunting,0,0,92.0
+15,n01558993,"robin, American robin, Turdus migratorius",American robin,5,161,84.0
+16,n01560419,bulbul,bulbul,0,0,80.0
+17,n01580077,jay,jay,1279,10389,82.0
+18,n01582220,magpie,magpie,822,4654,80.0
+19,n01592084,chickadee,chickadee,29,331,94.0
+20,n01601694,"water ouzel, dipper",American dipper,0,18,76.0
+21,n01608432,kite,kite (bird of prey),2,254337,60.0
+22,n01614925,"bald eagle, American eagle, Haliaeetus leucocephalus",bald eagle,61,58647,94.0
+23,n01616318,vulture,vulture,4994,20065,68.0
+24,n01622779,"great grey owl, great gray owl, Strix nebulosa",great grey owl,0,15889,98.0
+25,n01629819,"European fire salamander, Salamandra salamandra",fire salamander,158,715,74.0
+26,n01630670,"common newt, Triturus vulgaris",smooth newt,0,92,46.0
+27,n01631663,eft,newt,203,2059,0.0
+28,n01632458,"spotted salamander, Ambystoma maculatum",spotted salamander,0,938,46.0
+29,n01632777,"axolotl, mud puppy, Ambystoma mexicanum",axolotl,70,690,68.0
+30,n01641577,"bullfrog, Rana catesbeiana",American bullfrog,0,3711,74.0
+31,n01644373,"tree frog, tree-frog",tree frog,5769,45035,64.0
+32,n01644900,"tailed frog, bell toad, ribbed toad, tailed toad, Ascaphus trui",tailed frog,0,70309,24.0
+33,n01664065,"loggerhead, loggerhead turtle, Caretta caretta",loggerhead sea turtle,143,10170,50.0
+34,n01665541,"leatherback turtle, leatherback, leathery turtle, Dermochelys coriacea",leatherback sea turtle,11,87,64.0
+35,n01667114,mud turtle,mud turtle,2,891,28.0
+36,n01667778,terrapin,terrapin,373,60784,22.0
+37,n01669191,"box turtle, box tortoise",box turtle,234,1227,92.0
+38,n01675722,banded gecko,banded gecko,0,6784,46.0
+39,n01677366,"common iguana, iguana, Iguana iguana",green iguana,35,16742,40.0
+40,n01682714,"American chameleon, anole, Anolis carolinensis",Carolina anole,3,7407,46.0
+41,n01685808,"whiptail, whiptail lizard",desert grassland whiptail lizard,0,6956,54.0
+42,n01687978,agama,agama,268,34448,76.0
+43,n01688243,"frilled lizard, Chlamydosaurus kingi",frilled-necked lizard,4,20,26.0
+44,n01689811,alligator lizard,alligator lizard,19,2026,28.0
+45,n01692333,"Gila monster, Heloderma suspectum",Gila monster,0,554,56.0
+46,n01693334,"green lizard, Lacerta viridis",European green lizard,4,17207,18.0
+47,n01694178,"African chameleon, Chamaeleo chamaeleon",chameleon,3800,23234,52.0
+48,n01695060,"Komodo dragon, Komodo lizard, dragon lizard, giant lizard, Varanus komodoensis",Komodo dragon,16,884,74.0
+49,n01697457,"African crocodile, Nile crocodile, Crocodylus niloticus",Nile crocodile,89,36282,58.0
+50,n01698640,"American alligator, Alligator mississipiensis",American alligator,21,27441,60.0
+51,n01704323,triceratops,triceratops,0,17765,78.0
+52,n01728572,"thunder snake, worm snake, Carphophis amoenus",worm snake,3,3530,18.0
+53,n01728920,"ringneck snake, ring-necked snake, ring snake",ring-necked snake,3,7,44.0
+54,n01729322,"hognose snake, puff adder, sand viper",eastern hog-nosed snake,0,25,0.0
+55,n01729977,"green snake, grass snake",smooth green snake,0,3064,30.0
+56,n01734418,"king snake, kingsnake",kingsnake,61,3449,72.0
+57,n01735189,"garter snake, grass snake",garter snake,1,17,62.0
+58,n01737021,water snake,water snake,1,22,36.0
+59,n01739381,vine snake,vine snake,15,1292,10.0
+60,n01740131,"night snake, Hypsiglena torquata",night snake,12,6861,4.0
+61,n01742172,"boa constrictor, Constrictor constrictor",boa constrictor,107,19378,70.0
+62,n01744401,"rock python, rock snake, Python sebae",African rock python,0,65,20.0
+63,n01748264,"Indian cobra, Naja naja",Indian cobra,0,262,30.0
+64,n01749939,green mamba,green mamba,12,2318,58.0
+65,n01751748,sea snake,sea snake,22,283,46.0
+66,n01753488,"horned viper, cerastes, sand viper, horned asp, Cerastes cornutus",Saharan horned viper,0,669,34.0
+67,n01755581,"diamondback, diamondback rattlesnake, Crotalus adamanteus",eastern diamondback rattlesnake,0,278,42.0
+68,n01756291,"sidewinder, horned rattlesnake, Crotalus cerastes",sidewinder rattlesnake,0,158,36.0
+69,n01768244,trilobite,trilobite,63,1526,74.0
+70,n01770081,"harvestman, daddy longlegs, Phalangium opilio",harvestman,1,81,62.0
+71,n01770393,scorpion,scorpion,3687,16882,54.0
+72,n01773157,"black and gold garden spider, Argiope aurantia",yellow garden spider,11,2614,40.0
+73,n01773549,"barn spider, Araneus cavaticus",barn spider,0,738,54.0
+74,n01773797,"garden spider, Aranea diademata",European garden spider,0,2032,50.0
+75,n01774384,"black widow, Latrodectus mactans",southern black widow,0,954,82.0
+76,n01774750,tarantula,tarantula,993,7841,68.0
+77,n01775062,"wolf spider, hunting spider",wolf spider,11,802,38.0
+78,n01776313,tick,tick,1381,8923,66.0
+79,n01784675,centipede,centipede,171,2870,40.0
+80,n01795545,black grouse,black grouse,0,0,88.0
+81,n01796340,ptarmigan,ptarmigan,35,247,74.0
+82,n01797886,"ruffed grouse, partridge, Bonasa umbellus",ruffed grouse,0,0,74.0
+83,n01798484,"prairie chicken, prairie grouse, prairie fowl",prairie grouse,0,18,42.0
+84,n01806143,peacock,peafowl,455,96269,78.0
+85,n01806567,quail,quail,980,8302,58.0
+86,n01807496,partridge,partridge,435,6882,54.0
+87,n01817953,"African grey, African gray, Psittacus erithacus",african grey parrot,11,14450,84.0
+88,n01818515,macaw,macaw,4811,43034,92.0
+89,n01819313,"sulphur-crested cockatoo, Kakatoe galerita, Cacatua galerita",sulphur-crested cockatoo,1070,12037,82.0
+90,n01820546,lorikeet,lorikeet,883,30886,98.0
+91,n01824575,coucal,coucal,1,15,80.0
+92,n01828970,bee eater,bee eater,0,0,68.0
+93,n01829413,hornbill,hornbill,514,1047,60.0
+94,n01833805,hummingbird,hummingbird,12232,112328,68.0
+95,n01843065,jacamar,jacamar,0,12,92.0
+96,n01843383,toucan,toucan,2061,29206,82.0
+97,n01847000,drake,duck,36425,462210,74.0
+98,n01855032,"red-breasted merganser, Mergus serrator",red-breasted merganser,3,87,90.0
+99,n01855672,goose,goose,8370,245309,56.0
+100,n01860187,"black swan, Cygnus atratus",black swan,12,4262,88.0
+101,n01871265,tusker,tusker,147,94786,68.0
+102,n01872401,"echidna, spiny anteater, anteater",echidna,372,8142,88.0
+103,n01873310,"platypus, duckbill, duckbilled platypus, duck-billed platypus, Ornithorhynchus anatinus",platypus,224,2527,20.0
+104,n01877812,"wallaby, brush kangaroo",wallaby,1820,26344,76.0
+105,n01882714,"koala, koala bear, kangaroo bear, native bear, Phascolarctos cinereus",koala,6180,92427,78.0
+106,n01883070,wombat,wombat,150,1443,48.0
+107,n01910747,jellyfish,jellyfish,2742,33830,66.0
+108,n01914609,"sea anemone, anemone",sea anemone,812,41444,78.0
+109,n01917289,brain coral,brain coral,169,70927,66.0
+110,n01924916,"flatworm, platyhelminth",flatworm,0,3,20.0
+111,n01930112,"nematode, nematode worm, roundworm",nematode,46,4212,44.0
+112,n01943899,conch,conch,51,1838,60.0
+113,n01944390,snail,snail,17751,181231,66.0
+114,n01945685,slug,slug,362,8527,34.0
+115,n01950731,"sea slug, nudibranch",sea slug,0,4,46.0
+116,n01955084,"chiton, coat-of-mail shell, sea cradle, polyplacophore",chiton,2,75,10.0
+117,n01968897,"chambered nautilus, pearly nautilus, nautilus",chambered nautilus,0,6929,74.0
+118,n01978287,"Dungeness crab, Cancer magister",Dungeness crab,6,1457,80.0
+119,n01978455,"rock crab, Cancer irroratus",rock crab,13,287,50.0
+120,n01980166,fiddler crab,fiddler crab,50,1222,40.0
+121,n01981276,"king crab, Alaska crab, Alaskan king crab, Alaska king crab, Paralithodes camtschatica",red king crab,0,2208,54.0
+122,n01983481,"American lobster, Northern lobster, Maine lobster, Homarus americanus",American lobster,3,43380,42.0
+123,n01984695,"spiny lobster, langouste, rock lobster, crawfish, crayfish, sea crawfish",spiny lobster,184,39377,62.0
+124,n01985128,"crayfish, crawfish, crawdad, crawdaddy",crayfish,1278,52832,40.0
+125,n01986214,hermit crab,hermit crab,365,7823,52.0
+126,n01990800,isopod,isopod,0,0,38.0
+127,n02002556,"white stork, Ciconia ciconia",white stork,20,12405,90.0
+128,n02002724,"black stork, Ciconia nigra",black stork,0,191,76.0
+129,n02006656,spoonbill,spoonbill,73,691,88.0
+130,n02007558,flamingo,flamingo,16335,143248,90.0
+131,n02009229,"little blue heron, Egretta caerulea",little blue heron,0,642,84.0
+132,n02009912,"American egret, great white heron, Egretta albus",great egret,3,20029,92.0
+133,n02011460,bittern,bittern bird,0,0,64.0
+134,n02012849,crane,crane bird,617,213952,46.0
+135,n02013706,"limpkin, Aramus pictus",limpkin,0,25,94.0
+136,n02017213,"European gallinule, Porphyrio porphyrio",common gallinule,0,0,50.0
+137,n02018207,"American coot, marsh hen, mud hen, water hen, Fulica americana",American coot,0,33,76.0
+138,n02018795,bustard,bustard,24,966,68.0
+139,n02025239,"ruddy turnstone, Arenaria interpres",ruddy turnstone,2,234,98.0
+140,n02027492,"red-backed sandpiper, dunlin, Erolia alpina",dunlin,0,0,54.0
+141,n02028035,"redshank, Tringa totanus",common redshank,0,0,86.0
+142,n02033041,dowitcher,dowitcher,0,0,82.0
+143,n02037110,"oystercatcher, oyster catcher",oystercatcher,564,7510,88.0
+144,n02051845,pelican,pelican,6600,44238,92.0
+145,n02056570,"king penguin, Aptenodytes patagonica",king penguin,4,63,90.0
+146,n02058221,"albatross, mollymawk",albatross,998,5160,78.0
+147,n02066245,"grey whale, gray whale, devilfish, Eschrichtius gibbosus, Eschrichtius robustus",grey whale,6,15604,80.0
+148,n02071294,"killer whale, killer, orca, grampus, sea wolf, Orcinus orca",killer whale,2415,58127,94.0
+149,n02074367,"dugong, Dugong dugon",dugong,1,61,84.0
+150,n02077923,sea lion,sea lion,5568,49473,54.0
+151,n02085620,Chihuahua,Chihuahua,6309,143524,44.0
+152,n02085782,Japanese spaniel,Japanese Chin,3,371,66.0
+153,n02085936,"Maltese dog, Maltese terrier, Maltese",Maltese,7,756,50.0
+154,n02086079,"Pekinese, Pekingese, Peke",Pekingese,0,1534,76.0
+155,n02086240,Shih-Tzu,Shih Tzu,121,1237,34.0
+156,n02086646,Blenheim spaniel,King Charles Spaniel,0,13886,68.0
+157,n02086910,papillon,Papillon,61,224,36.0
+158,n02087046,toy terrier,toy terrier,0,23439,24.0
+159,n02087394,Rhodesian ridgeback,Rhodesian Ridgeback,2,56,46.0
+160,n02088094,"Afghan hound, Afghan",Afghan Hound,104,1243,70.0
+161,n02088238,"basset, basset hound",Basset Hound,316,10222,60.0
+162,n02088364,beagle,Beagle,4399,154797,74.0
+163,n02088466,"bloodhound, sleuthhound",Bloodhound,0,0,32.0
+164,n02088632,bluetick,Bluetick Coonhound,4,155,40.0
+165,n02089078,black-and-tan coonhound,Black and Tan Coonhound,0,8845,54.0
+166,n02089867,"Walker hound, Walker foxhound",Treeing Walker Coonhound,0,2508,54.0
+167,n02089973,English foxhound,English foxhound,3,25520,14.0
+168,n02090379,redbone,Redbone Coonhound,3,255,52.0
+169,n02090622,"borzoi, Russian wolfhound",borzoi,55,2252,64.0
+170,n02090721,Irish wolfhound,Irish Wolfhound,0,288,42.0
+171,n02091032,Italian greyhound,Italian Greyhound,11,6684,62.0
+172,n02091134,whippet,Whippet,529,9930,28.0
+173,n02091244,"Ibizan hound, Ibizan Podenco",Ibizan Hound,5,5833,38.0
+174,n02091467,"Norwegian elkhound, elkhound",Norwegian Elkhound,0,0,64.0
+175,n02091635,"otterhound, otter hound",Otterhound,1,117,36.0
+176,n02091831,"Saluki, gazelle hound",Saluki,5,136,36.0
+177,n02092002,"Scottish deerhound, deerhound",Scottish Deerhound,0,59,46.0
+178,n02092339,Weimaraner,Weimaraner,0,0,88.0
+179,n02093256,"Staffordshire bullterrier, Staffordshire bull terrier",Staffordshire Bull Terrier,0,78,30.0
+180,n02093428,"American Staffordshire terrier, Staffordshire terrier, American pit bull terrier, pit bull terrier",American Staffordshire Terrier,0,3695,12.0
+181,n02093647,Bedlington terrier,Bedlington Terrier,0,5546,58.0
+182,n02093754,Border terrier,Border Terrier,0,92,48.0
+183,n02093859,Kerry blue terrier,Kerry Blue Terrier,0,150,40.0
+184,n02093991,Irish terrier,Irish Terrier,0,14,32.0
+185,n02094114,Norfolk terrier,Norfolk Terrier,0,783,52.0
+186,n02094258,Norwich terrier,Norwich Terrier,0,68,30.0
+187,n02094433,Yorkshire terrier,Yorkshire Terrier,1,2970,64.0
+188,n02095314,wire-haired fox terrier,Wire Fox Terrier,0,4362,50.0
+189,n02095570,Lakeland terrier,Lakeland Terrier,0,4862,14.0
+190,n02095889,"Sealyham terrier, Sealyham",Sealyham Terrier,0,3884,72.0
+191,n02096051,"Airedale, Airedale terrier",Airedale Terrier,0,2384,64.0
+192,n02096177,"cairn, cairn terrier",Cairn Terrier,0,3,38.0
+193,n02096294,Australian terrier,Australian Terrier,0,1207,6.0
+194,n02096437,"Dandie Dinmont, Dandie Dinmont terrier",Dandie Dinmont Terrier,0,538,36.0
+195,n02096585,"Boston bull, Boston terrier",Boston Terrier,0,17451,92.0
+196,n02097047,miniature schnauzer,Miniature Schnauzer,175,12617,48.0
+197,n02097130,giant schnauzer,Giant Schnauzer,2,304,60.0
+198,n02097209,standard schnauzer,Standard Schnauzer,18,12029,42.0
+199,n02097298,"Scotch terrier, Scottish terrier, Scottie",Scottish Terrier,0,879,40.0
+200,n02097474,"Tibetan terrier, chrysanthemum dog",Tibetan Terrier,0,1939,32.0
+201,n02097658,"silky terrier, Sydney silky",Australian Silky Terrier,0,262,10.0
+202,n02098105,soft-coated wheaten terrier,Soft-coated Wheaten Terrier,0,210,32.0
+203,n02098286,West Highland white terrier,West Highland White Terrier,0,224,56.0
+204,n02098413,"Lhasa, Lhasa apso",Lhasa Apso,1,211,46.0
+205,n02099267,flat-coated retriever,Flat-Coated Retriever,0,2,62.0
+206,n02099429,curly-coated retriever,Curly-coated Retriever,2,77,58.0
+207,n02099601,golden retriever,Golden Retriever,1871,30214,72.0
+208,n02099712,Labrador retriever,Labrador Retriever,1507,36923,50.0
+209,n02099849,Chesapeake Bay retriever,Chesapeake Bay Retriever,0,112,46.0
+210,n02100236,German short-haired pointer,German Shorthaired Pointer,0,1,62.0
+211,n02100583,"vizsla, Hungarian pointer",Vizsla,62,1047,56.0
+212,n02100735,English setter,English Setter,10,798,48.0
+213,n02100877,"Irish setter, red setter",Irish Setter,5,841,72.0
+214,n02101006,Gordon setter,Gordon Setter,8,489,60.0
+215,n02101388,Brittany spaniel,Brittany dog,1,7225,2.0
+216,n02101556,"clumber, clumber spaniel",Clumber Spaniel,0,11,52.0
+217,n02102040,"English springer, English springer spaniel",English Springer Spaniel,26,898,80.0
+218,n02102177,Welsh springer spaniel,Welsh Springer Spaniel,6,1887,76.0
+219,n02102318,"cocker spaniel, English cocker spaniel, cocker",Cocker Spaniel,1141,18754,38.0
+220,n02102480,Sussex spaniel,Sussex Spaniel,3,1109,24.0
+221,n02102973,Irish water spaniel,Irish Water Spaniel,9,4521,72.0
+222,n02104029,kuvasz,Kuvasz,0,120,62.0
+223,n02104365,schipperke,Schipperke,0,1,52.0
+224,n02105056,groenendael,Groenendael dog,7,511,6.0
+225,n02105162,malinois,Malinois,2,58,70.0
+226,n02105251,briard,Briard,5,1585,44.0
+227,n02105412,kelpie,Australian Kelpie,0,268,46.0
+228,n02105505,komondor,Komondor,61,2322,76.0
+229,n02105641,"Old English sheepdog, bobtail",Old English Sheepdog,0,3762,72.0
+230,n02105855,"Shetland sheepdog, Shetland sheep dog, Shetland",Shetland Sheepdog,112,7056,30.0
+231,n02106030,collie,collie,6197,91992,58.0
+232,n02106166,Border collie,Border Collie,3868,68671,78.0
+233,n02106382,"Bouvier des Flandres, Bouviers des Flandres",Bouvier des Flandres dog,0,23,36.0
+234,n02106550,Rottweiler,Rottweiler,1212,8088,42.0
+235,n02106662,"German shepherd, German shepherd dog, German police dog, alsatian",German Shepherd Dog,27,50198,52.0
+236,n02107142,"Doberman, Doberman pinscher",Dobermann,201,25242,74.0
+237,n02107312,miniature pinscher,Miniature Pinscher,34,14828,24.0
+238,n02107574,Greater Swiss Mountain dog,Greater Swiss Mountain Dog,0,276,50.0
+239,n02107683,Bernese mountain dog,Bernese Mountain Dog,150,21865,70.0
+240,n02107908,Appenzeller,Appenzeller Sennenhund,0,30,16.0
+241,n02108000,EntleBucher,Entlebucher Sennenhund,0,2443,22.0
+242,n02108089,boxer,Boxer,6291,86324,34.0
+243,n02108422,bull mastiff,Bullmastiff,190,10860,66.0
+244,n02108551,Tibetan mastiff,Tibetan Mastiff,0,40,60.0
+245,n02108915,French bulldog,French Bulldog,130,21129,70.0
+246,n02109047,Great Dane,Great Dane,4,1096,42.0
+247,n02109525,"Saint Bernard, St Bernard",St. Bernard,40,1952,86.0
+248,n02109961,"Eskimo dog, husky",husky,3870,158722,26.0
+249,n02110063,"malamute, malemute, Alaskan malamute",Alaskan Malamute,11,20977,50.0
+250,n02110185,Siberian husky,Siberian Husky,275,73099,16.0
+251,n02110341,"dalmatian, coach dog, carriage dog",Dalmatian,902,52728,84.0
+252,n02110627,"affenpinscher, monkey pinscher, monkey dog",Affenpinscher,1,85,84.0
+253,n02110806,basenji,Basenji,15,924,82.0
+254,n02110958,"pug, pug-dog",pug,12954,109239,80.0
+255,n02111129,Leonberg,Leonberger,0,11,80.0
+256,n02111277,"Newfoundland, Newfoundland dog",Newfoundland dog,2,37,60.0
+257,n02111500,Great Pyrenees,Great Pyrenees dog,0,506,36.0
+258,n02111889,"Samoyed, Samoyede",Samoyed,0,5806,82.0
+259,n02112018,Pomeranian,Pomeranian,1368,27146,84.0
+260,n02112137,"chow, chow chow",Chow Chow,0,0,60.0
+261,n02112350,keeshond,Keeshond,7,60,64.0
+262,n02112706,Brabancon griffon,brussels griffon,3,405,38.0
+263,n02113023,"Pembroke, Pembroke Welsh corgi",Pembroke Welsh Corgi,114,11548,40.0
+264,n02113186,"Cardigan, Cardigan Welsh corgi",Cardigan Welsh Corgi,6,3501,32.0
+265,n02113624,toy poodle,Toy Poodle,787,95380,58.0
+266,n02113712,miniature poodle,Miniature Poodle,97,85738,26.0
+267,n02113799,standard poodle,Standard Poodle,71,48399,32.0
+268,n02113978,Mexican hairless,Mexican hairless dog (xoloitzcuintli),0,81,62.0
+269,n02114367,"timber wolf, grey wolf, gray wolf, Canis lupus",grey wolf,401,155473,46.0
+270,n02114548,"white wolf, Arctic wolf, Canis lupus tundrarum",Alaskan tundra wolf,0,49283,40.0
+271,n02114712,"red wolf, maned wolf, Canis rufus, Canis niger",red wolf or maned wolf,0,41332,16.0
+272,n02114855,"coyote, prairie wolf, brush wolf, Canis latrans",coyote,2134,44347,30.0
+273,n02115641,"dingo, warrigal, warragal, Canis dingo",dingo,274,2724,40.0
+274,n02115913,"dhole, Cuon alpinus",dhole,50,2084,60.0
+275,n02116738,"African hunting dog, hyena dog, Cape hunting dog, Lycaon pictus",African wild dog,6,1266,78.0
+276,n02117135,"hyena, hyaena",hyena,1792,10684,88.0
+277,n02119022,"red fox, Vulpes vulpes",red fox,227,177610,48.0
+278,n02119789,"kit fox, Vulpes macrotis",kit fox,322,25869,56.0
+279,n02120079,"Arctic fox, white fox, Alopex lagopus",Arctic fox,157,3425,74.0
+280,n02120505,"grey fox, gray fox, Urocyon cinereoargenteus",grey fox,25,25888,48.0
+281,n02123045,"tabby, tabby cat",tabby cat,446,120015,62.0
+282,n02123159,tiger cat,tiger cat,739,62026,16.0
+283,n02123394,Persian cat,Persian cat,0,0,94.0
+284,n02123597,"Siamese cat, Siamese",Siamese cat,94,49156,94.0
+285,n02124075,Egyptian cat,Egyptian Mau,0,0,22.0
+286,n02125311,"cougar, puma, catamount, mountain lion, painter, panther, Felis concolor",cougar,1802,17296,88.0
+287,n02127052,"lynx, catamount",lynx,2378,13814,60.0
+288,n02128385,"leopard, Panthera pardus",leopard,35874,168414,66.0
+289,n02128757,"snow leopard, ounce, Panthera uncia",snow leopard,1964,13321,90.0
+290,n02128925,"jaguar, panther, Panthera onca, Felis onca",jaguar,2320,35851,68.0
+291,n02129165,"lion, king of beasts, Panthera leo",lion,52437,390187,90.0
+292,n02129604,"tiger, Panthera tigris",tiger,46849,354397,90.0
+293,n02130308,"cheetah, chetah, Acinonyx jubatus",cheetah,7263,80273,86.0
+294,n02132136,"brown bear, bruin, Ursus arctos",brown bear,260,93558,90.0
+295,n02133161,"American black bear, black bear, Ursus americanus, Euarctos americanus",American black bear,5,63733,84.0
+296,n02134084,"ice bear, polar bear, Ursus Maritimus, Thalarctos maritimus",polar bear,1770,54421,92.0
+297,n02134418,"sloth bear, Melursus ursinus, Ursus ursinus",sloth bear,24,788,64.0
+298,n02137549,mongoose,mongoose,219,1397,72.0
+299,n02138441,"meerkat, mierkat",meerkat,2531,16383,88.0
+300,n02165105,tiger beetle,tiger beetle,1,1,74.0
+301,n02165456,"ladybug, ladybeetle, lady beetle, ladybird, ladybird beetle",ladybug,10422,237792,84.0
+302,n02167151,"ground beetle, carabid beetle",ground beetle,217,9168,52.0
+303,n02168699,"long-horned beetle, longicorn, longicorn beetle",longhorn beetle,0,158,46.0
+304,n02169497,"leaf beetle, chrysomelid",leaf beetle,626,90431,50.0
+305,n02172182,dung beetle,dung beetle,202,3248,42.0
+306,n02174001,rhinoceros beetle,rhinoceros beetle,11,261,28.0
+307,n02177972,weevil,weevil,214,4004,60.0
+308,n02190166,fly,fly,9039,2770608,66.0
+309,n02206856,bee,bee,76187,485415,68.0
+310,n02219486,"ant, emmet, pismire",ant,9416,86829,70.0
+311,n02226429,"grasshopper, hopper",grasshopper,2772,50396,56.0
+312,n02229544,cricket,cricket insect,96,146384,10.0
+313,n02231487,"walking stick, walkingstick, stick insect",stick insect,118,3412,68.0
+314,n02233338,"cockroach, roach",cockroach,1841,29944,36.0
+315,n02236044,"mantis, mantid",praying mantis,0,16767,36.0
+316,n02256656,"cicada, cicala",cicada,21,81,70.0
+317,n02259212,leafhopper,leafhopper,35,1365,72.0
+318,n02264363,"lacewing, lacewing fly",lacewing,0,73438,66.0
+319,n02268443,"dragonfly, darning needle, devil's darning needle, sewing needle, snake feeder, snake doctor, mosquito hawk, skeeter hawk",dragonfly,11689,75117,68.0
+320,n02268853,damselfly,damselfly,305,8692,94.0
+321,n02276258,admiral,red admiral butterfly,0,10238,94.0
+322,n02277742,"ringlet, ringlet butterfly",ringlet butterfly,16,23428,74.0
+323,n02279972,"monarch, monarch butterfly, milkweed butterfly, Danaus plexippus",monarch butterfly,3062,55801,96.0
+324,n02280649,cabbage butterfly,small white butterfly,1,94315,80.0
+325,n02281406,"sulphur butterfly, sulfur butterfly",sulphur butterfly,48,22376,86.0
+326,n02281787,"lycaenid, lycaenid butterfly",gossamer-winged butterfly,92897,445429,12.0
+327,n02317335,"starfish, sea star",starfish,11973,153627,68.0
+328,n02319095,sea urchin,sea urchin,610,5325,62.0
+329,n02321529,"sea cucumber, holothurian",sea cucumber,0,0,64.0
+330,n02325366,"wood rabbit, cottontail, cottontail rabbit",cottontail rabbit,49,3785,68.0
+331,n02326432,hare,hare,1760,13579,72.0
+332,n02328150,"Angora, Angora rabbit",Angora rabbit,89,973,82.0
+333,n02342885,hamster,hamster,5063,78544,82.0
+334,n02346627,"porcupine, hedgehog",porcupine,1002,13735,82.0
+335,n02356798,"fox squirrel, eastern fox squirrel, Sciurus niger",fox squirrel,183,65509,74.0
+336,n02361337,marmot,marmot,1639,8394,88.0
+337,n02363005,beaver,beaver,1566,18567,64.0
+338,n02364673,"guinea pig, Cavia cobaya",guinea pig,3556,53275,76.0
+339,n02389026,sorrel,common sorrel horse,0,31,98.0
+340,n02391049,zebra,zebra,23377,246082,98.0
+341,n02395406,"hog, pig, grunter, squealer, Sus scrofa",pig,36777,430983,50.0
+342,n02396427,"wild boar, boar, Sus scrofa",wild boar,41,32309,54.0
+343,n02397096,warthog,warthog,354,3932,62.0
+344,n02398521,"hippopotamus, hippo, river horse, Hippopotamus amphibius",hippopotamus,1475,74627,62.0
+345,n02403003,ox,ox,547,102926,30.0
+346,n02408429,"water buffalo, water ox, Asiatic buffalo, Bubalus bubalis",water buffalo,757,9046,56.0
+347,n02410509,bison,bison,6349,61615,88.0
+348,n02412080,"ram, tup",ram (adult male sheep),32,224359,48.0
+349,n02415577,"bighorn, bighorn sheep, cimarron, Rocky Mountain bighorn, Rocky Mountain sheep, Ovis canadensis",bighorn sheep,36,25016,84.0
+350,n02417914,"ibex, Capra ibex",Alpine ibex,81,2363,78.0
+351,n02422106,hartebeest,hartebeest,0,8875,90.0
+352,n02422699,"impala, Aepyceros melampus",impala (antelope),1154,18146,72.0
+353,n02423022,gazelle,gazelle,865,22716,42.0
+354,n02437312,"Arabian camel, dromedary, Camelus dromedarius",arabian camel,6,93397,78.0
+355,n02437616,llama,llama,4784,95481,76.0
+356,n02441942,weasel,weasel,271,17985,32.0
+357,n02442845,mink,mink,171,11221,44.0
+358,n02443114,"polecat, fitch, foulmart, foumart, Mustela putorius",European polecat,0,4199,46.0
+359,n02443484,"black-footed ferret, ferret, Mustela nigripes",black-footed ferret,358,1742,8.0
+360,n02444819,otter,otter,8417,27520,68.0
+361,n02445715,"skunk, polecat, wood pussy",skunk,1748,8804,76.0
+362,n02447366,badger,badger,2874,12874,76.0
+363,n02454379,armadillo,armadillo,689,6049,74.0
+364,n02457408,"three-toed sloth, ai, Bradypus tridactylus",three-toed sloth,5737,26325,78.0
+365,n02480495,"orangutan, orang, orangutang, Pongo pygmaeus",orangutan,3997,51229,84.0
+366,n02480855,"gorilla, Gorilla gorilla",gorilla,9353,78576,62.0
+367,n02481823,"chimpanzee, chimp, Pan troglodytes",chimpanzee,3296,41963,62.0
+368,n02483362,"gibbon, Hylobates lar",gibbon,166,5074,62.0
+369,n02483708,"siamang, Hylobates syndactylus, Symphalangus syndactylus",siamang,42,6301,74.0
+370,n02484975,"guenon, guenon monkey",guenon,5,732,26.0
+371,n02486261,"patas, hussar monkey, Erythrocebus patas",patas monkey,0,1558,36.0
+372,n02486410,baboon,baboon,1651,7108,86.0
+373,n02487347,macaque,macaque,2334,22029,38.0
+374,n02488291,langur,langur,21,1689,52.0
+375,n02488702,"colobus, colobus monkey",black-and-white colobus,243,7441,72.0
+376,n02489166,"proboscis monkey, Nasalis larvatus",proboscis monkey,0,5,96.0
+377,n02490219,marmoset,marmoset,429,11300,50.0
+378,n02492035,"capuchin, ringtail, Cebus capucinus",white-headed capuchin,2,129,54.0
+379,n02492660,"howler monkey, howler",howler monkey,379,5431,66.0
+380,n02493509,"titi, titi monkey",titi monkey,43,6582,38.0
+381,n02493793,"spider monkey, Ateles geoffroyi",Geoffroy's spider monkey,181,2629,20.0
+382,n02494079,"squirrel monkey, Saimiri sciureus",common squirrel monkey,0,4366,80.0
+383,n02497673,"Madagascar cat, ring-tailed lemur, Lemur catta",ring-tailed lemur,5343,25008,88.0
+384,n02500267,"indri, indris, Indri indri, Indri brevicaudatus",indri,61,24134,42.0
+385,n02504013,"Indian elephant, Elephas maximus",Asian elephant,5,21604,50.0
+386,n02504458,"African elephant, Loxodonta africana",African bush elephant,45,80667,30.0
+387,n02509815,"lesser panda, red panda, panda, bear cat, cat bear, Ailurus fulgens",red panda,45,8461,92.0
+388,n02510455,"giant panda, panda, panda bear, coon bear, Ailuropoda melanoleuca",giant panda,118,157706,92.0
+389,n02514041,"barracouta, snoek",snoek fish,1,3550,0.0
+390,n02526121,eel,eel,425,2737,6.0
+391,n02536864,"coho, cohoe, coho salmon, blue jack, silver salmon, Oncorhynchus kisutch",silver salmon,19,29143,78.0
+392,n02606052,"rock beauty, Holocanthus tricolor",rock beauty fish,0,0,76.0
+393,n02607072,anemone fish,clownfish,1685,22074,78.0
+394,n02640242,sturgeon,sturgeon,3,164,32.0
+395,n02641379,"gar, garfish, garpike, billfish, Lepisosteus osseus",gar fish,2,6991,32.0
+396,n02643566,lionfish,lionfish,756,3592,94.0
+397,n02655020,"puffer, pufferfish, blowfish, globefish",pufferfish,448,28940,58.0
+398,n02666196,abacus,abacus,2568,10519,72.0
+399,n02667093,abaya,abaya,2424,157220,92.0
+400,n02669723,"academic gown, academic robe, judge's robe",academic gown,8,218368,70.0
+401,n02672831,"accordion, piano accordion, squeeze box",accordion,8768,49211,72.0
+402,n02676566,acoustic guitar,acoustic guitar,1234,1305963,64.0
+403,n02687172,"aircraft carrier, carrier, flattop, attack aircraft carrier",aircraft carrier,5094,69658,76.0
+404,n02690373,airliner,airliner,624,79290,90.0
+405,n02692877,"airship, dirigible",airship,1644,18676,68.0
+406,n02699494,altar,altar,4624,134689,56.0
+407,n02701002,ambulance,ambulance,14323,249862,78.0
+408,n02704792,"amphibian, amphibious vehicle",amphibious vehicle,0,2956,34.0
+409,n02708093,analog clock,analog clock,797,1173403,52.0
+410,n02727426,"apiary, bee house",apiary,1264,50825,86.0
+411,n02730930,apron,apron,33933,556537,62.0
+412,n02747177,"ashcan, trash can, garbage can, wastebin, ash bin, ash-bin, ashbin, dustbin, trash barrel, trash bin",trash can,1671,79484,50.0
+413,n02749479,"assault rifle, assault gun",assault rifle,144,3083,24.0
+414,n02769748,"backpack, back pack, knapsack, packsack, rucksack, haversack",backpack,144956,2415878,38.0
+415,n02776631,"bakery, bakeshop, bakehouse",bakery,4486,53321,44.0
+416,n02777292,"balance beam, beam",balance beam,1326,16113,32.0
+417,n02782093,balloon,balloon,133120,1188555,80.0
+418,n02783161,"ballpoint, ballpoint pen, ballpen, Biro",ballpoint pen,1627,820600,34.0
+419,n02786058,Band Aid,Band-Aid,0,10339,24.0
+420,n02787622,banjo,banjo,1381,38899,82.0
+421,n02788148,"bannister, banister, balustrade, balusters, handrail",baluster / handrail,113,167114,82.0
+422,n02790996,barbell,barbell,4358,66684,50.0
+423,n02791124,barber chair,barber chair,880,33813,42.0
+424,n02791270,barbershop,barbershop,1614,43298,72.0
+425,n02793495,barn,barn,33588,634607,96.0
+426,n02794156,barometer,barometer,173,2827,84.0
+427,n02795169,"barrel, cask",barrel,27457,1257851,74.0
+428,n02797295,"barrow, garden cart, lawn cart, wheelbarrow",wheelbarrow,4695,63221,44.0
+429,n02799071,baseball,baseball,105034,1218628,60.0
+430,n02802426,basketball,basketball,212390,1342227,98.0
+431,n02804414,bassinet,bassinet,530,58388,54.0
+432,n02804610,bassoon,bassoon,172,17685,58.0
+433,n02807133,"bathing cap, swimming cap",swimming cap,155,22585,54.0
+434,n02808304,bath towel,bath towel,1500,51378,46.0
+435,n02808440,"bathtub, bathing tub, bath, tub",bathtub,32232,622861,46.0
+436,n02814533,"beach wagon, station wagon, wagon, estate car, beach waggon, station waggon, waggon",station wagon,475,196367,62.0
+437,n02814860,"beacon, lighthouse, beacon light, pharos",lighthouse,39724,466372,82.0
+438,n02815834,beaker,beaker,1138,52483,28.0
+439,n02817516,"bearskin, busby, shako",military hat (bearskin or shako),0,8,16.0
+440,n02823428,beer bottle,beer bottle,10265,204429,72.0
+441,n02823750,beer glass,beer glass,7099,62033,60.0
+442,n02825657,"bell cote, bell cot",bell tower,3008,512389,52.0
+443,n02834397,bib,baby bib,1665,112930,78.0
+444,n02835271,"bicycle-built-for-two, tandem bicycle, tandem",tandem bicycle,218,92000,78.0
+445,n02837789,"bikini, two-piece",bikini,31412,1300721,56.0
+446,n02840245,"binder, ring-binder",ring binder,547,25660,58.0
+447,n02841315,"binoculars, field glasses, opera glasses",binoculars,0,104537,40.0
+448,n02843684,birdhouse,birdhouse,5191,84559,90.0
+449,n02859443,boathouse,boathouse,1620,53884,80.0
+450,n02860847,"bobsled, bobsleigh, bob",bobsleigh,208,16700,84.0
+451,n02865351,"bolo tie, bolo, bola tie, bola",bolo tie,1,117,78.0
+452,n02869837,"bonnet, poke bonnet",poke bonnet,0,2242,32.0
+453,n02870880,bookcase,bookcase,36008,1585666,78.0
+454,n02871525,"bookshop, bookstore, bookstall",bookstore,2082,41381,68.0
+455,n02877765,bottlecap,bottle cap,441,2277,58.0
+456,n02879718,bow,hunting bow,0,11144,52.0
+457,n02883205,"bow tie, bow-tie, bowtie",bow tie,14891,692373,50.0
+458,n02892201,"brass, memorial tablet, plaque",brass memorial plaque,0,4376,96.0
+459,n02892767,"brassiere, bra, bandeau",bra,15228,214084,54.0
+460,n02894605,"breakwater, groin, groyne, mole, bulwark, seawall, jetty",breakwater,614,18231,50.0
+461,n02895154,"breastplate, aegis, egis",breastplate,138,100595,24.0
+462,n02906734,broom,broom,8614,254522,62.0
+463,n02909870,"bucket, pail",bucket,19414,366118,62.0
+464,n02910353,buckle,buckle,10348,340825,54.0
+465,n02916936,bulletproof vest,bulletproof vest,0,20,58.0
+466,n02917067,"bullet train, bullet",high-speed train,4048,9313,92.0
+467,n02927161,"butcher shop, meat market",butcher shop,0,0,74.0
+468,n02930766,"cab, hack, taxi, taxicab",taxicab,291,95596,68.0
+469,n02939185,"caldron, cauldron",cauldron,1345,15013,36.0
+470,n02948072,"candle, taper, wax light",candle,147432,1689674,52.0
+471,n02950826,cannon,cannon,5925,61722,70.0
+472,n02951358,canoe,canoe,16197,286524,14.0
+473,n02951585,"can opener, tin opener",can opener,13,752,48.0
+474,n02963159,cardigan,cardigan,34695,496265,88.0
+475,n02965783,car mirror,car mirror,1341,21585,100.0
+476,n02966193,"carousel, carrousel, merry-go-round, roundabout, whirligig",carousel,4848,42154,94.0
+477,n02966687,"carpenter's kit, tool kit",tool kit,2266,407053,80.0
+478,n02971356,carton,cardboard box / carton,241,289323,44.0
+479,n02974003,car wheel,car wheel,9221,2124012,42.0
+480,n02977058,"cash machine, cash dispenser, automated teller machine, automatic teller machine, automated teller, automatic teller, ATM",automated teller machine,0,41403,44.0
+481,n02978881,cassette,cassette,7516,77810,52.0
+482,n02979186,cassette player,cassette player,325,46544,10.0
+483,n02980441,castle,castle,63902,1071916,82.0
+484,n02981792,catamaran,catamaran,3406,29855,52.0
+485,n02988304,CD player,CD player,275,64491,28.0
+486,n02992211,"cello, violoncello",cello,4889,122220,84.0
+487,n02992529,"cellular telephone, cellular phone, cellphone, cell, mobile phone",mobile phone,6649,5908777,80.0
+488,n02999410,chain,chain,142569,3233691,24.0
+489,n03000134,chainlink fence,chain-link fence,36586,240255,56.0
+490,n03000247,"chain mail, ring mail, mail, chain armor, chain armour, ring armor, ring armour",chain mail,76,71503,50.0
+491,n03000684,"chain saw, chainsaw",chainsaw,7039,70263,64.0
+492,n03014705,chest,storage chest,614,215130,58.0
+493,n03016953,"chiffonier, commode",chiffonier,0,14,28.0
+494,n03017168,"chime, bell, gong",bell or wind chime,0,104061,50.0
+495,n03018349,"china cabinet, china closet",china cabinet,1174,45694,78.0
+496,n03026506,Christmas stocking,Christmas stocking,0,354360,88.0
+497,n03028079,"church, church building",church,128694,2075464,70.0
+498,n03032252,"cinema, movie theater, movie theatre, movie house, picture palace",movie theater,3759,3779764,60.0
+499,n03041632,"cleaver, meat cleaver, chopper",cleaver,565,78624,22.0
+500,n03042490,cliff dwelling,cliff dwelling,0,27244,96.0
+501,n03045698,cloak,cloak,1462,129710,52.0
+502,n03047690,"clog, geta, patten, sabot",clogs,0,2961,58.0
+503,n03062245,cocktail shaker,cocktail shaker,546,13732,58.0
+504,n03063599,coffee mug,coffee mug,36156,2352920,54.0
+505,n03063689,coffeepot,coffeemaker,738,164166,38.0
+506,n03065424,"coil, spiral, volute, whorl, helix",spiral or coil,0,1040223,42.0
+507,n03075370,combination lock,combination lock,251,2903,46.0
+508,n03085013,"computer keyboard, keypad",computer keyboard,7753,249635,52.0
+509,n03089624,"confectionery, confectionary, candy store",candy store,65,1738,58.0
+510,n03095699,"container ship, containership, container vessel",container ship,3810,23137,98.0
+511,n03100240,convertible,convertible,7958,349567,82.0
+512,n03109150,"corkscrew, bottle screw",corkscrew,898,120792,52.0
+513,n03110669,"cornet, horn, trumpet, trump",cornet,148,71863,54.0
+514,n03124043,cowboy boot,cowboy boot,2155,171447,66.0
+515,n03124170,"cowboy hat, ten-gallon hat",cowboy hat,3090,720557,56.0
+516,n03125729,cradle,cradle,871,138663,0.0
+517,n03126707,crane2,construction crane,5327,243938,68.0
+518,n03127747,crash helmet,crash helmet,646,473947,94.0
+519,n03127925,crate,crate,15703,395020,48.0
+520,n03131574,"crib, cot",infant bed,226,325016,82.0
+521,n03133878,Crock Pot,Crock Pot,861,25845,74.0
+522,n03134739,croquet ball,croquet ball,40,7472,68.0
+523,n03141823,crutch,crutch,1629,6607,26.0
+524,n03146219,cuirass,cuirass,66,93251,64.0
+525,n03160309,"dam, dike, dyke",dam,4595,51493,78.0
+526,n03179701,desk,desk,46703,274108,68.0
+527,n03180011,desktop computer,desktop computer,414,33899,60.0
+528,n03187595,"dial telephone, dial phone",rotary dial telephone,0,422,78.0
+529,n03188531,"diaper, nappy, napkin",diaper,19795,305367,52.0
+530,n03196217,digital clock,digital clock,0,0,50.0
+531,n03197337,digital watch,digital watch,441,427820,74.0
+532,n03201208,"dining table, board",dining table,0,1695131,82.0
+533,n03207743,"dishrag, dishcloth",dishcloth,23,10941,88.0
+534,n03207941,"dishwasher, dish washer, dishwashing machine",dishwasher,12907,734342,54.0
+535,n03208938,"disk brake, disc brake",disc brake,2506,203413,96.0
+536,n03216828,"dock, dockage, docking facility",dock,19250,1586392,24.0
+537,n03218198,"dogsled, dog sled, dog sleigh",dog sled,0,31508,92.0
+538,n03220513,dome,dome,16613,568420,58.0
+539,n03223299,"doormat, welcome mat",doormat,4068,110453,64.0
+540,n03240683,"drilling platform, offshore rig",drilling rig,0,0,78.0
+541,n03249569,"drum, membranophone, tympan",drum,28036,714156,54.0
+542,n03250847,drumstick,drumstick,111,1484,40.0
+543,n03255030,dumbbell,dumbbell,24366,172869,24.0
+544,n03259280,Dutch oven,Dutch oven,53,1780,72.0
+545,n03271574,"electric fan, blower",electric fan,0,40,76.0
+546,n03272010,electric guitar,electric guitar,2958,555745,60.0
+547,n03272562,electric locomotive,electric locomotive,47,44866,82.0
+548,n03290653,entertainment center,entertainment center,1784,120358,90.0
+549,n03291819,envelope,envelope,43993,1325375,40.0
+550,n03297495,espresso maker,espresso machine,3549,66862,50.0
+551,n03314780,face powder,face powder,296,57166,88.0
+552,n03325584,"feather boa, boa",feather boa,193,23330,54.0
+553,n03337140,"file, file cabinet, filing cabinet",filing cabinet,0,121223,78.0
+554,n03344393,fireboat,fireboat,56,1574,94.0
+555,n03345487,"fire engine, fire truck",fire truck,6977,194637,90.0
+556,n03347037,"fire screen, fireguard",fire screen,1,502,48.0
+557,n03355925,"flagpole, flagstaff",flagpole,1291,100182,68.0
+558,n03372029,"flute, transverse flute",flute,6485,144145,36.0
+559,n03376595,folding chair,folding chair,0,187779,60.0
+560,n03379051,football helmet,football helmet,4322,95853,90.0
+561,n03384352,forklift,forklift,15872,141951,74.0
+562,n03388043,fountain,fountain,33738,493935,80.0
+563,n03388183,fountain pen,fountain pen,2480,104411,70.0
+564,n03388549,four-poster,four-poster bed,6707,35347,88.0
+565,n03393912,freight car,freight car,340,27176,96.0
+566,n03394916,"French horn, horn",French horn,19,75802,58.0
+567,n03400231,"frying pan, frypan, skillet",frying pan,0,220795,40.0
+568,n03404251,fur coat,fur coat,14431,251445,84.0
+569,n03417042,"garbage truck, dustcart",garbage truck,1984,34951,82.0
+570,n03424325,"gasmask, respirator, gas helmet",gas mask or respirator,0,61872,76.0
+571,n03425413,"gas pump, gasoline pump, petrol pump, island dispenser",gas pump,2666,111646,74.0
+572,n03443371,goblet,goblet,1220,29262,74.0
+573,n03444034,go-kart,go-kart,0,422111,96.0
+574,n03445777,golf ball,golf ball,17029,518991,84.0
+575,n03445924,"golfcart, golf cart",golf cart,6272,96219,76.0
+576,n03447447,gondola,gondola,5606,71466,92.0
+577,n03447721,"gong, tam-tam",gong,40,397,64.0
+578,n03450230,gown,gown,104214,1860854,76.0
+579,n03452741,"grand piano, grand",grand piano,81,250414,64.0
+580,n03457902,"greenhouse, nursery, glasshouse",greenhouse,17514,82912,80.0
+581,n03459775,"grille, radiator grille",radiator grille,47,40624,26.0
+582,n03461385,"grocery store, grocery, food market, market",grocery store,4986,222896,32.0
+583,n03467068,guillotine,guillotine,15,149,62.0
+584,n03476684,hair slide,hair clip,3554,231022,50.0
+585,n03476991,hair spray,hair spray,7,3339,44.0
+586,n03478589,half track,half-track,0,96880,78.0
+587,n03481172,hammer,hammer,9140,372969,22.0
+588,n03482405,hamper,hamper,2098,43364,76.0
+589,n03483316,"hand blower, blow dryer, blow drier, hair dryer, hair drier",hair dryer,2853,259120,48.0
+590,n03485407,"hand-held computer, hand-held microcomputer",hand-held computer,73,741,32.0
+591,n03485794,"handkerchief, hankie, hanky, hankey",handkerchief,2257,235276,66.0
+592,n03492542,"hard disc, hard disk, fixed disk",hard disk drive,0,793,80.0
+593,n03494278,"harmonica, mouth organ, harp, mouth harp",harmonica,472,21952,54.0
+594,n03495258,harp,harp,2052,16751,82.0
+595,n03496892,"harvester, reaper",combine harvester,147,26212,74.0
+596,n03498962,hatchet,hatchet,291,42701,32.0
+597,n03527444,holster,holster,3057,6272,82.0
+598,n03529860,"home theater, home theatre",home theater,3980,14737,50.0
+599,n03530642,honeycomb,honeycomb,6554,121038,56.0
+600,n03532672,"hook, claw",hook,17384,1054100,20.0
+601,n03534580,"hoopskirt, crinoline",hoop skirt,8,78004,46.0
+602,n03535780,"horizontal bar, high bar",gymnastic horizontal bar,1,150,46.0
+603,n03538406,"horse cart, horse-cart",horse-drawn vehicle,2,271,48.0
+604,n03544143,hourglass,hourglass,4320,36629,84.0
+605,n03584254,iPod,iPod,1704,214898,78.0
+606,n03584829,"iron, smoothing iron",clothes iron,0,32124,48.0
+607,n03590841,jack-o'-lantern,carved pumpkin,0,69098,96.0
+608,n03594734,"jean, blue jean, denim",jeans,0,5856683,64.0
+609,n03594945,"jeep, landrover",jeep,33428,533102,62.0
+610,n03595614,"jersey, T-shirt, tee shirt",T-shirt,0,9496387,86.0
+611,n03598930,jigsaw puzzle,jigsaw puzzle,4987,141150,84.0
+612,n03599486,"jinrikisha, ricksha, rickshaw",rickshaw,2284,18457,82.0
+613,n03602883,joystick,joystick,1648,140855,68.0
+614,n03617480,kimono,kimono,5722,174792,96.0
+615,n03623198,knee pad,knee pad,402,11003,80.0
+616,n03627232,knot,knot,7441,191066,60.0
+617,n03630383,"lab coat, laboratory coat",lab coat,3263,367073,42.0
+618,n03633091,ladle,ladle,65,2583,12.0
+619,n03637318,"lampshade, lamp shade",lampshade,3898,205298,46.0
+620,n03642806,"laptop, laptop computer",laptop computer,14850,1331980,46.0
+621,n03649909,"lawn mower, mower",lawn mower,5337,131833,84.0
+622,n03657121,"lens cap, lens cover",lens cap,0,98495,46.0
+623,n03658185,"letter opener, paper knife, paperknife",letter opener,9,1189,32.0
+624,n03661043,library,library,33297,700750,76.0
+625,n03662601,lifeboat,lifeboat,668,3794,86.0
+626,n03666591,"lighter, light, igniter, ignitor",lighter,0,97390,38.0
+627,n03670208,"limousine, limo",limousine,3108,47524,82.0
+628,n03673027,"liner, ocean liner",ocean liner,158,13573,90.0
+629,n03676483,"lipstick, lip rouge",lipstick,20524,758205,68.0
+630,n03680355,Loafer,slip-on shoe,86023,886593,34.0
+631,n03690938,lotion,lotion,39190,2352422,54.0
+632,n03691459,"loudspeaker, speaker, speaker unit, loudspeaker system, speaker system",music speaker,1518,728989,56.0
+633,n03692522,"loupe, jeweler's loupe",loupe magnifying glass,0,117945,30.0
+634,n03697007,"lumbermill, sawmill",sawmill,71,1261,74.0
+635,n03706229,magnetic compass,magnetic compass,3,66861,48.0
+636,n03709823,"mailbag, postbag",messenger bag,9176,374497,48.0
+637,n03710193,"mailbox, letter box",mailbox,5054,58526,68.0
+638,n03710637,maillot,tights,0,52,0.0
+639,n03710721,"maillot, tank suit",one-piece bathing suit,0,1535696,68.0
+640,n03717622,manhole cover,manhole cover,1029,17507,86.0
+641,n03720891,maraca,maraca,81,6319,46.0
+642,n03721384,"marimba, xylophone",marimba,8,40,70.0
+643,n03724870,mask,mask,160876,2305968,70.0
+644,n03729826,matchstick,matchstick,432,341207,44.0
+645,n03733131,maypole,maypole,84,2366,96.0
+646,n03733281,"maze, labyrinth",maze,8541,161498,68.0
+647,n03733805,measuring cup,measuring cup,0,5797,54.0
+648,n03742115,"medicine chest, medicine cabinet",medicine cabinet,765,19314,64.0
+649,n03743016,"megalith, megalithic structure",megalith,26,5540,62.0
+650,n03759954,"microphone, mike",microphone,37111,3322326,38.0
+651,n03761084,"microwave, microwave oven",microwave oven,2630,957975,30.0
+652,n03763968,military uniform,military uniform,1,89,78.0
+653,n03764736,milk can,milk can,81,2179,38.0
+654,n03769881,minibus,minibus,101,5098,72.0
+655,n03770439,"miniskirt, mini",miniskirt,26,127099,60.0
+656,n03770679,minivan,minivan,879,302733,38.0
+657,n03773504,missile,missile,9347,155587,58.0
+658,n03775071,mitten,mitten,5801,981522,72.0
+659,n03775546,mixing bowl,mixing bowl,33,31630,46.0
+660,n03776460,"mobile home, manufactured home",mobile home,1486,282925,70.0
+661,n03777568,Model T,ford model t,103,22937,84.0
+662,n03777754,modem,modem,280,22159,66.0
+663,n03781244,monastery,monastery,2930,40445,52.0
+664,n03782006,monitor,monitor,32784,863448,24.0
+665,n03785016,moped,moped,3,129896,52.0
+666,n03786901,mortar,mortar and pestle,0,7537,56.0
+667,n03787032,mortarboard,graduation cap,5085,166746,56.0
+668,n03788195,mosque,mosque,19199,244908,96.0
+669,n03788365,mosquito net,mosquito net,153,3816,88.0
+670,n03791053,"motor scooter, scooter",vespa,1270,21196,40.0
+671,n03792782,"mountain bike, all-terrain bike, off-roader",mountain bike,8721,189812,90.0
+672,n03792972,mountain tent,tent,70199,611178,92.0
+673,n03793489,"mouse, computer mouse",computer mouse,3169,199776,30.0
+674,n03794056,mousetrap,mousetrap,853,5227,50.0
+675,n03796401,moving van,moving van,0,97999,46.0
+676,n03803284,muzzle,muzzle,448,31317,32.0
+677,n03804744,nail,metal nail,23,18647,4.0
+678,n03814639,neck brace,neck brace,165,106522,34.0
+679,n03814906,necklace,necklace,419487,6254231,98.0
+680,n03825788,nipple,baby pacifier,1318,91368,18.0
+681,n03832673,"notebook, notebook computer",notebook computer,464,209898,24.0
+682,n03837869,obelisk,obelisk,892,33178,78.0
+683,n03838899,"oboe, hautboy, hautbois",oboe,545,54308,36.0
+684,n03840681,"ocarina, sweet potato",ocarina,4,85,60.0
+685,n03841143,"odometer, hodometer, mileometer, milometer",odometer,145,16872,94.0
+686,n03843555,oil filter,oil filter,50,2251,70.0
+687,n03854065,"organ, pipe organ",pipe organ,1296,115982,90.0
+688,n03857828,"oscilloscope, scope, cathode-ray oscilloscope, CRO",oscilloscope,5,79,86.0
+689,n03866082,overskirt,overskirt,44,902592,6.0
+690,n03868242,oxcart,bullock cart,36,1240,92.0
+691,n03868863,oxygen mask,oxygen mask,120,8335,32.0
+692,n03871628,packet,product packet / packaging,0,123185,70.0
+693,n03873416,"paddle, boat paddle",paddle,9677,225883,54.0
+694,n03874293,"paddlewheel, paddle wheel",paddle wheel,40,2976,74.0
+695,n03874599,padlock,padlock,9370,126864,84.0
+696,n03876231,paintbrush,paintbrush,4015,202803,56.0
+697,n03877472,"pajama, pyjama, pj's, jammies",pajamas,0,664131,74.0
+698,n03877845,palace,palace,15662,530291,66.0
+699,n03884397,"panpipe, pandean pipe, syrinx",pan flute,51,3833,62.0
+700,n03887697,paper towel,paper towel,1176,165246,34.0
+701,n03888257,"parachute, chute",parachute,3813,93729,86.0
+702,n03888605,"parallel bars, bars",parallel bars,15,93,16.0
+703,n03891251,park bench,park bench,10388,277290,76.0
+704,n03891332,parking meter,parking meter,776,109039,58.0
+705,n03895866,"passenger car, coach, carriage",railroad car,301,48955,32.0
+706,n03899768,"patio, terrace",patio,95168,1460942,70.0
+707,n03902125,"pay-phone, pay-station",payphone,325,5236,72.0
+708,n03903868,"pedestal, plinth, footstall",pedestal,3369,882289,34.0
+709,n03908618,"pencil box, pencil case",pencil case,2792,136019,60.0
+710,n03908714,pencil sharpener,pencil sharpener,296,3155,26.0
+711,n03916031,"perfume, essence",perfume,19853,801307,68.0
+712,n03920288,Petri dish,Petri dish,5,6572,72.0
+713,n03924679,photocopier,photocopier,491,241273,86.0
+714,n03929660,"pick, plectrum, plectron",plectrum,332,583842,80.0
+715,n03929855,pickelhaube,Pickelhaube,14,16572,6.0
+716,n03930313,"picket fence, paling",picket fence,2977,88035,82.0
+717,n03930630,"pickup, pickup truck",pickup truck,5564,1125745,64.0
+718,n03933933,pier,pier,26621,819149,32.0
+719,n03935335,"piggy bank, penny bank",piggy bank,16504,122963,82.0
+720,n03937543,pill bottle,pill bottle,1542,315949,64.0
+721,n03938244,pillow,pillow,163757,3454213,84.0
+722,n03942813,ping-pong ball,ping-pong ball,2238,17945,16.0
+723,n03944341,pinwheel,pinwheel,2299,158849,78.0
+724,n03947888,"pirate, pirate ship",pirate ship,3012,37314,80.0
+725,n03950228,"pitcher, ewer",drink pitcher,54,31907,46.0
+726,n03954731,"plane, carpenter's plane, woodworking plane",block plane,20,850,76.0
+727,n03956157,planetarium,planetarium,40,1288,62.0
+728,n03958227,plastic bag,plastic bag,3085,474016,30.0
+729,n03961711,plate rack,plate rack,246,103254,48.0
+730,n03967562,"plow, plough",farm plow,78,52313,44.0
+731,n03970156,"plunger, plumber's helper",plunger,4,109,18.0
+732,n03976467,"Polaroid camera, Polaroid Land camera",Polaroid camera,189,34637,78.0
+733,n03976657,pole,pole,15943,1063477,36.0
+734,n03977966,"police van, police wagon, paddy wagon, patrol wagon, wagon, black Maria",police van,93,2444,82.0
+735,n03980874,poncho,poncho,7064,156559,64.0
+736,n03982430,"pool table, billiard table, snooker table",pool table,8995,109341,84.0
+737,n03983396,"pop bottle, soda bottle",soda bottle,211,17023,44.0
+738,n03991062,"pot, flowerpot",plant pot,8684,387641,62.0
+739,n03992509,potter's wheel,potter's wheel,1591,9885,86.0
+740,n03995372,power drill,power drill,35,1394,30.0
+741,n03998194,"prayer rug, prayer mat",prayer rug,671,220349,62.0
+742,n04004767,printer,printer,42589,448226,30.0
+743,n04005630,"prison, prison house",prison,2280,17656,68.0
+744,n04008634,"projectile, missile",projectile,96,69763,2.0
+745,n04009552,projector,projector,80,748,52.0
+746,n04019541,"puck, hockey puck",hockey puck,4985,344644,72.0
+747,n04023962,"punching bag, punch bag, punching ball, punchball",punching bag,0,55232,50.0
+748,n04026417,purse,purse,157845,4358191,38.0
+749,n04033901,"quill, quill pen",quill,812,52709,50.0
+750,n04033995,"quilt, comforter, comfort, puff",quilt,70561,696543,12.0
+751,n04037443,"racer, race car, racing car",race car,15043,1647647,74.0
+752,n04039381,"racket, racquet",racket,22167,382556,72.0
+753,n04040759,radiator,radiator,20827,114471,50.0
+754,n04041544,"radio, wireless",radio,27089,514202,58.0
+755,n04044716,"radio telescope, radio reflector",radio telescope,267,2682,92.0
+756,n04049303,rain barrel,rain barrel,424,5866,80.0
+757,n04065272,"recreational vehicle, RV, R.V.",recreational vehicle,1,275238,78.0
+758,n04067472,reel,fishing casting reel,0,78102,60.0
+759,n04069434,reflex camera,reflex camera,0,0,62.0
+760,n04070727,"refrigerator, icebox",refrigerator,42255,1447999,84.0
+761,n04074963,"remote control, remote",remote control,516,454154,82.0
+762,n04081281,"restaurant, eating house, eating place, eatery",restaurant,109096,3213594,48.0
+763,n04086273,"revolver, six-gun, six-shooter",revolver,3273,126991,94.0
+764,n04090263,rifle,rifle,11212,178369,48.0
+765,n04099969,"rocking chair, rocker",rocking chair,0,127446,66.0
+766,n04111531,rotisserie,rotisserie,26,1196,76.0
+767,n04116512,"rubber eraser, rubber, pencil eraser",eraser,1407,156007,12.0
+768,n04118538,rugby ball,rugby ball,1034,84647,84.0
+769,n04118776,"rule, ruler",ruler measuring stick,0,151666,56.0
+770,n04120489,running shoe,sneaker,222634,3392919,72.0
+771,n04125021,safe,safe,1478,15720,70.0
+772,n04127249,safety pin,safety pin,109,15028,36.0
+773,n04131690,"saltshaker, salt shaker",salt shaker,940,28171,48.0
+774,n04133789,sandal,sandal,206639,1996298,64.0
+775,n04136333,sarong,sarong,386,203063,56.0
+776,n04141076,"sax, saxophone",saxophone,13407,158831,58.0
+777,n04141327,scabbard,scabbard,222,11961,48.0
+778,n04141975,"scale, weighing machine",weighing scale,0,55598,44.0
+779,n04146614,school bus,school bus,12602,129573,84.0
+780,n04147183,schooner,schooner,41,210713,84.0
+781,n04149813,scoreboard,scoreboard,2344,155466,98.0
+782,n04152593,"screen, CRT screen",CRT monitor,0,0,12.0
+783,n04153751,screw,screw,9714,480001,86.0
+784,n04154565,screwdriver,screwdriver,3910,397600,8.0
+785,n04162706,"seat belt, seatbelt",seat belt,584,25883,72.0
+786,n04179913,sewing machine,sewing machine,138,112929,72.0
+787,n04192698,"shield, buckler",shield,22482,1032251,32.0
+788,n04200800,"shoe shop, shoe-shop, shoe store",shoe store,186,2954,70.0
+789,n04201297,shoji,shoji screen / room divider,62,19297,78.0
+790,n04204238,shopping basket,shopping basket,2621,8023,58.0
+791,n04204347,shopping cart,shopping cart,23839,170151,68.0
+792,n04208210,shovel,shovel,4348,196704,34.0
+793,n04209133,shower cap,shower cap,36,522,36.0
+794,n04209239,shower curtain,shower curtain,86427,300126,60.0
+795,n04228054,ski,ski,43612,1074557,90.0
+796,n04229816,ski mask,balaclava ski mask,50,315691,78.0
+797,n04235860,sleeping bag,sleeping bag,0,108284,68.0
+798,n04238763,"slide rule, slipstick",slide rule,41,407,58.0
+799,n04239074,sliding door,sliding door,0,117670,46.0
+800,n04243546,"slot, one-armed bandit",slot machine,13693,158546,94.0
+801,n04251144,snorkel,snorkel,2404,51705,78.0
+802,n04252077,snowmobile,snowmobile,3769,247963,88.0
+803,n04252225,"snowplow, snowplough",snowplow,141,2478,92.0
+804,n04254120,soap dispenser,soap dispenser,1309,62249,30.0
+805,n04254680,soccer ball,soccer ball,35284,528433,92.0
+806,n04254777,sock,sock,84897,1364826,52.0
+807,n04258138,"solar dish, solar collector, solar furnace",solar thermal collector,0,0,66.0
+808,n04259630,sombrero,sombrero,1949,44140,62.0
+809,n04263257,soup bowl,soup bowl,164,5485,58.0
+810,n04264628,space bar,keyboard space bar,14,137916,12.0
+811,n04265275,space heater,space heater,4,582,42.0
+812,n04266014,space shuttle,space shuttle,4700,152376,82.0
+813,n04270147,spatula,spatula,836,62109,20.0
+814,n04273569,speedboat,motorboat,700,274658,52.0
+815,n04275548,"spider web, spider's web",spider web,7176,43595,72.0
+816,n04277352,spindle,spindle,38,1511,36.0
+817,n04285008,"sports car, sport car",sports car,0,451696,40.0
+818,n04286575,"spotlight, spot",spotlight,6281,286790,44.0
+819,n04296562,stage,stage,68841,2198512,76.0
+820,n04310018,steam locomotive,steam locomotive,2115,22472,90.0
+821,n04311004,steel arch bridge,through arch bridge,0,5933,70.0
+822,n04311174,steel drum,steel drum,32,6668,74.0
+823,n04317175,stethoscope,stethoscope,15391,275854,40.0
+824,n04325704,stole,scarf,103106,2166591,52.0
+825,n04326547,stone wall,stone wall,12291,327712,76.0
+826,n04328186,"stopwatch, stop watch",stopwatch,3101,393972,44.0
+827,n04330267,stove,stove,20025,816480,54.0
+828,n04332243,strainer,strainer,853,29064,26.0
+829,n04335435,"streetcar, tram, tramcar, trolley, trolley car",tram,7784,74212,68.0
+830,n04336792,stretcher,stretcher,1605,11905,52.0
+831,n04344873,"studio couch, day bed",couch,74307,5022901,62.0
+832,n04346328,"stupa, tope",stupa,2186,32217,92.0
+833,n04347754,"submarine, pigboat, sub, U-boat",submarine,5141,26237,62.0
+834,n04350905,"suit, suit of clothes",suit,132852,9291073,56.0
+835,n04355338,sundial,sundial,402,9556,70.0
+836,n04355933,sunglass,sunglass,229238,3575274,50.0
+837,n04356056,"sunglasses, dark glasses, shades",sunglasses,230707,3889821,6.0
+838,n04357314,"sunscreen, sunblock, sun blocker",sunscreen,37,181,26.0
+839,n04366367,suspension bridge,suspension bridge,4256,293364,72.0
+840,n04367480,"swab, swob, mop",mop,2863,172867,38.0
+841,n04370456,sweatshirt,sweatshirt,97789,2442894,56.0
+842,n04371430,"swimming trunks, bathing trunks",swim trunks / shorts,0,224590,34.0
+843,n04371774,swing,swing,46164,475835,80.0
+844,n04372370,"switch, electric switch, electrical switch",electrical switch,59,85635,60.0
+845,n04376876,syringe,syringe,2962,123608,36.0
+846,n04380533,table lamp,table lamp,19578,416914,74.0
+847,n04389033,"tank, army tank, armored combat vehicle, armoured combat vehicle",tank,47209,364862,74.0
+848,n04392985,tape player,tape player,200,50969,32.0
+849,n04398044,teapot,teapot,18794,535120,96.0
+850,n04399382,"teddy, teddy bear",teddy bear,7200,1249977,82.0
+851,n04404412,"television, television system",television,17352,2617918,50.0
+852,n04409515,tennis ball,tennis ball,11841,481554,66.0
+853,n04417672,"thatch, thatched roof",thatched roof,0,20455,86.0
+854,n04418357,"theater curtain, theatre curtain",front curtain,248,827622,58.0
+855,n04423845,thimble,thimble,474,2175,50.0
+856,n04428191,"thresher, thrasher, threshing machine",threshing machine,0,18406,42.0
+857,n04429376,throne,throne,5598,88567,72.0
+858,n04435653,tile roof,tile roof,2476,12199,72.0
+859,n04442312,toaster,toaster,5179,206330,50.0
+860,n04443257,"tobacco shop, tobacconist shop, tobacconist",tobacco shop,12,212,60.0
+861,n04447861,toilet seat,toilet seat,2053,91894,58.0
+862,n04456115,torch,torch,11952,553827,64.0
+863,n04458633,totem pole,totem pole,1040,11641,88.0
+864,n04461696,"tow truck, tow car, wrecker",tow truck,1433,94580,56.0
+865,n04462240,toyshop,toy store,83,2835,58.0
+866,n04465501,tractor,tractor,57304,779068,76.0
+867,n04467665,"trailer truck, tractor trailer, trucking rig, rig, articulated lorry, semi",semi-trailer truck,65604,350068,86.0
+868,n04476259,tray,tray,25203,1082074,50.0
+869,n04479046,trench coat,trench coat,11399,783096,62.0
+870,n04482393,"tricycle, trike, velocipede",tricycle,7699,116578,66.0
+871,n04483307,trimaran,trimaran,89,32997,76.0
+872,n04485082,tripod,tripod,15593,454324,64.0
+873,n04486054,triumphal arch,triumphal arch,11,90471,88.0
+874,n04487081,"trolleybus, trolley coach, trackless trolley",trolleybus,116,33487,98.0
+875,n04487394,trombone,trombone,1616,19611,26.0
+876,n04493381,"tub, vat",hot tub,132,92527,18.0
+877,n04501370,turnstile,turnstile,99,2127,60.0
+878,n04505470,typewriter keyboard,typewriter keyboard,343,37954,84.0
+879,n04507155,umbrella,umbrella,77005,1512468,72.0
+880,n04509417,"unicycle, monocycle",unicycle,1010,32979,62.0
+881,n04515003,"upright, upright piano",upright piano,101,140655,62.0
+882,n04517823,"vacuum, vacuum cleaner",vacuum cleaner,5101,89587,54.0
+883,n04522168,vase,vase,118882,3835507,64.0
+884,n04523525,vault,vaulted or arched ceiling,0,305046,52.0
+885,n04525038,velvet,velvet fabric,298,85617,22.0
+886,n04525305,vending machine,vending machine,0,182592,86.0
+887,n04532106,vestment,vestment,2072,185211,56.0
+888,n04532670,viaduct,viaduct,929,10456,58.0
+889,n04536866,"violin, fiddle",violin,36001,303762,72.0
+890,n04540053,volleyball,volleyball,30132,354122,94.0
+891,n04542943,waffle iron,waffle iron,214,17560,44.0
+892,n04548280,wall clock,wall clock,16313,396624,58.0
+893,n04548362,"wallet, billfold, notecase, pocketbook",wallet,180748,1337027,54.0
+894,n04550184,"wardrobe, closet, press",wardrobe,21424,1411020,68.0
+895,n04552348,"warplane, military plane",military aircraft,61,30378,74.0
+896,n04553703,"washbasin, handbasin, washbowl, lavabo, wash-hand basin",sink,58631,1564906,80.0
+897,n04554684,"washer, automatic washer, washing machine",washing machine,0,256703,78.0
+898,n04557648,water bottle,water bottle,11360,158655,48.0
+899,n04560804,water jug,water jug,631,150948,8.0
+900,n04562935,water tower,water tower,2522,35304,92.0
+901,n04579145,whiskey jug,whiskey jug,0,167,50.0
+902,n04579432,whistle,whistle,469,23066,28.0
+903,n04584207,wig,hair wig,11204,1008839,90.0
+904,n04589890,window screen,window screen,349,3078567,44.0
+905,n04590129,window shade,window shade,2070,433354,54.0
+906,n04591157,Windsor tie,Windsor tie,56,840139,42.0
+907,n04591713,wine bottle,wine bottle,35873,697455,60.0
+908,n04592741,wing,airplane wing,994,119983,36.0
+909,n04596742,wok,wok,974,44200,30.0
+910,n04597913,wooden spoon,wooden spoon,3,10844,50.0
+911,n04599235,"wool, woolen, woollen",wool,7476,265258,32.0
+912,n04604644,"worm fence, snake fence, snake-rail fence, Virginia fence",split-rail fence,6135,17734,62.0
+913,n04606251,wreck,shipwreck,1485,12592,72.0
+914,n04612504,yawl,sailboat,40480,644866,16.0
+915,n04613696,yurt,yurt,2016,8787,88.0
+916,n06359193,"web site, website, internet site, site",website,172574,6785103,92.0
+917,n06596364,comic book,comic book,1103,631929,68.0
+918,n06785654,"crossword puzzle, crossword",crossword,673,8913,86.0
+919,n06794110,street sign,traffic or street sign,0,400019,60.0
+920,n06874185,"traffic light, traffic signal, stoplight",traffic light,8170,157553,58.0
+921,n07248320,"book jacket, dust cover, dust jacket, dust wrapper",dust jacket,0,1424,28.0
+922,n07565083,menu,menu,36046,822720,88.0
+923,n07579787,plate,plate,174738,8510576,28.0
+924,n07583066,guacamole,guacamole,3493,63928,84.0
+925,n07584110,consomme,consomme,6,2987,44.0
+926,n07590611,"hot pot, hotpot",hot pot,0,34,94.0
+927,n07613480,trifle,trifle,675,11547,100.0
+928,n07614500,"ice cream, icecream",ice cream,37679,415414,56.0
+929,n07615774,"ice lolly, lolly, lollipop, popsicle",popsicle,3702,117316,44.0
+930,n07684084,French loaf,baguette,1658,26925,54.0
+931,n07693725,"bagel, beigel",bagel,3376,36299,72.0
+932,n07695742,pretzel,pretzel,4076,47570,62.0
+933,n07697313,cheeseburger,cheeseburger,2786,75923,86.0
+934,n07697537,"hotdog, hot dog, red hot",hot dog,172,211634,82.0
+935,n07711569,mashed potato,mashed potatoes,0,0,80.0
+936,n07714571,head cabbage,cabbage,11507,74705,94.0
+937,n07714990,broccoli,broccoli,16904,349650,90.0
+938,n07715103,cauliflower,cauliflower,5659,83132,86.0
+939,n07716358,"zucchini, courgette",zucchini,5698,122052,72.0
+940,n07716906,spaghetti squash,spaghetti squash,131,783,54.0
+941,n07717410,acorn squash,acorn squash,452,88067,64.0
+942,n07717556,butternut squash,butternut squash,319,20354,64.0
+943,n07718472,"cucumber, cuke",cucumber,18574,194445,28.0
+944,n07718747,"artichoke, globe artichoke",artichoke,3126,12079,64.0
+945,n07720875,bell pepper,bell pepper,4308,135881,82.0
+946,n07730033,cardoon,cardoon,13,1633,90.0
+947,n07734744,mushroom,mushroom,31950,190952,30.0
+948,n07742313,Granny Smith,Granny Smith apple,184,191641,84.0
+949,n07745940,strawberry,strawberry,90569,599328,56.0
+950,n07747607,orange,orange,85822,1390874,72.0
+951,n07749582,lemon,lemon,58340,586304,78.0
+952,n07753113,fig,fig,10114,33669,66.0
+953,n07753275,"pineapple, ananas",pineapple,26249,212497,78.0
+954,n07753592,banana,banana,30825,475877,70.0
+955,n07754684,"jackfruit, jak, jack",jackfruit,0,10,90.0
+956,n07760859,custard apple,cherimoya (custard apple),0,0,72.0
+957,n07768694,pomegranate,pomegranate,7007,57606,86.0
+958,n07802026,hay,hay,14621,268204,86.0
+959,n07831146,carbonara,carbonara,748,53624,92.0
+960,n07836838,"chocolate sauce, chocolate syrup",chocolate syrup,133,56893,22.0
+961,n07860988,dough,dough,7683,105890,48.0
+962,n07871810,"meat loaf, meatloaf",meatloaf,1357,6927,76.0
+963,n07873807,"pizza, pizza pie",pizza,58064,508834,82.0
+964,n07875152,potpie,pot pie,1283,70940,84.0
+965,n07880968,burrito,burrito,1336,62367,72.0
+966,n07892512,red wine,red wine,0,0,66.0
+967,n07920052,espresso,espresso,5838,50543,64.0
+968,n07930864,cup,tea cup,12236,334179,36.0
+969,n07932039,eggnog,eggnog,5,29,52.0
+970,n09193705,alp,mountain,218947,3462371,22.0
+971,n09229709,bubble,bubble,36580,248658,80.0
+972,n09246464,"cliff, drop, drop-off",cliff,30467,1031931,62.0
+973,n09256479,coral reef,coral reef,2236,117186,56.0
+974,n09288635,geyser,geyser,1741,36313,98.0
+975,n09332890,"lakeside, lakeshore",lakeshore,0,0,36.0
+976,n09399592,"promontory, headland, head, foreland",promontory,44,57099,4.0
+977,n09421951,"sandbar, sand bar",sandbar,0,0,48.0
+978,n09428293,"seashore, coast, seacoast, sea-coast",beach,500147,4513605,52.0
+979,n09468604,"valley, vale",valley,21436,863173,58.0
+980,n09472597,volcano,volcano,10731,75065,94.0
+981,n09835506,"ballplayer, baseball player",baseball player,6016,983249,82.0
+982,n10148035,"groom, bridegroom",bridegroom,462,1019943,80.0
+983,n10565667,scuba diver,scuba diver,2322,106604,88.0
+984,n11879895,rapeseed,rapeseed,892,6978,96.0
+985,n11939491,daisy,daisy,39330,762522,100.0
+986,n12057211,"yellow lady's slipper, yellow lady-slipper, Cypripedium calceolus, Cypripedium parviflorum",yellow lady's slipper,2,671,100.0
+987,n12144580,corn,corn,34329,261426,64.0
+988,n12267677,acorn,acorn,3251,40044,36.0
+989,n12620546,"hip, rose hip, rosehip",rose hip,0,110,76.0
+990,n12768682,"buckeye, horse chestnut, conker",horse chestnut seed,18,12715,64.0
+991,n12985857,coral fungus,coral fungus,1,94,70.0
+992,n12998815,agaric,agaric,368,52283,10.0
+993,n13037406,gyromitra,gyromitra,1,52,0.0
+994,n13040303,"stinkhorn, carrion fungus",stinkhorn mushroom,0,99,46.0
+995,n13044778,earthstar,earth star fungus,0,9,10.0
+996,n13052670,"hen-of-the-woods, hen of the woods, Polyporus frondosus, Grifola frondosa",hen of the woods mushroom,0,286,90.0
+997,n13054560,bolete,bolete,42,2817,54.0
+998,n13133613,"ear, spike, capitulum",corn cob,3048,122048,16.0
+999,n15075141,"toilet tissue, toilet paper, bathroom tissue",toilet paper,5385,420608,30.0

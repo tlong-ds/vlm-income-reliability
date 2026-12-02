@@ -1,0 +1,21 @@
+[{"stream_name":"stderr","time":8.523450839,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.523499057,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.523506226,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.523531616,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.280239461,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.280274619,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.280279021,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.280282472,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.095451442,"data":"Verified 5,171 ordered images, class IDs, byte hashes and prompts for both models.\n"}
+,{"stream_name":"stdout","time":218.897437231,"data":"Paired CLIP and SigLIP 2 artifacts saved in /kaggle/working/e1/c9bdfa100011/kaggle-v4\n"}
+,{"stream_name":"stderr","time":222.200590989,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":222.200626403,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":222.385995944,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":222.386027518,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":223.281144714,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":223.380401569,"data":"[NbConvertApp] Writing 198096 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":226.666136768,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":227.394948055,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":227.395026482,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":227.395307045,"data":"[NbConvertApp] Writing 416802 bytes to __results__.html\n"}
+]

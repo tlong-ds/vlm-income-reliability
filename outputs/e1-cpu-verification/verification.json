@@ -1,0 +1,102 @@
+{
+  "runs": {
+    "siglip2_b16__dollarstreet__en3": {
+      "images": 5171,
+      "files": {
+        "embeddings.npz": "78dee6737a84d38201b32c23925effa736809d3edfee6c29d8b4e4833ab29db6",
+        "metrics.json": "ab5b8fef4d9a829b03c985a62386e25fe6553ea3f9a77e33d8cfaf56562dbae1",
+        "predictions.csv": "fd965c378144ef97e9313fd21359c11012cf759194c4a43adc968f6c571c39b1",
+        "run.json": "ff611415a9738cff30acdb7b11dce5340afc037bcca09946d06fbb76eb77df5c"
+      }
+    },
+    "clip_l14__dollarstreet__en3": {
+      "images": 5171,
+      "files": {
+        "embeddings.npz": "7218a3d065951816c85565d1f62decd02795c47cf4cf31dfc4c133de1b41611c",
+        "metrics.json": "5ccbf060f22eef686926eff5c7734b6a3004ce3a1237f55435d8739d1182073a",
+        "predictions.csv": "29475cb9e4ee4da093f4a7ade6e0b17f94a9042bd8c64285d8608e3db3081f3e",
+        "run.json": "7e36bfcdeef791373d28550ae4e8206b5c10ab5790a89193a286ba8e566852da"
+      }
+    }
+  },
+  "runs_aligned": true,
+  "protocol_hashes": {
+    "class_map.csv": {
+      "export": "e67351778ee922c619f49824e26f654dd936d0711739062edcf729b4cdeb5803",
+      "current": "e67351778ee922c619f49824e26f654dd936d0711739062edcf729b4cdeb5803",
+      "match": true
+    },
+    "households.csv": {
+      "export": "e4a02ff373dc803c9ce7018d45257b7b17c26b80e73ae620107befd5064d37be",
+      "current": "e4a02ff373dc803c9ce7018d45257b7b17c26b80e73ae620107befd5064d37be",
+      "match": true
+    },
+    "label_audit.csv": {
+      "export": "e6f97c163d60dc9528f281d8e22797ff64a6e1ccd1f56cfc044107bbf04a27be",
+      "current": "e6f97c163d60dc9528f281d8e22797ff64a6e1ccd1f56cfc044107bbf04a27be",
+      "match": true
+    },
+    "prompts:dollarstreet.json": {
+      "export": "86a08f7e122246389cd739a63fa87ea80a2d33ef7837fbe19f9ae9961c2c45ae",
+      "current": "86a08f7e122246389cd739a63fa87ea80a2d33ef7837fbe19f9ae9961c2c45ae",
+      "match": true
+    },
+    "protocol.json": {
+      "export": "d76427fb70c277ddac247eda6b0bce0b7a7952a2dabddc8ed34b90a31ae0c318",
+      "current": "d76427fb70c277ddac247eda6b0bce0b7a7952a2dabddc8ed34b90a31ae0c318",
+      "match": true
+    },
+    "topic_stats.csv": {
+      "export": "c01e30d5b13bb82b620ddf825615462403ebae8202bd580d831098e0cdc609bb",
+      "current": "c01e30d5b13bb82b620ddf825615462403ebae8202bd580d831098e0cdc609bb",
+      "match": true
+    }
+  },
+  "command": "vlm-probe analyze --run outputs/e1-cpu-verification/original/runs/siglip2_b16__dollarstreet__en3 --run outputs/e1-cpu-verification/original/runs/clip_l14__dollarstreet__en3 --protocol protocol/dollarstreet --output outputs/e1-cpu-verification/cpu",
+  "tolerance": 1e-10,
+  "tables": {
+    "gaps.csv": {
+      "rows": 1080,
+      "numeric_cells": 6184,
+      "cells_outside_tol": 156
+    },
+    "summary.csv": {
+      "rows": 1280,
+      "numeric_cells": 4804,
+      "cells_outside_tol": 90
+    },
+    "groups.csv": {
+      "rows": 24,
+      "numeric_cells": 120,
+      "cells_outside_tol": 0
+    },
+    "exclusions.csv": {
+      "rows": 4,
+      "numeric_cells": 20,
+      "cells_outside_tol": 0
+    }
+  },
+  "text_cells_differing": 0,
+  "numeric_cells_outside_tol": 246,
+  "max_abs_diff": 0.00018959027826856434,
+  "worst_cell": {
+    "file": "gaps.csv",
+    "row": 631,
+    "column": "ci_high",
+    "key": "clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | risk_at_0.9",
+    "original": "0.22529865456292153",
+    "cpu": "0.2254882448411901",
+    "abs_diff": 0.00018959027826856434
+  },
+  "environment": {
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.11.13",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "git": {
+    "commit": "657eea18ebc868ae6e7a5c58e9ae9b42e86cfb1a",
+    "dirty": true
+  }
+}

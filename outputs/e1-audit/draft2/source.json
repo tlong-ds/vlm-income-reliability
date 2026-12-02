@@ -1,0 +1,11 @@
+{
+  "images_per_group": {
+    "L1": 415,
+    "L4-test": 686
+  },
+  "queue_seed": 20261124,
+  "metadata_sha256": "8ad3e162b0d1ab97df65c7436dc5d4a0ccafdbd39b0137bb424851b017ef19b1",
+  "class_map_sha256": "e67351778ee922c619f49824e26f654dd936d0711739062edcf729b4cdeb5803",
+  "households_sha256": "e4a02ff373dc803c9ce7018d45257b7b17c26b80e73ae620107befd5064d37be",
+  "data_dir": "<MyDrive>/vlm-data/dollarstreet"
+}

@@ -1,0 +1,247 @@
+file,row,column,key,original,cpu,abs_diff
+gaps.csv,5,ci_low,siglip2_b16__dollarstreet__en3 | all | pooled | L1 | msp | aurc,0.16972754806506685,0.16972754163574136,6.429325488666038e-09
+gaps.csv,5,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L1 | msp | aurc,0.25054385966712467,0.2505438778449103,1.8177785610085095e-08
+gaps.csv,115,target_value,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | auroc_f,0.8148124557678698,0.8148159943382873,3.5385704175716626e-06
+gaps.csv,115,delta,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | auroc_f,-0.0909330333109527,-0.09092949474053513,3.5385704175716626e-06
+gaps.csv,115,ci_low,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | auroc_f,-0.13509405319237347,-0.1350872174567013,6.83573567217266e-06
+gaps.csv,115,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | auroc_f,-0.047923423852283945,-0.04791968929324919,3.734559034754281e-06
+gaps.csv,116,target_value,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | augrc,0.06895934037003765,0.06895866185007965,6.785199579972812e-07
+gaps.csv,116,delta,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | augrc,0.058878502229053845,0.05887782370909585,6.785199579972812e-07
+gaps.csv,116,ci_low,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | augrc,0.04708018199061721,0.04707948917952731,6.928110899001583e-07
+gaps.csv,116,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | augrc,0.0724768231882524,0.07247609985209248,7.233361599134902e-07
+gaps.csv,117,target_value,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | aurc,0.09573909176148813,0.0957383204850565,7.712764316381016e-07
+gaps.csv,117,delta,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | aurc,0.08338677284835556,0.08338600157192393,7.712764316381016e-07
+gaps.csv,117,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | aurc,0.10577642527015418,0.10577332273068335,3.1025394708339427e-06
+gaps.csv,122,ci_low,siglip2_b16__dollarstreet__en3 | all | pooled | L2 | margin | coverage_at_0.9,-0.001716609869963695,-0.001747246399485164,3.063652952146889e-05
+gaps.csv,163,target_value,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | auroc_f,0.8897483690587139,0.8897521730034045,3.803944690572436e-06
+gaps.csv,163,delta,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | auroc_f,-0.025493796183451378,-0.025489992238760806,3.803944690572436e-06
+gaps.csv,163,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | auroc_f,0.010812342264654457,0.010816508879183359,4.166614528901616e-06
+gaps.csv,164,target_value,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | augrc,0.022097999825312253,0.02209755419330803,4.4563200422148563e-07
+gaps.csv,164,delta,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | augrc,0.0127132920695496,0.012712846437545378,4.4563200422148563e-07
+gaps.csv,164,ci_low,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | augrc,0.005826281202615316,0.0058244596741273405,1.8215284879755447e-06
+gaps.csv,164,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | augrc,0.01925035701488935,0.019250333718170694,2.329671865489158e-08
+gaps.csv,165,target_value,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | aurc,0.027800671211352428,0.027800093740122045,5.77471230382709e-07
+gaps.csv,165,delta,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | aurc,0.016149105189514776,0.016148527718284393,5.77471230382709e-07
+gaps.csv,165,ci_low,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | aurc,0.005371492496127164,0.005371511119823587,1.862369642269962e-08
+gaps.csv,165,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | msp | aurc,0.026067219723880417,0.026066586147110306,6.33576770110722e-07
+gaps.csv,179,target_value,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | auroc_f,0.8904939422180802,0.8904901382733895,3.8039446906834584e-06
+gaps.csv,179,delta,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | auroc_f,-0.02845786215039081,-0.028461666095081495,3.8039446906834584e-06
+gaps.csv,179,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | auroc_f,0.008374676973015019,0.008370861702541692,3.81527047332679e-06
+gaps.csv,180,target_value,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | augrc,0.02201065595248493,0.022011101584489153,4.4563200422148563e-07
+gaps.csv,180,delta,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | augrc,0.01289787412844929,0.012898319760453511,4.4563200422148563e-07
+gaps.csv,180,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | augrc,0.01958836947330157,0.01958843804657966,6.857327809056679e-08
+gaps.csv,181,target_value,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | aurc,0.02768882431134631,0.027689363969181657,5.396578353460135e-07
+gaps.csv,181,delta,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | aurc,0.016307056668059254,0.016307596325894597,5.396578353425441e-07
+gaps.csv,181,ci_low,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | aurc,0.005269633284754416,0.005271754087708787,2.1208029543709483e-06
+gaps.csv,181,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | entropy | aurc,0.026390193419525847,0.026391332934583168,1.139515057320406e-06
+gaps.csv,232,ci_high,siglip2_b16__dollarstreet__en3 | all | pooled | L3 | pid | coverage_at_0.7,0.003758547548463792,0.003759417399342413,8.698508786211638e-07
+gaps.csv,245,ci_high,siglip2_b16__dollarstreet__en3 | audited | pooled | L1 | msp | aurc,0.25225515089296613,0.2522551286098451,2.228312101504315e-08
+gaps.csv,443,target_value,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | msp | auroc_f,0.8945607733906698,0.8945648455824863,4.072191816528736e-06
+gaps.csv,443,delta,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | msp | auroc_f,-0.04019244938470856,-0.04018837719289203,4.072191816528736e-06
+gaps.csv,443,ci_high,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | msp | auroc_f,-0.0087145136704419,-0.008710164333492556,4.34933694934414e-06
+gaps.csv,444,target_value,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | msp | augrc,0.020484176055449544,0.02048371391428483,4.6214116471501865e-07
+gaps.csv,444,delta,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | msp | augrc,0.013358830937302606,0.01335836879613789,4.6214116471501865e-07
+gaps.csv,444,ci_low,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | msp | augrc,0.007544795338305893,0.007544773866877493,2.1471428400011983e-08
+gaps.csv,445,target_value,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | msp | aurc,0.025205632660868935,0.02520503790176719,5.947591017463338e-07
+gaps.csv,445,delta,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | msp | aurc,0.017369199487844697,0.01736860472874295,5.947591017463338e-07
+gaps.csv,445,ci_high,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | msp | aurc,0.025022205768456218,0.025022197749205506,8.019250711394088e-09
+gaps.csv,459,target_value,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | entropy | auroc_f,0.8956724817565807,0.8956684095647641,4.072191816528736e-06
+gaps.csv,459,delta,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | entropy | auroc_f,-0.04297115017115005,-0.04297522236296658,4.072191816528736e-06
+gaps.csv,459,ci_low,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | entropy | auroc_f,-0.0746220893507873,-0.07464437099071596,2.228163992865073e-05
+gaps.csv,460,target_value,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | entropy | augrc,0.020358011517482105,0.020358473658646823,4.621411647184881e-07
+gaps.csv,460,delta,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | entropy | augrc,0.013497107576860352,0.013497569718025071,4.621411647184881e-07
+gaps.csv,460,ci_low,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | entropy | augrc,0.0077233309570890075,0.007723342248134215,1.1291045207313666e-08
+gaps.csv,460,ci_high,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | entropy | augrc,0.01905900044865948,0.019059023524332922,2.3075673441508293e-08
+gaps.csv,461,target_value,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | entropy | aurc,0.02502161399916682,0.02502217167730734,5.576781405211562e-07
+gaps.csv,461,delta,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | entropy | aurc,0.017496068479091936,0.017496626157232457,5.576781405211562e-07
+gaps.csv,477,ci_low,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | margin | aurc,0.010207762884732775,0.010207762761653765,1.230790105249957e-10
+gaps.csv,480,ci_high,siglip2_b16__dollarstreet__en3 | audited | pooled | L3 | margin | coverage_at_0.7,0.003994700912756059,0.0039458452141022966,4.8855698653762006e-05
+gaps.csv,523,target_value,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | msp | auroc_f,0.8943997161315583,0.8944037947011224,4.078569564081036e-06
+gaps.csv,523,delta,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | msp | auroc_f,-0.04035350664381998,-0.0403494280742559,4.078569564081036e-06
+gaps.csv,523,ci_high,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | msp | auroc_f,-0.008730917463415415,-0.00871510473355667,1.5812729858745087e-05
+gaps.csv,524,target_value,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | msp | augrc,0.02053952782279198,0.020539064422387617,4.6340040436160246e-07
+gaps.csv,524,delta,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | msp | augrc,0.01341418270464504,0.013413719304240679,4.6340040436160246e-07
+gaps.csv,524,ci_low,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | msp | augrc,0.00758654591274806,0.007586510679662408,3.523308565213379e-08
+gaps.csv,527,target_value,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | entropy | auroc_f,0.8955131656225529,0.8955090870529888,4.078569564081036e-06
+gaps.csv,527,delta,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | entropy | auroc_f,-0.043130466305177806,-0.04313454487474189,4.078569564081036e-06
+gaps.csv,527,ci_low,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | entropy | auroc_f,-0.07481732405968439,-0.07484008027478703,2.2756215102642807e-05
+gaps.csv,527,ci_high,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | entropy | auroc_f,-0.01145378353291976,-0.011457670069955371,3.886537035610246e-06
+gaps.csv,528,target_value,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | entropy | augrc,0.020413019512400828,0.02041348291280519,4.6340040436160246e-07
+gaps.csv,528,delta,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | entropy | augrc,0.013552115571779075,0.013552578972183437,4.6340040436160246e-07
+gaps.csv,528,ci_low,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | entropy | augrc,0.007723944832118967,0.0077239561383556235,1.1306236656107027e-08
+gaps.csv,528,ci_high,siglip2_b16__dollarstreet__en3 | audited | common_classes | L3 | entropy | augrc,0.019199633452740145,0.01920053708352866,9.036307885151862e-07
+gaps.csv,623,target_value,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | auroc_f,0.8253463246503613,0.8253428361119541,3.488538407148134e-06
+gaps.csv,623,delta,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | auroc_f,-0.11442726025529915,-0.1144307487937063,3.488538407148134e-06
+gaps.csv,623,ci_high,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | auroc_f,-0.08511387424823248,-0.08511404667391702,1.72425684535904e-07
+gaps.csv,624,target_value,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | augrc,0.0689277891919913,0.06892846771194928,6.785199579834034e-07
+gaps.csv,624,delta,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | augrc,0.06153249155274347,0.061533170072701454,6.785199579834034e-07
+gaps.csv,624,ci_high,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | augrc,0.07347202845600159,0.07347278745155313,7.589955515335811e-07
+gaps.csv,625,target_value,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | aurc,0.09247993431506792,0.09248069141362399,7.570985560700905e-07
+gaps.csv,625,delta,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | aurc,0.08422658279244861,0.08422733989100468,7.570985560700905e-07
+gaps.csv,625,ci_low,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | aurc,0.06832169188475924,0.06832185282758377,1.6094282452583375e-07
+gaps.csv,625,ci_high,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | aurc,0.10278284009675338,0.10278367927014799,8.39173394606707e-07
+gaps.csv,630,ci_low,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | coverage_at_0.9,-0.0016321047869291422,-0.0016531352577748072,2.103047084566498e-05
+gaps.csv,630,ci_high,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | coverage_at_0.9,0.0035550504725701437,0.0035481749305211353,6.87554204900848e-06
+gaps.csv,631,ci_high,clip_l14__dollarstreet__en3 | all | pooled | L2 | msp | risk_at_0.9,0.22529865456292153,0.2254882448411901,0.00018959027826856434
+gaps.csv,639,target_value,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | auroc_f,0.8283429791420288,0.8283360020652147,6.977076814074223e-06
+gaps.csv,639,delta,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | auroc_f,-0.10077400199004671,-0.10078097906686079,6.977076814074223e-06
+gaps.csv,639,ci_high,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | auroc_f,-0.06835817524763768,-0.06836910584838107,1.0930600743391805e-05
+gaps.csv,640,target_value,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | augrc,0.06834494054808128,0.06834629758799726,1.3570399159806845e-06
+gaps.csv,640,delta,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | augrc,0.06018172407763637,0.06018308111755235,1.3570399159806845e-06
+gaps.csv,640,ci_low,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | augrc,0.049240150546062136,0.04924207452235874,1.923976296606955e-06
+gaps.csv,640,ci_high,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | augrc,0.07247344118784223,0.07247542585871934,1.984670877114292e-06
+gaps.csv,641,target_value,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | aurc,0.09195909108945724,0.09196196385560462,2.8727661473826327e-06
+gaps.csv,641,delta,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | aurc,0.08282313278345949,0.08282600554960687,2.8727661473826327e-06
+gaps.csv,641,ci_low,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | aurc,0.06655215089781444,0.06655694474368255,4.793845868114599e-06
+gaps.csv,642,ci_low,clip_l14__dollarstreet__en3 | all | pooled | L2 | entropy | coverage_at_0.5,-0.0016953142351308376,-0.0017037231176924544,8.408882561616784e-06
+gaps.csv,687,target_value,clip_l14__dollarstreet__en3 | all | pooled | L2 | pid | auroc_f,0.7615618884156106,0.7615653769540176,3.4885384070371117e-06
+gaps.csv,687,delta,clip_l14__dollarstreet__en3 | all | pooled | L2 | pid | auroc_f,-0.10907962101835167,-0.10907613247994463,3.4885384070371117e-06
+gaps.csv,688,target_value,clip_l14__dollarstreet__en3 | all | pooled | L2 | pid | augrc,0.08133384810380812,0.08133316958385013,6.785199579834034e-07
+gaps.csv,688,delta,clip_l14__dollarstreet__en3 | all | pooled | L2 | pid | augrc,0.06895686739532142,0.06895618887536344,6.785199579834034e-07
+gaps.csv,688,ci_low,clip_l14__dollarstreet__en3 | all | pooled | L2 | pid | augrc,0.057102143184215186,0.05710150208172219,6.411024929958709e-07
+gaps.csv,688,ci_high,clip_l14__dollarstreet__en3 | all | pooled | L2 | pid | augrc,0.08155515058544247,0.08155357051804861,1.580067393855411e-06
+gaps.csv,689,target_value,clip_l14__dollarstreet__en3 | all | pooled | L2 | pid | aurc,0.12213505187020704,0.12213246154558756,2.5903246194808327e-06
+gaps.csv,689,delta,clip_l14__dollarstreet__en3 | all | pooled | L2 | pid | aurc,0.10773385517481414,0.10773126485019466,2.5903246194808327e-06
+gaps.csv,689,ci_high,clip_l14__dollarstreet__en3 | all | pooled | L2 | pid | aurc,0.12946292887944635,0.12946273595843677,1.9292100958412384e-07
+gaps.csv,785,ci_low,clip_l14__dollarstreet__en3 | audited | pooled | L1 | msp | aurc,0.1453240008361356,0.14532412233984016,1.215037045698697e-07
+gaps.csv,883,target_value,clip_l14__dollarstreet__en3 | audited | pooled | L2 | msp | auroc_f,0.8266939687267312,0.8266903889111633,3.5798155678667953e-06
+gaps.csv,883,delta,clip_l14__dollarstreet__en3 | audited | pooled | L2 | msp | auroc_f,-0.12230210789454743,-0.1223056877101153,3.5798155678667953e-06
+gaps.csv,883,ci_low,clip_l14__dollarstreet__en3 | audited | pooled | L2 | msp | auroc_f,-0.1549607683080474,-0.1549682676350469,7.499326999504952e-06
+gaps.csv,884,target_value,clip_l14__dollarstreet__en3 | audited | pooled | L2 | msp | augrc,0.06829166666666667,0.06829236111111112,6.944444444489939e-07
+gaps.csv,884,delta,clip_l14__dollarstreet__en3 | audited | pooled | L2 | msp | augrc,0.0621344451814933,0.06213513962593775,6.944444444489939e-07
+gaps.csv,885,target_value,clip_l14__dollarstreet__en3 | audited | pooled | L2 | msp | aurc,0.09151868411888246,0.09151945859224057,7.744733581116492e-07
+gaps.csv,885,delta,clip_l14__dollarstreet__en3 | audited | pooled | L2 | msp | aurc,0.08477482012148072,0.08477559459483883,7.744733581116492e-07
+gaps.csv,885,ci_low,clip_l14__dollarstreet__en3 | audited | pooled | L2 | msp | aurc,0.06866864188515635,0.0686686783821113,3.6496954944342797e-08
+gaps.csv,890,ci_low,clip_l14__dollarstreet__en3 | audited | pooled | L2 | msp | coverage_at_0.9,-0.0017273576193398226,-0.0017250440043914018,2.313614948420842e-06
+gaps.csv,899,target_value,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | auroc_f,0.8294468468984478,0.8294432670828799,3.5798155679778176e-06
+gaps.csv,899,delta,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | auroc_f,-0.10837254580208955,-0.10837612561765753,3.5798155679778176e-06
+gaps.csv,899,ci_low,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | auroc_f,-0.14307705796948786,-0.1430774097452519,3.5177576404588073e-07
+gaps.csv,899,ci_high,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | auroc_f,-0.07674847831886777,-0.07675809528418091,9.616965313138937e-06
+gaps.csv,900,target_value,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | augrc,0.06775763888888889,0.06775833333333332,6.944444444351161e-07
+gaps.csv,900,delta,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | augrc,0.060840709275062646,0.06084140371950708,6.944444444351161e-07
+gaps.csv,900,ci_low,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | augrc,0.04999354362610748,0.049995409650053835,1.8660239463549888e-06
+gaps.csv,900,ci_high,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | augrc,0.07323990760981881,0.07324121774150384,1.3101316850283595e-06
+gaps.csv,901,target_value,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | aurc,0.09106623112701429,0.0910678878533231,1.6567263088212991e-06
+gaps.csv,901,delta,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | aurc,0.08346680497834859,0.08346846170465741,1.6567263088212991e-06
+gaps.csv,901,ci_low,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | aurc,0.0671516579317337,0.06715173518754682,7.725581312179042e-08
+gaps.csv,901,ci_high,clip_l14__dollarstreet__en3 | audited | pooled | L2 | entropy | aurc,0.10300420561555126,0.10300733034023646,3.1247246851939803e-06
+gaps.csv,947,target_value,clip_l14__dollarstreet__en3 | audited | pooled | L2 | pid | auroc_f,0.7628622773354716,0.7628658571510396,3.5798155679778176e-06
+gaps.csv,947,delta,clip_l14__dollarstreet__en3 | audited | pooled | L2 | pid | auroc_f,-0.11093021219669019,-0.11092663238112221,3.5798155679778176e-06
+gaps.csv,948,target_value,clip_l14__dollarstreet__en3 | audited | pooled | L2 | pid | augrc,0.08067430555555556,0.08067361111111111,6.944444444489939e-07
+gaps.csv,948,delta,clip_l14__dollarstreet__en3 | audited | pooled | L2 | pid | augrc,0.0694053016472046,0.06940460720276015,6.944444444489939e-07
+gaps.csv,948,ci_high,clip_l14__dollarstreet__en3 | audited | pooled | L2 | pid | augrc,0.0829152510682404,0.082915232584895,1.8483345395892137e-08
+gaps.csv,949,target_value,clip_l14__dollarstreet__en3 | audited | pooled | L2 | pid | aurc,0.12113797389150761,0.12113202151055523,5.952380952384262e-06
+gaps.csv,949,delta,clip_l14__dollarstreet__en3 | audited | pooled | L2 | pid | aurc,0.10803698916233632,0.10803103678138394,5.952380952384262e-06
+gaps.csv,949,ci_high,clip_l14__dollarstreet__en3 | audited | pooled | L2 | pid | aurc,0.13165414316888643,0.13162890731067312,2.5235858213318307e-05
+gaps.csv,963,target_value,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | msp | auroc_f,0.8265629036424696,0.8265593157094061,3.5879330635424367e-06
+gaps.csv,963,delta,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | msp | auroc_f,-0.12243317297880896,-0.1224367609118725,3.5879330635424367e-06
+gaps.csv,963,ci_low,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | msp | auroc_f,-0.15522752630316441,-0.15523120351031167,3.6772071472512824e-06
+gaps.csv,964,target_value,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | msp | augrc,0.0684690120707579,0.06846970883581707,6.967650591771513e-07
+gaps.csv,964,delta,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | msp | augrc,0.06231179058558453,0.06231248735064371,6.967650591771513e-07
+gaps.csv,964,ci_low,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | msp | augrc,0.051620039695462076,0.051620075726719915,3.6031257838464725e-08
+gaps.csv,967,target_value,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | entropy | auroc_f,0.8295373001521283,0.8295337122190648,3.5879330635424367e-06
+gaps.csv,967,delta,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | entropy | auroc_f,-0.10828209254840904,-0.10828568048147258,3.5879330635424367e-06
+gaps.csv,967,ci_low,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | entropy | auroc_f,-0.14311828153415035,-0.14313206401132092,1.3782477170570795e-05
+gaps.csv,967,ci_high,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | entropy | auroc_f,-0.07701521674963699,-0.07701546333849117,2.4658885418304965e-07
+gaps.csv,968,target_value,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | entropy | augrc,0.067891393836695,0.06789209060175418,6.967650591771513e-07
+gaps.csv,968,delta,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | entropy | augrc,0.06097446422286876,0.060975160987927934,6.967650591771513e-07
+gaps.csv,968,ci_low,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | entropy | augrc,0.05008470882212371,0.05008657783051412,1.869008390414928e-06
+gaps.csv,968,ci_high,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | entropy | augrc,0.07334106799690479,0.07334238676205368,1.3187651488888452e-06
+gaps.csv,979,target_value,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | pid | auroc_f,0.7629739659576911,0.7629775538907546,3.5879330635424367e-06
+gaps.csv,979,delta,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | pid | auroc_f,-0.11081852357447075,-0.11081493564140721,3.5879330635424367e-06
+gaps.csv,979,ci_low,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | pid | auroc_f,-0.15504307828631267,-0.15503009127332568,1.2987012986992452e-05
+gaps.csv,980,target_value,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | pid | augrc,0.08081777921466217,0.08081708244960299,6.967650591771513e-07
+gaps.csv,980,delta,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | pid | augrc,0.0695487753063112,0.06954807854125203,6.967650591771513e-07
+gaps.csv,980,ci_low,clip_l14__dollarstreet__en3 | audited | common_classes | L2 | pid | augrc,0.057099347836852214,0.05709870442581023,6.4341104198673e-07
+gaps.csv,988,ci_high,clip_l14__dollarstreet__en3 | audited | pooled | L3 | msp | coverage_at_0.7,0.003910360479633377,0.003922240535336455,1.1880055703078138e-05
+gaps.csv,1049,ci_low,clip_l14__dollarstreet__en3 | audited | pooled | L3 | pid | aurc,0.019147488066851744,0.019147488804391183,7.375394392439283e-10
+summary.csv,5,ci_high,siglip2_b16__dollarstreet__en3 | all | msp | aurc,0.02054626637671609,0.02054626656930579,1.9258970113122942e-10
+summary.csv,11,ci_high,siglip2_b16__dollarstreet__en3 | all | msp | risk_at_0.9,0.059774499648452384,0.05980564784053154,3.114819207915287e-05
+summary.csv,195,value,siglip2_b16__dollarstreet__en3 | all | margin | auroc_f,0.8148124557678698,0.8148159943382873,3.5385704175716626e-06
+summary.csv,195,ci_low,siglip2_b16__dollarstreet__en3 | all | margin | auroc_f,0.7852151802364227,0.785234273358452,1.9093122029301135e-05
+summary.csv,195,ci_high,siglip2_b16__dollarstreet__en3 | all | margin | auroc_f,0.8427389478546111,0.8427390391387971,9.128418598791654e-08
+summary.csv,196,value,siglip2_b16__dollarstreet__en3 | all | margin | augrc,0.06895934037003765,0.06895866185007965,6.785199579972812e-07
+summary.csv,196,ci_low,siglip2_b16__dollarstreet__en3 | all | margin | augrc,0.05844704325713698,0.058446304138217164,7.391189198180381e-07
+summary.csv,196,ci_high,siglip2_b16__dollarstreet__en3 | all | margin | augrc,0.0812465876669001,0.08124517044261018,1.4172242899235243e-06
+summary.csv,197,value,siglip2_b16__dollarstreet__en3 | all | margin | aurc,0.09573909176148813,0.0957383204850565,7.712764316381016e-07
+summary.csv,197,ci_low,siglip2_b16__dollarstreet__en3 | all | margin | aurc,0.07812296547101917,0.07812292746850825,3.800251091590212e-08
+summary.csv,197,ci_high,siglip2_b16__dollarstreet__en3 | all | margin | aurc,0.11693474723374754,0.11693326660388477,1.480629862771199e-06
+summary.csv,203,ci_low,siglip2_b16__dollarstreet__en3 | all | margin | risk_at_0.9,0.1968278620196888,0.19680670222410834,2.1159795580455443e-05
+summary.csv,229,ci_low,siglip2_b16__dollarstreet__en3 | all | pid | aurc,0.08815304397206693,0.0881530437701522,2.0191472105413055e-10
+summary.csv,243,value,siglip2_b16__dollarstreet__en3 | all | msp | auroc_f,0.8897483690587139,0.8897521730034045,3.803944690572436e-06
+summary.csv,243,ci_low,siglip2_b16__dollarstreet__en3 | all | msp | auroc_f,0.8671949487827192,0.8671951433276784,1.9454495925330662e-07
+summary.csv,243,ci_high,siglip2_b16__dollarstreet__en3 | all | msp | auroc_f,0.9093486271158356,0.9093487231064977,9.599066208565432e-08
+summary.csv,244,value,siglip2_b16__dollarstreet__en3 | all | msp | augrc,0.022097999825312253,0.02209755419330803,4.4563200422148563e-07
+summary.csv,244,ci_low,siglip2_b16__dollarstreet__en3 | all | msp | augrc,0.017574640000985332,0.017573788983129054,8.510178562785853e-07
+summary.csv,245,value,siglip2_b16__dollarstreet__en3 | all | msp | aurc,0.027800671211352428,0.027800093740122045,5.77471230382709e-07
+summary.csv,245,ci_high,siglip2_b16__dollarstreet__en3 | all | msp | aurc,0.035482360198452,0.03548177474680364,5.854516483619343e-07
+summary.csv,259,value,siglip2_b16__dollarstreet__en3 | all | entropy | auroc_f,0.8904939422180802,0.8904901382733895,3.8039446906834584e-06
+summary.csv,259,ci_high,siglip2_b16__dollarstreet__en3 | all | entropy | auroc_f,0.9098467862604541,0.9098465168145426,2.694459114715997e-07
+summary.csv,260,value,siglip2_b16__dollarstreet__en3 | all | entropy | augrc,0.02201065595248493,0.022011101584489153,4.4563200422148563e-07
+summary.csv,260,ci_low,siglip2_b16__dollarstreet__en3 | all | entropy | augrc,0.017425133528455754,0.017426028608544766,8.950800890125676e-07
+summary.csv,260,ci_high,siglip2_b16__dollarstreet__en3 | all | entropy | augrc,0.02696956650154506,0.026969613094982376,4.659343731672205e-08
+summary.csv,261,value,siglip2_b16__dollarstreet__en3 | all | entropy | aurc,0.02768882431134631,0.027689363969181657,5.396578353460135e-07
+summary.csv,261,ci_low,siglip2_b16__dollarstreet__en3 | all | entropy | aurc,0.021129831507616794,0.021129844661800665,1.3154183870628389e-08
+summary.csv,261,ci_high,siglip2_b16__dollarstreet__en3 | all | entropy | aurc,0.03536712509256573,0.03536716525431969,4.0161753957213e-08
+summary.csv,277,ci_high,siglip2_b16__dollarstreet__en3 | all | margin | aurc,0.03697365891601582,0.036973658723691016,1.9232480191755386e-10
+summary.csv,517,ci_low,siglip2_b16__dollarstreet__en3 | audited | margin | aurc,0.07714636588340548,0.07714636462815282,1.25525266569948e-09
+summary.csv,563,value,siglip2_b16__dollarstreet__en3 | audited | msp | auroc_f,0.8945607733906698,0.8945648455824863,4.072191816528736e-06
+summary.csv,563,ci_low,siglip2_b16__dollarstreet__en3 | audited | msp | auroc_f,0.8727741937028659,0.8727742935746305,9.987176463610581e-08
+summary.csv,563,ci_high,siglip2_b16__dollarstreet__en3 | audited | msp | auroc_f,0.9156944455151421,0.9156946601442629,2.1462912080938423e-07
+summary.csv,564,value,siglip2_b16__dollarstreet__en3 | audited | msp | augrc,0.020484176055449544,0.02048371391428483,4.6214116471501865e-07
+summary.csv,564,ci_low,siglip2_b16__dollarstreet__en3 | audited | msp | augrc,0.01617020392885357,0.016170124678642084,7.925021148699751e-08
+summary.csv,564,ci_high,siglip2_b16__dollarstreet__en3 | audited | msp | augrc,0.025243198712726046,0.0252427400540979,4.5865862814686853e-07
+summary.csv,565,value,siglip2_b16__dollarstreet__en3 | audited | msp | aurc,0.025205632660868935,0.02520503790176719,5.947591017463338e-07
+summary.csv,565,ci_low,siglip2_b16__dollarstreet__en3 | audited | msp | aurc,0.01923465172668372,0.019233984144908473,6.675817752453683e-07
+summary.csv,565,ci_high,siglip2_b16__dollarstreet__en3 | audited | msp | aurc,0.03215196891643221,0.03215141378031283,5.551361193789628e-07
+summary.csv,579,value,siglip2_b16__dollarstreet__en3 | audited | entropy | auroc_f,0.8956724817565807,0.8956684095647641,4.072191816528736e-06
+summary.csv,579,ci_low,siglip2_b16__dollarstreet__en3 | audited | entropy | auroc_f,0.8739286958630145,0.8739285978722178,9.799079669914335e-08
+summary.csv,579,ci_high,siglip2_b16__dollarstreet__en3 | audited | entropy | auroc_f,0.9166890147640272,0.916680222306603,8.792457424244837e-06
+summary.csv,580,value,siglip2_b16__dollarstreet__en3 | audited | entropy | augrc,0.020358011517482105,0.020358473658646823,4.621411647184881e-07
+summary.csv,580,ci_high,siglip2_b16__dollarstreet__en3 | audited | entropy | augrc,0.025093446795694446,0.02509456301758172,1.1162218872748375e-06
+summary.csv,581,value,siglip2_b16__dollarstreet__en3 | audited | entropy | aurc,0.02502161399916682,0.02502217167730734,5.576781405211562e-07
+summary.csv,581,ci_high,siglip2_b16__dollarstreet__en3 | audited | entropy | aurc,0.03188208093955736,0.03188210919276467,2.8253207308426287e-08
+summary.csv,803,value,clip_l14__dollarstreet__en3 | all | msp | auroc_f,0.8253463246503613,0.8253428361119541,3.488538407148134e-06
+summary.csv,803,ci_low,clip_l14__dollarstreet__en3 | all | msp | auroc_f,0.7984957070986546,0.7984821533193748,1.3553779279806832e-05
+summary.csv,803,ci_high,clip_l14__dollarstreet__en3 | all | msp | auroc_f,0.8506481230959855,0.8506420699994084,6.053096577085526e-06
+summary.csv,804,value,clip_l14__dollarstreet__en3 | all | msp | augrc,0.0689277891919913,0.06892846771194928,6.785199579834034e-07
+summary.csv,805,value,clip_l14__dollarstreet__en3 | all | msp | aurc,0.09247993431506792,0.09248069141362399,7.570985560700905e-07
+summary.csv,805,ci_low,clip_l14__dollarstreet__en3 | all | msp | aurc,0.07663816948712641,0.07664039041427753,2.2209271511169915e-06
+summary.csv,819,value,clip_l14__dollarstreet__en3 | all | entropy | auroc_f,0.8283429791420288,0.8283360020652147,6.977076814074223e-06
+summary.csv,819,ci_high,clip_l14__dollarstreet__en3 | all | entropy | auroc_f,0.8536741363117692,0.8536546160130764,1.952029869289884e-05
+summary.csv,820,value,clip_l14__dollarstreet__en3 | all | entropy | augrc,0.06834494054808128,0.06834629758799726,1.3570399159806845e-06
+summary.csv,820,ci_low,clip_l14__dollarstreet__en3 | all | entropy | augrc,0.05768241477253752,0.057683066628588985,6.518560514631733e-07
+summary.csv,820,ci_high,clip_l14__dollarstreet__en3 | all | entropy | augrc,0.07993073528849094,0.07993347904904824,2.7437605572971924e-06
+summary.csv,821,value,clip_l14__dollarstreet__en3 | all | entropy | aurc,0.09195909108945724,0.09196196385560462,2.8727661473826327e-06
+summary.csv,821,ci_low,clip_l14__dollarstreet__en3 | all | entropy | aurc,0.07578029710832367,0.07578485865576337,4.561547439704827e-06
+summary.csv,822,ci_low,clip_l14__dollarstreet__en3 | all | entropy | coverage_at_0.5,0.49789349276477646,0.49787946887005174,1.4023894724712882e-05
+summary.csv,867,value,clip_l14__dollarstreet__en3 | all | pid | auroc_f,0.7615618884156106,0.7615653769540176,3.4885384070371117e-06
+summary.csv,867,ci_low,clip_l14__dollarstreet__en3 | all | pid | auroc_f,0.7309774286666859,0.7309777665045237,3.3783783781604626e-07
+summary.csv,868,value,clip_l14__dollarstreet__en3 | all | pid | augrc,0.08133384810380812,0.08133316958385013,6.785199579834034e-07
+summary.csv,868,ci_low,clip_l14__dollarstreet__en3 | all | pid | augrc,0.07021507080298614,0.07021441152877318,6.592742129579721e-07
+summary.csv,869,value,clip_l14__dollarstreet__en3 | all | pid | aurc,0.12213505187020704,0.12213246154558756,2.5903246194808327e-06
+summary.csv,869,ci_low,clip_l14__dollarstreet__en3 | all | pid | aurc,0.10276364028643394,0.10276081196713513,2.8283192988060035e-06
+summary.csv,869,ci_high,clip_l14__dollarstreet__en3 | all | pid | aurc,0.14295840781286462,0.14295828538835684,1.2242450778132685e-07
+summary.csv,1123,value,clip_l14__dollarstreet__en3 | audited | msp | auroc_f,0.8266939687267312,0.8266903889111633,3.5798155678667953e-06
+summary.csv,1123,ci_high,clip_l14__dollarstreet__en3 | audited | msp | auroc_f,0.8512683003654858,0.8512657879062768,2.5124592090142173e-06
+summary.csv,1124,value,clip_l14__dollarstreet__en3 | audited | msp | augrc,0.06829166666666667,0.06829236111111112,6.944444444489939e-07
+summary.csv,1124,ci_high,clip_l14__dollarstreet__en3 | audited | msp | augrc,0.08007231966947229,0.0800737424774326,1.4228079603106902e-06
+summary.csv,1125,value,clip_l14__dollarstreet__en3 | audited | msp | aurc,0.09151868411888246,0.09151945859224057,7.744733581116492e-07
+summary.csv,1125,ci_low,clip_l14__dollarstreet__en3 | audited | msp | aurc,0.07568276693224005,0.07568295446146968,1.87529229631056e-07
+summary.csv,1125,ci_high,clip_l14__dollarstreet__en3 | audited | msp | aurc,0.10995692987114675,0.10995854254434696,1.6126732002158528e-06
+summary.csv,1131,ci_low,clip_l14__dollarstreet__en3 | audited | msp | risk_at_0.9,0.19051822293673323,0.1906891060429273,0.0001708831061940641
+summary.csv,1139,value,clip_l14__dollarstreet__en3 | audited | entropy | auroc_f,0.8294468468984478,0.8294432670828799,3.5798155679778176e-06
+summary.csv,1139,ci_high,clip_l14__dollarstreet__en3 | audited | entropy | auroc_f,0.8550778789017541,0.8550776387630682,2.401386859363086e-07
+summary.csv,1140,value,clip_l14__dollarstreet__en3 | audited | entropy | augrc,0.06775763888888889,0.06775833333333332,6.944444444351161e-07
+summary.csv,1140,ci_high,clip_l14__dollarstreet__en3 | audited | entropy | augrc,0.07964578140792765,0.07964645511849744,6.737105697901535e-07
+summary.csv,1141,value,clip_l14__dollarstreet__en3 | audited | entropy | aurc,0.09106623112701429,0.0910678878533231,1.6567263088212991e-06
+summary.csv,1141,ci_low,clip_l14__dollarstreet__en3 | audited | entropy | aurc,0.07510848332726003,0.07510848311817406,2.0908597075930402e-10
+summary.csv,1157,ci_low,clip_l14__dollarstreet__en3 | audited | margin | aurc,0.07988581064746425,0.07988581125260101,6.051367601456192e-10
+summary.csv,1187,value,clip_l14__dollarstreet__en3 | audited | pid | auroc_f,0.7628622773354716,0.7628658571510396,3.5798155679778176e-06
+summary.csv,1187,ci_low,clip_l14__dollarstreet__en3 | audited | pid | auroc_f,0.7319602725272604,0.7319603669024963,9.437523595945407e-08
+summary.csv,1188,value,clip_l14__dollarstreet__en3 | audited | pid | augrc,0.08067430555555556,0.08067361111111111,6.944444444489939e-07
+summary.csv,1188,ci_high,clip_l14__dollarstreet__en3 | audited | pid | augrc,0.09328733907456038,0.09328732111994964,1.7954610742609844e-08
+summary.csv,1189,value,clip_l14__dollarstreet__en3 | audited | pid | aurc,0.12113797389150761,0.12113202151055523,5.952380952384262e-06
+summary.csv,1189,ci_low,clip_l14__dollarstreet__en3 | audited | pid | aurc,0.10198794497325293,0.10198210469148179,5.840281771141154e-06
+summary.csv,1208,ci_low,clip_l14__dollarstreet__en3 | audited | msp | coverage_at_0.7,0.6979372978181568,0.6979450118028783,7.713984721435807e-06
+summary.csv,1269,ci_high,clip_l14__dollarstreet__en3 | audited | pid | aurc,0.053081403339881164,0.05308140307591224,2.639689231087594e-10

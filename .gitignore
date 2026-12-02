@@ -6,7 +6,30 @@ __pycache__/
 *.egg-info/
 build/
 data/
-outputs/
+# outputs/: tabular results (CSV, JSON, logs) are tracked so every experiment can be cross-checked.
+# Large binaries, images and scratch or duplicate copies stay local; embeddings and images are on
+# Drive (vlm-data/) and in the Kaggle notebook outputs listed in each report.
+outputs/**/*.npz
+outputs/**/*.npy
+outputs/**/*.zip
+outputs/**/*.tar.gz
+outputs/**/*.html
+outputs/**/*.png
+outputs/**/*.jpg
+outputs/**/*.jpeg
+outputs/**/images/
+outputs/**/_shards/
+outputs/**/protocol/
+outputs/**/protocol_*/
+outputs/*.tar.gz
+outputs/claude-edits-reverted/
+outputs/clip-smoke/
+outputs/concept-frequency/smoke/
+outputs/e1-analysis-baseline-noaudit/
+outputs/e1-cpu-verification/original/runs/
+outputs/kaggle-e1-clip/
+outputs/kaggle-e1-v4/
+outputs/kaggle-e1-v6/
 dist/
 *.zip
 .env

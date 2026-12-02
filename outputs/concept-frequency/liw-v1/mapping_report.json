@@ -1,0 +1,28 @@
+{
+  "rampp": {
+    "ok": 284,
+    "zero": 75,
+    "conflict": [
+      "English_Setter",
+      "Japanese_Chin",
+      "Scottish_Terrier",
+      "Shih_Tzu",
+      "Staffordshire_Bull_Terrier"
+    ],
+    "missing": [
+      "stratified_texture"
+    ]
+  },
+  "integrated": {
+    "ok": 288,
+    "zero": 224,
+    "conflict": [
+      "Shih_Tzu"
+    ],
+    "missing": [
+      "stratified_texture"
+    ]
+  },
+  "classes": 290,
+  "label_names_sha256": "5cf5d3702435b89fb75c5cce1e73bf6491e5a97325c65cccb454b5ad293578d1"
+}

@@ -1,0 +1,27 @@
+{
+  "classes": 1000,
+  "matched_primary": 1000,
+  "matched_rampp": 1000,
+  "matched_published": 1000,
+  "zero_counts_primary": 184,
+  "zero_counts_rampp": 33,
+  "renamed_vs_open_clip": [
+    {
+      "index": 744,
+      "open_clip": "missile",
+      "authors": "projectile"
+    },
+    {
+      "index": 836,
+      "open_clip": "sunglasses",
+      "authors": "sunglass"
+    }
+  ],
+  "published_full_acc": 60.238,
+  "sha256": {
+    "primary": "377cc863afe2c6dd9a2e52573ce6ef41e42466689532e5dc81bd594ade9691fc",
+    "sensitivity": "bceddbd36a4f3dca9525d331981f126e97bf0c809436dc3492a2b05ad50d9ebb",
+    "published_accuracy": "e8e7cf1a64ce20141f59f10bf7f2d6249e812fbe3215a154ea42a44dc6e904c1"
+  },
+  "counts_revision": "11ef009f9d0d9c0d190b4ede58e07d378ef79d32"
+}

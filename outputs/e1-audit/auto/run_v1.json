@@ -1,0 +1,24 @@
+{
+  "reviewers": {
+    "qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "internvl3-8b": "OpenGVLab/InternVL3-8B-hf"
+  },
+  "images_source": "iamshnoo/dollarstreet@57026cadbdd851d02dd74361ca5ca176f9a57760",
+  "queue": 1101,
+  "ids_sha256": "a2bde5f33f67f8f7a4e10b9687fe116c71aeebb62e2a5d48d00f990a9e3fa5d3",
+  "matches_draft2": true,
+  "missing_images": [],
+  "max_side": 768,
+  "prompt": "You are auditing labels in a dataset of household photos. The photo was assigned the candidate label(s) below.\nCandidate label(s): {cand}\nOriginal topic tags: {topics}\n\nChoose exactly one flag:\nok: the candidate label reasonably describes the main visible object. A minor object in the background can still be ok.\nmismatch: the main object is clearly visible and the candidate label is wrong.\nambiguous: the image or the class definition makes the label uncertain.\nmulti_topic: several main objects belonging to different candidate labels make a single label ambiguous.\nunreadable: the image is missing, broken, or cannot be judged.\n\nAnswer with only the flag.",
+  "decoding": "greedy, max_new_tokens=8",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.1",
+  "seconds": {
+    "qwen2.5-vl-7b": 1584.5,
+    "internvl3-8b": "error: OutOfMemoryError('CUDA out of memory. Tried to allocate 1.01 GiB. GPU 0 has a total capacity of 14.56 GiB of which 338.81 MiB is free. Including non-PyTorch memory, this process has 14.23 GiB memory in use. Of the allocated memory 13.07 GiB is allocated by PyTorch, and 1.03 GiB is reserved by"
+  },
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ]
+}

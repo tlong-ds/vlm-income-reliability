@@ -1,0 +1,45 @@
+{
+  "reviewers": {
+    "qwen3-vl-8b-def": [
+      "Qwen/Qwen3-VL-8B-Instruct",
+      "definition"
+    ]
+  },
+  "images_source": "iamshnoo/dollarstreet@57026cadbdd851d02dd74361ca5ca176f9a57760",
+  "queue": 1101,
+  "ids_sha256": "a2bde5f33f67f8f7a4e10b9687fe116c71aeebb62e2a5d48d00f990a9e3fa5d3",
+  "matches_draft2": true,
+  "missing_images": [],
+  "max_side": 768,
+  "prompt": "You are auditing labels in a dataset of household photos. The photo was assigned the candidate label(s) below.\nCandidate label(s): {cand}\nOriginal topic tags: {topics}\n\nChoose exactly one flag:\nok: the candidate label reasonably describes the main visible object. A minor object in the background can still be ok.\nmismatch: the main object is clearly visible and the candidate label is wrong.\nambiguous: the image or the class definition makes the label uncertain.\nmulti_topic: several main objects belonging to different candidate labels make a single label ambiguous.\nunreadable: the image is missing, broken, or cannot be judged.\n\nAnswer with only the flag.",
+  "prompt_definition": "You are auditing labels in a dataset of household photos. The photo was assigned the candidate class(es) below; each class is defined by the dataset topic it covers, and low-cost, traditional or improvised versions belong to the class.\nCandidate class(es):\n{cand}\nOriginal topic tags: {topics}\n\nChoose exactly one flag:\nok: the main visible object fits the definition of a candidate class. A minor object in the background can still be ok.\nmismatch: the main object is clearly visible and does not fit any candidate definition.\nambiguous: the image makes it uncertain whether the object fits the definition.\nmulti_topic: several main objects belonging to different candidate classes make a single label ambiguous.\nunreadable: the image is missing, broken, or cannot be judged.\n\nAnswer with only the flag.",
+  "definitions": {
+    "cooking pot": "a pot or pan used for cooking food (topic: Cooking pots)",
+    "stove": "the place or appliance where the household cooks: gas or electric stove or hob, charcoal or wood stove, or an open cooking fire (topic: Stove/hob)",
+    "toothbrush": "a tool used to brush or clean teeth, including chewing sticks (topic: Toothbrush)",
+    "front door": "the main entrance door or doorway of the home, of any material (topic: Front door)",
+    "hand soap": "soap used to wash hands and body, in any form (topic: Soap for hands and body)",
+    "spices": "spices or seasonings used in cooking, in any container or packaging (topic: Spices)",
+    "toothpaste or toothpowder": "toothpaste, tooth powder or another substance used to clean teeth (topic: Tooth paste)",
+    "hairbrush or comb": "a hairbrush or comb of any material (topic: Hair brush/comb)",
+    "light fixture": "any source of light used in the home: electric lamp, bulb or fixture, kerosene or oil lamp, candle, torch or flashlight, solar lamp, or a fire used for light (topics: Light sources, Light source in livingroom, Light source in kitchen)",
+    "plate of food": "a plate, bowl or pot holding a served meal (topic: Plate of food)",
+    "light switch": "a switch used to turn lights or power on and off (topic: Switch on/off)",
+    "medicine": "medicine or medical supplies, including traditional remedies (topic: Medication)",
+    "toy": "a child's toy or plaything, including homemade toys (topic: Toys)",
+    "cleaning equipment": "tools used to clean the home, such as a broom, mop, brush, bucket or cloth (topic: Cleaning equipment)",
+    "bicycle": "a bicycle (topic: Bike)",
+    "car": "a car or other passenger motor vehicle (topic: Car)",
+    "boat": "a boat (topic: Boat)"
+  },
+  "decoding": "greedy, max_new_tokens=8",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.1",
+  "seconds": {
+    "qwen3-vl-8b-def": 1381.0
+  },
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ]
+}

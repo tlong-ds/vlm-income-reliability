@@ -1,0 +1,13 @@
+{
+  "source": "kaggle:imagenet-object-localization-challenge",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "logit_scale": 100.0029525756836,
+  "images": 50000,
+  "accuracy": 0.6024,
+  "torch": "2.11.0+cu130",
+  "open_clip": "3.2.0",
+  "python": "3.13.16",
+  "model": "ViT-B-32/laion400m_e32",
+  "templates": 80
+}

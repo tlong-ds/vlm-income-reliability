@@ -1,0 +1,18 @@
+{
+  "dataset": "imagenet",
+  "model": {
+    "name": "clip_l14",
+    "hf_id": "openai/clip-vit-large-patch14",
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41"
+  },
+  "device": "cuda",
+  "logit_scale": 100.0,
+  "images": 50000,
+  "classes": 1000,
+  "accuracy": 0.75522,
+  "truncated_prompts": 0,
+  "max_text_len": 77,
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.1",
+  "python": "3.13.16"
+}

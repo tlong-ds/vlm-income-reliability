@@ -1,0 +1,264 @@
+{
+  "runs": {
+    "siglip2_b16__dollarstreet__en3": {
+      "run": "<MyDrive>/vlm-data/results/e1/c9bdfa100011/kaggle-v4/runs/siglip2_b16__dollarstreet__en3",
+      "model": "google/siglip2-base-patch16-224",
+      "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "variants": {
+        "all": {
+          "temperature": 0.75,
+          "thresholds": {
+            "msp": {
+              "coverage_0.8": 0.921540665691209,
+              "coverage_0.5": 0.9965561230128487,
+              "risk_0.2": 0.3045104729635701
+            },
+            "entropy": {
+              "coverage_0.8": -0.2922656316330346,
+              "coverage_0.5": -0.02552596193624509,
+              "risk_0.2": -1.756727909565318
+            },
+            "margin": {
+              "coverage_0.8": 0.017248906195163727,
+              "coverage_0.5": 0.04021961987018585,
+              "risk_0.2": 7.715821266174316e-05
+            },
+            "agreement": {
+              "coverage_0.8": null,
+              "coverage_0.5": null,
+              "risk_0.2": 0.3333333333333333
+            },
+            "pid": {
+              "coverage_0.8": 217.93425842474122,
+              "coverage_0.5": 1650.172506713966,
+              "risk_0.2": 11.641451795202146
+            }
+          },
+          "temperature_at_grid_edge": false,
+          "pid": {
+            "tau": 10.0,
+            "tau_a": 10.0,
+            "fit_auroc_f": 0.8725333333333334
+          },
+          "pid_unavailable": null
+        },
+        "audited": {
+          "temperature": 0.75,
+          "thresholds": {
+            "msp": {
+              "coverage_0.8": 0.9336069267123901,
+              "coverage_0.5": 0.9967252454927474,
+              "risk_0.2": 0.3045104729635701
+            },
+            "entropy": {
+              "coverage_0.8": -0.27798112484344817,
+              "coverage_0.5": -0.02431054009774265,
+              "risk_0.2": -1.756727909565318
+            },
+            "margin": {
+              "coverage_0.8": 0.018287181854248047,
+              "coverage_0.5": 0.0406065508723259,
+              "risk_0.2": 0.0001404210925102234
+            },
+            "agreement": {
+              "coverage_0.8": null,
+              "coverage_0.5": null,
+              "risk_0.2": 0.3333333333333333
+            },
+            "pid": {
+              "coverage_0.8": 227.03982849076476,
+              "coverage_0.5": 1674.4546969764008,
+              "risk_0.2": 11.641618783743064
+            }
+          },
+          "temperature_at_grid_edge": false,
+          "pid": {
+            "tau": 10.0,
+            "tau_a": 10.0,
+            "fit_auroc_f": 0.8736101578586136
+          },
+          "pid_unavailable": null
+        }
+      }
+    },
+    "clip_l14__dollarstreet__en3": {
+      "run": "<MyDrive>/vlm-data/results/e1/c9bdfa100011/kaggle-v4/runs/clip_l14__dollarstreet__en3",
+      "model": "openai/clip-vit-large-patch14",
+      "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "variants": {
+        "all": {
+          "temperature": 1.0,
+          "thresholds": {
+            "msp": {
+              "coverage_0.8": 0.8472567488226673,
+              "coverage_0.5": 0.9866124591236727,
+              "risk_0.2": 0.31578525847488836
+            },
+            "entropy": {
+              "coverage_0.8": -0.49417390786096077,
+              "coverage_0.5": -0.08436154603333575,
+              "risk_0.2": -2.07815807989113
+            },
+            "margin": {
+              "coverage_0.8": 0.019469648599624634,
+              "coverage_0.5": 0.046679332852363586,
+              "risk_0.2": 6.467103958129883e-05
+            },
+            "agreement": {
+              "coverage_0.8": null,
+              "coverage_0.5": null,
+              "risk_0.2": 0.3333333333333333
+            },
+            "pid": {
+              "coverage_0.8": 202.55649869332052,
+              "coverage_0.5": 1499.1426952609568,
+              "risk_0.2": 9.758784484328055
+            }
+          },
+          "temperature_at_grid_edge": false,
+          "pid": {
+            "tau": 10.0,
+            "tau_a": 0.1,
+            "fit_auroc_f": 0.8715727502102607
+          },
+          "pid_unavailable": null
+        },
+        "audited": {
+          "temperature": 1.0,
+          "thresholds": {
+            "msp": {
+              "coverage_0.8": 0.8609370860136762,
+              "coverage_0.5": 0.9870468383467044,
+              "risk_0.2": 0.31578525847488836
+            },
+            "entropy": {
+              "coverage_0.8": -0.47218442126148796,
+              "coverage_0.5": -0.08343994102449168,
+              "risk_0.2": -2.07815807989113
+            },
+            "margin": {
+              "coverage_0.8": 0.02116534113883972,
+              "coverage_0.5": 0.04695211350917816,
+              "risk_0.2": 6.467103958129883e-05
+            },
+            "agreement": {
+              "coverage_0.8": null,
+              "coverage_0.5": null,
+              "risk_0.2": 0.3333333333333333
+            },
+            "pid": {
+              "coverage_0.8": 215.70594391309578,
+              "coverage_0.5": 1591.902989550441,
+              "risk_0.2": 9.74449419937939
+            }
+          },
+          "temperature_at_grid_edge": false,
+          "pid": {
+            "tau": 10.0,
+            "tau_a": 0.1,
+            "fit_auroc_f": 0.8691921938251466
+          },
+          "pid_unavailable": null
+        }
+      }
+    }
+  },
+  "analysis": {
+    "language": "en",
+    "source": "L4",
+    "targets": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "scores": [
+      "msp",
+      "entropy",
+      "margin",
+      "agreement",
+      "pid"
+    ],
+    "temperature_grid": [
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "pid": {
+      "tau_grid": [
+        0.01,
+        0.1,
+        1,
+        10
+      ],
+      "tau_a_grid": [
+        0.01,
+        0.1,
+        1,
+        10
+      ]
+    },
+    "thresholds": [
+      {
+        "kind": "coverage",
+        "value": 0.8
+      },
+      {
+        "kind": "coverage",
+        "value": 0.5
+      },
+      {
+        "kind": "risk",
+        "value": 0.2
+      }
+    ],
+    "coverage_grid": [
+      0.5,
+      0.7,
+      0.9
+    ],
+    "exclude": [
+      "multi_topic",
+      "label_audit"
+    ],
+    "class_control": {
+      "min_per_outcome": 2
+    },
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 0
+    }
+  },
+  "score_definitions": {
+    "msp": "max softmax(ensemble logits / T)",
+    "entropy": "negative entropy of softmax(ensemble logits / T)",
+    "margin": "top-1 minus top-2 ensemble cosine (temperature-free)",
+    "agreement": "fraction of templates whose argmax equals the ensemble prediction",
+    "pid": "1 / max(quality-weighted KL disagreement between templates, 1e-10)  (P1 variant)"
+  },
+  "protocol": {
+    "dir": "outputs/e1-audit/auto/qwen3_only/protocol_consensus/dollarstreet",
+    "status": "draft: not frozen; Gate A rules adopted 24/11/2026, see protocol/CHANGELOG.md",
+    "files": {
+      "class_map.csv": "e67351778ee922c619f49824e26f654dd936d0711739062edcf729b4cdeb5803",
+      "households.csv": "e4a02ff373dc803c9ce7018d45257b7b17c26b80e73ae620107befd5064d37be",
+      "label_audit.csv": "d10e34b44383b1aad40626e297981e15832c29d07ad75c2971de8dc104b12b7b",
+      "protocol.json": "d76427fb70c277ddac247eda6b0bce0b7a7952a2dabddc8ed34b90a31ae0c318",
+      "topic_stats.csv": "c01e30d5b13bb82b620ddf825615462403ebae8202bd580d831098e0cdc609bb",
+      "prompts:dollarstreet.json": "86a08f7e122246389cd739a63fa87ea80a2d33ef7837fbe19f9ae9961c2c45ae"
+    },
+    "flagged_images": 116
+  },
+  "git": {
+    "commit": "657eea18ebc868ae6e7a5c58e9ae9b42e86cfb1a",
+    "dirty": true,
+    "describe": "657eea1-dirty"
+  },
+  "bootstrap": "household cluster, 95% percentile; draws shared across scores and runs; source thresholds fixed (calibration uncertainty excluded)"
+}

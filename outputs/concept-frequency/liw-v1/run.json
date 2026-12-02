@@ -1,0 +1,17 @@
+{
+  "source": "hf:bethgelab/Let-It-Wag@e052bb4994db06c9dd44d6e2e17ed5cb2a6001fe",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "logit_scale": 100.0029525756836,
+  "images": 130500,
+  "classes": 290,
+  "per_class_min": 450,
+  "per_class_max": 450,
+  "accuracy": 0.32904214559386974,
+  "torch": "2.11.0+cu130",
+  "open_clip": "3.2.0",
+  "python": "3.13.16",
+  "model": "ViT-B-32/laion400m_e32",
+  "templates": 80,
+  "label_names_sha256": "5cf5d3702435b89fb75c5cce1e73bf6491e5a97325c65cccb454b5ad293578d1"
+}
