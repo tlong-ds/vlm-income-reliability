@@ -99,7 +99,8 @@ def run(config, manifest, output, split=None, device="auto", batch_size=16, cach
     cfg = json.loads(Path(config).read_text())
     if device == "auto":
         import torch
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+        device = "cuda" if torch.cuda.is_available() else \
+            "mps" if torch.backends.mps.is_available() else "cpu"
     encoder = Encoder(cfg["model_id"], cfg["revision"], device)
     cache_file = None if cache_dir is None else \
         Path(cache_dir) / f"{cfg['model_id'].replace('/', '__')}@{cfg['revision']}.npz"

@@ -8,8 +8,8 @@ This check rebuilds the 5,210-row manifest without the image files:
   sha256                from run.json for the 5,171 kept images, and from duplicate_content.csv for
                         the 39 removed ones (their files are not in the run).
 
-It then applies `remove_duplicate_content` and requires (1) duplicate_content.csv and
-cohort_flow.json equal to the exported files byte for byte, (2) the kept ids, in order, equal to
+It then applies `remove_duplicate_content` and requires (1) duplicate_content.csv,
+cohort_flow.json and cohort_pre_dedup.csv equal to the exported files byte for byte, (2) the kept ids, in order, equal to
 the run's images, and (3) every removed duplicate to carry the sha256 that run.json records for its
 kept copy, which ties those hashes to files that were actually embedded. Labels, households,
 reasons and kept ids come from the metadata, not from duplicate_content.csv; only the 39 hashes do.
@@ -59,22 +59,21 @@ def main():
         digest = image["sha256"] if image is not None else removed_hash.get(r["id"])
         if digest is None:
             raise ValueError(f"{r['id']} is neither in the run nor in duplicate_content.csv")
-        rows.append(dict(id=r["id"], label=labels[0], household=r[key], sha256=digest))
+        rows.append(dict(id=r["id"], label=labels[0], household=r[key], sha256=digest,
+                         multi_topic=int(len(labels) > 1)))
 
     manifest = a.output / "manifest.csv"
     write_csv(manifest, rows)
-    summary = remove_duplicate_content(manifest, a.output)
+    summary = remove_duplicate_content(manifest, a.output, a.protocol)
 
-    checks = {
-        "duplicate_content.csv equals the export":
-            (a.output / "duplicate_content.csv").read_bytes()
-            == (a.export / "duplicate_content.csv").read_bytes(),
-        "cohort_flow.json equals the export":
-            (a.output / "cohort_flow.json").read_bytes() == (a.export / "cohort_flow.json").read_bytes(),
+    checks = {f"{name} equals the export":
+              (a.output / name).read_bytes() == (a.export / name).read_bytes()
+              for name in ("duplicate_content.csv", "cohort_flow.json", "cohort_pre_dedup.csv")}
+    checks.update({
         "kept ids equal run.json images, in order":
             [r["id"] for r in csv.DictReader(manifest.open(newline="", encoding="utf-8"))]
             == [r["id"] for r in run["images"]],
-    }
+    })
     with (a.output / "duplicate_content.csv").open(newline="", encoding="utf-8") as f:
         duplicates = [r for r in csv.DictReader(f) if r["reason"] == "duplicate"]
     checks["removed duplicates share the run's hash of their kept copy"] = all(

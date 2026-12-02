@@ -67,8 +67,9 @@ these files.
 
 ## Without this release
 
-Running `notebooks/e1_colab_kaggle.ipynb` on a GPU with Dollar Street v4 rebuilds the embeddings. Expect differences
-only at floating-point level, not bit-identical files. Re-encoding the prompts on a CPU differs from these files by at
+`bash scripts/run_all.sh e1-data e1-cohort e1-embed` rebuilds the embeddings from Dollar Street v4 and compares them
+with these files (`experiments/e1_core/workflows/e1_compare_runs.py`). Expect differences only at floating-point level,
+not bit-identical files. Re-encoding the prompts on a CPU differs from these files by at
 most 1.3e-6.
 
 ## License and attribution

@@ -54,8 +54,10 @@ correct, confidence` cộng `msp`, `margin`), `embeddings.npz`, `text_protos.npy
   Lượt chạy trên máy (MPS) bị dừng vì Drive tải quá chậm, chưa tạo ra kết quả nào.
 - **Thiết bị.** CUDA trên GPU Kaggle thay cho MPS; phiên bản torch theo môi trường Kaggle, ghi trong
   `run.json`. Khác biệt chỉ ở mức sai số dấu phẩy động.
-- Notebook Colab [`cf_pilot_colab.ipynb`](cf_pilot_colab.ipynb) đọc thẳng từ Drive, giữ lại làm
-  phương án dự phòng khi Colab cấp được GPU.
+- **Chạy lại ngoài Kaggle.** `bash scripts/run_all.sh cf-data cf-mapping cf-embed` chạy ba script
+  `cf_*_kaggle.py` trên dữ liệu do `vlm-probe fetch` tải về (biến `CF_IMAGENET_DIR`, `LIW_LOCAL_SHARDS`,
+  `CF_OUT`), rồi đối chiếu `mapping.csv` từng byte và dự đoán trong ngưỡng sai số
+  ([`cf_compare.py`](cf_compare.py)). Mã trên Kaggle chỉ khác ở các đường dẫn mặc định này.
 
 ## Nhánh Let It Wag! (02/12/2026)
 

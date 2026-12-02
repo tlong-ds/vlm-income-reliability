@@ -9,6 +9,9 @@ Writes predictions_<model>.csv, run_<model>.json and embeddings_<model>.npz to /
 CF_MODELS (comma-separated names) limits the run to some entries of MODELS. A model entry with
 "canonicalize": true applies the official SigLIP text canonicalization of big_vision (also used by
 open_clip for SigLIP): "_" -> space, punctuation removed, lower case (README: deviation, 02/12).
+Outside Kaggle (scripts/run_all.sh): CF_IMAGENET_DIR names the local ILSVRC/imagenet-1k copy that
+`vlm-probe fetch imagenet-val` writes, LIW_LOCAL_SHARDS the Let It Wag! shards, CF_OUT the output
+folder and CF_NO_PIP=1 keeps the project environment.
 """
 import csv
 import hashlib
@@ -34,7 +37,7 @@ LIW = dict(hf_source="bethgelab/Let-It-Wag", hf_revision="e052bb4994db06c9dd44d6
            label_names_sha256="5cf5d3702435b89fb75c5cce1e73bf6491e5a97325c65cccb454b5ad293578d1")
 LIW_TEMPLATES = json.loads(r"""["a bad photo of a {c}.", "a photo of many {c}.", "a sculpture of a {c}.", "a photo of the hard to see {c}.", "a low resolution photo of the {c}.", "a rendering of a {c}.", "graffiti of a {c}.", "a bad photo of the {c}.", "a cropped photo of the {c}.", "a tattoo of a {c}.", "the embroidered {c}.", "a photo of a hard to see {c}.", "a bright photo of a {c}.", "a photo of a clean {c}.", "a photo of a dirty {c}.", "a dark photo of the {c}.", "a drawing of a {c}.", "a photo of my {c}.", "the plastic {c}.", "a photo of the cool {c}.", "a close-up photo of a {c}.", "a black and white photo of the {c}.", "a painting of the {c}.", "a painting of a {c}.", "a pixelated photo of the {c}.", "a sculpture of the {c}.", "a bright photo of the {c}.", "a cropped photo of a {c}.", "a plastic {c}.", "a photo of the dirty {c}.", "a jpeg corrupted photo of a {c}.", "a blurry photo of the {c}.", "a photo of the {c}.", "a good photo of the {c}.", "a rendering of the {c}.", "a {c} in a video game.", "a photo of one {c}.", "a doodle of a {c}.", "a close-up photo of the {c}.", "a photo of a {c}.", "the origami {c}.", "the {c} in a video game.", "a sketch of a {c}.", "a doodle of the {c}.", "a origami {c}.", "a low resolution photo of a {c}.", "the toy {c}.", "a rendition of the {c}.", "a photo of the clean {c}.", "a photo of a large {c}.", "a rendition of a {c}.", "a photo of a nice {c}.", "a photo of a weird {c}.", "a blurry photo of a {c}.", "a cartoon {c}.", "art of a {c}.", "a sketch of the {c}.", "a embroidered {c}.", "a pixelated photo of a {c}.", "itap of the {c}.", "a jpeg corrupted photo of the {c}.", "a good photo of a {c}.", "a plushie {c}.", "a photo of the nice {c}.", "a photo of the small {c}.", "a photo of the weird {c}.", "the cartoon {c}.", "art of the {c}.", "a drawing of the {c}.", "a photo of the large {c}.", "a black and white photo of a {c}.", "the plushie {c}.", "a dark photo of a {c}.", "itap of a {c}.", "graffiti of the {c}.", "a toy {c}.", "itap of my {c}.", "a photo of a cool {c}.", "a photo of a small {c}.", "a tattoo of the {c}."]""")
 SUFFIXES = ("bird", "flowers", "aircraft", "food")
-OUT = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path("proxy_out")
+OUT = Path(os.environ.get("CF_OUT") or ("/kaggle/working" if Path("/kaggle/working").exists() else "proxy_out"))
 
 
 def canonicalize(text):
@@ -48,22 +51,37 @@ def log(*a):
 
 
 def imagenet():
-    """(classnames, templates, [(image_id, label, path)]) for the 50,000 val images."""
+    """(classnames, templates, [(image_id, label, path or bytes)]) for the 50,000 val images, from the
+    Kaggle competition data, or from the ILSVRC/imagenet-1k parquet shards in CF_IMAGENET_DIR."""
     from open_clip.zero_shot_metadata import OPENAI_IMAGENET_TEMPLATES
-    sol = sorted([*Path("/kaggle/input").glob("*/LOC_val_solution.csv"),
-                  *Path("/kaggle/input").glob("*/*/LOC_val_solution.csv")])
-    comp = sol[0].parent
-    wnids = [line.split()[0] for line in open(comp / "LOC_synset_mapping.txt") if line.strip()]
     names = list(json.load(urllib.request.urlopen(COUNTS_URL)))
+    templates = [t("{c}") for t in OPENAI_IMAGENET_TEMPLATES]
+    if os.environ.get("CF_IMAGENET_DIR"):
+        import re
+        import pyarrow.parquet as pq
+        root = Path(os.environ["CF_IMAGENET_DIR"])
+        wnids = re.findall(r'"(n\d{8})":', (root / "classes.py").read_text())
+    else:
+        inp = Path(os.environ.get("CF_INPUT", "/kaggle/input"))
+        comp = sorted([*inp.glob("*/LOC_val_solution.csv"), *inp.glob("*/*/LOC_val_solution.csv")])[0].parent
+        wnids = [line.split()[0] for line in open(comp / "LOC_synset_mapping.txt") if line.strip()]
     joined = "\n".join(f"{w}\t{n}" for w, n in zip(wnids, names))
     assert hashlib.sha256(joined.encode()).hexdigest() == IMAGENET_CLASS_SHA256, "class list mismatch"
+    if os.environ.get("CF_IMAGENET_DIR"):
+        items = []
+        for shard in sorted((root / "data").glob("validation-*.parquet")):
+            t = pq.read_table(shard)
+            for img, y in zip(t.column("image").to_pylist(), t.column("label").to_pylist()):
+                stem = Path(img["path"]).stem
+                assert stem.endswith(wnids[y]), (stem, wnids[y])
+                items.append((stem.rsplit("_", 1)[0], y, img["bytes"]))
+        return names, templates, [sorted(items, key=lambda x: x[0])]
     index = {w: i for i, w in enumerate(wnids)}
     val = comp / "ILSVRC" / "Data" / "CLS-LOC" / "val"
     with open(comp / "LOC_val_solution.csv") as f:
         rows = sorted(csv.DictReader(f), key=lambda r: r["ImageId"])
     items = [(r["ImageId"], index[r["PredictionString"].split()[0]], str(val / f"{r['ImageId']}.JPEG"))
              for r in rows]
-    templates = [t("{c}") for t in OPENAI_IMAGENET_TEMPLATES]
     return names, templates, [items]
 
 

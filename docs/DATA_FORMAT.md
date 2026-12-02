@@ -2,20 +2,19 @@
 
 ## Nguồn dữ liệu E1
 
-E1 lấy metadata từ Dollar Street v4 và dùng class map để chọn cohort. Trên Colab, notebook đọc
-trực tiếp `images_v2.csv` và `assets/` trong `MyDrive/vlm-data/dollarstreet/`. Notebook cũng
-nhận ZIP Dollar Street v4 trong thư mục này. Trên Kaggle, notebook dùng CSV v4 từ Kaggle và ảnh
-từ bản mirror Hugging Face đã pin trong protocol.
+`vlm-probe fetch <bộ dữ liệu> [--root data/raw]` tải từng bộ ở revision đã pin và kiểm tra kích thước
+hoặc hash của từng file; gọi lại chỉ tải phần còn thiếu. `scripts/run_all.sh` gọi lệnh này ở các bước
+`e1-data` và `cf-data`.
 
-Để dùng chung trên Colab, chủ thư mục cấp quyền **Viewer** cho tài khoản Google của từng thành
-viên. Thành viên thêm shortcut `vlm-data` vào thư mục gốc **My Drive**, rồi mount bằng chính
-tài khoản đó. Nếu chia sẻ riêng `dollarstreet`, đặt shortcut `dollarstreet` trong `My Drive/vlm-data/`.
-Notebook ghi kết quả vào Drive của người chạy. Chia sẻ thư mục kết quả cho nhóm sau khi chạy.
+| Bộ | Nguồn | Ghi chú |
+|---|---|---|
+| `dollarstreet` | `images_v2.csv` từ Kaggle `mlcommons/the-dollar-street-dataset` v4; ảnh các topic được giữ từ mirror Hugging Face pin trong `protocol.json` | Cần thông tin đăng nhập Kaggle. `--from <thư mục>` chép từ một bản Kaggle v4 sẵn có (chứa `images_v2.csv` và `assets/`) |
+| `concept-frequency` | `bethgelab/frequency_determines_performance` @ `11ef009` | Kiểm tra git blob hash |
+| `imagenet-val` | `ILSVRC/imagenet-1k` @ `49e2ee2`, 14 shard validation và `classes.py` | Bộ gated: chấp nhận điều khoản trên Hugging Face và đặt `HF_TOKEN` |
+| `let-it-wag` | `bethgelab/Let-It-Wag` @ `e052bb4`, 9 shard và `README.md` | |
 
-[Dữ liệu của proposal trên Colab](../notebooks/download_proposal_data_colab.ipynb) tải từng bộ
-được bật trong `DATASETS`. Để chuẩn bị E1, chọn mục `dollarstreet`. Có thể đọc
-`download_summary.json` để kiểm tra trạng thái từng bộ. Lưu dữ liệu nguồn dưới
-`MyDrive/vlm-data/` và lưu kết quả E1 dưới `MyDrive/vlm-runs/e1/`.
+Ảnh Dollar Street từ mirror Hugging Face trùng từng byte với bản Kaggle v4: bước `e1-cohort` so SHA-256 của
+5.210 ảnh với `run.json` và `duplicate_content.csv` của lượt chạy trong bài.
 
 ## Hợp đồng đầu vào
 

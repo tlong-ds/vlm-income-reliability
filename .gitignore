@@ -32,6 +32,7 @@ outputs/kaggle-e1-clip/
 outputs/kaggle-e1-v4/
 outputs/kaggle-e1-v6/
 outputs/paper-repro/
+outputs/pipeline/
 dist/
 *.zip
 .env

@@ -28,17 +28,17 @@ file, hết khoảng **8 phút**. Bỏ `HF_HUB_OFFLINE=1` nếu máy chưa có h
 | `embeddings.npz` của hai run (mỗi file 15 MB) | `outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/runs/<run>/` (các file khác của run đã có trong git) | GitHub release [`e1-embeddings-v1`](https://github.com/tlong-ds/vlm-cultural-reliability/releases/tag/e1-embeddings-v1), tải bằng [`fetch_embeddings.sh`](scripts/fetch_embeddings.sh). Nguồn gốc (notebook Kaggle, commit, checkpoint, dữ liệu, định dạng, giấy phép CC BY-SA 4.0): [`EMBEDDINGS.md`](../../outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/EMBEDDINGS.md). SHA-256 ghi trong [`verification.json`](../../outputs/e1-cpu-verification/verification.json). Đặt `RUNS=<thư mục>` nếu lưu chỗ khác |
 | Checkpoint `openai/clip-vit-large-patch14` @ `32bd6428`, `google/siglip2-base-patch16-224` @ `75de2d55` | cache Hugging Face | Tự tải lần đầu. Chỉ bước 9–10 cần; đặt `SKIP_HF=1` để bỏ qua |
 | `images_v2.csv` của Dollar Street | `data/raw/dollarstreet/images_v2.csv` | SHA-256 trong `protocol.json`. Chỉ bước 4 và 14 cần; thiếu thì hai bước này được bỏ qua |
-| Ảnh preview của bộ audit (Fig. 1) | `outputs/e1-audit/draft2/reviewer_pack/images/` | `experiments/e1_core/workflows/e1_audit.py prepare`. Thiếu thì bước 11 được bỏ qua |
+| Ảnh preview của bộ audit (Fig. 1) | `outputs/e1-audit/draft2/reviewer_pack/images/` | `experiments/e1_core/workflows/e1_audit.py prepare`. Thiếu thì bước 11 chỉ bỏ Fig. 1 |
 
-Những phần chưa chạy lại được trên CPU: suy luận GPU tạo embeddings (notebook `notebooks/e1_colab_kaggle.ipynb`), sàng
-lọc bằng VLM và phân xử của người (đầu ra đã có trong `outputs/e1-audit/` và báo cáo rà nhãn).
+Suy luận tạo embeddings không nằm trong `reproduce.sh`: `bash scripts/run_all.sh` chạy nó từ dữ liệu gốc và đối chiếu
+với hai run đã phát hành trong ngưỡng sai số. Sàng lọc nhãn bằng VLM và phân xử của người không chạy lại; đầu ra của
+chúng có trong `outputs/e1-audit/` và báo cáo rà nhãn.
 
 Bước loại ảnh trùng nội dung (5.210 → 5.171 ảnh) chạy trong notebook Kaggle `ltl1603/dollar-street-e1` version 4, ngay
-sau khi tạo manifest. Mã của bước này có trong repo ở hai chỗ: hàm `remove_duplicate_content` trong
-`src/vlm_probe/datasets/dollarstreet.py` (lệnh `vlm-probe dollarstreet-dedup`) và cell 4 của `notebooks/e1_colab_kaggle.ipynb`
-(bản chép nguyên văn từ notebook v4). Luật: nếu nhiều ảnh có cùng SHA-256 và cùng hộ, cùng nhãn thì giữ ID nhỏ nhất. Nếu
+sau khi tạo manifest. Mã của bước này là hàm `remove_duplicate_content` trong
+`src/vlm_probe/datasets/dollarstreet.py` (lệnh `vlm-probe dollarstreet-dedup`, bước `e1-cohort` của `scripts/run_all.sh`). Luật: nếu nhiều ảnh có cùng SHA-256 và cùng hộ, cùng nhãn thì giữ ID nhỏ nhất. Nếu
 chúng khác hộ hoặc khác nhãn thì loại cả nhóm. Bước 14 dựng lại manifest 5.210 dòng từ `images_v2.csv`, rồi áp hàm này
-để tạo lại `duplicate_content.csv` và `cohort_flow.json`. Hash của 39 ảnh bị loại lấy từ chính `duplicate_content.csv`,
+để tạo lại `duplicate_content.csv`, `cohort_flow.json` và `cohort_pre_dedup.csv`. Hash của 39 ảnh bị loại lấy từ chính `duplicate_content.csv`,
 vì file ảnh của chúng không có trong run. Hash của 12 ảnh trùng được đối chiếu với hash ảnh được giữ trong `run.json`.
 
 ### Nguồn của từng mục trong bài

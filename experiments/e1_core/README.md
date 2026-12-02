@@ -41,20 +41,17 @@ chỉ có header. [Gate A](../gate_a/README.md) lưu các lượt pilot trước
 
 ## Chạy E1
 
-### Colab hoặc Kaggle
+### Một lệnh
 
-1. Mở [notebook E1](../../notebooks/e1_colab_kaggle.ipynb) trên runtime GPU có Internet và cấp
-   notebook secret `GITHUB_TOKEN` có quyền đọc repo. Chọn `REPO_REF` theo commit hoặc tag chứa
-   protocol của lượt chạy. Draft 2 được pin sẵn trong notebook.
-2. Trên Colab, notebook ưu tiên đọc `images_v2.csv` và `assets/` trong
-   `MyDrive/vlm-data/dollarstreet/`. Thành viên thêm shortcut thư mục trước khi mount Drive.
-   Kaggle dùng CSV từ Kaggle và ảnh từ Hugging Face. [Hướng dẫn chia sẻ dữ liệu](../../docs/DATA_FORMAT.md).
-3. Chọn checkpoint trong `MODELS`. Để có kết quả đầu tiên, chạy `siglip2_b16` trên đủ cohort.
-   Chạy `clip_l14` trên cùng đầu vào để đối chiếu độ bền theo checkpoint. Khi chia lô, kiểm tra
-   hợp các ID sau gộp với manifest dự kiến.
-4. Lấy run và thư mục phân tích ở `MyDrive/vlm-runs/e1/<commit>/<nguồn>/` trên Colab hoặc
-   `/kaggle/working/e1/<commit>/<nguồn>/` trên Kaggle. Bàn giao cả `run.json`, embeddings và
-   kết quả phân tích. [Workflow nhóm](workflows/README.md).
+```bash
+bash scripts/run_all.sh e1-data e1-cohort e1-embed e1-analyze
+```
+
+Bốn bước này tải Dollar Street, dựng manifest và loại ảnh trùng, chạy hai checkpoint rồi phân tích.
+Mỗi bước đối chiếu đầu ra với file của lượt chạy trong bài (`outputs/kaggle-e1-clip-saved/.../kaggle-v4`):
+file cohort phải trùng từng byte; embedding và dự đoán phải khớp trong ngưỡng sai số
+([`e1_compare_runs.py`](workflows/e1_compare_runs.py)). Đầu ra nằm ở `outputs/pipeline/e1/`. Biến môi
+trường và các bước khác: đầu file [`scripts/run_all.sh`](../../scripts/run_all.sh).
 
 ### Dòng lệnh
 

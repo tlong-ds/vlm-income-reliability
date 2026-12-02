@@ -34,7 +34,7 @@ TABLES = [
 def test_sensitivity_workflow_outputs_are_reproducible(tmp_path):
     # Embeddings and the Dollar Street metadata are not in git (see paper/e1-ieee/README.md).
     required = [
-        ROOT / "cohort_pre_dedup.csv",
+        EXPORT / "cohort_pre_dedup.csv",
         ANALYSIS / "groups.csv",
         ANALYSIS / "gaps.csv",
         ANALYSIS / "exclusions.csv",

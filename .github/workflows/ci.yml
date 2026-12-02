@@ -26,8 +26,8 @@ jobs:
 
   # Reruns every number of the E1 paper from the embeddings in release e1-embeddings-v1 and compares
   # them with the committed files. Steps that need inputs outside git are skipped: 4 and 14
-  # (Dollar Street images_v2.csv), 9 and 10 (Hugging Face checkpoints, SKIP_HF) and 11 (audit
-  # previews). macOS arm64 is the platform the committed files were made on.
+  # (Dollar Street images_v2.csv), 9 and 10 (Hugging Face checkpoints, SKIP_HF) and Fig. 1 of step 11
+  # (audit previews). macOS arm64 is the platform the committed files were made on.
   reproduce:
     if: github.event_name == 'workflow_dispatch' && inputs.reproduce
     runs-on: macos-14

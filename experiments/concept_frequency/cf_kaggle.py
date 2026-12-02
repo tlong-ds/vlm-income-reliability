@@ -8,6 +8,10 @@ Data source, in order:
   2. Hugging Face `ILSVRC/imagenet-1k` @ 49e2ee2 parquet (same files as Drive vlm-data/imagenet-val),
      needs a Kaggle secret HF_TOKEN attached to the notebook.
 Writes predictions.csv, embeddings.npz, text_protos.npy and run.json to /kaggle/working.
+
+Outside Kaggle (scripts/run_all.sh): CF_IMAGENET_DIR names a local copy of source 2 (the folder
+holding data/validation-*.parquet and classes.py, as `vlm-probe fetch imagenet-val` writes it),
+CF_INPUT replaces /kaggle/input, CF_OUT replaces /kaggle/working and HF_TOKEN the Kaggle secret.
 """
 import csv
 import json
@@ -24,10 +28,11 @@ COUNTS_URL = ("https://raw.githubusercontent.com/bethgelab/frequency_determines_
               "imagenet_laion400m_integrated_tlemmatized_i0.7_search_counts.json")
 CLASSES = None
 HF_REPO, HF_REVISION = "ILSVRC/imagenet-1k", "49e2ee26f3810fb5a7536bbf732a7b07389a47b5"
-_SOL = sorted([*Path("/kaggle/input").glob("*/LOC_val_solution.csv"),  # shallow: train has 1.28M files
-                *Path("/kaggle/input").glob("*/*/LOC_val_solution.csv")])
-COMP = _SOL[0].parent if _SOL else Path("/kaggle/input/imagenet-object-localization-challenge")
-OUT = Path("/kaggle/working")
+INPUT = Path(os.environ.get("CF_INPUT", "/kaggle/input"))
+_SOL = sorted([*INPUT.glob("*/LOC_val_solution.csv"),  # shallow: train has 1.28M files
+                *INPUT.glob("*/*/LOC_val_solution.csv")])
+COMP = _SOL[0].parent if _SOL else INPUT / "imagenet-object-localization-challenge"
+OUT = Path(os.environ.get("CF_OUT", "/kaggle/working"))
 
 
 def log(*a):
@@ -47,7 +52,7 @@ def class_list(wnids):
 def sources():
     """Return (source, [(image_id, label_index, path_or_bytes), ...]) for the 50,000 val images."""
     global CLASSES
-    inp = Path("/kaggle/input")
+    inp = INPUT
     log("inputs:", sorted(str(x) for x in inp.glob("*")) if inp.exists() else "none",
         sorted(str(x) for x in inp.glob("*/*"))[:20] if inp.exists() else "")
     if (COMP / "LOC_val_solution.csv").exists():
@@ -61,13 +66,18 @@ def sources():
         items = [(r["ImageId"], wnid_index[r["PredictionString"].split()[0]],
                   str(val / f"{r['ImageId']}.JPEG")) for r in rows]
         return "kaggle:imagenet-object-localization-challenge", items
-    from kaggle_secrets import UserSecretsClient
-    from huggingface_hub import snapshot_download
-    token = UserSecretsClient().get_secret("HF_TOKEN")
     log("source: hugging face", HF_REPO, HF_REVISION[:7])
-    root = Path(snapshot_download(HF_REPO, repo_type="dataset", revision=HF_REVISION, token=token,
-                                  allow_patterns=["data/validation-*", "classes.py"],
-                                  local_dir="/tmp/inet"))
+    if os.environ.get("CF_IMAGENET_DIR"):
+        root = Path(os.environ["CF_IMAGENET_DIR"])
+    else:
+        from huggingface_hub import snapshot_download
+        token = os.environ.get("HF_TOKEN")
+        if token is None:
+            from kaggle_secrets import UserSecretsClient
+            token = UserSecretsClient().get_secret("HF_TOKEN")
+        root = Path(snapshot_download(HF_REPO, repo_type="dataset", revision=HF_REVISION, token=token,
+                                      allow_patterns=["data/validation-*", "classes.py"],
+                                      local_dir="/tmp/inet"))
     import re
     wnids = re.findall(r'"(n\d{8})":', (root / "classes.py").read_text())
     CLASSES = class_list(wnids)
@@ -84,7 +94,12 @@ def sources():
 
 
 def main():
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "open_clip_torch==3.2.0"], check=True)
+    try:
+        import open_clip  # noqa: F401
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "open_clip_torch==3.2.0"],
+                       check=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     import numpy as np
     import torch
     import open_clip

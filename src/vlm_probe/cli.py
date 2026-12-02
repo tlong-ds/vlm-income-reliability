@@ -1,4 +1,4 @@
-"""Command line: vlm-probe prepare-demo | prepare-cifar | validate | run | dollarstreet-* | ..."""
+"""Command line: vlm-probe fetch | prepare-demo | prepare-cifar | validate | run | dollarstreet-* | ..."""
 import argparse
 
 from .data import SPLITS, prepare_cifar, prepare_demo, read_manifest
@@ -47,6 +47,14 @@ def main():
     dd.add_argument("--manifest", required=True, help="manifest.csv from dollarstreet-manifest")
     dd.add_argument("--report-dir",
                     help="where duplicate_content.csv and cohort_flow.json go (default: manifest folder)")
+    dd.add_argument("--protocol", help="also write cohort_pre_dedup.csv (groups from households.csv)")
+    fe = sub.add_parser("fetch", help="download a dataset at its pinned revision")
+    fe.add_argument("dataset", choices=("dollarstreet", "concept-frequency", "imagenet-val",
+                                        "let-it-wag"))
+    fe.add_argument("--root", default="data/raw")
+    fe.add_argument("--from", dest="source",
+                    help="dollarstreet: local copy of the Kaggle dataset (holds images_v2.csv, assets/)")
+    fe.add_argument("--protocol", default="protocol/dollarstreet")
     mr = sub.add_parser("merge-runs", help="one run from runs over image batches")
     mr.add_argument("--part", action="append", required=True, help="run folder; repeat")
     mr.add_argument("--output", required=True)
@@ -69,7 +77,10 @@ def main():
                               a.topics.split(",") if a.topics else None))
     elif a.command == "dollarstreet-dedup":
         from .datasets.dollarstreet import remove_duplicate_content
-        print(remove_duplicate_content(a.manifest, a.report_dir))
+        print(remove_duplicate_content(a.manifest, a.report_dir, a.protocol))
+    elif a.command == "fetch":
+        from .fetch import fetch
+        print(fetch(a.dataset, a.root, a.source, a.protocol))
     elif a.command == "merge-runs":
         from .run import merge_runs
         print(merge_runs(a.part, a.output))

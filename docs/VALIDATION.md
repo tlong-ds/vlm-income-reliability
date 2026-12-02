@@ -23,8 +23,8 @@ và phục vụ phát triển phần mềm.
   CSV chính thức. Kiểm tra này áp dụng cho shard và revision được lấy mẫu.
 - Đã thử notebook chuẩn bị audit với metadata thật và JPEG mô phỏng. Lượt thử tạo 1.101 mục
   thuộc phạm vi rà L1/L4-test và manifest cohort 5.210 ID. Mức này kiểm tra luồng tạo bộ rà nhãn.
-- Notebook E1 đã qua kiểm tra cú pháp code cell. Bằng chứng cho một lượt Colab/Kaggle cần
-  nhật ký GPU, run đủ ID và đầu ra phân tích ở đúng phiên bản protocol.
+- `scripts/run_all.sh` chạy E1 từ dữ liệu gốc và đối chiếu từng bước với lượt chạy trong bài: file cohort
+  trùng từng byte, embedding và dự đoán khớp trong ngưỡng sai số.
 
 ## Bằng chứng nghiên cứu
 

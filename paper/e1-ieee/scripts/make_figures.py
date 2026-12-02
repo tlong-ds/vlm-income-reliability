@@ -13,6 +13,7 @@ fig_income.pdf        accuracy and AUROC_f in five equal-count income bins (from
         --previews outputs/e1-audit/draft2/reviewer_pack/images [--out <folder>]
 
 --out defaults to paper/e1-ieee/figures; pass another folder to compare with the committed figures.
+Without --previews (the audit previews are not in git) fig_examples is skipped.
 """
 import argparse
 import csv
@@ -174,7 +175,7 @@ def main():
     global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=Path, default=RUNS)
-    ap.add_argument("--previews", type=Path, required=True)
+    ap.add_argument("--previews", type=Path, help="audit preview images; needed for fig_examples")
     ap.add_argument("--protocol", type=Path, default=Path("protocol/dollarstreet"))
     ap.add_argument("--bins", type=Path,
                     default=Path("reports/2026-12-01__exploratory__e1-income-continuous/bins.csv"))
@@ -185,7 +186,7 @@ def main():
     protocol = load_protocol(a.protocol)
     clip = model_data(a.runs / CLIP, protocol)
     sig = model_data(a.runs / SIGLIP, protocol)
-    shown = examples(*clip, protocol, a.previews)
+    shown = examples(*clip, protocol, a.previews) if a.previews else None
     risk_coverage([("CLIP ViT-L/14", *clip), ("SigLIP 2 B/16", *sig)])
     per_class([("CLIP ViT-L/14", *clip), ("SigLIP 2 B/16", *sig)], protocol)
     income_bins(a.bins)

@@ -49,7 +49,8 @@ def checks():
     add("8 class dropout", ".", "reports/2026-12-01__exploratory__e1-label-audit", ("class_dropout.csv",))
     add("9 supplement checks", ".", "paper/e1-ieee", ("supplement_checks.json",))
     add("13 paper text numbers", ".", "paper/e1-ieee", ("paper_facts.json",))
-    add("14 cohort dedup", "dedup", EXPORT, ("duplicate_content.csv", "cohort_flow.json"))
+    add("14 cohort dedup", "dedup", EXPORT, ("duplicate_content.csv", "cohort_flow.json",
+                                                    "cohort_pre_dedup.csv"))
     add("10 light source", "light-source/analysis", "outputs/e1-relabel-light-source/analysis", ANALYSIS)
     for run in RUNS:
         add("10 light source", f"light-source/runs/{run}", f"outputs/e1-relabel-light-source/runs/{run}",

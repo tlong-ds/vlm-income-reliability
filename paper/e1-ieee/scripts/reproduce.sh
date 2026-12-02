@@ -13,7 +13,7 @@
 #             GitHub release e1-embeddings-v1 (provenance in EMBEDDINGS.md next to the runs).
 #   METADATA  Dollar Street images_v2.csv for the RQ3 cohort reconciliation and the deduplication
 #             check (steps 4 and 14 are skipped if absent). Default: data/raw/dollarstreet/images_v2.csv
-#   PREVIEWS  audit preview images for Fig. 1 (step 11 is skipped if absent).
+#   PREVIEWS  audit preview images for Fig. 1 (only Fig. 1 is skipped if absent).
 #             Default: outputs/e1-audit/draft2/reviewer_pack/images
 #   SKIP_HF=1 skip steps 9 and 10, which re-encode prompts with the Hugging Face checkpoints
 #             (downloaded on first use; set HF_HUB_OFFLINE=1 to use only the local cache).
@@ -109,12 +109,14 @@ else
   run 10_light_source $wf/e1_light_source_rerun.sh "$RUNS" "$OUT/light-source"; done_
 fi
 
-step "11 figures 1, 3, 4, 5"
 if [ -d "$PREVIEWS" ]; then
+  step "11 figures 1, 3, 4, 5"
   run 11_figures uv run --locked python $here/make_figures.py --runs "$RUNS" --previews "$PREVIEWS" \
     --bins "$OUT/income/bins.csv" --out "$OUT/figures"; done_
 else
-  skip "$PREVIEWS not found (e1_audit.py prepare creates it)"
+  step "11 figures 3, 4, 5 (Fig. 1: $PREVIEWS not found)"
+  run 11_figures uv run --locked python $here/make_figures.py --runs "$RUNS" \
+    --bins "$OUT/income/bins.csv" --out "$OUT/figures"; done_
 fi
 
 step "12 concept frequency pilot (S3)"

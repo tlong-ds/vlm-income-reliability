@@ -57,7 +57,7 @@ META = pick(
     ARGS.metadata, "images_v2.csv", REPO_ROOT / "data" / "raw" / "dollarstreet" / "images_v2.csv"
 )
 PROTO = pick(ARGS.protocol, "protocol/dollarstreet", REPO_ROOT / "protocol" / "dollarstreet")
-PRE = pick(ARGS.cohort_pre_dedup, "cohort_pre_dedup.csv", REPO_ROOT / "cohort_pre_dedup.csv")
+PRE = pick(ARGS.cohort_pre_dedup, "cohort_pre_dedup.csv", EXPORT / "cohort_pre_dedup.csv")
 CLIP = pick(
     ARGS.clip_run, e1.CLIP, EXPORT / "runs" / e1.CLIP
 )

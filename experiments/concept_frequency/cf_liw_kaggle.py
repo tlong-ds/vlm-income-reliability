@@ -5,6 +5,8 @@ the label list against the frozen SHA-256, encodes all images with OpenCLIP ViT-
 and the authors' let_it_wag_combined prompts, and writes predictions.csv, embeddings.npz,
 text_protos.npy and run.json to /kaggle/working. The CONFIG block below is copied verbatim from
 config_liw.json (keys name, dataset, model, prompts, scores).
+Outside Kaggle (scripts/run_all.sh): LIW_LOCAL_SHARDS names the shards that
+`vlm-probe fetch let-it-wag` writes and CF_OUT the output folder.
 """
 import csv
 import hashlib
@@ -126,7 +128,7 @@ CONFIG = json.loads(r'''{
   "secondary": "margin: top-1 minus top-2 ensemble cosine"
  }
 }''')
-OUT = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path("liw_out")
+OUT = Path(os.environ.get("CF_OUT") or ("/kaggle/working" if Path("/kaggle/working").exists() else "liw_out"))
 SUFFIXES = ("bird", "flowers", "aircraft", "food")
 
 

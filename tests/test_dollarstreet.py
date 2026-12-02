@@ -6,7 +6,7 @@ from PIL import Image
 
 from vlm_probe.data import read_manifest
 from vlm_probe.datasets.dollarstreet import (
-    build_manifest, households, read_csv, read_metadata, remove_duplicate_content,
+    build_manifest, copy_images, households, read_csv, read_metadata, remove_duplicate_content,
     write_parquet_images, write_protocol_tables,
 )
 
@@ -192,3 +192,31 @@ def test_remove_duplicate_content_keeps_one_copy_and_drops_conflicts(tmp_path):
     assert source["images"] == 2 and source["duplicate_content"] == summary
     with pytest.raises(FileExistsError):  # a second pass would erase the record of removed ids
         remove_duplicate_content(manifest)
+
+
+def test_copy_images_takes_only_kept_topics(raw, tmp_path):
+    path, protocol = raw
+    decide(protocol)
+    root = tmp_path / "copy"
+    assert copy_images(path, protocol, tmp_path / "ds", root) == dict(written=16, present=0)
+    assert not (root / "assets" / "h0i2.jpg").exists()  # Visit only: not kept
+    assert (root / "assets/h3i1.jpg").read_bytes() == (tmp_path / "ds/assets/h3i1.jpg").read_bytes()
+    assert copy_images(path, protocol, tmp_path / "ds", root) == dict(written=0, present=16)
+
+
+def test_dedup_writes_the_pre_dedup_cohort_table(raw, tmp_path):
+    path, protocol = raw
+    write_protocol_tables(path, protocol)
+    decide(protocol)
+    manifest = build_manifest(path, tmp_path / "ds", protocol, tmp_path / "m")
+    remove_duplicate_content(manifest, tmp_path / "report", protocol)
+    table = (tmp_path / "report" / "cohort_pre_dedup.csv").read_text()
+    info = {h["household"]: h for h in read_csv(protocol / "households.csv")}
+    groups = sorted({h["level"] if h["role"] == "target" else f"{h['level']}-{h['role']}"
+                     for h in info.values()})
+    rows = read_csv(tmp_path / "report" / "cohort_pre_dedup.csv")
+    assert table.startswith("group,images,households,classes,multi_topic\n")
+    assert [r["group"] for r in rows] == groups
+    assert sum(int(r["images"]) for r in rows) == 16  # counted before any removal
+    assert sum(int(r["multi_topic"]) for r in rows) == 8 and rows[0]["group"] == "L1"
+    assert rows[0] == dict(group="L1", images="8", households="4", classes="2", multi_topic="4")

@@ -6,8 +6,10 @@ Every rule comes from protocol/dollarstreet/protocol.json; this module only appl
   write_protocol_tables  households.csv (derived), topic_stats.csv (derived),
                          class_map.csv (draft for the human audit; never overwritten)
   fetch_hf_images        original image bytes of kept topics from the pinned HF mirror
+  copy_images            the same files from a local copy of the Kaggle dataset
   build_manifest         manifest.csv + classes.json + source.json from the audited class map
   remove_duplicate_content  drops repeated image bytes from manifest.csv before `vlm-probe run`
+  cohort_table           images, households, classes per analysis group (cohort_pre_dedup.csv)
 """
 import csv
 import json
@@ -200,6 +202,29 @@ def fetch_hf_images(metadata, protocol_dir, images_root, topics=None):
     return counts
 
 
+def copy_images(metadata, protocol_dir, source_root, images_root):
+    """Copy the images of kept topics from a local copy of the Kaggle dataset (the folder that
+    holds assets/) to images_root/<imageRelPath>; files of the right size are left alone."""
+    import shutil
+
+    d, src, root = Path(protocol_dir), Path(source_root), Path(images_root)
+    topics, _ = read_class_map(d / "class_map.csv")
+    counts = dict(written=0, present=0)
+    for r in read_metadata(metadata, read_spec(d)):
+        if not any(topics.get(t, {}).get("keep") == "1" for t in r["topic_list"]):
+            continue
+        source, path = src / r["imageRelPath"], root / r["imageRelPath"]
+        if path.exists() and path.stat().st_size == source.stat().st_size:
+            counts["present"] += 1
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".part")
+        shutil.copyfile(source, tmp)
+        os.replace(tmp, path)
+        counts["written"] += 1
+    return counts
+
+
 def read_class_map(path):
     """topic -> audited row, plus classes in first-seen order. Every topic needs keep=1/0."""
     rows = read_csv(path)
@@ -271,14 +296,29 @@ def build_manifest(metadata, images_root, protocol_dir, output, allow_missing=Fa
 DUPLICATE_FIELDS = ("id", "household", "label", "sha256", "kept_id", "reason")
 
 
-def remove_duplicate_content(manifest_csv, report_dir=None):
+def cohort_table(rows, households_csv):
+    """Images, households, classes and multi-topic images per analysis group (L1, L2, L3, L4-calib,
+    L4-dev, L4-test) of manifest rows (id, household, label, multi_topic)."""
+    info = {h["household"]: h for h in read_csv(households_csv)}
+    groups = defaultdict(list)
+    for r in rows:
+        h = info[r["household"]]
+        groups[h["level"] if h["role"] == "target" else f"{h['level']}-{h['role']}"].append(r)
+    return [dict(group=g, images=len(rs), households=len({r["household"] for r in rs}),
+                 classes=len({r["label"] for r in rs}),
+                 multi_topic=sum(int(r["multi_topic"]) for r in rs))
+            for g, rs in sorted(groups.items())]
+
+
+def remove_duplicate_content(manifest_csv, report_dir=None, protocol_dir=None):
     """Drop images whose bytes repeat another image, rewriting manifest.csv in place.
 
     Rows are grouped by the sha256 of the image file. In a group whose rows share household and
     label, the smallest id is kept and the others are `duplicate`. A group whose rows disagree on
     household or label has no trustworthy metadata, so every row is `conflicting_metadata`.
     Writes duplicate_content.csv (one row per removed id) and cohort_flow.json to report_dir
-    (default: the manifest folder) and records the counts in the manifest's source.json.
+    (default: the manifest folder) and records the counts in the manifest's source.json. With
+    protocol_dir, also writes cohort_pre_dedup.csv: cohort_table() of the rows before removal.
     This is the rule of the E1 Kaggle run (notebook ltl1603/dollar-street-e1, version 4):
     5,210 selected ids -> 5,171 kept, 12 duplicates and 27 conflicting ids removed.
     """
@@ -310,6 +350,12 @@ def remove_duplicate_content(manifest_csv, report_dir=None):
     summary = dict(selected_ids=len(rows), retained_ids=len(retained), excluded_ids=len(removed),
                    conflicting_ids=sum(r["reason"] == "conflicting_metadata" for r in excluded))
     report.mkdir(parents=True, exist_ok=True)
+    if protocol_dir is not None:
+        table = cohort_table(rows, Path(protocol_dir) / "households.csv")
+        with (report / "cohort_pre_dedup.csv").open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=list(table[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(table)
     write_csv(manifest_csv, retained, fields)
     write_csv(report / "duplicate_content.csv", excluded, DUPLICATE_FIELDS)
     (report / "cohort_flow.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
