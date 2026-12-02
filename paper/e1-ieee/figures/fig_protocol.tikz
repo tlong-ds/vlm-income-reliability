@@ -1,0 +1,19 @@
+% Protocol: which households fit which parameter, and what is compared.
+\begin{tikzpicture}[
+  font=\footnotesize, >=stealth, node distance=3mm,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=2.5pt, minimum height=6mm},
+  src/.style={box, fill=blue!8, draw=blue!60!black},
+  tgt/.style={box, fill=orange!12, draw=orange!70!black},
+  op/.style={box, fill=gray!8}]
+\node[src, text width=0.27\columnwidth] (dev) {L4-dev (49 homes)};
+\node[src, right=2mm of dev, text width=0.27\columnwidth] (cal) {L4-calib (48)};
+\node[src, right=2mm of cal, text width=0.27\columnwidth] (test) {L4-test (48)};
+\node[op, below=3mm of dev, text width=0.27\columnwidth] (T) {fit temperature};
+\node[op, below=3mm of cal, text width=0.27\columnwidth] (thr) {fit threshold};
+\node[tgt, below=3mm of test, text width=0.27\columnwidth] (tg) {score L4-test,\\L1, L2, L3};
+\draw[->] (dev) -- (T);
+\draw[->] (cal) -- (thr);
+\draw[->] (T.east) -- (thr.west);
+\draw[->] (test) -- (tg);
+\draw[->] (thr.east) -- (tg.west);
+\end{tikzpicture}
