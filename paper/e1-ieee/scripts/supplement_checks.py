@@ -19,6 +19,7 @@ import numpy as np
 
 from vlm_probe.analysis import VARIANTS, fit, gap, load_protocol, prepare, read_csv, selections
 from vlm_probe.bootstrap import cluster_draws, interval
+from vlm_probe.e1 import CLIP, RUNS, SIGLIP
 from vlm_probe.reliability import at_threshold, auroc
 from vlm_probe.run import load_run
 
@@ -151,7 +152,7 @@ def prompt_punctuation(run, protocol, source, target, pairs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, required=True, help="Directory containing both E1 runs")
+    parser.add_argument("--runs", type=Path, default=RUNS, help="Directory containing both E1 runs")
     parser.add_argument("--protocol", type=Path, default=Path("protocol/dollarstreet"))
     parser.add_argument("--audit", type=Path, required=True, help="Human-adjudicated label audit CSV")
     parser.add_argument("--output", type=Path, required=True)
@@ -162,7 +163,7 @@ def main():
     source, target = settings["source"], "L1"
     results = {"comparison": "L1 minus L4-test", "bootstrap": settings["bootstrap"], "models": {}}
 
-    for name in ("clip_l14__dollarstreet__en3", "siglip2_b16__dollarstreet__en3"):
+    for name in (CLIP, SIGLIP):
         run = load_run(args.runs / name)
         data = prepare(run, protocol)
         cohorts = {variant: selections(data, settings, variant) for variant in VARIANTS}

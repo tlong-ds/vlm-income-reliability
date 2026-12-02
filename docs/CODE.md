@@ -10,7 +10,7 @@ Cần Python 3.11 hoặc 3.12 và `uv`. Chạy từ thư mục gốc repo.
 ```bash
 uv sync --locked
 uv run --locked pytest -q
-uv run --locked ruff check src tests
+uv run --locked ruff check .
 ```
 
 Để thử inference trên CPU, tạo dữ liệu demo và chạy CLIP B/32. Lần đầu cần tải 20 ảnh gallery
@@ -32,6 +32,7 @@ uv run --locked vlm-probe run --config configs/clip_b32.json \
 | Tính confidence | `scores.py` | Dựng ensemble theo ngôn ngữ từ embeddings, fit tham số trên L4-dev |
 | Đánh giá | `analysis.py`, `reliability.py`, `bootstrap.py` | Chọn ngưỡng trên L4-calib, đo chỉ số theo nhóm, ước lượng khoảng tin cậy theo hộ |
 | Chạy từ terminal | `cli.py` | Điểm vào `vlm-probe` cho chuẩn bị dữ liệu, inference và phân tích |
+| Hằng số E1 | `e1.py` | Tên hai run, nhãn model và đường dẫn bản export Kaggle v4 cho các script phân tích E1 |
 
 Một run lấy mọi dòng manifest theo mặc định. `--split` chỉ dùng cho manifest có cột split.
 Các vai trò hộ Dollar Street được ghép ở bước `analyze`. Phân tích chung hai checkpoint dùng

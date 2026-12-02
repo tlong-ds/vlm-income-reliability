@@ -68,6 +68,8 @@ Notebook Kaggle (private, tài khoản `ltl1603`): `dollar-street-e1`, `e1-auto-
 - Hoà: phần tính lại MSP đã được sửa để chia cho nhiệt độ (commit `102d985`).
 - `protocol/dollarstreet` vẫn là Draft 2, chưa freeze; `label_audit.csv` giữ nguyên. Kết quả rà nhãn chỉ nằm trong
   báo cáo rà nhãn.
-- Lint còn lỗi trong `experiments/e1_core/workflows/sensitivity_analysis.py` và các notebook Gate A.
+- `uv run --locked ruff check .` sạch; `experiments/gate_a` được loại khỏi lint vì là bản sao nguyên trạng của pilot.
+  GitHub Actions (`.github/workflows/ci.yml`) chạy lint và test ở mỗi push lên `main` và mỗi pull request. Muốn chạy lại
+  bài thì mở tab Actions, chọn CI → Run workflow và tick `reproduce`. Job này chưa chạy lần nào trên GitHub.
 - Lưu ý khi chạy SigLIP qua transformers: chuẩn hoá prompt như mã chính thức (chữ thường, bỏ `_` và dấu câu).
   Tên lớp E1 đã đúng dạng này.

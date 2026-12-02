@@ -26,6 +26,7 @@ import numpy as np
 from PIL import Image
 
 from vlm_probe.analysis import fit, load_protocol, prepare, selections
+from vlm_probe.e1 import CLIP, RUNS, SIGLIP
 from vlm_probe.reliability import curve
 from vlm_probe.run import load_run
 
@@ -172,7 +173,7 @@ def income_bins(bins_csv):
 def main():
     global OUT
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", type=Path, required=True)
+    ap.add_argument("--runs", type=Path, default=RUNS)
     ap.add_argument("--previews", type=Path, required=True)
     ap.add_argument("--protocol", type=Path, default=Path("protocol/dollarstreet"))
     ap.add_argument("--bins", type=Path,
@@ -182,8 +183,8 @@ def main():
     OUT = a.out
     OUT.mkdir(parents=True, exist_ok=True)
     protocol = load_protocol(a.protocol)
-    clip = model_data(a.runs / "clip_l14__dollarstreet__en3", protocol)
-    sig = model_data(a.runs / "siglip2_b16__dollarstreet__en3", protocol)
+    clip = model_data(a.runs / CLIP, protocol)
+    sig = model_data(a.runs / SIGLIP, protocol)
     shown = examples(*clip, protocol, a.previews)
     risk_coverage([("CLIP ViT-L/14", *clip), ("SigLIP 2 B/16", *sig)])
     per_class([("CLIP ViT-L/14", *clip), ("SigLIP 2 B/16", *sig)], protocol)

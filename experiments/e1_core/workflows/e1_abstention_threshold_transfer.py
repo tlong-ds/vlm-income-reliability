@@ -14,12 +14,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from vlm_probe.e1 import LABELS
+
 
 GRID = (0.5, 0.7, 0.9)
-MODEL_LABELS = {
-    "clip_l14__dollarstreet__en3": "CLIP ViT-L/14",
-    "siglip2_b16__dollarstreet__en3": "SigLIP 2 B/16",
-}
 
 
 def parse_args() -> argparse.Namespace:
@@ -68,7 +66,7 @@ def threshold_table(fit: dict, gaps: pd.DataFrame) -> pd.DataFrame:
     for run in model_order(fit):
         threshold = fit["runs"][run]["variants"]["all"]["thresholds"]["msp"].get("coverage_0.8")
         base = {
-            "model": MODEL_LABELS.get(run, run),
+            "model": LABELS.get(run, run),
             "run": run,
             "variant": "all",
             "score": "msp",
@@ -123,7 +121,7 @@ def grid_table(summary: pd.DataFrame, fit: dict) -> pd.DataFrame:
                 if coverage is None or risk is None:
                     raise ValueError(f"Missing summary rows for {run}, {group}, {target}")
                 rows.append({
-                    "model": MODEL_LABELS.get(run, run),
+                    "model": LABELS.get(run, run),
                     "run": run,
                     "group": display_group,
                     "target_coverage": target,
@@ -149,7 +147,7 @@ def accuracy_auroc_table(gaps: pd.DataFrame, fit: dict) -> pd.DataFrame:
             if row is None:
                 raise ValueError(f"Missing {metric} gap for {run}")
             rows.append({
-                "model": MODEL_LABELS.get(run, run),
+                "model": LABELS.get(run, run),
                 "run": run,
                 "metric": metric,
                 "l4test": row["source_value"],
@@ -273,7 +271,7 @@ def write_report(output: Path, threshold: pd.DataFrame, grid: pd.DataFrame,
 
     support = groups[(groups.variant == "all") & (groups.group.isin(["L1", "L4"]))]
     support_bits = "; ".join(
-        f"{MODEL_LABELS.get(run, run)}: L1 {int(support[(support.run == run) & (support.group == 'L1')].images.iloc[0])} ảnh, "
+        f"{LABELS.get(run, run)}: L1 {int(support[(support.run == run) & (support.group == 'L1')].images.iloc[0])} ảnh, "
         f"L4-test {int(support[(support.run == run) & (support.group == 'L4')].images.iloc[0])} ảnh"
         for run in threshold.run
     )

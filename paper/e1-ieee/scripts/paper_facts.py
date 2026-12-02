@@ -16,10 +16,10 @@ from pathlib import Path
 import numpy as np
 
 from vlm_probe.analysis import fit, load_protocol, prepare, read_csv, selections
+from vlm_probe.e1 import CLIP, RUNS, SIGLIP
 from vlm_probe.reliability import at_threshold
 from vlm_probe.run import load_run
 
-RUNS = ("clip_l14__dollarstreet__en3", "siglip2_b16__dollarstreet__en3")
 GROUPS = {"L1": "L1", "L2": "L2", "L3": "L3", "dev": "L4-dev", "calib": "L4-calib", "L4": "L4-test"}
 AUDIT = Path("reports/2026-12-01__exploratory__e1-label-audit")
 SPOTCHECK = Path("outputs/e1-audit/spotcheck")
@@ -131,14 +131,14 @@ def spot_check():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--runs", type=Path, required=True)
+    ap.add_argument("--runs", type=Path, default=RUNS)
     ap.add_argument("--protocol", type=Path, default=Path("protocol/dollarstreet"))
     ap.add_argument("--output", type=Path, required=True)
     a = ap.parse_args()
     protocol = load_protocol(a.protocol)
     human = {r["id"] for r in read_csv(AUDIT / "label_audit_human.csv") if r["exclude"] == "1"}
     facts = {"variant": "all", "score": "msp",
-             "models": {name: model_facts(a.runs / name, protocol, human) for name in RUNS},
+             "models": {name: model_facts(a.runs / name, protocol, human) for name in (CLIP, SIGLIP)},
              "label_audit_spot_check": spot_check()}
     a.output.write_text(json.dumps(facts, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 

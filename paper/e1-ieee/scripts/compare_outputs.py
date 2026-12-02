@@ -18,8 +18,9 @@ import math
 import sys
 from pathlib import Path
 
-EXPORT = Path("outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4")
-RUNS = ("siglip2_b16__dollarstreet__en3", "clip_l14__dollarstreet__en3")
+from vlm_probe.e1 import CLIP, EXPORT, SIGLIP
+
+RUNS = (SIGLIP, CLIP)
 ANALYSIS = ("gaps.csv", "summary.csv", "groups.csv", "exclusions.csv")
 
 

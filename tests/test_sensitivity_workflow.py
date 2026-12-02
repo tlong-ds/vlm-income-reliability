@@ -7,13 +7,15 @@ from pathlib import Path
 
 import pytest
 
+from vlm_probe import e1
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "experiments" / "e1_core" / "workflows" / "sensitivity_analysis.py"
-EXPORT = ROOT / "outputs" / "kaggle-e1-clip-saved" / "e1" / "c9bdfa100011" / "kaggle-v4"
+EXPORT = ROOT / e1.EXPORT
 ANALYSIS = EXPORT / "analysis" / "paired-clip-siglip2"
-CLIP_RUN = EXPORT / "runs" / "clip_l14__dollarstreet__en3"
-SIGLIP_RUN = EXPORT / "runs" / "siglip2_b16__dollarstreet__en3"
+CLIP_RUN = EXPORT / "runs" / e1.CLIP
+SIGLIP_RUN = EXPORT / "runs" / e1.SIGLIP
 REPORTED = ROOT / "reports" / "2026-11-30__exploratory__e1-rq3" / "analysis"
 TABLES = [
     "01_cohort_reconciliation.csv",

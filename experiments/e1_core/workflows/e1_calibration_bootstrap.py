@@ -20,12 +20,10 @@ import numpy as np
 
 from vlm_probe.analysis import load_protocol, prepare, selections
 from vlm_probe.bootstrap import cluster_draws, interval
+from vlm_probe.e1 import LABELS
 from vlm_probe.reliability import at_threshold, auroc, threshold
 from vlm_probe.run import load_run
 from vlm_probe.scores import fit_temperature, softmax
-
-LABELS = {"clip_l14__dollarstreet__en3": "CLIP ViT-L/14",
-          "siglip2_b16__dollarstreet__en3": "SigLIP 2 B/16"}
 
 
 def evaluate(logits, labels, correct, idx, T, a):

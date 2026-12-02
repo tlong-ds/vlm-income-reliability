@@ -6,8 +6,11 @@ CLIP ViT-L/14 và SigLIP 2 B/16 đã chạy trên cùng **5.171 ảnh Dollar Str
 đầu vào, bước xử lý trùng nội dung loại 39 ID, trong đó 27 thuộc nhóm trùng có xung đột hộ hoặc
 nhãn. Đây là kết quả thăm dò theo Draft 2.
 
-Thư mục dùng chung là `vlm-data/results/e1/c9bdfa100011/kaggle-v4/`. Các file trên Drive
-mở trực tiếp. Bản Kaggle version 3 đã hoàn tất và có đủ kết quả của hai model.
+Bản trong repo nằm ở `outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/`. Hai `embeddings.npz` lấy từ GitHub
+release `e1-embeddings-v1` bằng `bash paper/e1-ieee/scripts/fetch_embeddings.sh`; nguồn gốc ghi trong `EMBEDDINGS.md`
+cùng thư mục. Chạy lại mọi số của bài bằng `bash paper/e1-ieee/scripts/reproduce.sh`
+([hướng dẫn](../../../paper/e1-ieee/README.md#tái-lập)). Bản trên Drive `vlm-data/results/e1/c9bdfa100011/kaggle-v4/`
+vẫn mở trực tiếp được. Bản Kaggle version 3 đã hoàn tất và có đủ kết quả của hai model.
 [Kaggle Output](https://www.kaggle.com/code/ltl1603/dollar-street-e1-clip/output).
 
 | Mở ở đâu | Nội dung |

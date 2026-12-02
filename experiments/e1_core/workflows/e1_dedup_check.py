@@ -25,8 +25,7 @@ from pathlib import Path
 from vlm_probe.datasets.dollarstreet import (
     read_class_map, read_metadata, read_spec, remove_duplicate_content, write_csv,
 )
-
-EXPORT = Path("outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4")
+from vlm_probe.e1 import EXPORT, RUNS, SIGLIP
 
 
 def main():
@@ -35,7 +34,7 @@ def main():
     ap.add_argument("--protocol", type=Path, default=Path("protocol/dollarstreet"))
     ap.add_argument("--export", type=Path, default=EXPORT, help="Kaggle v4 export folder")
     ap.add_argument("--run", type=Path,
-                    default=EXPORT / "runs" / "siglip2_b16__dollarstreet__en3" / "run.json")
+                    default=RUNS / SIGLIP / "run.json")
     ap.add_argument("--output", type=Path, required=True)
     a = ap.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)

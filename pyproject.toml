@@ -43,6 +43,8 @@ dev = [
 
 [tool.ruff]
 line-length = 100
+# Gate A is a verbatim copy of the November pilot (see experiments/gate_a/README.md): kept as is.
+extend-exclude = ["experiments/gate_a"]
 
 [tool.pytest.ini_options]
 markers = [
