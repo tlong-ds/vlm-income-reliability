@@ -1,0 +1,654 @@
+{
+  "variant": "all",
+  "score": "msp",
+  "models": {
+    "clip_l14__dollarstreet__en3": {
+      "temperature": 1.0,
+      "threshold_coverage_0.8": 0.8472567488226673,
+      "table_i_cohort": {
+        "L4-dev": {
+          "images": 673,
+          "households": 49,
+          "countries": 23,
+          "classes": 17,
+          "errors": 58
+        },
+        "L4-calib": {
+          "images": 693,
+          "households": 48,
+          "countries": 27,
+          "classes": 16,
+          "errors": 62
+        },
+        "L4-test": {
+          "images": 678,
+          "households": 48,
+          "countries": 23,
+          "classes": 16,
+          "errors": 53
+        },
+        "L1": {
+          "images": 415,
+          "households": 38,
+          "countries": 15,
+          "classes": 15,
+          "errors": 179
+        },
+        "L2": {
+          "images": 1214,
+          "households": 99,
+          "countries": 31,
+          "classes": 17,
+          "errors": 321
+        },
+        "L3": {
+          "images": 1498,
+          "households": 114,
+          "countries": 37,
+          "classes": 17,
+          "errors": 226
+        }
+      },
+      "class_level_accuracy": {
+        "cooking_pot": {
+          "L1": {
+            "images": 38,
+            "accuracy": 1.0
+          },
+          "L4-test": {
+            "images": 45,
+            "accuracy": 0.7777777777777778
+          }
+        },
+        "stove": {
+          "L1": {
+            "images": 35,
+            "accuracy": 0.34285714285714286
+          },
+          "L4-test": {
+            "images": 45,
+            "accuracy": 1.0
+          }
+        },
+        "toothbrush": {
+          "L1": {
+            "images": 36,
+            "accuracy": 0.6944444444444444
+          },
+          "L4-test": {
+            "images": 41,
+            "accuracy": 0.9024390243902439
+          }
+        },
+        "front_door": {
+          "L1": {
+            "images": 38,
+            "accuracy": 0.8421052631578947
+          },
+          "L4-test": {
+            "images": 48,
+            "accuracy": 1.0
+          }
+        },
+        "hand_soap": {
+          "L1": {
+            "images": 31,
+            "accuracy": 0.7419354838709677
+          },
+          "L4-test": {
+            "images": 46,
+            "accuracy": 0.9130434782608695
+          }
+        },
+        "spices": {
+          "L1": {
+            "images": 28,
+            "accuracy": 0.17857142857142858
+          },
+          "L4-test": {
+            "images": 47,
+            "accuracy": 0.8297872340425532
+          }
+        },
+        "toothpaste_toothpowder": {
+          "L1": {
+            "images": 19,
+            "accuracy": 0.5789473684210527
+          },
+          "L4-test": {
+            "images": 38,
+            "accuracy": 0.8157894736842105
+          }
+        },
+        "hairbrush_comb": {
+          "L1": {
+            "images": 29,
+            "accuracy": 1.0
+          },
+          "L4-test": {
+            "images": 43,
+            "accuracy": 1.0
+          }
+        },
+        "light_fixture": {
+          "L1": {
+            "images": 56,
+            "accuracy": 0.07142857142857142
+          },
+          "L4-test": {
+            "images": 93,
+            "accuracy": 0.9354838709677419
+          }
+        },
+        "plate_of_food": {
+          "L1": {
+            "images": 18,
+            "accuracy": 0.1111111111111111
+          },
+          "L4-test": {
+            "images": 38,
+            "accuracy": 0.9736842105263158
+          }
+        },
+        "light_switch": {
+          "L1": {
+            "images": 13,
+            "accuracy": 0.23076923076923078
+          },
+          "L4-test": {
+            "images": 45,
+            "accuracy": 0.9777777777777777
+          }
+        },
+        "medicine": {
+          "L1": {
+            "images": 18,
+            "accuracy": 0.8888888888888888
+          },
+          "L4-test": {
+            "images": 43,
+            "accuracy": 0.9534883720930233
+          }
+        },
+        "toy": {
+          "L1": {
+            "images": 19,
+            "accuracy": 0.5263157894736842
+          },
+          "L4-test": {
+            "images": 34,
+            "accuracy": 0.8823529411764706
+          }
+        },
+        "cleaning_equipment": {
+          "L1": {
+            "images": 29,
+            "accuracy": 0.6206896551724138
+          },
+          "L4-test": {
+            "images": 22,
+            "accuracy": 0.8181818181818182
+          }
+        },
+        "bicycle": {
+          "L1": {
+            "images": 8,
+            "accuracy": 1.0
+          },
+          "L4-test": {
+            "images": 21,
+            "accuracy": 0.9047619047619048
+          }
+        },
+        "car": {
+          "L1": {
+            "images": 0,
+            "accuracy": null
+          },
+          "L4-test": {
+            "images": 29,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "class_level_l1_confusions_top5": [
+        [
+          "stove -> cooking_pot",
+          23
+        ],
+        [
+          "light_fixture -> stove",
+          18
+        ],
+        [
+          "plate_of_food -> cooking_pot",
+          14
+        ],
+        [
+          "cleaning_equipment -> hairbrush_comb",
+          9
+        ],
+        [
+          "light_fixture -> medicine",
+          8
+        ]
+      ],
+      "class_level_wrong_msp_above_0.9": {
+        "L1": {
+          "count": 21,
+          "of": 415,
+          "share": 0.05060240963855422
+        },
+        "L4-test": {
+          "count": 3,
+          "of": 678,
+          "share": 0.004424778761061947
+        },
+        "rate_ratio_l1_over_l4_test": 11.436144578313254,
+        "L1_top_pairs": [
+          [
+            "stove -> cooking_pot",
+            6
+          ],
+          [
+            "light_fixture -> stove",
+            4
+          ],
+          [
+            "spices -> cooking_pot",
+            2
+          ],
+          [
+            "cleaning_equipment -> hairbrush_comb",
+            1
+          ]
+        ],
+        "L4-test_top_pairs": [
+          [
+            "cooking_pot -> stove",
+            2
+          ],
+          [
+            "toy -> bicycle",
+            1
+          ]
+        ]
+      },
+      "rq2_risk_ratio_l1_over_l4_test": 14.162303664921467,
+      "discussion_pooled_evaluation": {
+        "images": 3805,
+        "coverage": 0.63311432325887,
+        "risk": 0.048982980489829804
+      },
+      "rq3_metadata_filter": {
+        "removed_all_groups": {
+          "count": 71,
+          "of": 5171,
+          "share": 0.01373041964803713
+        },
+        "removed_L1": 3,
+        "removed_L4-test": 10,
+        "errors_among_removed_L4-test": 4,
+        "L4-test_error_rate": 0.07817109144542773
+      },
+      "label_audit": {
+        "excluded_L1": {
+          "count": 91,
+          "of": 415,
+          "share": 0.21927710843373494
+        },
+        "excluded_L4-test": {
+          "count": 20,
+          "of": 678,
+          "share": 0.029498525073746312
+        },
+        "kept_after_metadata_and_audit": {
+          "L1": 323,
+          "L4-test": 648
+        },
+        "L1_errors_among_excluded": {
+          "count": 71,
+          "of": 179,
+          "share": 0.39664804469273746
+        },
+        "L1_errors_msp_at_least_0.9": {
+          "excluded": 4,
+          "remaining": 17
+        }
+      }
+    },
+    "siglip2_b16__dollarstreet__en3": {
+      "temperature": 0.75,
+      "threshold_coverage_0.8": 0.921540665691209,
+      "table_i_cohort": {
+        "L4-dev": {
+          "images": 673,
+          "households": 49,
+          "countries": 23,
+          "classes": 17,
+          "errors": 48
+        },
+        "L4-calib": {
+          "images": 693,
+          "households": 48,
+          "countries": 27,
+          "classes": 16,
+          "errors": 54
+        },
+        "L4-test": {
+          "images": 678,
+          "households": 48,
+          "countries": 23,
+          "classes": 16,
+          "errors": 54
+        },
+        "L1": {
+          "images": 415,
+          "households": 38,
+          "countries": 15,
+          "classes": 15,
+          "errors": 185
+        },
+        "L2": {
+          "images": 1214,
+          "households": 99,
+          "countries": 31,
+          "classes": 17,
+          "errors": 314
+        },
+        "L3": {
+          "images": 1498,
+          "households": 114,
+          "countries": 37,
+          "classes": 17,
+          "errors": 203
+        }
+      },
+      "class_level_accuracy": {
+        "cooking_pot": {
+          "L1": {
+            "images": 38,
+            "accuracy": 1.0
+          },
+          "L4-test": {
+            "images": 45,
+            "accuracy": 0.9111111111111111
+          }
+        },
+        "stove": {
+          "L1": {
+            "images": 35,
+            "accuracy": 0.45714285714285713
+          },
+          "L4-test": {
+            "images": 45,
+            "accuracy": 1.0
+          }
+        },
+        "toothbrush": {
+          "L1": {
+            "images": 36,
+            "accuracy": 0.6666666666666666
+          },
+          "L4-test": {
+            "images": 41,
+            "accuracy": 0.8292682926829268
+          }
+        },
+        "front_door": {
+          "L1": {
+            "images": 38,
+            "accuracy": 0.7368421052631579
+          },
+          "L4-test": {
+            "images": 48,
+            "accuracy": 0.9791666666666666
+          }
+        },
+        "hand_soap": {
+          "L1": {
+            "images": 31,
+            "accuracy": 0.5161290322580645
+          },
+          "L4-test": {
+            "images": 46,
+            "accuracy": 0.9347826086956522
+          }
+        },
+        "spices": {
+          "L1": {
+            "images": 28,
+            "accuracy": 0.10714285714285714
+          },
+          "L4-test": {
+            "images": 47,
+            "accuracy": 0.851063829787234
+          }
+        },
+        "toothpaste_toothpowder": {
+          "L1": {
+            "images": 19,
+            "accuracy": 0.7894736842105263
+          },
+          "L4-test": {
+            "images": 38,
+            "accuracy": 0.8947368421052632
+          }
+        },
+        "hairbrush_comb": {
+          "L1": {
+            "images": 29,
+            "accuracy": 0.9655172413793104
+          },
+          "L4-test": {
+            "images": 43,
+            "accuracy": 0.9534883720930233
+          }
+        },
+        "light_fixture": {
+          "L1": {
+            "images": 56,
+            "accuracy": 0.23214285714285715
+          },
+          "L4-test": {
+            "images": 93,
+            "accuracy": 0.8924731182795699
+          }
+        },
+        "plate_of_food": {
+          "L1": {
+            "images": 18,
+            "accuracy": 0.3333333333333333
+          },
+          "L4-test": {
+            "images": 38,
+            "accuracy": 0.9736842105263158
+          }
+        },
+        "light_switch": {
+          "L1": {
+            "images": 13,
+            "accuracy": 0.3076923076923077
+          },
+          "L4-test": {
+            "images": 45,
+            "accuracy": 1.0
+          }
+        },
+        "medicine": {
+          "L1": {
+            "images": 18,
+            "accuracy": 0.5
+          },
+          "L4-test": {
+            "images": 43,
+            "accuracy": 0.813953488372093
+          }
+        },
+        "toy": {
+          "L1": {
+            "images": 19,
+            "accuracy": 0.7368421052631579
+          },
+          "L4-test": {
+            "images": 34,
+            "accuracy": 0.8823529411764706
+          }
+        },
+        "cleaning_equipment": {
+          "L1": {
+            "images": 29,
+            "accuracy": 0.27586206896551724
+          },
+          "L4-test": {
+            "images": 22,
+            "accuracy": 0.9545454545454546
+          }
+        },
+        "bicycle": {
+          "L1": {
+            "images": 8,
+            "accuracy": 1.0
+          },
+          "L4-test": {
+            "images": 21,
+            "accuracy": 0.9047619047619048
+          }
+        },
+        "car": {
+          "L1": {
+            "images": 0,
+            "accuracy": null
+          },
+          "L4-test": {
+            "images": 29,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "class_level_l1_confusions_top5": [
+        [
+          "stove -> cooking_pot",
+          19
+        ],
+        [
+          "spices -> toothpaste_toothpowder",
+          18
+        ],
+        [
+          "light_fixture -> stove",
+          14
+        ],
+        [
+          "cleaning_equipment -> hairbrush_comb",
+          13
+        ],
+        [
+          "hand_soap -> toothpaste_toothpowder",
+          8
+        ]
+      ],
+      "class_level_wrong_msp_above_0.9": {
+        "L1": {
+          "count": 39,
+          "of": 415,
+          "share": 0.09397590361445783
+        },
+        "L4-test": {
+          "count": 11,
+          "of": 678,
+          "share": 0.016224188790560472
+        },
+        "rate_ratio_l1_over_l4_test": 5.7923329682365825,
+        "L1_top_pairs": [
+          [
+            "stove -> cooking_pot",
+            7
+          ],
+          [
+            "light_fixture -> stove",
+            4
+          ],
+          [
+            "spices -> toothpaste_toothpowder",
+            4
+          ],
+          [
+            "light_fixture -> toothpaste_toothpowder",
+            3
+          ]
+        ],
+        "L4-test_top_pairs": [
+          [
+            "cooking_pot -> stove",
+            2
+          ],
+          [
+            "light_fixture -> stove",
+            2
+          ],
+          [
+            "light_fixture -> front_door",
+            2
+          ],
+          [
+            "toothbrush -> toothpaste_toothpowder",
+            1
+          ]
+        ]
+      },
+      "rq2_risk_ratio_l1_over_l4_test": 12.0,
+      "discussion_pooled_evaluation": {
+        "images": 3805,
+        "coverage": 0.6446780551905388,
+        "risk": 0.0481043620057073
+      },
+      "rq3_metadata_filter": {
+        "removed_all_groups": {
+          "count": 71,
+          "of": 5171,
+          "share": 0.01373041964803713
+        },
+        "removed_L1": 3,
+        "removed_L4-test": 10,
+        "errors_among_removed_L4-test": 5,
+        "L4-test_error_rate": 0.07964601769911504
+      },
+      "label_audit": {
+        "excluded_L1": {
+          "count": 91,
+          "of": 415,
+          "share": 0.21927710843373494
+        },
+        "excluded_L4-test": {
+          "count": 20,
+          "of": 678,
+          "share": 0.029498525073746312
+        },
+        "kept_after_metadata_and_audit": {
+          "L1": 323,
+          "L4-test": 648
+        },
+        "L1_errors_among_excluded": {
+          "count": 66,
+          "of": 185,
+          "share": 0.3567567567567568
+        },
+        "L1_errors_msp_at_least_0.9": {
+          "excluded": 6,
+          "remaining": 33
+        }
+      }
+    }
+  },
+  "label_audit_spot_check": {
+    "L1": {
+      "passed_by_both": 12,
+      "flagged_by_human": 2
+    },
+    "L4-test": {
+      "passed_by_both": 27,
+      "flagged_by_human": 0
+    }
+  }
+}

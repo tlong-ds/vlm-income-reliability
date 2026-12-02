@@ -5,7 +5,9 @@
 > Người chấm và VLM đều không thấy nhóm thu nhập, hộ hay dự đoán của CLIP/SigLIP.
 > Script: `experiments/e1_core/workflows/e1_auto_audit_kaggle.py`, `audit_human_adjudicate.py`,
 > `e1_auto_audit_apply.sh`, `audit_auto_adjudicate.py`, `audit_spotcheck_compare.py`,
-> `e1_class_dropout.py`, `e1_relabel_class.py`.
+> `e1_class_dropout.py`, `e1_relabel_class.py`. Chạy lại phân tích sau phân xử: `e1_human_audit_apply.sh`
+> (kết quả `outputs/e1-audit/human/`); prompt "light source": `e1_light_source_rerun.sh` với
+> [`class_map_light_source.csv`](class_map_light_source.csv) (kết quả `outputs/e1-relabel-light-source/`).
 
 ## Tóm tắt
 

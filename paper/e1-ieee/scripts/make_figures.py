@@ -10,7 +10,9 @@ fig_classes.pdf       per-class accuracy on L4-test and L1 for both models (vari
 fig_income.pdf        accuracy and AUROC_f in five equal-count income bins (from bins.csv).
 
     uv run --locked python paper/e1-ieee/scripts/make_figures.py --runs <kaggle-v4/runs> \
-        --previews outputs/e1-audit/draft2/reviewer_pack/images
+        --previews outputs/e1-audit/draft2/reviewer_pack/images [--out <folder>]
+
+--out defaults to paper/e1-ieee/figures; pass another folder to compare with the committed figures.
 """
 import argparse
 import csv
@@ -168,11 +170,16 @@ def income_bins(bins_csv):
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=Path, required=True)
     ap.add_argument("--previews", type=Path, required=True)
     ap.add_argument("--protocol", type=Path, default=Path("protocol/dollarstreet"))
+    ap.add_argument("--bins", type=Path,
+                    default=Path("reports/2026-12-01__exploratory__e1-income-continuous/bins.csv"))
+    ap.add_argument("--out", type=Path, default=OUT, help="output folder (default: figures/)")
     a = ap.parse_args()
+    OUT = a.out
     OUT.mkdir(parents=True, exist_ok=True)
     protocol = load_protocol(a.protocol)
     clip = model_data(a.runs / "clip_l14__dollarstreet__en3", protocol)
@@ -180,7 +187,7 @@ def main():
     shown = examples(*clip, protocol, a.previews)
     risk_coverage([("CLIP ViT-L/14", *clip), ("SigLIP 2 B/16", *sig)])
     per_class([("CLIP ViT-L/14", *clip), ("SigLIP 2 B/16", *sig)], protocol)
-    income_bins(Path("reports/2026-12-01__exploratory__e1-income-continuous/bins.csv"))
+    income_bins(a.bins)
     print(json.dumps(dict(example_classes=shown)))
 
 

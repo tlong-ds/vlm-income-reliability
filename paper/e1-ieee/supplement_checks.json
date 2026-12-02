@@ -45,7 +45,26 @@
           "ci_low": -0.2428232634855255,
           "ci_high": 0.0031409090317272292,
           "valid_resamples": 1229
+        },
+        "draws_with_different_class_sets": {
+          "count": 739,
+          "resamples": 2000
         }
+      },
+      "leave_one_household": {
+        "delta": -0.11487537450891772,
+        "households_left_out": 86,
+        "delta_min": -0.11996312728678094,
+        "delta_min_left_out": {
+          "group": "source",
+          "household": "walugembe"
+        },
+        "delta_max": -0.10655821584600422,
+        "delta_max_left_out": {
+          "group": "target",
+          "household": "shaw"
+        },
+        "all_negative": true
       }
     },
     "siglip2_b16__dollarstreet__en3": {
@@ -88,7 +107,26 @@
           "ci_low": -0.33038274709361554,
           "ci_high": -0.06136793982983353,
           "valid_resamples": 1265
+        },
+        "draws_with_different_class_sets": {
+          "count": 723,
+          "resamples": 2000
         }
+      },
+      "leave_one_household": {
+        "delta": -0.12459586676977985,
+        "households_left_out": 86,
+        "delta_min": -0.13666208416405679,
+        "delta_min_left_out": {
+          "group": "source",
+          "household": "walugembe"
+        },
+        "delta_max": -0.11420049857549863,
+        "delta_max_left_out": {
+          "group": "target",
+          "household": "bande"
+        },
+        "all_negative": true
       },
       "prompt_punctuation": {
         "prompts_changed": 51,

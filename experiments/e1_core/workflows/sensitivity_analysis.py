@@ -6,24 +6,39 @@ from collections import Counter
 import numpy as np, pandas as pd
 from scipy.stats import rankdata
 REPO_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_DATA = REPO_ROOT
-DEFAULT_CLIP = REPO_ROOT / 'clip_l14__dollarstreet__en3'
-DEFAULT_SIGLIP = REPO_ROOT / 'siglip2_b16__dollarstreet__en3'
+EXPORT = REPO_ROOT / 'outputs' / 'kaggle-e1-clip-saved' / 'e1' / 'c9bdfa100011' / 'kaggle-v4'
 DEFAULT_OUT = REPO_ROOT / 'reports' / '2026-11-30__exploratory__e1-rq3' / 'analysis'
-ap=argparse.ArgumentParser()
-ap.add_argument('--data-dir', type=Path, default=DEFAULT_DATA)
-ap.add_argument('--clip-run', type=Path, default=DEFAULT_CLIP)
-ap.add_argument('--siglip-run', type=Path, default=DEFAULT_SIGLIP)
+# Inputs default to the repository layout (Kaggle v4 export under outputs/, metadata under data/raw/).
+# --data-dir keeps the older flat layout: one folder with every input file, protocol/ and both runs.
+ap=argparse.ArgumentParser(description='E1 RQ3: cohort reconciliation and AUROC_f sensitivity tables.')
+ap.add_argument('--data-dir', type=Path, help='flat folder holding every input below; sets their defaults')
+ap.add_argument('--analysis-dir', type=Path, help='groups.csv, gaps.csv, exclusions.csv, fit.json of the paired analysis')
+ap.add_argument('--export-dir', type=Path, help='cohort_flow.json and duplicate_content.csv of the run export')
+ap.add_argument('--metadata', type=Path, help='Dollar Street images_v2.csv')
+ap.add_argument('--protocol', type=Path, help='protocol folder (households.csv, class_map.csv)')
+ap.add_argument('--cohort-pre-dedup', type=Path, help='cohort_pre_dedup.csv')
+ap.add_argument('--clip-run', type=Path)
+ap.add_argument('--siglip-run', type=Path)
 ap.add_argument('--out-dir', type=Path, default=DEFAULT_OUT)
 ARGS=ap.parse_args()
-W=ARGS.data_dir.resolve(); O=ARGS.out_dir.resolve(); O.mkdir(parents=True, exist_ok=True)
-RUNDIR={p.name: str(p.resolve()) for p in (ARGS.clip_run, ARGS.siglip_run)}
+def pick(value, flat_name, default):
+    if value is None: value = ARGS.data_dir / flat_name if ARGS.data_dir else default
+    return value.resolve()
+AN=pick(ARGS.analysis_dir, '.', EXPORT / 'analysis' / 'paired-clip-siglip2')
+EX=pick(ARGS.export_dir, '.', EXPORT)
+META=pick(ARGS.metadata, 'images_v2.csv', REPO_ROOT / 'data' / 'raw' / 'dollarstreet' / 'images_v2.csv')
+PROTO=pick(ARGS.protocol, 'protocol/dollarstreet', REPO_ROOT / 'protocol' / 'dollarstreet')
+PRE=pick(ARGS.cohort_pre_dedup, 'cohort_pre_dedup.csv', REPO_ROOT / 'cohort_pre_dedup.csv')
+CLIP=pick(ARGS.clip_run, 'clip_l14__dollarstreet__en3', EXPORT / 'runs' / 'clip_l14__dollarstreet__en3')
+SIGLIP=pick(ARGS.siglip_run, 'siglip2_b16__dollarstreet__en3', EXPORT / 'runs' / 'siglip2_b16__dollarstreet__en3')
+O=ARGS.out_dir.resolve(); O.mkdir(parents=True, exist_ok=True)
+RUNDIR={p.name: str(p) for p in (CLIP, SIGLIP)}
 FAMILY={n:('clip' if 'clip' in n else 'siglip') for n in RUNDIR}
 SHORT={n:('CLIP ViT-L/14' if FAMILY[n]=='clip' else 'SigLIP 2 B/16') for n in RUNDIR}
 RUNS=RUNDIR
 
 def households():
-    return pd.read_csv(W / 'protocol' / 'dollarstreet' / 'households.csv')
+    return pd.read_csv(PROTO / 'households.csv')
 def add_group(df,h=None):
     """Gắn level/role từ protocol/dollarstreet/households.csv; grp: L1,L2,L3,dev,calib,L4-test."""
     h=households() if h is None else h
@@ -43,11 +58,11 @@ def auroc(pos_score, neg_score):
     return (r[:n1].sum()-n1*(n1+1)/2)/(n1*n0)
 
 
-groups=pd.read_csv(W / 'groups.csv'); gaps=pd.read_csv(W / 'gaps.csv'); excl=pd.read_csv(W / 'exclusions.csv')
-fit=json.load(open(W / 'fit.json'))   # temperature T fitted on L4-dev, per run and variant
-dup=pd.read_csv(W / 'duplicate_content.csv'); meta=pd.read_csv(W / 'images_v2.csv')
-cm=pd.read_csv(W / 'protocol' / 'dollarstreet' / 'class_map.csv'); h=households()
-cf=json.load(open(f'{W}/cohort_flow.json')); MIN=2     # protocol.json: class_control.min_per_outcome
+groups=pd.read_csv(AN / 'groups.csv'); gaps=pd.read_csv(AN / 'gaps.csv'); excl=pd.read_csv(AN / 'exclusions.csv')
+fit=json.load(open(AN / 'fit.json'))   # temperature T fitted on L4-dev, per run and variant
+dup=pd.read_csv(EX / 'duplicate_content.csv'); meta=pd.read_csv(META)
+cm=pd.read_csv(PROTO / 'class_map.csv'); h=households()
+cf=json.load(open(EX / 'cohort_flow.json')); MIN=2     # protocol.json: class_control.min_per_outcome
 
 # ---- A. Cohort trước xử lý trùng: đối chiếu cohort_pre_dedup.csv với tính từ images_v2.csv + class_map.csv (type=image, >=1 topic keep=1) ----
 keep=cm[cm.keep==1].set_index('topic').class_id.to_dict()
@@ -78,7 +93,7 @@ rec=[('initial_ids_selected',len(m)),('households',m.household.nunique()),
 pd.DataFrame(rec,columns=['metric','value']).to_csv(f'{O}/01_cohort_reconciliation.csv',index=False)
 order=['L1','L2','L3','dev','calib','L4-test']
 pre=m.groupby('grp').agg(images_pre=('id','size'),households=('household','nunique'),multi_pre=('multi','sum'))
-ref=pd.read_csv(f'{W}/cohort_pre_dedup.csv').set_index('group').rename(index={'L4-calib':'calib','L4-dev':'dev'})   # file cung cấp
+ref=pd.read_csv(PRE).set_index('group').rename(index={'L4-calib':'calib','L4-dev':'dev'})   # file cung cấp
 cls_pre=m.groupby('grp').label.nunique()
 for g in order:
     assert (ref.loc[g,'images'],ref.loc[g,'households'],ref.loc[g,'classes'],ref.loc[g,'multi_topic'])==(pre.loc[g,'images_pre'],pre.loc[g,'households'],cls_pre[g],pre.loc[g,'multi_pre']),g

@@ -40,7 +40,7 @@ nặng; xem `.gitignore`.
 
 | Thư mục | Nội dung | File nặng nằm ở |
 |---|---|---|
-| `outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/` | Hai run E1 (`predictions.csv`, `run.json`, `metrics.json`) và phân tích chung `analysis/paired-clip-siglip2/` | `embeddings.npz`: Drive `vlm-data/results/e1/c9bdfa100011/kaggle-v4/runs/` |
+| `outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/` | Hai run E1 (`predictions.csv`, `run.json`, `metrics.json`) và phân tích chung `analysis/paired-clip-siglip2/` | `embeddings.npz`: GitHub release `e1-embeddings-v1` (nguồn gốc trong `EMBEDDINGS.md` cùng thư mục); bản sao trên Drive `vlm-data/results/e1/c9bdfa100011/kaggle-v4/runs/` |
 | `outputs/e1-cpu-verification/` | Chạy lại phép kiểm tra trên CPU của Tuấn, `diffs.csv` | Bản sao trên Drive `.../kaggle-v4/cpu-verification/` |
 | `outputs/e1-audit/` | Phiếu chấm của VLM và người, quyết định cuối, phân tích theo từng luật | Ảnh xem trước: chạy lại `e1_audit.py prepare`; gói zip trên máy Long |
 | `outputs/e1-relabel-light-source/` | Run E1 với prompt "light source" và phân tích | `embeddings.npz`: tạo lại bằng `e1_relabel_class.py` |
@@ -54,6 +54,17 @@ Notebook Kaggle (private, tài khoản `ltl1603`): `dollar-street-e1`, `e1-auto-
 ## 4. Việc còn mở cho nhóm
 
 - Cả nhóm đọc lại bài và báo cáo tổng hợp trước khi nộp.
+- **Tái lập bài:** `bash paper/e1-ieee/scripts/reproduce.sh` chạy lại mọi số, bảng và hình từ embeddings đã lưu rồi
+  so với file đã commit ([hướng dẫn](../paper/e1-ieee/README.md#tái-lập)). Việc còn chặn người ngoài tái lập: repo GitHub
+  đang private trong khi bài trích dẫn nó; cần public (hoặc snapshot có DOI) trước khi nộp.
+
+  Hai `embeddings.npz` nằm ở GitHub release `e1-embeddings-v1` (tag trỏ vào commit `c9bdfa1` đã tạo ra chúng). Lấy về
+  bằng `bash paper/e1-ieee/scripts/fetch_embeddings.sh`. Nguồn gốc ghi trong
+  `outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/EMBEDDINGS.md`. Release vẫn private cho tới khi repo public.
+
+  Mã loại ảnh trùng nội dung (5.210 → 5.171 ảnh) đã được lấy từ notebook Kaggle `dollar-street-e1` version 4 và đưa vào
+  repo: hàm `remove_duplicate_content` (lệnh `vlm-probe dollarstreet-dedup`) và cell 4 của `notebooks/e1_colab_kaggle.ipynb`.
+  Bước 14 của `reproduce.sh` tạo lại đúng từng byte `duplicate_content.csv` và `cohort_flow.json`.
 - Hoà: phần tính lại MSP đã được sửa để chia cho nhiệt độ (commit `102d985`).
 - `protocol/dollarstreet` vẫn là Draft 2, chưa freeze; `label_audit.csv` giữ nguyên. Kết quả rà nhãn chỉ nằm trong
   báo cáo rà nhãn.

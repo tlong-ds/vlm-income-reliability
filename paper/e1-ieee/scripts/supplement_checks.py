@@ -1,4 +1,14 @@
-"""Reproduce the class-support, fixed-threshold audit, and prompt checks in the E1 supplement."""
+"""Reproduce the class-support, fixed-threshold audit, leave-one-household, and prompt checks in the
+E1 paper and supplement.
+
+- audit_with_original_cutoff: Supplement S1, risk and coverage after the label audit with the
+  original temperature and 80%-coverage threshold.
+- audited_class_support: Supplement S2 intervals, plus the number of bootstrap draws in which L1 and
+  L4-test keep different class sets (paper, "Label audit and class support": 36-37% of draws).
+- leave_one_household: paper, "Uncertainty": range of the pooled AUROC_f gap when one L1 or L4-test
+  household is left out (variant all, MSP, fitted temperature kept).
+- prompt_punctuation: Supplement S2, SigLIP 2 prompts without the trailing period.
+"""
 
 import argparse
 import json
@@ -44,9 +54,13 @@ def class_support(data, score, source, target, pairs, minimum):
         subsets = (rows[labels[rows] == class_id] for class_id in eligible)
         return np.array([auroc(score[idx], correct[idx]) for idx in subsets], dtype=float)
 
-    common, complete = [], []
+    common, complete, different_sets = [], [], 0
     for target_rows, source_rows in pairs:
-        differences = class_aucs(target_rows) - class_aucs(source_rows)
+        target_aucs, source_aucs = class_aucs(target_rows), class_aucs(source_rows)
+        # The paper's procedure renormalizes weights within each group, so the two groups use
+        # different classes whenever a class AUROC is defined in one group but not the other.
+        different_sets += bool((np.isfinite(target_aucs) != np.isfinite(source_aucs)).any())
+        differences = target_aucs - source_aucs
         keep = np.isfinite(differences)
         if keep.any():
             mean = np.average(differences[keep], weights=weights[keep])
@@ -58,6 +72,33 @@ def class_support(data, score, source, target, pairs, minimum):
         "delta": float(np.average(class_aucs(target) - class_aucs(source), weights=weights)),
         "shared_classes_per_draw": interval(common),
         "all_classes_retained": interval(complete),
+        "draws_with_different_class_sets": {"count": different_sets, "resamples": len(pairs)},
+    }
+
+
+def leave_one_household(data, score, source, target):
+    """Pooled AUROC_f gap (target minus source) with one source or target household left out."""
+    correct, household = data["correct"], data["household"]
+
+    def ranking(rows):
+        return auroc(score[rows], correct[rows])
+
+    full_target, full_source = ranking(target), ranking(source)
+    deltas = {}
+    for name in sorted(set(household[target])):
+        deltas[("target", name)] = ranking(target[household[target] != name]) - full_source
+    for name in sorted(set(household[source])):
+        deltas[("source", name)] = full_target - ranking(source[household[source] != name])
+    (low_group, low_home), low = min(deltas.items(), key=lambda item: item[1])
+    (high_group, high_home), high = max(deltas.items(), key=lambda item: item[1])
+    return {
+        "delta": full_target - full_source,
+        "households_left_out": len(deltas),
+        "delta_min": low,
+        "delta_min_left_out": {"group": low_group, "household": low_home},
+        "delta_max": high,
+        "delta_max_left_out": {"group": high_group, "household": high_home},
+        "all_negative": bool(high < 0),
     }
 
 
@@ -134,6 +175,9 @@ def main():
             "audited_class_support": class_support(
                 data, audited["scores"]["msp"], rows[source], rows[target], pairs,
                 settings["class_control"]["min_per_outcome"],
+            ),
+            "leave_one_household": leave_one_household(
+                data, original["scores"]["msp"], cohorts["all"][source], cohorts["all"][target],
             ),
         }
         if run.info["model"]["id"] == "google/siglip2-base-patch16-224":

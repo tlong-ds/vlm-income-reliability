@@ -3,6 +3,16 @@
 > Đáp ứng ưu tiên 3 của thầy (độ tin cậy thống kê) và gỡ một hạn chế đã nêu trong bài.
 > Script: `experiments/e1_core/workflows/e1_calibration_bootstrap.py`. Dữ liệu: hai run Kaggle v4,
 > protocol Draft 2, biến thể `all`, MSP, gộp lớp.
+>
+> Cột `fixed_ci_*` lấy từ `gaps.csv` của lượt `analyze` chạy lại trên CPU (`outputs/e1-cpu-verification/cpu/`).
+> Dùng `gaps.csv` gốc từ Kaggle thì 4 ô lệch tối đa 6e-5 (cận CI L3/L2 và `width_ratio`), không đổi số nào trong bài.
+>
+> ```bash
+> runs=outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/runs
+> uv run --locked python experiments/e1_core/workflows/e1_calibration_bootstrap.py \
+>   --run $runs/siglip2_b16__dollarstreet__en3 --run $runs/clip_l14__dollarstreet__en3 \
+>   --fixed outputs/e1-cpu-verification/cpu/gaps.csv --output <thư mục mới>
+> ```
 
 ## Câu hỏi
 
