@@ -287,6 +287,63 @@
           "wrong": 30
         }
       },
+      "s1_main_threshold_kept_and_dropped": {
+        "L4-test": {
+          "correct": {
+            "count": 535,
+            "of": 625,
+            "share": 0.856,
+            "median_msp": 0.9890762875773431
+          },
+          "errors": {
+            "count": 6,
+            "of": 53,
+            "share": 0.11320754716981132,
+            "median_msp": 0.5906489932025186
+          }
+        },
+        "L1": {
+          "correct": {
+            "count": 161,
+            "of": 236,
+            "share": 0.6822033898305084,
+            "median_msp": 0.956519291563099
+          },
+          "errors": {
+            "count": 30,
+            "of": 179,
+            "share": 0.16759776536312848,
+            "median_msp": 0.578458212545455
+          }
+        }
+      },
+      "s1_accepted_l1_errors_predicted_cooking_pot_or_stove": {
+        "count": 23,
+        "of": 30,
+        "share": 0.7666666666666667
+      },
+      "s1_accepted_l1_error_pairs": [
+        [
+          "stove -> cooking_pot",
+          10
+        ],
+        [
+          "light_fixture -> stove",
+          4
+        ],
+        [
+          "light_fixture -> cooking_pot",
+          3
+        ],
+        [
+          "spices -> cooking_pot",
+          3
+        ],
+        [
+          "plate_of_food -> cooking_pot",
+          2
+        ]
+      ],
       "discussion_pooled_evaluation": {
         "images": 3805,
         "coverage": 0.63311432325887,
@@ -622,6 +679,63 @@
           "wrong": 32
         }
       },
+      "s1_main_threshold_kept_and_dropped": {
+        "L4-test": {
+          "correct": {
+            "count": 532,
+            "of": 624,
+            "share": 0.8525641025641025,
+            "median_msp": 0.9977590708598171
+          },
+          "errors": {
+            "count": 8,
+            "of": 54,
+            "share": 0.14814814814814814,
+            "median_msp": 0.7118570125281484
+          }
+        },
+        "L1": {
+          "correct": {
+            "count": 148,
+            "of": 230,
+            "share": 0.6434782608695652,
+            "median_msp": 0.9777603784673408
+          },
+          "errors": {
+            "count": 32,
+            "of": 185,
+            "share": 0.17297297297297298,
+            "median_msp": 0.697070949367025
+          }
+        }
+      },
+      "s1_accepted_l1_errors_predicted_cooking_pot_or_stove": {
+        "count": 16,
+        "of": 32,
+        "share": 0.5
+      },
+      "s1_accepted_l1_error_pairs": [
+        [
+          "stove -> cooking_pot",
+          7
+        ],
+        [
+          "spices -> toothpaste_toothpowder",
+          4
+        ],
+        [
+          "plate_of_food -> cooking_pot",
+          3
+        ],
+        [
+          "toothbrush -> toothpaste_toothpowder",
+          2
+        ],
+        [
+          "light_fixture -> stove",
+          2
+        ]
+      ],
       "discussion_pooled_evaluation": {
         "images": 3805,
         "coverage": 0.6446780551905388,

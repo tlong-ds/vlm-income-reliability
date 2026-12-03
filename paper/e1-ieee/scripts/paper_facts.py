@@ -77,6 +77,15 @@ def model_facts(run_dir, protocol, human):
         keep = msp[idx] >= threshold
         return {"images": len(idx), "answered": int(keep.sum()), "wrong": int((keep & ~ok[idx]).sum())}
 
+    def kept_and_dropped(idx):
+        """What the main threshold keeps among correct predictions and lets through among errors."""
+        keep, right = msp[idx] >= threshold, ok[idx]
+        return {"correct": share((keep & right).sum(), right.sum()) | {"median_msp": float(np.median(msp[idx][right]))},
+                "errors": share((keep & ~right).sum(), (~right).sum()) | {"median_msp": float(np.median(msp[idx][~right]))}}
+
+    accepted_l1 = l1[(msp[l1] >= threshold) & ~ok[l1]]
+    kitchen = np.isin(np.array(names)[pred[accepted_l1]], ["cooking_pot", "stove"])
+
     def confident_errors(idx):
         return int(((~ok[idx]) & (msp[idx] >= 0.9)).sum())
 
@@ -95,6 +104,9 @@ def model_facts(run_dir, protocol, human):
         },
         "rq2_risk_ratio_l1_over_l4_test": target_risk / source_risk,
         "rq2_main_threshold_counts": {"L4-test": answered(l4), "L1": answered(l1)},
+        "s1_main_threshold_kept_and_dropped": {"L4-test": kept_and_dropped(l4), "L1": kept_and_dropped(l1)},
+        "s1_accepted_l1_errors_predicted_cooking_pot_or_stove": share(kitchen.sum(), len(accepted_l1)),
+        "s1_accepted_l1_error_pairs": pairs(accepted_l1).most_common(5),
         "discussion_pooled_evaluation": {"images": len(evaluation), "coverage": coverage, "risk": risk},
         "rq3_metadata_filter": {
             "removed_all_groups": share(multi[everything].sum(), len(everything)),

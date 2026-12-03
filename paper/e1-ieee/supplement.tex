@@ -32,6 +32,7 @@
 \csvfile{e1-class-map.csv}{protocol/dollarstreet/class_map.csv}
 \embedfile[filespec={e1-protocol.json},mimetype={application/json}]{../../protocol/dollarstreet/protocol.json}
 \embedfile[filespec={e1-supplement-checks.json},mimetype={application/json}]{supplement_checks.json}
+\embedfile[filespec={e1-paper-facts.json},mimetype={application/json}]{paper_facts.json}
 \reportfile{e1-label-audit.md}{reports/2026-12-01__exploratory__e1-label-audit/report.md}
 
 {\LARGE\bfseries Supplementary Materials\par}
@@ -96,6 +97,31 @@ use the same cut-off from L4-calib. Risk is the fraction of retained predictions
 and label adjudication. The L1 minus L4-test coverage gap is $-26.2$ points for CLIP and $-29.0$
 for SigLIP~2. The risk gaps are $+12.6$ [7.2, 18.1] and $+14.5$ [9.0, 19.8] percentage points,
 respectively, with 95\% household-bootstrap intervals. This check changes the evaluation sample only.
+
+\textbf{What the main threshold keeps.} Table~\ref{tab:kept} splits each group's predictions at the
+80\%-coverage calibration threshold into correct predictions and errors. Errors have similar median
+MSP in both groups, and a similar share of them passes the threshold. Correct predictions on L1 have
+lower MSP, so the threshold defers a larger share of them. L1 also has more than three times as many
+errors as L4-test. Among the L1 errors that pass the threshold, CLIP predicts \emph{cooking pot} or
+\emph{stove} for 23 of 30 (most often a stove called a cooking pot, 10) and SigLIP~2 for 16 of 32.
+
+\begin{table}[ht]
+\centering
+\caption{Predictions at the 80\%-coverage calibration threshold. Kept: share with MSP at or above it.}
+\label{tab:kept}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Correct predictions} & \multicolumn{3}{c}{Errors} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Model & Group & Count & Median MSP & Kept & Count & Median MSP & Kept \\
+\midrule
+CLIP & L4-test & 625 & 0.989 & 86\% & 53 & 0.591 & 11\% \\
+CLIP & L1 & 236 & 0.957 & 68\% & 179 & 0.578 & 17\% \\
+SigLIP~2 & L4-test & 624 & 0.998 & 85\% & 54 & 0.712 & 15\% \\
+SigLIP~2 & L1 & 230 & 0.978 & 64\% & 185 & 0.697 & 17\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \clearpage
 \section{Uncertainty and sensitivity checks}
@@ -173,6 +199,7 @@ Cohort and labels & \texttt{e1-group-counts.csv}, \texttt{e1-exclusions.csv}, \t
 E1 estimates & \texttt{e1-gaps.csv}, \texttt{e1-group-metrics.csv}, \texttt{e1-threshold-transfer.csv}, \texttt{e1-matched-coverage.csv}, \texttt{e1-eaurc.csv} \\
 Bootstrap and income & \texttt{e1-calibration-bootstrap.csv}, \texttt{e1-income-coefficients.csv}, \texttt{e1-income-bins.csv} \\
 Sensitivity checks & \texttt{e1-supplement-checks.json} \\
+Numbers quoted in the text, including Table~\ref{tab:kept} & \texttt{e1-paper-facts.json} \\
 Protocol & \texttt{e1-protocol.json}, \texttt{e1-class-map.csv} \\
 \bottomrule
 \end{tabularx}\par}

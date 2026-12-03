@@ -339,8 +339,10 @@
   \end{tikzpicture}\\[0.1cm]
   \raggedright\small\textbf{\aurocf{} difference (L1 minus L4 test)}\\
   CLIP $-0.115$ [$-0.161$, $-0.073$] \quad$\cdot$\quad SigLIP 2 $-0.125$ [$-0.173$, $-0.071$]
-  \callout{A correct answer outranks an error with probability 92--94\% on L4 test, but only 79--83\% on L1.}
-  \source{Report, Table II. The 95\% confidence intervals use 2,000 household-level bootstrap samples.}
+  \callout{L1 has more than three times as many errors as L4 test (179 vs 53 for CLIP), and confidence
+    separates them less well. The filter is weakest where it is needed most.}
+  \source{Report, Table II; error counts: Supplement, Table S1. The 95\% confidence intervals use 2,000
+    household-level bootstrap samples.}
 \end{frame}
 
 % ---------------------------------------------------------------- 12
@@ -382,12 +384,51 @@
     CLIP & 79.8\% $\to$ 46.0\% & 1.1\% $\to$ 15.7\%\\ \hline
     SigLIP 2 & 79.6\% $\to$ 43.4\% & 1.5\% $\to$ 17.8\%\\ \hline
   \end{tabularx}
-  \callout{For both models, the error rate among answers is about 12 to 14 times higher on L1 than on L4 test.}
+  \callout{An L1 user gets an answer less often, and an answer they do get is 12 to 14 times as likely
+    to be wrong.}
   \source{Report, Tables II and III. Thresholds were selected separately for each model to target 80\%
     coverage on the L4 calibration set.}
 \end{frame}
 
 % ---------------------------------------------------------------- 13
+% Supplement Table S3 and paper_facts.json (s1_main_threshold_kept_and_dropped,
+% s1_accepted_l1_errors_predicted_cooking_pot_or_stove, s1_accepted_l1_error_pairs).
+\begin{frame}{Why the fixed threshold fails on L1}
+  \small
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \head{Share that reaches the CLIP threshold}\\[0.12cm]
+      \begin{tikzpicture}[x=0.038cm,font=\small]
+        \foreach \y/\lab/\v/\c in {0/{Correct, L4 test}/86/navy,-0.55/{Correct, L1}/68/rust,
+                                   -1.3/{Errors, L4 test}/11/navy,-1.85/{Errors, L1}/17/rust} {
+          \node[anchor=east] at (-2,\y) {\lab};
+          \fill[defer] (0,\y-0.17) rectangle (100,\y+0.17);
+          \fill[\c] (0,\y-0.17) rectangle (\v,\y+0.17);
+          \node[anchor=west] at (101,\y) {\v\%};}
+      \end{tikzpicture}\\[0.12cm]
+      \footnotesize Median MSP of correct answers falls from 0.989 to 0.957; of errors, it barely moves
+      (0.591 and 0.578). SigLIP 2: correct 85\% $\to$ 64\% kept, errors 15\% $\to$ 17\%.
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \head{Which L1 errors get through? (CLIP)}\\[0.05cm]
+      \begin{tabularx}{\linewidth}{@{}Lr@{}}
+        \tablehead \head{True class $\to$ prediction} & \head{Photos}\\
+        \midrule
+        Stove $\to$ cooking pot & 10\\ \hline
+        Light fixture $\to$ stove & 4\\ \hline
+        Light fixture $\to$ cooking pot & 3\\ \hline
+        Spices $\to$ cooking pot & 3\\ \hline
+      \end{tabularx}\\[0.08cm]
+      \textbf{23 of 30} accepted L1 errors name a cooking pot or a stove (SigLIP 2: 16 of 32): an
+      object that shares the scene, such as a pot on an open fire.
+    \end{column}
+  \end{columns}
+  \callout{L1 errors are not more confident. Correct L1 answers are less confident, so the threshold defers
+    about a third of them while the larger number of errors passes at a similar rate.}
+  \source{Supplement, Section S1 and Table S3. Main threshold: 80\% coverage on the L4 calibration set.}
+\end{frame}
+
+% ---------------------------------------------------------------- 14
 % Paper Table III; matched coverage: reports/2026-12-01__exploratory__e1-rq4/analysis/report.md.
 \begin{frame}{A higher threshold reduces errors but sends more photos to review}
   \head{How three rules selected on L4 perform on L1}\\[0.1cm]
@@ -402,12 +443,13 @@
   \end{tabularx}\\[0.25cm]
   \normalsize\head{What if both groups receive answers on about 70\% of photos?}\\[0.1cm]
   The error rate is 0.2--0.4\% on L4 test and 29.3--33.4\% on L1. The gap persists at 50\% and 90\% coverage.
-  \callout{Even at equal coverage, a larger share of answers is wrong in the lowest-income group.}
+  \callout{No threshold chosen on L4 gives L1 a low error rate without refusing most L1 photos. Setting
+    the operating point needs labelled data from the group being served.}
   \source{\textsuperscript{1} Coverage is the share of photos answered. Risk is the share of those
     answers that are wrong. Report, Table III and Figure 4.}
 \end{frame}
 
-% ---------------------------------------------------------------- 14
+% ---------------------------------------------------------------- 15
 % Paper Table IV and Section IV (RQ3).
 \begin{frame}{RQ3. The pooled ranking gap persists after the label audit}
   \begin{columns}[t]
@@ -446,13 +488,38 @@
       higher incomes.
     \end{column}
   \end{columns}
-  \callout{Every pooled interval is below zero. With the audit and within-class comparison together,
-    the CLIP interval reaches zero (6 classes).}
+  \callout{Every pooled interval is below zero: noisier L1 labels do not explain the ranking gap. With the
+    audit and within-class comparison together (6 classes), CLIP is inconclusive, not evidence of no gap.}
   \source{\textsuperscript{1} The prompt changes from ``light fixture'' to ``light source.'' The last two
     checks are post hoc. Report, Table IV and Figure 5.}
 \end{frame}
 
-% ---------------------------------------------------------------- 15
+% ---------------------------------------------------------------- 16
+% Synthesis of slides 11-15: Report Tables II-IV, Fig. 3 and 5; Supplement Table S3.
+\begin{frame}{What the results mean}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.43\textwidth}L@{}}
+    \tablehead \head{Finding} & \head{What it means}\\
+    \midrule
+    L1 has three times as many errors, and confidence ranks them less well. &
+      The confidence filter is weakest for the group with the most errors.\\ \hline
+    Errors keep their confidence on L1; correct answers lose it. &
+      Caution costs the lower-income group: about a third of its correct answers go to review,
+      while errors still pass.\\ \hline
+    23 of 30 accepted L1 errors from CLIP name a cooking pot or a stove. &
+      The errors look systematic: plausibly class names and scenes that differ in lower-income
+      homes (a hypothesis, not tested here).\\ \hline
+    Risk rises at each income step, for two differently trained models. &
+      The problem is not confined to one group or one checkpoint.\\ \hline
+  \end{tabularx}
+  \callout{Abstaining on low confidence does not protect every group equally. The threshold has to be
+    checked on the group it will serve.}
+  \source{Report, Tables II--IV and Figures 3 and 5; Supplement, Table S3. Numbers are for CLIP unless
+    stated; SigLIP 2 shows the same pattern.}
+\end{frame}
+
+% ---------------------------------------------------------------- 17
 % Paper Section V (3,805 evaluation photos, coverage 63-65%, risk 4.8-4.9%) and Table II.
 \begin{frame}{The pooled error rate hides the risk for the lowest-income group}
   \vspace{0.2cm}
@@ -472,12 +539,13 @@
       with geography and photographic style, which limits causal interpretation.
     \end{column}
   \end{columns}
-  \callout{With the same confidence threshold, users in different income groups can face very different error rates.}
+  \callout{Monitored on pooled numbers, the system looks safe, while about one in six answers given on L1
+    photos is wrong.}
   \source{Report, Sections IV--VI. The evaluation photos are the 3,805 photos from 299 households in
     L1--L3 and L4 test. The ranges span the two models.}
 \end{frame}
 
-% ---------------------------------------------------------------- 16
+% ---------------------------------------------------------------- 18
 \begin{frame}{What would establish whether the finding generalizes?}
   \vspace{0.6cm}
   \small
