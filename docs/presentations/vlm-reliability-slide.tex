@@ -1,0 +1,666 @@
+% 15-minute talk on E1. Build: cd docs/presentations && latexmk -pdf vlm-reliability-slide.tex
+% Every number comes from the E1 paper (paper/e1-ieee/main.tex) or the files it cites; the comment
+% above each frame names the source. Photos: make_assets.py (same rule as the paper's Fig. 1).
+\documentclass[aspectratio=169,11pt,t]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{booktabs,tabularx,amsmath,amssymb,appendixnumberbeamer}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{calc,shadows}
+
+\definecolor{navy}{RGB}{32,78,121}
+\definecolor{steel}{RGB}{73,110,145}
+\definecolor{mist}{RGB}{119,150,174}
+\definecolor{blush}{RGB}{248,230,230}
+\definecolor{ink}{RGB}{34,34,34}
+\definecolor{muted}{RGB}{85,85,85}
+\definecolor{rust}{RGB}{186,90,32}
+\definecolor{good}{RGB}{87,158,128}
+\definecolor{bad}{RGB}{190,72,58}
+\definecolor{defer}{RGB}{216,219,224}
+\definecolor{rowrule}{RGB}{200,205,212}
+\definecolor{headbg}{RGB}{230,236,243}
+
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{foot1}{fg=white,bg=mist}
+\setbeamercolor{foot2}{fg=white,bg=steel}
+\setbeamercolor{foot3}{fg=white,bg=navy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
+\setbeamertemplate{itemize items}[circle]
+
+\newif\ifqa
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.72cm,dp=0.28cm,leftskip=0.3cm]{frametitle}%
+    \large\insertframetitle
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{\tiny%
+  \begin{beamercolorbox}[wd=.3333\paperwidth,ht=2.4ex,dp=1ex,center]{foot1}National Economics University\end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.3333\paperwidth,ht=2.4ex,dp=1ex,center]{foot2}Computer Vision\end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.3334\paperwidth,ht=2.4ex,dp=1ex]{foot3}%
+    \hspace*{0.15\paperwidth}VLM Reliability\hfill
+    \ifqa Q\&A \Alph{framenumber}\else\insertframenumber{} / \inserttotalframenumber\fi\hspace*{1ex}%
+  \end{beamercolorbox}}}
+
+% Take-away box and source line at fixed positions above the footer.
+\newcommand{\callout}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[fill=blush,rounded corners=3pt,text width=0.955\paperwidth,align=flush center,
+          inner sep=5pt,font=\small,drop shadow={opacity=0.35}]
+      at ($(current page.south)+(0,1.42cm)$) {#1};
+  \end{tikzpicture}}
+\newcommand{\source}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west,text width=0.95\paperwidth,font=\fontsize{5.5}{6.5}\selectfont,text=muted,
+          inner sep=0pt] at ($(current page.south west)+(0.3cm,0.45cm)$) {#1};
+  \end{tikzpicture}}
+\newcommand{\head}[1]{{\leavevmode\color{navy}\bfseries #1}}
+\newcommand{\photo}{Photo: Gapminder Dollar Street, CC BY 4.0.}
+\newcommand{\aurocf}{AUROC\textsubscript{f}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\tablehead}{\rowcolor{headbg}}
+\usepackage{colortbl}
+\arrayrulecolor{rowrule}
+
+% Chart helpers (defined here: macro parameters cannot be defined inside a frame).
+% \dumb{axis x0}{axis width}{y}{L1 value}{L4 value}{axis min}{axis max}
+\newcommand{\dumb}[7]{%
+  \pgfmathsetmacro{\xa}{#1+#2*(#4-#6)/(#7-#6)}\pgfmathsetmacro{\xb}{#1+#2*(#5-#6)/(#7-#6)}%
+  \draw[line width=2pt,rowrule] (\xa,#3) -- (\xb,#3);
+  \fill[rust] (\xa,#3) circle (0.09); \fill[navy] (\xb,#3) circle (0.09);}
+% Forest plot: value v sits at x0 + 6*(v + 0.4) cm. \forest{x0}{row}{est}{lo}{hi}{colour}
+\newcommand{\forest}[6]{% 6 cm per unit
+  \draw[#6,thick] ({#1+6*(#4+0.4)},#2) -- ({#1+6*(#5+0.4)},#2);
+  \fill[#6] ({#1+6*(#3+0.4)},#2) circle (1.7pt);}
+
+% Research question row: \rqrow{label}{question}{detail}
+\newcommand{\rqrow}[3]{\begin{tabularx}{\textwidth}{@{}p{1.05cm}L@{}}
+    {\Large\color{navy}#1} & \head{#2}\newline{\small #3}\end{tabularx}\par\vspace{0.3cm}}
+
+\title{When Confidence Stops Ranking Errors:}
+\subtitle{Zero-Shot Vision--Language Models across Household Income}
+\author{Thanh Long Ly, Anh Tuan Tran, Ngoc Hoa Dang, Thi Huyen Trang Duong}
+\institute{National Economics University, Hanoi, Vietnam}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+\begin{frame}
+  \vspace*{0.9cm}
+  \hspace*{0.4cm}\begin{minipage}{0.9\paperwidth}
+    {\color{navy}\fontsize{20}{24}\selectfont\bfseries When Confidence Stops Ranking Errors:\par}
+    \vspace{0.25cm}
+    {\color{navy!85!black}\fontsize{15}{19}\selectfont Zero-Shot Vision--Language Models across\\ Household Income\par}
+    \vspace{0.9cm}
+    {\normalsize Thanh Long Ly, Anh Tuan Tran, Ngoc Hoa Dang, Thi Huyen Trang Duong\par}
+    \vspace{0.15cm}
+    {\small\color{steel} National Economics University, Hanoi, Vietnam\par}
+  \end{minipage}
+\end{frame}
+
+% ---------------------------------------------------------------- 2
+\begin{frame}{How does a photo get a label?}
+  \vspace{0.3cm}
+  \begin{columns}[c]
+    \begin{column}{0.36\textwidth}
+      \centering
+      \includegraphics[width=2.9cm]{figures/l4_light_fixture.jpg}\\[0.15cm]
+      \small A photo from a household
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \head{What is in the photo?}\\[0.1cm]
+      The system compares the photo with a list of object names and picks the closest match.\\[0.3cm]
+      \head{When should a person check?}\\[0.1cm]
+      A \textbf{confidence score} shows how strongly the system favors its choice. A low score
+      sends the photo for review.
+    \end{column}
+  \end{columns}
+  \callout{Can we rely on that score equally for photos from higher- and lower-income homes?}
+  \source{\photo}
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+% Paper Fig. 1 (CLIP ViT-L/14): L4-test = median MSP among correct, L1 = most confident error.
+\begin{frame}{Two photos of lighting, two different answers}
+  \centering
+  Both photos show a \textbf{light fixture}. Here is the label CLIP ViT-L/14 chose for each.\\[0.15cm]
+  \begin{tabular}{c@{\hspace{1cm}}c}
+    \includegraphics[width=2.75cm]{figures/l4_light_fixture.jpg} &
+    \includegraphics[width=2.75cm]{figures/l1_light_fixture.jpg} \\[0.05cm]
+    \small Higher-income household (L4) & \small Lower-income household (L1) \\
+    \textbf{\checkmark\ ``light fixture''} & \textbf{$\times$ ``stove''} \\
+    \small Confidence score: 0.98 & \small Confidence score: 0.97 \\
+  \end{tabular}
+  \callout{The scores are almost identical. A filter that accepts high scores lets the error through.}
+  \source{Photos: Gapminder Dollar Street, CC BY 4.0. Selected as in the report's Figure 1: a typical
+    correct L4 answer (median score) and the most confident L1 error for this class.}
+\end{frame}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}{When should a model send a photo to a reviewer?}
+  \vspace{0.2cm}
+  \rqrow{RQ1}{How well does confidence distinguish correct answers from errors?}
+     {Compare how the model ranks correct and incorrect predictions in the two income groups.}
+  \rqrow{RQ2}{Does a threshold set on higher-income households transfer to lower-income households?}
+     {Measure how often the model answers and how often those answers are wrong.}
+  \rqrow{RQ3}{Does the gap persist when we change how we evaluate the model?}
+     {Check the photo labels, the mix of object classes and the way income is measured.}
+  \callout{All three comparisons use the highest-income group as the reference.}
+  \source{Report, Sections I and IV.}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+% Paper Table I and Section III.
+\begin{frame}{Dollar Street photographs everyday objects across income levels}
+  \vspace{0.1cm}
+  \begin{columns}[c]
+    \begin{column}{0.36\textwidth}
+      \centering\small
+      \begin{tabular}{r@{\hspace{0.1cm}}c@{\hspace{0.1cm}}c}
+        & \textbf{Light fixture} & \textbf{Spices}\\
+        \textbf{L4} & \raisebox{-0.5\height}{\includegraphics[width=1.55cm]{figures/l4_light_fixture.jpg}} &
+                      \raisebox{-0.5\height}{\includegraphics[width=1.55cm]{figures/l4_spices.jpg}}\\[0.85cm]
+        \textbf{L1} & \raisebox{-0.5\height}{\includegraphics[width=1.55cm]{figures/l1_light_fixture.jpg}} &
+                      \raisebox{-0.5\height}{\includegraphics[width=1.55cm]{figures/l1_spices.jpg}}\\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \head{5,171 photos from 396 households}\\[0.1cm]
+      \small After removing 39 duplicate photos, 19 photo topics were mapped to 17 object classes.\\[0.15cm]
+      \begin{tabularx}{\linewidth}{@{}lRRR@{}}
+        \tablehead \head{Group} & \head{USD/month\textsuperscript{1}} & \head{Photos} & \head{Households}\\
+        \midrule
+        L1 & $<60$ & 415 & 38\\ \hline
+        L2 & 60 to $<240$ & 1,214 & 99\\ \hline
+        L3 & 240 to $<960$ & 1,498 & 114\\ \hline
+        L4 & $\geq 960$ & 2,044 & 145\\ \hline
+      \end{tabularx}
+    \end{column}
+  \end{columns}
+  \callout{Three lighting topics map to ``light fixture'', the object the photographer intended to document.}
+  \source{\textsuperscript{1} Monthly consumption per adult equivalent, adjusted for purchasing power.
+    Report, Table I. Photos: Gapminder Dollar Street, CC BY 4.0.}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\begin{frame}{CLIP ViT-L/14 matches a photo to class descriptions}
+  \centering
+  \vspace{0.15cm}
+  \includegraphics[width=0.72\textwidth]{figures/clip_radford2021_fig1.png}\\[0.15cm]
+  At test time, each class description becomes a vector in the shared image--text embedding space.
+  \callout{The 17 candidate names are GeoDE class names, inherited from the pilot's topic mapping.
+    CLIP supplies the frozen image and text encoders.}
+  \source{Radford et al. (2021), Learning Transferable Visual Models From Natural Language Supervision,
+    Figure 1. Class map: protocol/dollarstreet/class\_map.csv.}
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+\begin{frame}{SigLIP 2 B/16 learns from image--text pairs}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \includegraphics[width=0.92\linewidth]{figures/siglip2_tschannen2025_fig1.png}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \head{During pretraining}\\[0.1cm]
+      A sigmoid loss scores each image--text pair. The decoder and teacher provide additional
+      training signals.\\[0.3cm]
+      \head{On Dollar Street}\\[0.1cm]
+      We use the frozen image and text encoders to compare each photo with the same 17 English
+      class descriptions.
+    \end{column}
+  \end{columns}
+  \callout{For both backbones, the experiment applies softmax across the candidate classes to compute MSP.}
+  \source{Tschannen et al. (2025), SigLIP 2, Figure 1 (pretraining). Report, Section III.}
+\end{frame}
+
+% ---------------------------------------------------------------- 8
+% Threshold 0.847: Table III. MSP 0.97: Fig. 1.
+\begin{frame}{How an oil lamp becomes an accepted ``stove'' prediction}
+  \vspace{0.2cm}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=headbg,colframe=steel,boxrule=0pt,leftrule=2.5pt,sharp corners,
+                        left=4pt,height=1.65cm,valign=center]
+        \begin{tabular}{@{}m{1.3cm}@{\hspace{0.2cm}}m{0.65\linewidth}@{}}
+          \includegraphics[width=1.3cm]{figures/l1_light_fixture.jpg} &
+          \head{Image input}\par\small Encode the photo and normalize its vector $v$.
+        \end{tabular}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{tcolorbox}[colback=headbg,colframe=steel,boxrule=0pt,leftrule=2.5pt,sharp corners,
+                        left=4pt,height=1.65cm,valign=center]
+        \head{Text inputs}\par\small Encode three prompts per class, average their vectors and
+        normalize to get $u_c$.
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+  \vspace{0.05cm}
+  \centering
+  {\color{navy}$\downarrow$\enspace Compare both vectors for each of 17 classes\enspace$\downarrow$}\\[0.05cm]
+  $r_c = v^{\top}u_c \quad\longrightarrow\quad z_c = \alpha r_c + b \quad\longrightarrow\quad
+   \hat y = \arg\max_c z_c$\\[0.1cm]
+  \begin{tcolorbox}[colback=headbg,colframe=steel,boxrule=0pt,leftrule=2.5pt,sharp corners,halign=center]
+    \textbf{MSP $\geq$ threshold} $\to$ return $\hat y$ \quad$|$\quad \textbf{MSP $<$ threshold} $\to$ defer
+  \end{tcolorbox}
+  \callout{CLIP returns ``stove'' (0.97 $\geq$ 0.847). The reference label ``light fixture'' makes this an accepted error.}
+  \source{Report, Figure 1 and Table III. \photo{} $\alpha$ and $b$ are checkpoint scale and bias.}
+\end{frame}
+
+% ---------------------------------------------------------------- 9
+% src/vlm_probe/scores.py; gaps in paper Section IV (RQ1).
+\begin{frame}{Five selectors score the same predicted label}
+  Let $p = \mathrm{softmax}(z/T)$. A higher selector score favors answering.\\[0.1cm]
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{}l>{\centering\arraybackslash}p{3.6cm}L@{}}
+    \tablehead \head{Selector} & \head{Score} & \head{Evidence used}\\
+    \midrule
+    MSP (primary) & $\max_c p_c$ & Probability of the leading class\\ \hline
+    Negative entropy & $\sum_{c=1}^{17} p_c \log p_c$ & Concentration across all 17 classes\\ \hline
+    Cosine margin & $r_{(1)} - r_{(2)}$ & Cosine gap between the top two classes\\ \hline
+    Prompt agreement & $\frac13\sum_{j=1}^{3}\mathbf 1[\hat y_j = \hat y]$ & Fraction of prompts voting for $\hat y$\\ \hline
+    Inverse disagreement (PID) & $1/\max(D,\,10^{-10})$ & Weighted KL disagreement across prompts\\ \hline
+  \end{tabularx}
+  \callout{Entropy, margin and PID also show a ranking gap. Agreement has only four levels and is inconclusive.}
+  \source{Report, Sections III--IV. Implementation: src/vlm\_probe/scores.py. See Appendix G for PID weights.}
+\end{frame}
+
+% ---------------------------------------------------------------- 10
+% Paper Table I (split sizes) and Table III (thresholds); T in Section III.
+\begin{frame}{Set the threshold on L4 and hold it fixed during testing}
+  \small
+  \begin{columns}[t]
+    \begin{column}{0.31\textwidth}
+      {\color{mist}\rule{\linewidth}{1.5pt}}\\[0.05cm]
+      \head{1. Fit the temperature}\\[0.05cm]
+      \textbf{L4 development set}\\ 673 photos, 49 households\\[0.05cm]
+      \footnotesize Fit the temperature $T$ used to calculate confidence.
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      {\color{mist}\rule{\linewidth}{1.5pt}}\\[0.05cm]
+      \head{2. Select the threshold}\\[0.05cm]
+      \textbf{L4 calibration set}\\ 693 photos, 48 households\\[0.05cm]
+      \footnotesize Target an answer on 80\% of calibration photos.
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      {\color{mist}\rule{\linewidth}{1.5pt}}\\[0.05cm]
+      \head{3. Evaluate}\\[0.05cm]
+      \textbf{L4 test set and groups L1 to L3}\\ 3,805 photos, 299 households\\[0.05cm]
+      \footnotesize Keep each model's temperature and threshold fixed.
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \begin{tabularx}{\textwidth}{@{}lRR@{}}
+    \tablehead \head{Model} & \head{Temperature $T$} & \head{Confidence threshold}\\
+    \midrule
+    CLIP ViT-L/14 & 1.00 & 0.847\\ \hline
+    SigLIP 2 B/16 & 0.75 & 0.922\\ \hline
+  \end{tabularx}
+  \callout{Coverage = answers / photos \quad$|$\quad Selective risk = wrong answers / answers}
+  \source{Report, Figure 2 and Tables I and III. Splits keep households separate and stratify L4 by
+    region. The L4 test set contains 678 photos from 48 households.}
+\end{frame}
+
+% ---------------------------------------------------------------- 11
+% Paper Table II.
+\begin{frame}{RQ1. Confidence separates correct answers from errors less well on L1}
+  \centering
+  {\color{navy}\textbf{\textbullet\ L4 test (higher income)}}\qquad{\color{rust}\textbf{\textbullet\ L1 (lower income)}}\\[0.1cm]
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+    \node[anchor=west,navy,font=\bfseries] at (-0.2,2.55) {Accuracy};
+    \node[anchor=west,navy,font=\bfseries] at (7.6,2.55) {Ranking performance (\aurocf)};
+    \foreach \y/\m in {1.6/CLIP,0.5/SigLIP 2} {\node[anchor=west] at (-0.2,\y) {\m};
+      \node[anchor=west] at (7.6,\y) {\m};}
+    \draw[mist,line width=0.8pt] (1.4,-0.1) -- (6.6,-0.1);
+    \node[below] at (1.4,-0.1) {\footnotesize 0\%}; \node[below] at (6.6,-0.1) {\footnotesize 100\%};
+    \dumb{1.4}{5.2}{1.6}{0.569}{0.922}{0}{1}
+    \dumb{1.4}{5.2}{0.5}{0.554}{0.920}{0}{1}
+    \node[navy,above] at (1.4+5.2*0.922,1.65) {92.2\%}; \node[rust,below] at (1.4+5.2*0.569,1.55) {56.9\%};
+    \node[navy,above] at (1.4+5.2*0.920,0.55) {92.0\%}; \node[rust,below] at (1.4+5.2*0.554,0.45) {55.4\%};
+    \draw[mist,line width=0.8pt] (9.0,-0.1) -- (14.2,-0.1);
+    \node[below] at (9.0,-0.1) {\footnotesize 0.5}; \node[below] at (14.2,-0.1) {\footnotesize 1.0};
+    \dumb{9.0}{5.2}{1.6}{0.825}{0.940}{0.5}{1}
+    \dumb{9.0}{5.2}{0.5}{0.791}{0.915}{0.5}{1}
+    \node[navy,above] at (9.0+5.2*0.88,1.65) {0.940}; \node[rust,below] at (9.0+5.2*0.65,1.55) {0.825};
+    \node[navy,above] at (9.0+5.2*0.83,0.55) {0.915}; \node[rust,below] at (9.0+5.2*0.582,0.45) {0.791};
+  \end{tikzpicture}\\[0.1cm]
+  \raggedright\small\textbf{\aurocf{} difference (L1 minus L4 test)}\\
+  CLIP $-0.115$ [$-0.161$, $-0.073$] \quad$\cdot$\quad SigLIP 2 $-0.125$ [$-0.173$, $-0.071$]
+  \callout{On L1, confidence ranks the error higher in about 17\% to 21\% of correct--incorrect pairs.}
+  \source{Report, Table II. The 95\% confidence intervals use 2,000 household-level bootstrap samples.}
+\end{frame}
+
+% ---------------------------------------------------------------- 12
+% Paper Tables II and III. CLIP per 100 photos: coverage x (1 - risk), coverage x risk, 1 - coverage.
+\begin{frame}{RQ2. L1 gets fewer answers, and more of those answers are wrong}
+  \small
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \head{CLIP results per 100 photos}\\[0.15cm]
+      \textbf{L4 test}\quad 79 correct, 1 wrong, 20 deferred\\
+      \begin{tikzpicture}[x=0.0575cm]
+        \fill[good] (0,0) rectangle (79,0.32); \fill[bad] (79,0) rectangle (80,0.32);
+        \fill[defer] (80,0) rectangle (100,0.32);
+      \end{tikzpicture}\\[0.15cm]
+      \textbf{L1}\quad 39 correct, 7 wrong, 54 deferred\\
+      \begin{tikzpicture}[x=0.0575cm]
+        \fill[good] (0,0) rectangle (39,0.32); \fill[bad] (39,0) rectangle (46,0.32);
+        \fill[defer] (46,0) rectangle (100,0.32);
+      \end{tikzpicture}\\[0.05cm]
+      {\scriptsize\itshape Counts scaled to 100 photos and rounded; CLIP's threshold of 0.847 for both groups.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \head{Error rate among answers}\\
+      {\small\color{navy}\textbullet\ \textbf{CLIP}}\quad{\small\color{rust}$\blacksquare$ \textbf{SigLIP 2}}\\
+      \begin{tikzpicture}[x=1.35cm,y=0.06cm,font=\scriptsize]
+        \foreach \v in {0,5,10,15,20} {\draw[rowrule] (0,\v) -- (3.3,\v); \node[left] at (0,\v) {\v\%};}
+        \foreach \x/\g in {0.15/L4,1.15/L3,2.15/L2,3.15/L1} \node[below] at (\x,0) {\g};
+        \draw[navy,thick] (0.15,1.1) -- (1.15,2.6) -- (2.15,8.3) -- (3.15,15.7);
+        \foreach \x/\v in {0.15/1.1,1.15/2.6,2.15/8.3,3.15/15.7} \fill[navy] (\x,\v) circle (1.6pt);
+        \draw[rust,thick] (0.15,1.5) -- (1.15,2.6) -- (2.15,7.4) -- (3.15,17.8);
+        \foreach \x/\v in {0.15/1.5,1.15/2.6,2.15/7.4,3.15/17.8} \fill[rust] ($(\x,\v)+(-1.5pt,-1.5pt)$) rectangle +(3pt,3pt);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \begin{tabularx}{\textwidth}{@{}lRR@{}}
+    \tablehead \head{Model} & \head{Coverage (L4 test $\to$ L1)} & \head{Selective risk (L4 test $\to$ L1)}\\
+    \midrule
+    CLIP & 79.8\% $\to$ 46.0\% & 1.1\% $\to$ 15.7\%\\ \hline
+    SigLIP 2 & 79.6\% $\to$ 43.4\% & 1.5\% $\to$ 17.8\%\\ \hline
+  \end{tabularx}
+  \callout{For both models, the error rate among answers is about 12 to 14 times higher on L1 than on L4 test.}
+  \source{Report, Tables II and III. Thresholds were selected separately for each model to target 80\%
+    coverage on the L4 calibration set.}
+\end{frame}
+
+% ---------------------------------------------------------------- 13
+% Paper Table III; matched coverage: reports/2026-12-01__exploratory__e1-rq4/analysis/report.md.
+\begin{frame}{A higher threshold reduces errors but sends more photos to review}
+  \head{How three rules selected on L4 perform on L1}\\[0.1cm]
+  \small
+  \begin{tabularx}{\textwidth}{@{}LRR@{}}
+    \tablehead \head{Rule on the L4 calibration set} & \head{CLIP coverage / risk\textsuperscript{1}} &
+      \head{SigLIP 2 coverage / risk\textsuperscript{1}}\\
+    \midrule
+    Answer on 50\% of photos & 16\% / 1.5\% & 18\% / 3.9\%\\ \hline
+    Answer on 80\% of photos & 46\% / 15.7\% & 43\% / 17.8\%\\ \hline
+    Allow at most 20\% errors among answers & 95\% / 41.9\% & 98\% / 43.7\%\\ \hline
+  \end{tabularx}\\[0.25cm]
+  \normalsize\head{What if both groups receive answers on about 50\% of photos?}\\[0.1cm]
+  CLIP's error rate is about 0\% on L4 test and 17.9\% on L1. For SigLIP 2, the rates are 0.3\% and 21.3\%.
+  \callout{Even at equal coverage, a larger share of answers is wrong in the lowest-income group.}
+  \source{\textsuperscript{1} Coverage is the share of photos answered. Risk is the share of those
+    answers that are wrong. Report, Table III and Figure 4.}
+\end{frame}
+
+% ---------------------------------------------------------------- 14
+% Paper Table IV and Section IV (RQ3).
+\begin{frame}{RQ3. The pooled ranking gap persists after the label audit}
+  \begin{columns}[t]
+    \begin{column}{0.58\textwidth}
+      \head{\aurocf{} difference (L1 minus L4 test)}\\[0.05cm]
+      \begin{tikzpicture}[y=-0.4cm,font=\scriptsize]
+        \foreach \x/\m in {2.9/CLIP,5.85/SigLIP 2} \node[font=\small] at (\x+1.2,-0.7) {\m};
+        \foreach \x in {2.9,5.85} {
+          \draw[muted] ({\x+6*0.4},-0.3) -- ({\x+6*0.4},7.4);
+          \node at (\x,8.0) {$-0.4$}; \node at ({\x+6*0.4},8.0) {0};}
+        \foreach \r/\l in {0/All photos,1/Metadata filter (MF),2/MF + 15 shared classes,3/MF + within class,
+                           4/MF + label audit,5/MF + audit \& within class,6/Omit light fixtures,7/Rename class\textsuperscript{1}}
+          \node[anchor=west] at (-0.15,\r) {\l};
+        % rows: name/clip est,lo,hi/siglip est,lo,hi
+        \foreach \r/\ce/\cl/\ch/\se/\sl/\sh/\col in {
+            0/-0.115/-0.161/-0.073/-0.125/-0.173/-0.071/navy,
+            1/-0.122/-0.169/-0.079/-0.146/-0.192/-0.098/navy,
+            2/-0.120/-0.167/-0.077/-0.142/-0.189/-0.094/navy,
+            3/-0.146/-0.270/-0.055/-0.235/-0.356/-0.130/navy,
+            4/-0.104/-0.154/-0.054/-0.141/-0.193/-0.089/rust,
+            5/-0.115/-0.252/0.001/-0.193/-0.346/-0.063/rust,
+            6/-0.113/-0.157/-0.069/-0.108/-0.164/-0.051/navy,
+            7/-0.110/-0.157/-0.067/-0.108/-0.153/-0.057/navy} {
+          \forest{2.9}{\r}{\ce}{\cl}{\ch}{\col}
+          \forest{5.85}{\r}{\se}{\sl}{\sh}{\col}}
+      \end{tikzpicture}\\
+      {\scriptsize\itshape Dots are estimates. Lines show 95\% confidence intervals.}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \head{Auditing 1,093 photos}\\[0.05cm]
+      \footnotesize Qwen2.5-VL and InternVL3 screened every L1 and L4-test photo. An author reviewed every
+      flagged photo blind to income and screener flags.\\[0.12cm]
+      The audit excluded \textbf{22\% of L1 photos} and \textbf{3\% of L4 test photos}. The pooled
+      ranking gaps were still $-0.104$ for CLIP and $-0.141$ for SigLIP 2.\\[0.12cm]
+      Treating income as a continuous measure also showed that confidence was more informative at
+      higher incomes.
+    \end{column}
+  \end{columns}
+  \callout{Every pooled interval is below zero. With the audit and within-class comparison together,
+    the CLIP interval reaches zero (6 classes).}
+  \source{\textsuperscript{1} The prompt changes from ``light fixture'' to ``light source.'' The last two
+    checks are post hoc. Report, Table IV and Figure 5.}
+\end{frame}
+
+% ---------------------------------------------------------------- 15
+% Paper Section V (3,805 evaluation photos, coverage 63-65%, risk 4.8-4.9%) and Table II.
+\begin{frame}{The pooled error rate hides the risk for the lowest-income group}
+  \vspace{0.2cm}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      {\color{navy}\fontsize{26}{30}\selectfont\bfseries 4.8\% -- 4.9\%\par}
+      \small Error rate among answers across all evaluation photos (63--65\% answered)\\[0.35cm]
+      \normalsize\head{Before deployment}\\[0.05cm]
+      Report coverage and selective risk by group. Test the threshold on local data and review
+      class names with people who know the setting.
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      {\color{rust}\fontsize{26}{30}\selectfont\bfseries 15.7\% -- 17.8\%\par}
+      \small Error rate among answers on L1 (43--46\% answered)\\[0.35cm]
+      \normalsize\head{Scope of the evidence}\\[0.05cm]
+      The study covers two models, one dataset, English prompts and 38 L1 households. Income varies
+      with geography and photographic style, which limits causal interpretation.
+    \end{column}
+  \end{columns}
+  \callout{With the same confidence threshold, users in different income groups can face very different error rates.}
+  \source{Report, Sections IV--VI. The evaluation photos are the 3,805 photos from 299 households in
+    L1--L3 and L4 test. The ranges span the two models.}
+\end{frame}
+
+% ---------------------------------------------------------------- 16
+\begin{frame}{What would establish whether the finding generalizes?}
+  \vspace{0.6cm}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.4\textwidth}L@{}}
+    \tablehead \head{Limit of this study} & \head{Next experiment}\\
+    \midrule
+    One dataset and 38 L1 households & Replicate on another income-annotated dataset.\\ \hline
+    Income varies with country and photographic style & Compare income groups within countries with
+      adequate household counts.\\ \hline
+    Two checkpoints and one English prompt set & Vary backbones and prompts, and test selectors
+      designed for distribution shift.\\ \hline
+  \end{tabularx}
+  \callout{These results describe differences between income groups. The observational design cannot
+    isolate a causal effect of income.}
+  \source{Report, Sections V--VI.}
+\end{frame}
+
+\appendix
+\qatrue
+
+% ---------------------------------------------------------------- A
+% Paper Table III; calibration bootstrap: reports/2026-12-02__exploratory__e1-calibration-bootstrap.
+\begin{frame}{Appendix A. Experimental settings}
+  \vspace{0.3cm}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \head{Thresholds selected on the L4 calibration set}\\[0.1cm]
+      \small
+      \begin{tabularx}{\linewidth}{@{}Lrr@{}}
+        \tablehead \head{Calibration rule} & \head{CLIP} & \head{SigLIP 2}\\
+        \midrule
+        Answer on 80\% of photos & 0.847 & 0.922\\ \hline
+        Answer on 50\% of photos & 0.987 & 0.997\\ \hline
+        At most 20\% errors & 0.316 & 0.305\\ \hline
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \head{Estimating uncertainty}\\[0.1cm]
+      Each bootstrap draw resamples entire households to keep photos from the same home together.\\[0.15cm]
+      The main analysis holds temperature and threshold fixed. Refitting both in each draw widens
+      the main confidence intervals by up to 17\%.
+    \end{column}
+  \end{columns}
+  \callout{Thresholds are rounded. Coverage and risk targets apply to the calibration set.}
+  \source{Report, Sections III--IV and Table III.}
+\end{frame}
+
+% ---------------------------------------------------------------- B
+\begin{frame}{Appendix B. Metric definitions}
+  \vspace{0.4cm}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{}lR@{}}
+    \tablehead \head{Metric} & \head{Calculation or interpretation}\\
+    \midrule
+    Accuracy & Correct predictions / all photos\\ \hline
+    Coverage & Photos answered / all photos\\ \hline
+    Selective risk & Incorrect answers / photos answered\\ \hline
+    Generalized risk & Incorrect answers / all photos = coverage $\times$ selective risk\\ \hline
+    AURC / AUGRC & Area under the selective risk or generalized risk curve, respectively, as coverage varies\\ \hline
+    \aurocf & P(correct score $>$ error score) + $\frac12$ P(correct score = error score)\\ \hline
+  \end{tabularx}
+  \callout{Selective risk is undefined when the model defers on every photo.}
+  \source{Report, Sections III--IV. Score comparisons use a randomly drawn pair of correct and incorrect predictions.}
+\end{frame}
+
+% ---------------------------------------------------------------- C
+% Paper Table IV.
+\begin{frame}{Appendix C. Sensitivity of the \aurocf{} gap}
+  \small
+  \begin{tabularx}{\textwidth}{@{}LRR@{}}
+    \tablehead \head{Analysis} & \head{CLIP, $\Delta$ [95\% CI]} & \head{SigLIP 2, $\Delta$ [95\% CI]}\\
+    \midrule
+    All photos & $-0.115$ [$-0.161$ to $-0.073$] & $-0.125$ [$-0.173$ to $-0.071$]\\ \hline
+    Metadata filter (MF) & $-0.122$ [$-0.169$ to $-0.079$] & $-0.146$ [$-0.192$ to $-0.098$]\\ \hline
+    MF + 15 shared classes & $-0.120$ [$-0.167$ to $-0.077$] & $-0.142$ [$-0.189$ to $-0.094$]\\ \hline
+    MF + within class & $-0.146$ [$-0.270$ to $-0.055$] & $-0.235$ [$-0.356$ to $-0.130$]\\ \hline
+    MF + label audit & $-0.104$ [$-0.154$ to $-0.054$] & $-0.141$ [$-0.193$ to $-0.089$]\\ \hline
+    MF + audit \& within class & $-0.115$ [$-0.252$ to $+0.001$] & $-0.193$ [$-0.346$ to $-0.063$]\\ \hline
+    Omit light fixtures & $-0.113$ [$-0.157$ to $-0.069$] & $-0.108$ [$-0.164$ to $-0.051$]\\ \hline
+    Rename class\textsuperscript{1} & $-0.110$ [$-0.157$ to $-0.067$] & $-0.108$ [$-0.153$ to $-0.057$]\\ \hline
+  \end{tabularx}
+  \callout{$\Delta$ is \aurocf{} on L1 minus \aurocf{} on L4 test. Negative values indicate poorer ranking on L1.}
+  \source{Report, Table IV. The within-class analysis uses 8 eligible classes for CLIP and 7 for SigLIP 2
+    before the audit, and 6 per model after it. \textsuperscript{1} ``Light source'' in place of ``light fixture.''}
+\end{frame}
+
+% ---------------------------------------------------------------- D
+\begin{frame}{Appendix D. Discussion questions}
+  \head{Why not set a separate threshold for L1?}\\[0.05cm]
+  A separate threshold requires L1 calibration data. At matched coverage levels from 50\% to 90\%,
+  L1 still has a higher error rate than L4 test.\\[0.2cm]
+  \head{What happens with other confidence scores?}\\[0.05cm]
+  Entropy, cosine margin and inverse prompt disagreement also show a gap. Agreement across three
+  prompts yields only four score levels, so its result is inconclusive.\\[0.2cm]
+  \head{Does household income cause these errors?}\\[0.05cm]
+  This observational study cannot isolate income from geography, photographic style or other
+  household characteristics.
+  \callout{The findings describe how thresholds transfer between income groups in Dollar Street.}
+  \source{Report, Sections IV--VI.}
+\end{frame}
+
+% ---------------------------------------------------------------- E
+\begin{frame}{Appendix E. How do accuracy, coverage and selective risk differ?}
+  \head{An example with 10 photos, ranked from highest to lowest confidence}\\[0.1cm]
+  \setlength{\tabcolsep}{1pt}
+  \begin{tikzpicture}[x=1.49cm]
+    \foreach \i/\sc/\o in {0/0.98/Correct,1/0.95/Correct,2/0.92/Wrong,3/0.90/Correct,4/0.85/Correct,
+                           5/0.75/Correct,6/0.60/Wrong,7/0.55/Correct,8/0.40/Wrong,9/0.30/Wrong} {
+      \pgfmathsetmacro{\shade}{\i<5 ? 1 : 0}
+      \ifdim\shade pt>0.5pt \def\bg{headbg}\else\def\bg{defer!50}\fi
+      \node[fill=\bg,minimum width=1.44cm,minimum height=0.8cm,align=center,font=\small]
+        at (\i,0) {\strut\sc\\\strut\textbf{\o}};}
+  \end{tikzpicture}\\[0.05cm]
+  \makebox[0.5\textwidth]{\footnotesize\color{steel}\bfseries Answer on 5 photos (score $\geq$ 0.80)}%
+  \makebox[0.5\textwidth]{\footnotesize\color{steel}\bfseries Defer on 5 photos}\\[0.1cm]
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{@{}lR@{}}
+        \tablehead \head{Metric} & \head{Calculation}\\
+        \midrule
+        Accuracy & 6 correct / 10 photos = 60\%\\ \hline
+        Coverage & 5 answered / 10 photos = 50\%\\ \hline
+        Selective risk & 1 error / 5 answers = 20\%\\ \hline
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \head{\aurocf{} measures ranking}\\[0.05cm]
+      \small Compare a correct prediction with an error. A correct answer at 0.98 ranks above an
+      error at 0.92, but a correct answer at 0.85 ranks below it.\\[0.1cm]
+      \textbf{1.0} is perfect ranking. \textbf{0.5} is chance.
+    \end{column}
+  \end{columns}
+  \callout{AUGRC summarizes errors per input photo across coverage levels. Lower values are better.}
+  \source{Report, Section III. The 10 photos are illustrative. \aurocf{} gives half credit to tied scores.}
+\end{frame}
+
+% ---------------------------------------------------------------- F
+% Paper Section IV (class-level errors).
+\begin{frame}{Appendix F. Why might CLIP call an oil lamp a stove?}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \centering\small
+      \begin{tabular}{cc}
+        \includegraphics[width=2.3cm]{figures/l4_light_fixture.jpg} &
+        \includegraphics[width=2.3cm]{figures/l1_light_fixture.jpg}\\
+        L4 $\cdot$ light fixture & L1 $\cdot$ light fixture\\
+        \textbf{CLIP: light fixture} & \textbf{CLIP: stove}\\
+      \end{tabular}\\[0.15cm]
+      \raggedright\normalsize On L1, CLIP labeled \textbf{18 photos of light fixtures} as stoves.
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \head{Classes CLIP often misses on L1}\\[0.05cm]
+      \small
+      \begin{tabularx}{\linewidth}{@{}LR@{}}
+        \tablehead \head{Object class} & \head{Accuracy}\\
+        \midrule
+        Light fixture & 7\%\\ \hline
+        Plate of food & 11\%\\ \hline
+        Spices & 18\%\\ \hline
+      \end{tabularx}\\[0.1cm]
+      \normalsize Changing the prompt from ``light fixture'' to ``light source'' still leaves an \aurocf{} gap.
+    \end{column}
+  \end{columns}
+  \callout{One possibility is that English class names fail to capture how objects look or what they
+    are used for locally.}
+  \source{Hypothesis based on observed errors. Report, Figures 1 and 3 and Table IV. Photos: Gapminder
+    Dollar Street, CC BY 4.0.}
+\end{frame}
+
+% ---------------------------------------------------------------- G
+% src/vlm_probe/scores.py (fit_pid on L4-dev); docs/VALIDATION.md (smoke runs).
+\begin{frame}{Appendix G. Computing PID and checking the pipeline}
+  \head{Disagreement across prompts}\\[0.05cm]
+  For prompt $j$, let $q_j$ be its class softmax and $h_j$ its estimated quality. On L4-dev, select
+  $\tau, \tau_a$ to maximize failure-ranking AUROC using correctness as the positive label.
+  \begin{tcolorbox}[colback=headbg,colframe=steel,boxrule=0pt,leftrule=2.5pt,sharp corners]
+    $w = \mathrm{softmax}(h/\tau), \qquad a = \mathrm{softmax}(h/\tau_a)$\\
+    $\mu = \sum_j w_j q_j, \qquad D = \sum_j a_j\,\mathrm{KL}(q_j \,\|\, \mu)$
+  \end{tcolorbox}
+  \head{Forward-pass check}\\[0.05cm]
+  On 20-image CPU smoke runs, reconstructed logits agreed with the model forward pass to about
+  $2.5\times10^{-5}$ (CLIP B/32) and $3.0\times10^{-5}$ (SigLIP 2 B/16).
+  \callout{The smoke test checks logit reconstruction. Group-level reliability is measured on Dollar Street.}
+  \source{Project docs/VALIDATION.md and src/vlm\_probe/scores.py. Smoke-test CLIP checkpoint: B/32. Main study: L/14.}
+\end{frame}
+
+\end{document}
