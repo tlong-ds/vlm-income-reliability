@@ -246,6 +246,7 @@ pot and light fixture~$\to$~stove are among the most common such errors for both
 
 Table~\ref{tab:thresholds} applies each threshold selected on L4-calib to every income level. At the
 main threshold, coverage drops from about 80\% on L4-test to 46\% (CLIP) and 43\% (SigLIP~2) on L1.
+CLIP answers 541 of 678 L4-test photos (6 errors) but 191 of 415 L1 photos (30 errors).
 Among accepted predictions, the error rate rises to 16--18\%, roughly 12--14 times the L4-test rate.
 The stricter threshold yields 1.5--3.9\% risk and 16--18\% coverage on L1. The third rule maximizes
 coverage subject to at most 20\% empirical risk on L4-calib. It accepts 95--98\% of L1 photos and
@@ -363,7 +364,7 @@ These regressions describe associations in the sampled households.
 \textbf{What the results mean for deployment.} At the main threshold, L1 has lower coverage and
 higher selective risk on both checkpoints. Across the 3{,}805 evaluation photos, the same threshold
 keeps 63--65\% of photos with an aggregate risk of 4.8--4.9\%. That pooled rate obscures 16--18\%
-risk on L1. Group-specific risk and coverage make the trade-off visible.
+risk on L1, where the threshold keeps only 43--46\% of photos.
 
 \textbf{Possible sources of error.} Some L1 examples show a pot on an open fire or a fire serving
 as a light source. These scenes can plausibly match several candidate class names. They suggest a

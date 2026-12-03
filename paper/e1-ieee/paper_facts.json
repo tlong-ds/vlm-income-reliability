@@ -275,6 +275,18 @@
         ]
       },
       "rq2_risk_ratio_l1_over_l4_test": 14.162303664921467,
+      "rq2_main_threshold_counts": {
+        "L4-test": {
+          "images": 678,
+          "answered": 541,
+          "wrong": 6
+        },
+        "L1": {
+          "images": 415,
+          "answered": 191,
+          "wrong": 30
+        }
+      },
       "discussion_pooled_evaluation": {
         "images": 3805,
         "coverage": 0.63311432325887,
@@ -598,6 +610,18 @@
         ]
       },
       "rq2_risk_ratio_l1_over_l4_test": 12.0,
+      "rq2_main_threshold_counts": {
+        "L4-test": {
+          "images": 678,
+          "answered": 540,
+          "wrong": 8
+        },
+        "L1": {
+          "images": 415,
+          "answered": 180,
+          "wrong": 32
+        }
+      },
       "discussion_pooled_evaluation": {
         "images": 3805,
         "coverage": 0.6446780551905388,

@@ -180,7 +180,9 @@
         L1 & $<60$ & 415 & 38\\ \hline
         L2 & 60 to $<240$ & 1,214 & 99\\ \hline
         L3 & 240 to $<960$ & 1,498 & 114\\ \hline
-        L4 & $\geq 960$ & 2,044 & 145\\ \hline
+        L4-dev & $\geq 960$ & 673 & 49\\ \hline
+        L4-calib & $\geq 960$ & 693 & 48\\ \hline
+        L4-test & $\geq 960$ & 678 & 48\\ \hline
       \end{tabularx}
     \end{column}
   \end{columns}
@@ -302,7 +304,7 @@
   \begin{tabularx}{\textwidth}{@{}lRR@{}}
     \tablehead \head{Model} & \head{Temperature $T$} & \head{Confidence threshold}\\
     \midrule
-    CLIP ViT-L/14 & 1.00 & 0.847\\ \hline
+    CLIP ViT-L/14 & 1.0 & 0.847\\ \hline
     SigLIP 2 B/16 & 0.75 & 0.922\\ \hline
   \end{tabularx}
   \callout{Coverage = answers / photos \quad$|$\quad Selective risk = wrong answers / answers}
@@ -335,7 +337,7 @@
   \end{tikzpicture}\\[0.1cm]
   \raggedright\small\textbf{\aurocf{} difference (L1 minus L4 test)}\\
   CLIP $-0.115$ [$-0.161$, $-0.073$] \quad$\cdot$\quad SigLIP 2 $-0.125$ [$-0.173$, $-0.071$]
-  \callout{On L1, confidence ranks the error higher in about 17\% to 21\% of correct--incorrect pairs.}
+  \callout{A correct answer outranks an error with probability 92--94\% on L4 test, but only 79--83\% on L1.}
   \source{Report, Table II. The 95\% confidence intervals use 2,000 household-level bootstrap samples.}
 \end{frame}
 
@@ -345,18 +347,18 @@
   \small
   \begin{columns}[t]
     \begin{column}{0.47\textwidth}
-      \head{CLIP results per 100 photos}\\[0.15cm]
-      \textbf{L4 test}\quad 79 correct, 1 wrong, 20 deferred\\
-      \begin{tikzpicture}[x=0.0575cm]
-        \fill[good] (0,0) rectangle (79,0.32); \fill[bad] (79,0) rectangle (80,0.32);
-        \fill[defer] (80,0) rectangle (100,0.32);
+      \head{CLIP at its threshold of 0.847}\\[0.15cm]
+      \textbf{L4 test}\quad 541 of 678 answered, 6 wrong\\
+      \begin{tikzpicture}[x=0.068cm]
+        \fill[good] (0,0) rectangle (78.9,0.32); \fill[bad] (78.9,0) rectangle (79.8,0.32);
+        \fill[defer] (79.8,0) rectangle (100,0.32);
       \end{tikzpicture}\\[0.15cm]
-      \textbf{L1}\quad 39 correct, 7 wrong, 54 deferred\\
-      \begin{tikzpicture}[x=0.0575cm]
-        \fill[good] (0,0) rectangle (39,0.32); \fill[bad] (39,0) rectangle (46,0.32);
-        \fill[defer] (46,0) rectangle (100,0.32);
+      \textbf{L1}\quad 191 of 415 answered, 30 wrong\\
+      \begin{tikzpicture}[x=0.068cm]
+        \fill[good] (0,0) rectangle (38.8,0.32); \fill[bad] (38.8,0) rectangle (46.0,0.32);
+        \fill[defer] (46.0,0) rectangle (100,0.32);
       \end{tikzpicture}\\[0.05cm]
-      {\scriptsize\itshape Counts scaled to 100 photos and rounded; CLIP's threshold of 0.847 for both groups.}
+      {\scriptsize\itshape Shares of each group: {\color{good}correct}, {\color{bad}wrong}, deferred.}
     \end{column}
     \begin{column}{0.47\textwidth}
       \head{Error rate among answers}\\
@@ -396,8 +398,8 @@
     Answer on 80\% of photos & 46\% / 15.7\% & 43\% / 17.8\%\\ \hline
     Allow at most 20\% errors among answers & 95\% / 41.9\% & 98\% / 43.7\%\\ \hline
   \end{tabularx}\\[0.25cm]
-  \normalsize\head{What if both groups receive answers on about 50\% of photos?}\\[0.1cm]
-  CLIP's error rate is about 0\% on L4 test and 17.9\% on L1. For SigLIP 2, the rates are 0.3\% and 21.3\%.
+  \normalsize\head{What if both groups receive answers on about 70\% of photos?}\\[0.1cm]
+  The error rate is 0.2--0.4\% on L4 test and 29.3--33.4\% on L1. The gap persists at 50\% and 90\% coverage.
   \callout{Even at equal coverage, a larger share of answers is wrong in the lowest-income group.}
   \source{\textsuperscript{1} Coverage is the share of photos answered. Risk is the share of those
     answers that are wrong. Report, Table III and Figure 4.}

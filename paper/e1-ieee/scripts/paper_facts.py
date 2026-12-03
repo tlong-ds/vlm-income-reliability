@@ -73,6 +73,10 @@ def model_facts(run_dir, protocol, human):
     excluded = np.isin(d["run"].image_ids, sorted(human))
     dropped, kept = l1[excluded[l1]], l1[~excluded[l1]]
 
+    def answered(idx):
+        keep = msp[idx] >= threshold
+        return {"images": len(idx), "answered": int(keep.sum()), "wrong": int((keep & ~ok[idx]).sum())}
+
     def confident_errors(idx):
         return int(((~ok[idx]) & (msp[idx] >= 0.9)).sum())
 
@@ -90,6 +94,7 @@ def model_facts(run_dir, protocol, human):
             "L4-test_top_pairs": pairs(confident["L4-test"]).most_common(4),
         },
         "rq2_risk_ratio_l1_over_l4_test": target_risk / source_risk,
+        "rq2_main_threshold_counts": {"L4-test": answered(l4), "L1": answered(l1)},
         "discussion_pooled_evaluation": {"images": len(evaluation), "coverage": coverage, "risk": risk},
         "rq3_metadata_filter": {
             "removed_all_groups": share(multi[everything].sum(), len(everything)),
