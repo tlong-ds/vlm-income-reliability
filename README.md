@@ -66,3 +66,12 @@ lists every step of `reproduce.sh`.
 The repository is in English. Vietnamese remains only where it is data: the Vietnamese class names
 (`vi` column of `protocol/dollarstreet/class_map.csv`) and prompt templates (`src/vlm_probe/prompts.py`)
 used by the Vietnamese prompt condition.
+
+## Licence
+
+The code and documentation are under the [MIT licence](LICENSE). Data derived from Dollar Street
+images (the released embeddings and the example images in
+[`paper/e1-ieee/figures/fig_examples.png`](paper/e1-ieee/figures/fig_examples.png)) stay under the
+licence of the Dollar Street images, not MIT; see
+[`EMBEDDINGS.md`](outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/EMBEDDINGS.md).
+Contributions: [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "vlm-cultural-reliability"
 version = "0.1.0"
 description = "Selective reliability of frozen zero-shot VLMs under socioeconomic shift (Dollar Street)"
+license = { file = "LICENSE" }
 requires-python = ">=3.11,<3.13"
 dependencies = [
   "numpy>=1.26,<3",
