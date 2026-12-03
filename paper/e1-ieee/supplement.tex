@@ -33,15 +33,6 @@
 \embedfile[filespec={e1-protocol.json},mimetype={application/json}]{../../protocol/dollarstreet/protocol.json}
 \embedfile[filespec={e1-supplement-checks.json},mimetype={application/json}]{supplement_checks.json}
 \reportfile{e1-label-audit.md}{reports/2026-12-01__exploratory__e1-label-audit/report.md}
-\csvfile{pilot-imagenet-support.csv}{reports/2026-12-01__exploratory__concept-frequency-pilot/analysis/02_support_by_count_group.csv}
-\csvfile{pilot-imagenet-incremental.csv}{reports/2026-12-01__exploratory__concept-frequency-pilot/analysis/03_incremental_value.csv}
-\reportfile{pilot-imagenet-report.md}{reports/2026-12-01__exploratory__concept-frequency-pilot/report.md}
-\csvfile{pilot-liw-support.csv}{reports/2026-12-02__exploratory__concept-frequency-liw/analysis/02_support_by_count_group.csv}
-\csvfile{pilot-liw-incremental.csv}{reports/2026-12-02__exploratory__concept-frequency-liw/analysis/03_incremental_value.csv}
-\csvfile{pilot-cross-dataset.csv}{reports/2026-12-02__exploratory__concept-frequency-liw/analysis/05_cross_dataset.csv}
-\reportfile{pilot-liw-report.md}{reports/2026-12-02__exploratory__concept-frequency-liw/report.md}
-\csvfile{pilot-proxy-incremental.csv}{reports/2026-12-02__exploratory__concept-frequency-proxy/analysis/incremental_value.csv}
-\reportfile{pilot-proxy-report.md}{reports/2026-12-02__exploratory__concept-frequency-proxy/report.md}
 
 {\LARGE\bfseries Supplementary Materials\par}
 \vspace{3pt}
@@ -169,40 +160,6 @@ The repository's \texttt{paper/e1-ieee/README.md} gives the command to reproduce
 fixed-cut-off, and prompt checks. Their estimates are in \texttt{e1-supplement-checks.json}.
 
 \clearpage
-\section{Concept frequency feasibility pilot}
-
-We tested whether published LAION-400M counts from
-\href{https://proceedings.nips.cc/paper_files/paper/2024/hash/715b78ccfb6f4cada5528ac9b5278def-Abstract-Conference.html}{Udandarao et al. (2024)}
-improve out-of-sample prediction of within-class \aurocf{} beyond class accuracy. For the
-corpus-matched OpenCLIP ViT-B/32 checkpoint, each class was split into disjoint accuracy and
-\aurocf{} subsets. The baseline used accuracy and the augmented regression added
-$\log(1+\mathrm{count})$. Both models shared the same ten class-level folds.
-
-\begin{table}[ht]
-\centering
-\caption{Support and prediction results with the corpus-matched checkpoint. Positive $\Delta$MSE means improved prediction. The reported intervals resample held-out class error differences.}
-\begin{tabular}{lrrrr}
-\toprule
-Dataset & Images & Classes mapped & Eligible classes & $\Delta$MSE and 95\% CI \\
-\midrule
-ImageNet-1k & 50,000 & 1,000/1,000 & 978 & $-.000007\ [-.000075,.000056]$ \\
-Let It Wag! & 130,500 & 284/290 & 272 & $-.000132\ [-.000319,.000061]$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-ImageNet frequency groups had 7,090--8,140 correct and 4,360--5,610 incorrect predictions per group.
-Let It Wag! groups had 8,267--12,028 correct and 19,922--23,874 incorrect predictions per group. The
-within-class split-half \aurocf{} correlation was 0.61 and 0.89, respectively. Let It Wag! uses the
-image-tag estimator as its primary count because the integrated estimator puts 224 of 288 mapped
-classes at zero. We checked both estimators.
-
-At comparable accuracy, the pooled model estimated \aurocf{} about 0.03 lower for Let It Wag!.
-Adding count increased error when transferring the regression from ImageNet to Let It Wag!.
-Accuracy captures part of class difficulty. The two E1 checkpoints use different pretraining
-corpora (WIT and WebLI), so their sensitivity analysis uses a LAION-400M proxy. The tested settings
-provided insufficient evidence that concept counts improve prediction beyond class accuracy.
-
 \section{Embedded files}
 
 Open this PDF in a viewer that supports attachments and use its \textbf{Attachments} panel to save
@@ -217,9 +174,6 @@ E1 estimates & \texttt{e1-gaps.csv}, \texttt{e1-group-metrics.csv}, \texttt{e1-t
 Bootstrap and income & \texttt{e1-calibration-bootstrap.csv}, \texttt{e1-income-coefficients.csv}, \texttt{e1-income-bins.csv} \\
 Sensitivity checks & \texttt{e1-supplement-checks.json} \\
 Protocol & \texttt{e1-protocol.json}, \texttt{e1-class-map.csv} \\
-ImageNet pilot & \texttt{pilot-imagenet-support.csv}, \texttt{pilot-imagenet-incremental.csv}, \texttt{pilot-imagenet-report.md} \\
-Let It Wag! pilot & \texttt{pilot-liw-support.csv}, \texttt{pilot-liw-incremental.csv}, \texttt{pilot-liw-report.md}, \texttt{pilot-cross-dataset.csv} \\
-Proxy checks & \texttt{pilot-proxy-incremental.csv}, \texttt{pilot-proxy-report.md} \\
 \bottomrule
 \end{tabularx}\par}
 \end{document}

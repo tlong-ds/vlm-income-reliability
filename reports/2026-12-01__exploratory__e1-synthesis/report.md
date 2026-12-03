@@ -12,10 +12,7 @@
 > [Continuous income](../2026-12-01__exploratory__e1-income-continuous/) ·
 > [Label audit](../2026-12-01__exploratory__e1-label-audit/report.md) ·
 > [Refitted CIs](../2026-12-02__exploratory__e1-calibration-bootstrap/report.md) ·
-> [E-AURC](../2026-12-02__exploratory__e1-eaurc/report.md) ·
-> concept-frequency pilot: [ImageNet](../2026-12-01__exploratory__concept-frequency-pilot/report.md),
-> [Let It Wag!](../2026-12-02__exploratory__concept-frequency-liw/report.md),
-> [proxy on the E1 checkpoints](../2026-12-02__exploratory__concept-frequency-proxy/report.md).
+> [E-AURC](../2026-12-02__exploratory__e1-eaurc/report.md).
 
 ## Summary
 
@@ -31,7 +28,6 @@ On the same 5,171 Dollar Street images and two checkpoints (CLIP ViT-L/14, SigLI
   of L4-test images. After the audit the AUROC_f gap is still −0.104 [−0.154, −0.054] (CLIP) and
   −0.141 [−0.193, −0.089] (SigLIP 2).
 - **Scope.** The results are exploratory. Draft 2 inherits the income cut-offs, image source and class map from Gate A, which already covered all 38 L1 households.
-- **After the course (concept frequency).** The pilot on ImageNet and Let It Wag! shows no incremental predictive value of LAION-400M counts beyond per-class accuracy in the settings tried. This question should not become a main study (section 9).
 
 ## 1. Research questions
 
@@ -254,46 +250,7 @@ Details: [label-audit report](../2026-12-01__exploratory__e1-label-audit/report.
   `experiments/e1_core/workflows/sensitivity_analysis.py` (RQ3). The whole paper is recomputed by
   `bash scripts/run_all.sh paper`.
 
-## 9. After the course: the concept-frequency pilot
-
-The advisor asked for a feasibility pilot before choosing concept frequency as the main research direction after the
-course. The question: **does how often a concept appears in the pretraining data help predict within-class AUROC_f once
-the class's accuracy is known?** The IEEE paper summarises the result. Section S3 of the
-[supplement](../../paper/e1-ieee/supplement.pdf) gives the pilot's data, result tables and sensitivity analyses.
-
-**Design.** The checkpoint whose concepts Udandarao et al. counted: OpenCLIP ViT-B/32 trained on LAION-400M. For the
-two E1 checkpoints, the team uses LAION-400M counts as a proxy in a sensitivity analysis. Each class's images are split
-in two: one half to estimate accuracy, the other to compute AUROC_f. The accuracy-only model is then compared out of
-sample (10-fold CV by class) with the model that adds `log1p(count)`. Each dataset's configuration was fixed before
-inference.
-
-| Advisor's requirement | ImageNet-1k val (50 images/class) | Let It Wag! (450 images/class) |
-|---|---|---|
-| 1. Published data and counts | Accuracy 60.24% reproduced (published 60.238%); counts matched for 1,000/1,000 classes | 32.904% reproduced (published 32.888%); counts matched for 284/290 classes, 6 conflicting or missing classes dropped |
-| 2. Enough correct/incorrect predictions per frequency group | 7,090–8,140 correct, 4,360–5,610 incorrect per group. 978 classes usable, split-half AUROC_f correlation 0.61 | 8,267–12,028 correct, 19,922–23,874 incorrect per group. 272 classes usable, correlation 0.89 |
-| 3. Confounders | Accuracy on a separate half of the images as a partial stand-in for class difficulty. Further checks with acc², another estimator and a corpus-matched checkpoint | The same checks plus a comparison across datasets. At the same accuracy, AUROC_f is about 0.03 below ImageNet |
-| **Incremental predictive value of the count** | ΔMSE −0.000007 [−0.000075, 0.000056] | ΔMSE −0.000132 [−0.000319, 0.000061] |
-
-**Reading the results.**
-- The CIs of both main analyses contain 0 and no sensitivity setting shows incremental predictive value. When predicting
-  from ImageNet to Let It Wag!, adding the count increases the prediction error.
-- The accuracy baseline explains 56% of the out-of-sample variance on Let It Wag!. The pilot only assesses the
-  improvement from adding `log1p(count)` to that model.
-- **Link with E1.** The L1 errors lie *within* classes: a stove that is an open fire with a pot on it, a light source
-  that is an oil lamp. A class-level count cannot tell these visual variants apart, as the advisor noted in saying that
-  Dollar Street should only be a case study.
-
-**Check on the two E1 checkpoints themselves** ([proxy report](../2026-12-02__exploratory__concept-frequency-proxy/report.md)).
-The training data of OpenAI CLIP (WIT) and SigLIP 2 (WebLI) are not public, so LAION-400M counts can only serve as a
-proxy. The result holds: no CI lies above 0 (ImageNet: CLIP −0.000077 [−0.000115, −0.000038], SigLIP 2 −0.000002
-[−0.000140, 0.000142]; Let It Wag!: CLIP −0.000067 [−0.000141, −0.000001], SigLIP 2 +0.000106 [−0.000328, 0.000496]).
-SigLIP 2 needs the text normalisation of the official SigLIP code (lower case, `_` and punctuation removed); without it,
-accuracy on Let It Wag! drops to 15%.
-
-**Decision.** The data are enough to run the pilot. The current evidence shows no incremental predictive value of the
-count in the settings tried, so this question is not a priority as a main study.
-
-## 10. Conclusion
+## 9. Conclusion
 
 On the Dollar Street cohort studied, both zero-shot VLMs have lower accuracy and AUROC_f on L1 than on L4-test. The
 threshold chosen on L4-calib gives lower coverage and higher selective risk on L1. The pooled ranking gap stays negative

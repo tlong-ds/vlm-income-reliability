@@ -89,7 +89,7 @@ make up for this difference and even worsens cross-dataset prediction.
 ## 6. Recommendations
 
 1. **This question is not a priority as a main study.** The CI of the main analysis contains 0 on both datasets. The
-   IEEE paper summarises the result as exploratory out-of-sample evidence in the settings tried.
+   result is exploratory out-of-sample evidence in the settings tried; it is not part of the E1 paper.
 2. **What may still be worth a look.** The AUROC_f variance left after the accuracy model and the difference between
    datasets (−0.03 at the same accuracy) may point to explanatory variables other than class-level frequency, such as
    fine-grained difficulty or the distance between candidate classes.

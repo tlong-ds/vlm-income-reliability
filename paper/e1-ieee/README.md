@@ -1,8 +1,8 @@
 # E1 · IEEE paper (5 pages, two columns)
 
 [`main.pdf`](main.pdf) presents E1 as exploratory under [protocol Draft 2](../../protocol/dollarstreet/protocol.json)
-and cites this repository. It comes with [`supplement.pdf`](supplement.pdf): the sensitivity tables, the
-concept-frequency pilot and embedded CSV, JSON and Markdown files. Open the **Attachments** tab of the PDF
+and cites this repository. It comes with [`supplement.pdf`](supplement.pdf): the sensitivity tables and
+embedded CSV, JSON and Markdown files. Open the **Attachments** tab of the PDF
 reader to save them. The [synthesis report](../../reports/2026-12-01__exploratory__e1-synthesis/report.md)
 links to the detailed results.
 
@@ -60,7 +60,7 @@ checked against the hashes of the kept images in `run.json`.
 | S1 original threshold kept after the audit, S2 class support and prompt full stop, range when dropping each household, 36–37% of bootstrap draws | 9 [`supplement_checks.py`](scripts/supplement_checks.py) | [`supplement_checks.json`](supplement_checks.json) |
 | Table IV row "Light source" prompt, L4-test accuracy down 3 and 7 points | 10 [`e1_light_source_rerun.sh`](../../experiments/e1_core/workflows/e1_light_source_rerun.sh) | `outputs/e1-relabel-light-source/` |
 | Fig. 1, 3, 4, 5 | 11 [`make_figures.py`](scripts/make_figures.py) | `figures/*.png` (Fig. 2 is `figures/fig_protocol.tikz`) |
-| S3 concept-frequency pilot | 12 `cf_pilot.py`, `cf_liw.py`, `cf_proxy.py` | `reports/2026-12-0{1,2}__exploratory__concept-frequency-*/analysis/` |
+| Concept-frequency reports (a separate study, not in the paper or supplement) | 12 `cf_pilot.py`, `cf_liw.py`, `cf_proxy.py` | `reports/2026-12-0{1,2}__exploratory__concept-frequency-*/analysis/` |
 | Numbers in the text: countries (Table I), per-class accuracy, confusion pairs, errors with MSP > 0.9 (6–11 times), risk 12–14 times higher, the 3,805 pooled images, images removed by the metadata filter, errors among images excluded by the audit, spot checks 2/12 and 0/27 | 13 [`paper_facts.py`](scripts/paper_facts.py) | [`paper_facts.json`](paper_facts.json) |
 | Cohort 5,210 → 5,171 images (12 duplicates, 27 with conflicting metadata) | 14 [`e1_dedup_check.py`](../../experiments/e1_core/workflows/e1_dedup_check.py) | `outputs/kaggle-e1-clip-saved/.../kaggle-v4/{duplicate_content.csv,cohort_flow.json,cohort_pre_dedup.csv}` |
 

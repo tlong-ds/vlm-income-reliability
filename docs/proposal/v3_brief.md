@@ -47,9 +47,8 @@ and class standardisation together, both keep only six classes with enough data:
 contains 0 and the SigLIP 2 CI is below 0. The continuous-income analysis used MSP on the 299
 evaluation households and the cosine margin on all 396 households of the cohort.
 
-The concept-frequency pilot for the work after the course ran on ImageNet-1k and Let It Wag!. Both
-have enough data for within-class AUROC_f. In the settings tried, the count adds no predictive value
-beyond per-class accuracy.
+The concept-frequency question for the work after the course is a separate study, outside E1
+([plan and results](concept_frequency_feasibility.md)).
 
 [Full proposal v3 and references](v3.md) ·
 [E1 design and how to run it](../../experiments/e1_core/README.md) ·

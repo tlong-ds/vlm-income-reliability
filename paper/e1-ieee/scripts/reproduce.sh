@@ -119,7 +119,7 @@ else
     --bins "$OUT/income/bins.csv" --out "$OUT/figures"; done_
 fi
 
-step "12 concept frequency pilot (S3)"
+step "12 concept frequency (separate study, not in the paper)"
 run 12_cf_pilot uv run --locked --group concept python $cf/cf_pilot.py analyze \
   --out outputs/concept-frequency/pilot-v1 --report "$OUT/cf/pilot"
 run 12_cf_liw uv run --locked --group concept python $cf/cf_liw.py analyze \
