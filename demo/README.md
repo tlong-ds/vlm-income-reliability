@@ -21,4 +21,4 @@ Rebuild (needs the audit preview images, which are not in git):
 uv run --locked python demo/build_demo.py --previews outputs/e1-audit/draft2/reviewer_pack/images
 ```
 
-Photos: Gapminder Dollar Street, CC BY 4.0.
+Photos: Gapminder Dollar Street via MLCommons, CC BY-SA 4.0.

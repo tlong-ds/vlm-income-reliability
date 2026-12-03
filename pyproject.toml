@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vlm-cultural-reliability"
+name = "vlm-income-reliability"
 version = "0.1.0"
 description = "Selective reliability of frozen zero-shot VLMs under socioeconomic shift (Dollar Street)"
 license = { file = "LICENSE" }

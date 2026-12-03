@@ -5,14 +5,14 @@
 #   bash paper/e1-ieee/scripts/fetch_embeddings.sh [RUNS]
 #
 # RUNS defaults to outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/runs. A file already in
-# place with the right SHA-256 is kept. Uses `gh release download` when gh is logged in (needed
-# while the repository is private), otherwise a plain HTTPS download.
+# place with the right SHA-256 is kept. Uses `gh release download` when gh is logged in, otherwise a
+# plain HTTPS download.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$root"
 
-REPO=tlong-ds/vlm-cultural-reliability
+REPO=tlong-ds/vlm-income-reliability
 TAG=e1-embeddings-v1
 RUNS="${1:-${RUNS:-outputs/kaggle-e1-clip-saved/e1/c9bdfa100011/kaggle-v4/runs}}"
 

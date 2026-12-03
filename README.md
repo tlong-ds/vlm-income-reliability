@@ -1,4 +1,4 @@
-# VLM Cultural Reliability
+# VLM Income Reliability
 
 **How reliable is confidence when moving between income groups on Dollar Street?**
 
