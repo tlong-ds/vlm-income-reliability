@@ -156,8 +156,9 @@ checks, we also use the entropy of the same distribution, the cosine margin betw
 classes, and two scores that measure how much the three prompts agree.
 
 \textbf{Protocol.} The L4 households are split, stratified by region, into three disjoint sets
-(Fig.~\ref{fig:protocol}). We minimize negative log-likelihood over a temperature grid on L4-dev
-($T=1.0$ for CLIP, $0.75$ for SigLIP~2) and select the threshold on L4-calib. Our main threshold targets
+(Fig.~\ref{fig:protocol}). A temperature $T$ divides each model's own logits (scale 100 for CLIP,
+112.7 for SigLIP~2); minimizing negative log-likelihood over a grid on L4-dev gives $T=1.0$ and $0.75$.
+We select the threshold on L4-calib. Our main threshold targets
 80\% coverage on L4-calib. We also report the two
 other rules fixed in advance, keeping 50\% of photos and allowing at most 20\% errors. L4-test then
 shows how the frozen system behaves at home, and L1--L3 show how it travels.

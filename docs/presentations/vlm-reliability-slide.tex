@@ -279,7 +279,8 @@
 \end{frame}
 
 % ---------------------------------------------------------------- 10
-% Paper Table I (split sizes) and Table III (thresholds); T in Section III.
+% Paper Table I (split sizes) and Table III (thresholds); T and logit scales in Section III
+% (run metrics.json: logit_scale 100 and 112.67).
 \begin{frame}{Set the threshold on L4 and hold it fixed during testing}
   \small
   \begin{columns}[t]
@@ -287,7 +288,7 @@
       {\color{mist}\rule{\linewidth}{1.5pt}}\\[0.05cm]
       \head{1. Fit the temperature}\\[0.05cm]
       \textbf{L4 development set}\\ 673 photos, 49 households\\[0.05cm]
-      \footnotesize Fit the temperature $T$ used to calculate confidence.
+      \footnotesize Divide the model's own logits by $T$ before the softmax. $T = 1$ leaves them unchanged.
     \end{column}
     \begin{column}{0.31\textwidth}
       {\color{mist}\rule{\linewidth}{1.5pt}}\\[0.05cm]
@@ -311,7 +312,8 @@
   \end{tabularx}
   \callout{Coverage = answers / photos \quad$|$\quad Selective risk = wrong answers / answers}
   \source{Report, Figure 2 and Tables I and III. Splits keep households separate and stratify L4 by
-    region. The L4 test set contains 678 photos from 48 households.}
+    region. The L4 test set contains 678 photos from 48 households. $T$ divides the model's own logits
+    (CLIP: 100 $\times$ cosine, an inherent temperature of 0.01; SigLIP 2: scale 112.7), so $T = 1$ keeps CLIP's own scale.}
 \end{frame}
 
 % ---------------------------------------------------------------- 11
