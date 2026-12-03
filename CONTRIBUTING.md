@@ -11,8 +11,6 @@ uv run --locked ruff check .
 uv run --locked pytest -q
 ```
 
-CI runs the same lint and tests on every push and pull request.
-
 ## Before opening a pull request
 
 - **Run the checks above.** Add a test in `tests/` for a change to `src/vlm_probe/`.
