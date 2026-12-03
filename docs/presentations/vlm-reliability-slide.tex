@@ -1,7 +1,7 @@
 % 15-minute talk on E1. Build: cd docs/presentations && latexmk -pdf vlm-reliability-slide.tex
 % Every number comes from the E1 paper (paper/e1-ieee/main.tex) or the files it cites; the comment
 % above each frame names the source. Photos: make_assets.py (same rule as the paper's Fig. 1).
-\documentclass[aspectratio=169,11pt,t]{beamer}
+\documentclass[aspectratio=169,11pt,t,usepdftitle=false]{beamer}
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
@@ -84,8 +84,10 @@
 \newcommand{\rqrow}[3]{\begin{tabularx}{\textwidth}{@{}p{1.05cm}L@{}}
     {\Large\color{navy}#1} & \head{#2}\newline{\small #3}\end{tabularx}\par\vspace{0.3cm}}
 
-\title{When Confidence Stops Ranking Errors:}
-\subtitle{Zero-Shot Vision--Language Models across Household Income}
+\title{Threshold Transfer and Error Ranking}
+\hypersetup{pdftitle={Threshold Transfer and Error Ranking in Zero-Shot Vision-Language Models across Household Income},
+  pdfauthor={Thanh Long Ly, Anh Tuan Tran, Ngoc Hoa Dang, Thi Huyen Trang Duong}}
+\subtitle{in Zero-Shot Vision--Language Models across Household Income}
 \author{Thanh Long Ly, Anh Tuan Tran, Ngoc Hoa Dang, Thi Huyen Trang Duong}
 \institute{National Economics University, Hanoi, Vietnam}
 
@@ -95,9 +97,9 @@
 \begin{frame}
   \vspace*{0.9cm}
   \hspace*{0.4cm}\begin{minipage}{0.9\paperwidth}
-    {\color{navy}\fontsize{20}{24}\selectfont\bfseries When Confidence Stops Ranking Errors:\par}
+    {\color{navy}\fontsize{20}{24}\selectfont\bfseries Threshold Transfer and Error Ranking\par}
     \vspace{0.25cm}
-    {\color{navy!85!black}\fontsize{15}{19}\selectfont Zero-Shot Vision--Language Models across\\ Household Income\par}
+    {\color{navy!85!black}\fontsize{15}{19}\selectfont in Zero-Shot Vision--Language Models across\\ Household Income\par}
     \vspace{0.9cm}
     {\normalsize Thanh Long Ly, Anh Tuan Tran, Ngoc Hoa Dang, Thi Huyen Trang Duong\par}
     \vspace{0.15cm}
