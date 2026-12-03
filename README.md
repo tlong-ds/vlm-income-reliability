@@ -56,6 +56,7 @@ lists every step of `reproduce.sh`.
 
 ## Where to start
 
+- [Demo](demo/README.md): open `demo/index.html` offline to move the threshold and see coverage and risk by income group.
 - [Proposal v3, short version](docs/proposal/v3_brief.md): question, design and scope of the claims.
 - [Experiment E1](experiments/e1_core/README.md): cohort, how to run it and how to read the output.
 - [Results and reporting conventions](reports/README.md): tracing data, configuration and output.

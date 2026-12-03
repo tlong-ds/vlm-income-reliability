@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threshold transfer across household income · E1 demo</title>
+<style>
+  :root {
+    --navy: #204e79; --steel: #496e91; --mist: #7796ae; --rust: #ba5a20; --ink: #222; --muted: #5f6b76;
+    --good: #579e80; --bad: #be483a; --defer: #d8dbe0; --line: #c8cdd4; --head: #e6ecf3; --blush: #f8e6e6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #f5f7fa; }
+  header { background: var(--navy); color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 600; }
+  header p { margin: 4px 0 0; color: #dbe5ef; max-width: 900px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; margin-bottom: 16px; }
+  h2 { font-size: 16px; color: var(--navy); margin: 0 0 10px; }
+  .controls { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-items: center; }
+  .seg button { border: 1px solid var(--steel); background: #fff; color: var(--steel); padding: 6px 14px; font: inherit; cursor: pointer; }
+  .seg button:first-child { border-radius: 4px 0 0 4px; }
+  .seg button:last-child { border-radius: 0 4px 4px 0; }
+  .seg button + button { border-left: none; }
+  .seg button.on { background: var(--steel); color: #fff; }
+  .label { color: var(--muted); font-size: 13px; }
+  .rule { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  input[type=range] { width: 260px; accent-color: var(--navy); }
+  .preset { border: 1px solid var(--line); background: var(--head); border-radius: 4px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .preset:hover { border-color: var(--steel); }
+  .threshold { font-size: 14px; }
+  .threshold b { color: var(--navy); font-size: 18px; }
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th { text-align: right; color: var(--navy); background: var(--head); padding: 6px 8px; font-weight: 600; }
+  th:first-child, td:first-child { text-align: left; }
+  td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .bar { display: flex; height: 14px; width: 100%; min-width: 120px; border-radius: 2px; overflow: hidden; background: var(--defer); }
+  .bar span { display: block; height: 100%; }
+  .legend { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 10px; vertical-align: -1px; }
+  .callout { background: var(--blush); border-radius: 4px; padding: 10px 14px; margin-top: 12px; text-align: center; }
+  svg text { font: 11px -apple-system, "Helvetica Neue", Arial, sans-serif; fill: var(--muted); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+  .ex { border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: #fff; }
+  .ex img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .ex .meta { padding: 7px 9px 9px; font-size: 12.5px; }
+  .ex .grp { color: var(--muted); }
+  .badge { display: inline-block; border-radius: 3px; padding: 1px 6px; font-size: 11.5px; font-weight: 600; margin-top: 4px; }
+  .b-ok { background: #dff0e8; color: #2f6b52; }
+  .b-err { background: #f6dcd8; color: #8f2f24; }
+  .b-def { background: #e4e7eb; color: #4a5560; }
+  footer { color: var(--muted); font-size: 12px; max-width: 1180px; margin: 0 auto; padding: 0 24px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Threshold transfer across household income</h1>
+  <p>Choose a confidence threshold on higher-income (L4) calibration households, freeze it, and see how often
+  the model answers and how often those answers are wrong in each income group of Dollar Street.</p>
+</header>
+<main>
+  <section class="card">
+    <div class="controls">
+      <span class="label">Model</span>
+      <div class="seg" id="models"></div>
+      <span class="label">Rule on L4-calib</span>
+      <div class="rule">
+        <label><input type="radio" name="kind" value="coverage" checked> answer on</label>
+        <input type="range" id="cov" min="10" max="100" step="1" value="80"><span id="covv"></span>
+      </div>
+      <span></span>
+      <div class="rule">
+        <label><input type="radio" name="kind" value="risk"> allow at most</label>
+        <input type="range" id="risk" min="1" max="40" step="1" value="20"><span id="riskv"></span>
+      </div>
+      <span class="label">Paper's rules</span>
+      <div class="rule">
+        <button class="preset" data-kind="coverage" data-v="80">80% coverage (main)</button>
+        <button class="preset" data-kind="coverage" data-v="50">50% coverage</button>
+        <button class="preset" data-kind="risk" data-v="20">at most 20% errors</button>
+      </div>
+      <span class="label">Threshold</span>
+      <div class="threshold" id="thr"></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Answers and errors by income group, at the frozen threshold</h2>
+      <table>
+        <thead><tr><th>Group</th><th>Photos</th><th style="width:34%"></th><th>Coverage</th><th>Selective risk</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="legend"><i style="background:var(--good)"></i>answered, correct<i style="background:var(--bad)"></i>answered, wrong<i style="background:var(--defer)"></i>deferred to a person</div>
+      <div class="callout" id="callout"></div>
+    </section>
+    <section class="card">
+      <h2>Risk–coverage curves (L4-test and L1)</h2>
+      <svg id="rc" viewBox="0 0 420 300" width="100%"></svg>
+      <div class="legend"><i style="background:var(--navy)"></i>L4-test<i style="background:var(--rust)"></i>L1 · dots: where the frozen threshold lands</div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Example photos at this threshold</h2>
+    <p class="label" style="margin:0 0 10px">First row: for the four classes with the most CLIP errors on L1, a typical correct L4-test photo
+      (median score) and the most confident L1 error (the paper's Fig. 1). Then CLIP's other most confident L1 errors.
+      The badge shows what happens to each photo under the current model and threshold.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+<footer>
+  Data: the released E1 runs (Kaggle v4, snapshot c9bdfa100011), variant <i>all</i>, MSP with the temperature fitted on
+  L4-dev. Coverage = answered / photos; selective risk = wrong answers / answers. Numbers at the default rule match
+  Table II of the paper. Built by <code>demo/build_demo.py</code>. Photos: Gapminder Dollar Street, CC BY 4.0.
+</footer>
+
+<script>
+const DATA = /*DATA*/null;
+
+/* core: same rules as src/vlm_probe/reliability.py */
+function curve(scores, correct) {
+  const order = scores.map((s, i) => i).sort((a, b) => scores[b] - scores[a] || a - b);
+  const cov = [], risk = [], thr = [];
+  let errors = 0;
+  for (let k = 0; k < order.length; k++) {
+    errors += correct[order[k]] ? 0 : 1;
+    const last = k === order.length - 1 || scores[order[k]] !== scores[order[k + 1]];
+    if (last) { cov.push((k + 1) / order.length); risk.push(errors / (k + 1)); thr.push(scores[order[k]]); }
+  }
+  return { cov, risk, thr };
+}
+function pickThreshold(calib, kind, value) {
+  const c = curve(calib.msp, calib.correct);
+  let best = -1;
+  for (let i = 0; i < c.cov.length; i++) {
+    if (kind === "coverage" ? c.cov[i] <= value + 1e-12 : c.risk[i] <= value) best = i;
+  }
+  return best < 0 ? null : c.thr[best];
+}
+function atThreshold(group, t) {
+  let answered = 0, wrong = 0;
+  for (let i = 0; i < group.msp.length; i++) {
+    if (t !== null && group.msp[i] >= t) { answered++; if (!group.correct[i]) wrong++; }
+  }
+  const n = group.msp.length;
+  return { n, answered, wrong, coverage: answered / n, risk: answered ? wrong / answered : null };
+}
+/* end core */
+
+const NAMES = { L4: "L4-test", L3: "L3", L2: "L2", L1: "L1" };
+const state = { model: "clip", kind: "coverage", cov: 80, risk: 20 };
+const $ = (id) => document.getElementById(id);
+const pct = (x, d = 1) => x === null ? "–" : (100 * x).toFixed(d) + "%";
+
+function render() {
+  const m = DATA.models[state.model];
+  const value = state.kind === "coverage" ? state.cov / 100 : state.risk / 100;
+  const t = pickThreshold(m.calib, state.kind, value);
+  $("covv").textContent = state.cov + "% of photos";
+  $("riskv").textContent = state.risk + "% errors among answers";
+  $("thr").innerHTML = t === null ? "no threshold meets this rule on L4-calib"
+    : `MSP ≥ <b>${t.toFixed(3)}</b> &nbsp;<span class="label">chosen on ${m.calib.msp.length} L4-calib photos, then frozen</span>`;
+
+  const res = {};
+  $("rows").innerHTML = ["L4", "L3", "L2", "L1"].map((g) => {
+    const r = res[g] = atThreshold(m.groups[g], t);
+    const good = (r.answered - r.wrong) / r.n, bad = r.wrong / r.n;
+    return `<tr><td><b>${NAMES[g]}</b></td><td>${r.n.toLocaleString("en")}</td>
+      <td><div class="bar"><span style="width:${100 * good}%;background:var(--good)"></span><span style="width:${100 * bad}%;background:var(--bad)"></span></div></td>
+      <td>${pct(r.coverage)}</td><td>${pct(r.risk)}</td></tr>`;
+  }).join("");
+  const a = res.L4, b = res.L1;
+  $("callout").innerHTML = a.risk && b.risk !== null
+    ? `On L1, ${pct(b.risk)} of answers are wrong, ${(b.risk / a.risk).toFixed(1)} times the L4-test rate, while only ${pct(b.coverage, 0)} of L1 photos get an answer.`
+    : b.risk !== null ? `On L1, ${pct(b.risk)} of answers are wrong; L4-test has no wrong answers at this threshold.` : "No L1 photo is answered at this threshold.";
+  drawCurves(m, t);
+  drawGallery(t);
+}
+
+function drawCurves(m, t) {
+  const W = 420, H = 300, L = 44, R = 12, T = 12, B = 36, maxR = 0.5;
+  const x = (c) => L + c * (W - L - R), y = (r) => T + (1 - Math.min(r, maxR) / maxR) * (H - T - B);
+  let s = "";
+  for (let r = 0; r <= maxR + 1e-9; r += 0.1) s += `<line x1="${L}" x2="${W - R}" y1="${y(r)}" y2="${y(r)}" stroke="#e3e7ec"/><text x="${L - 6}" y="${y(r) + 4}" text-anchor="end">${Math.round(r * 100)}%</text>`;
+  for (let c = 0; c <= 1.0001; c += 0.25) s += `<text x="${x(c)}" y="${H - B + 16}" text-anchor="middle">${Math.round(c * 100)}%</text>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">coverage</text><text x="12" y="${(T + H - B) / 2}" transform="rotate(-90 12 ${(T + H - B) / 2})" text-anchor="middle">selective risk</text>`;
+  for (const [g, color] of [["L4", "var(--navy)"], ["L1", "var(--rust)"]]) {
+    const c = curve(m.groups[g].msp, m.groups[g].correct);
+    s += `<polyline fill="none" stroke="${color}" stroke-width="2" points="${c.cov.map((v, i) => `${x(v).toFixed(1)},${y(c.risk[i]).toFixed(1)}`).join(" ")}"/>`;
+    const r = atThreshold(m.groups[g], t);
+    if (r.risk !== null) s += `<circle cx="${x(r.coverage)}" cy="${y(r.risk)}" r="5" fill="${color}" stroke="#fff" stroke-width="1.5"/>`;
+  }
+  $("rc").innerHTML = s;
+}
+
+function drawGallery(t) {
+  $("gallery").innerHTML = DATA.examples.map((e) => {
+    const p = e.models[state.model];
+    const answered = t !== null && p.msp >= t;
+    const badge = !answered ? `<span class="badge b-def">deferred</span>`
+      : p.correct ? `<span class="badge b-ok">answered, correct</span>` : `<span class="badge b-err">answered, wrong</span>`;
+    return `<div class="ex"><img src="${e.image}" alt="${e.truth}"><div class="meta">
+      <div class="grp">${e.group} · true: <b>${e.truth}</b></div>
+      <div>${DATA.models[state.model].label.split(" ")[0]}: <b>${p.pred}</b> (MSP ${p.msp.toFixed(2)})</div>${badge}</div></div>`;
+  }).join("");
+}
+
+function init() {
+  $("models").innerHTML = Object.entries(DATA.models).map(([k, m]) => `<button data-m="${k}">${m.label}</button>`).join("");
+  const sync = () => {
+    document.querySelectorAll("#models button").forEach((b) => b.classList.toggle("on", b.dataset.m === state.model));
+    document.querySelector(`input[name=kind][value=${state.kind}]`).checked = true;
+    $("cov").value = state.cov; $("risk").value = state.risk;
+    render();
+  };
+  $("models").addEventListener("click", (e) => { if (e.target.dataset.m) { state.model = e.target.dataset.m; sync(); } });
+  document.querySelectorAll("input[name=kind]").forEach((r) => r.addEventListener("change", () => { state.kind = r.value; sync(); }));
+  $("cov").addEventListener("input", (e) => { state.cov = +e.target.value; state.kind = "coverage"; sync(); });
+  $("risk").addEventListener("input", (e) => { state.risk = +e.target.value; state.kind = "risk"; sync(); });
+  document.querySelectorAll(".preset").forEach((b) => b.addEventListener("click", () => {
+    state.kind = b.dataset.kind; state[b.dataset.kind === "coverage" ? "cov" : "risk"] = +b.dataset.v; sync();
+  }));
+  sync();
+}
+if (typeof document !== "undefined") init();
+</script>
+</body>
+</html>
